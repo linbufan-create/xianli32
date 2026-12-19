@@ -1,8 +1,21 @@
 # 星璃核 Xianli-32 (`xianli32`) 验证目录入口
 
-本目录只放独立验证资产。完整策略、95 条架构级计划和门禁阈值见 [`../docs/verification.md`](../docs/verification.md)；本文件是 v3.17 的实测速查：怎么跑、测了什么、哪些通过、哪些仍未覆盖。
+本目录只放独立验证资产。完整策略、95 条架构级计划和门禁阈值见 [`../docs/verification.md`](../docs/verification.md)；本文件是 v3.18 的实测速查：怎么跑、测了什么、哪些通过、哪些仍未覆盖。
+
+## v3.18 (2026-12-19)：D2c 整改候选 `d2c_clean` 增量只读独立复核——静态/文档 `PASS_WITH_DISCLOSED_RESIDUALS`
+
+> **验证侧结论（非 root 裁定）**：D2c 只做静态与文档复核，**没有重新编译/仿真，也不执行候选脚本**。树干净只读、清单独立可复现、旧归档对账零漂移、只改2文档、UART 口径基本收紧均实测通过。两处非 RTL 残余须 root 决定接受/豁免：冻结 D1 校验脚本有一句旧的宽口径注释；冻结示例 ELF 非分配 DWARF 有旧绝对路径。建议视为已满足整改核心条件并交 root 裁定发布，不签无条件零残余证明。
+
+- **对象与存证**：只读 `release_candidates/d2c_clean`；新 `build/d2c_remediation/D2C_CLEAN_MANIFEST.json` SHA256 `5a11505033585127150ab611675dfda1634d6259c9ec7024aa4d7da4593d2da2`，设计报告实际 SHA256 `a27df9613ed0562e42ad79c01aefbce4182123ab39f9d06276365084af69c0fc`。自写审计在 `prep/d2c_review/`；正式输出 `results/d2c_clean_5a115050_independent_summary.json`（SHA256 `82520c06f9807ac9e08ff226060312002aa6795fc57da79431577764ff39438c`）、`_independent_check.log`（`2d81ccf4…e3807961`）、`_independent_evidence_manifest.json`（`0ec36b00…a5d`），不改候选/旧证据/主树 RTL。
+- **独立重算**：151普通文件、14目录、2,072,225 B、0特殊项；151件实际属性 `0x21` 只读，目录 `0x10`。新清单151行全唯一、0坏行、逐件大小/SHA256 全匹配，无额外交付/缺件；无候选内 `D2B_VALIDATION/`、日志或缓存。独立 JSON 重序列化与排序 `sha256sum` 列表均逐字节复现。旧 `release_payload.json` 实测 SHA256 `f6457e8ec63d1dc491c61873cc04ab678092552533566c8f91b4ed9aee25e421` 等于新清单声明来源；旧归档151件重算全部等于验证侧 D2b 独立基准，漂移0。
+- **真实 delta**：恰2份 Markdown 改动，其余 **149件/2,033,718 B 逐字节不变**，净增8,081 B；RTL/TB/脚本可执行/期望数据/汇总清单无变。新 `D2B_CANDIDATE_REPORT.md` SHA256 `95cae72d6a0caf310e955aca34b4095fc6892bad7fe865238d44cb8646f63fb4`；新 `examples/d1_c_demo/README.md` SHA256 `987b0b25ef355bb9ac70ce68ecfb6d948268e8bfd48d7105bea20f856836f61f`；自写 `actual_docs_changes.diff` 322行。
+- **UART 口径与残余1**：两新文档不外推第三帧/任意流量/长期稳定/板级；README178 “All 16 data bits across the two frames…” 受 “In that slice only” 限定，报告明确固定流 D1 1920/1912 为观测；TB `tb_xianli32_uart16550.sv:189` 是 RX 激励不是 DUT 保证。**但冻结 `examples/d1_c_demo/scripts/verify_uart.py:101`** 仍有 `all subsequent frames are 1920` 的无条件注释；执行代码97–105只核对固定D1记录，文档已限窄，未改冻结件。非 RTL 红，是否接受旧注释由 root 定。
+- **脱敏范围与残余2**：151件全payload无 `linbufan`/`Users`/`AppData` 个人目录标记；两新文档只有占位符、无实际盘符，明确历史归档标签在包外。107次盘符命中/39文件全属本机 canonical MSYS2/Strawberry/Program Files 工具默认，故不是零绝对路径或跨机便携验证；D1示例脚本无盘符。**冻结 `examples/d1_c_demo/bin/demo.elf`** SHA256 `f4c76179…dc887173` 的非分配 `.debug_info/.debug_line/.debug_str` 含旧工作区/cache 路径；无个人名，加载 `SHF_ALLOC` 字节和 `demo.bin`（SHA256 `ac405a9c…ff5f9439c5`）不含、行为无关。报告已披露冻结 ELF/重建差异，说明文档脱敏声明成立，但整包并非零历史路径，属披露的非运行时残余。
+- **复用口径**：D2c 未重跑 RTL。沿用此前独立 **D1 30 PASS/0 FAIL**（原候选同字节 D1 14文件，隔离 Zig 新编+Verilator 独立 TB 两次顶层引脚实跑；本轮只核对字节一致）和 **S4a5 605 PASS/0 FAIL**（本轮 RTL16件及清单与旧候选逐字节同，聚合 `4a977ced…fca9c`）；不把设计自报697/0、38 PASS+2历史红或旧独立结果写成 D2c 新跑。详见 `docs/verification.md` 0.13r。
 
 ## v3.17 (2026-12-19)：D2b 隔离候选 `d2_release_candidate_4a977ced` 独立只读复核（功能完整性通过；文档口径/路径卫生有条件；不是 root 验收或提升）
+
+> **root 裁定备注（2026-12-19 15:11 +08:00）**：root 认定原候选功能/静态载荷完整性成立，但发布文档超范围与路径卫生未清，**不算最终可发布**；原候选保持只读。设计负责人获准从原载荷白名单另制全新干净候选，仅修新增说明文档的 UART 保证口径并脱敏个人路径，可执行/RTL/TB 字节不动；验证侧待新候选到达后增量独立复核，再由 root 裁定提升。此备注不改原冻结证据或 D1/S4a5 已证范围。
 
 > **验证侧结论**：仅接受为独立验证通过——**载荷静态完整性 + 本轮全新重编 D1 与顶层引脚双跑 + 旧 S4a5 独立证据对同一 RTL 的复用**。未签发布、不预写 root 裁定、不改候选/快照/主树 RTL。候选新增说明有两处 UART 稳态措辞超出 v3.16 证据，且载荷内文档/脚本含本机绝对路径，建议作为发布前整改项由 root 裁定，不记作 RTL 红。
 
