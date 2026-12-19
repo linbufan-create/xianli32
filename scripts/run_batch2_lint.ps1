@@ -17,6 +17,8 @@ $rf = Rtl 'xianli32_regfile.sv'
 $dec = Rtl 'xianli32_decoder.sv'
 $mem = Rtl 'xianli32_mem.sv'
 $muldiv = Rtl 'xianli32_muldiv.sv'
+$mmu = Rtl 'xianli32_mmu.sv'
+$tlb = Rtl 'xianli32_tlb.sv'
 $uart = Rtl 'xianli32_uart16550.sv'
 $bootrom = Rtl 'xianli32_boot_rom.sv'
 $pic = Rtl 'xianli32_pic8259.sv'
@@ -40,13 +42,14 @@ function LintOne([string]$name, [string[]]$files) {
 
 LintOne 'xianli32_alu' @($pkg, $alu)
 LintOne 'xianli32_regfile' @($rf)
-LintOne 'xianli32_core' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $core)
+LintOne 'xianli32_tlb' @($tlb)
+LintOne 'xianli32_core' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core)
 LintOne 'xianli32_uart16550' @($uart)
 LintOne 'xianli32_bringup_ram' @($pkg, $ram)
 LintOne 'xianli32_boot_rom' @($bootrom)
 LintOne 'xianli32_pic8259' @($pic)
 LintOne 'xianli32_pit8254' @($pit)
-LintOne 'xianli32_soc' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $core, $ram, $uart, $bootrom, $pic, $pit, $soc)
+LintOne 'xianli32_soc' @($pkg, $decpkg, $alu, $dec, $mem, $muldiv, $mmu, $tlb, $core, $ram, $uart, $bootrom, $pic, $pit, $soc)
 
 if ($fail -ne 0) { $lines.Add('LINT FAIL') } else { $lines.Add('LINT PASS') }
 [System.IO.File]::WriteAllLines($log, $lines)

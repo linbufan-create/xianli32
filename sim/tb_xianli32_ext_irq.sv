@@ -121,10 +121,15 @@ module tb_xianli32_ext_irq;
   // TB only expects a shadow when a POPFD/ POPF actually raises IF 0 -> 1.
   logic last_if = 1'b0;
   integer popf_rise_seen, popf_keep_seen;
-  // Exception event capture (the only expected one is #DF from bad IRQ gate).
-  logic [7:0] exc_vec_log;
-  logic [31:0] exc_err_log, exc_saved_log;
-  logic exc_haserr_log;
+  // Batch 4A: IRETD also arms the one-instruction IF shadow when it raises
+  // IF 0 -> 1 (same rule as POPFD/STI).
+  integer iret_rise_seen;
+  // Exception event capture. Batch 4A: the bad-gate external IRQ now produces
+  // two events: #NP(0x143, ext=1) on the not-present gate, then #DF(0) because
+  // IDT[11] is also absent. exc1_* holds the first event, exc_* the last.
+  logic [7:0] exc_vec_log, exc1_vec_log;
+  logic [31:0] exc_err_log, exc_saved_log, exc1_err_log, exc1_saved_log;
+  logic exc_haserr_log, exc1_haserr_log;
   logic [7:0] ack_vec_log [1:32];
   logic [31:0] ack_ret_log [1:32];
   logic [31:0] ack_pc_log [1:32];
@@ -139,7 +144,9 @@ module tb_xianli32_ext_irq;
     ack_bad = 0; mon_bad = 0;
     shadow_setters = 0; shadow_supp = 0; shadow_bnd = 0; sti_seen = 0; sti_if_bad = 0;
     popf_rise_seen = 0; popf_keep_seen = 0; last_if = 1'b0;
+    iret_rise_seen = 0;
     exc_vec_log = 8'h00; exc_err_log = 32'd0; exc_saved_log = 32'd0; exc_haserr_log = 1'b0;
+    exc1_vec_log = 8'h00; exc1_err_log = 32'd0; exc1_saved_log = 32'd0; exc1_haserr_log = 1'b0;
     rep_cycles = 0; rep_ack_cycles = 0; h20_hold_cycles = 0;
     for (k = 0; k < 1048576; k = k + 1) mem[k] = 8'h00;
     for (k = 0; k < 33; k = k + 1) begin
@@ -338,6 +345,14 @@ module tb_xianli32_ext_irq;
                 $display("POPFD old_if=1 new_if=1 cycle=%0d: must NOT arm shadow", cycle);
             end
           end
+        end else if (trace.instr[7:0] == 8'hCF) begin
+          // IRETD: arms the shadow only when IF actually rises 0 -> 1.
+          if (!last_if && trace.eflags[9]) begin
+            setter = 1'b1;
+            iret_rise_seen = iret_rise_seen + 1;
+          end else begin
+            setter = 1'b0;
+          end
         end else begin
           setter = (trace.instr[7:0] == 8'hFB) || (trace.instr[7:0] == 8'h17) ||
                    (trace.instr[7:0] == 8'h8E && trace.instr[13:11] == 3'b010);
@@ -359,6 +374,12 @@ module tb_xianli32_ext_irq;
       end
       if (exc_trace.valid) begin
         exc_seen = exc_seen + 1;
+        if (exc_seen == 1) begin
+          exc1_vec_log = exc_trace.vector;
+          exc1_err_log = exc_trace.error_code;
+          exc1_haserr_log = exc_trace.has_error;
+          exc1_saved_log = exc_trace.saved_eip;
+        end
         exc_vec_log = exc_trace.vector;
         exc_err_log = exc_trace.error_code;
         exc_haserr_log = exc_trace.has_error;
@@ -407,12 +428,23 @@ module tb_xianli32_ext_irq;
       $display("RESULT FAIL: sti_if_bad=%0d", sti_if_bad);
       $fatal(1);
     end
-    // Scenario 11: the only expected exception event is the #DF raised when
-    // the external IRQ's bad/null gate fails delivery. It must carry vector 8,
-    // error code 0 with has_error=1, and saved EIP equal to the interrupted
-    // boundary next EIP (the ret EIP recorded at the accepted IRQ's ack).
-    if (exc_seen != 1) begin
-      $display("RESULT FAIL: exception events=%0d expected exactly 1 (#DF from bad IRQ gate)", exc_seen);
+    // Scenario 11 (batch 4A contract 3.3): the external IRQ's bad/null gate
+    // fails delivery with ext=1 error code (vector<<3)|2|1 = 0x143. A
+    // not-present gate raises #NP(11); IDT[11] is absent in this scenario, so
+    // the derived delivery failure upgrades to #DF with error code 0 via IDT[8].
+    // Both events save the interrupted boundary next EIP (the ret EIP recorded
+    // at the accepted IRQ's ack).
+    if (exc_seen != 2) begin
+      $display("RESULT FAIL: exception events=%0d expected 2 (#NP(0x143) from bad IRQ gate, then #DF(0) from absent IDT[11])", exc_seen);
+      $fatal(1);
+    end
+    if (exc1_vec_log !== 8'h0B || exc1_haserr_log !== 1'b1 || exc1_err_log !== 32'h00000143) begin
+      $display("RESULT FAIL: event #1 vec=%02x has_error=%0d err=%08x expected vec=0b has_error=1 err=00000143 (external IRQ ext=1)",
+               exc1_vec_log, exc1_haserr_log, exc1_err_log);
+      $fatal(1);
+    end
+    if (exc1_saved_log !== ack_ret_log[11]) begin
+      $display("RESULT FAIL: event #1 saved_eip=%08x != bad-gate IRQ boundary EIP %08x", exc1_saved_log, ack_ret_log[11]);
       $fatal(1);
     end
     if (exc_vec_log !== 8'h08 || exc_haserr_log !== 1'b1 || exc_err_log !== 32'd0) begin
@@ -429,14 +461,16 @@ module tb_xianli32_ext_irq;
                ack_accepts, ack_cycles, accept_expected);
       $fatal(1);
     end
-    // 15 legitimate shadow-setting commits: 6 STI, 3 MOV SS, 1 POP SS and
-    // 5 POPF/POPFD whose IF actually rose 0->1. Each has exactly one shadowed
-    // boundary; 10 of them have a pending acceptable request (suppression),
-    // 5 are benign consumes (boot MOV SS / STI, pm_entry MOV SS, POPFD with
-    // irq=0 in the scenario 4 and scenario 9 setup).
-    if (shadow_setters != 15 || shadow_bnd != 15 || shadow_supp != 10) begin
-      $display("RESULT FAIL: shadow setters=%0d boundaries=%0d pending_suppressions=%0d (expected 15/15/10)",
-               shadow_setters, shadow_bnd, shadow_supp);
+    // 24 legitimate shadow-setting commits: 15 pre-4A (6 STI, 3 MOV SS, 1 POP
+    // SS, 5 POPF/POPFD whose IF rose 0->1) plus 9 IRETD whose restored IF rose
+    // 0->1 (batch 4A contract: IRETD arms the one-instruction shadow only on an
+    // actual IF 0->1 rise). Each has exactly one shadowed boundary; 10 of them
+    // have a pending acceptable request (suppression), 14 are benign consumes
+    // (the 5 pre-4A consumes plus the 9 IRETD rises, after which irq is low or
+    // invalid). IRETDs that keep IF=1 or restore IF=0 do not arm a shadow.
+    if (shadow_setters != 24 || shadow_bnd != 24 || shadow_supp != 10 || iret_rise_seen != 9) begin
+      $display("RESULT FAIL: shadow setters=%0d boundaries=%0d pending_suppressions=%0d iret_rise=%0d (expected 24/24/10/9)",
+               shadow_setters, shadow_bnd, shadow_supp, iret_rise_seen);
       $fatal(1);
     end
     // STI commits: 1 real-mode boot + 5 protected-mode (scenarios 3, 4, 5, 10, 11).

@@ -34,11 +34,13 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'sim\tb_xianli32_moffs.sv')
 )
 Write-Output '== building xianli32_core moffs selftest =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_moffs --Mdir $obj -o xianli32_moffs.exe --build-jobs 0 @files 2>&1 | Select-Object -Last 2
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_moffs --Mdir $obj -o xianli32_moffs.exe --build-jobs 2 @files 2>&1 | Select-Object -Last 2
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 Write-Output '== running xianli32_core moffs selftest =='
 Push-Location $root

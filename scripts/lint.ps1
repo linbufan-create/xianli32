@@ -17,6 +17,8 @@ $bootrom = Join-Path $root 'rtl\xianli32_boot_rom.sv'
 $pic = Join-Path $root 'rtl\xianli32_pic8259.sv'
 $pit = Join-Path $root 'rtl\xianli32_pit8254.sv'
 $core = Join-Path $root 'rtl\xianli32_core.sv'
+$mmu  = Join-Path $root 'rtl\xianli32_mmu.sv'
+$tlb  = Join-Path $root 'rtl\xianli32_tlb.sv'
 $ram = Join-Path $root 'rtl\xianli32_bringup_ram.sv'
 $soc = Join-Path $root 'rtl\xianli32_soc.sv'
 $fail = 0
@@ -29,8 +31,12 @@ Write-Output '== lint xianli32_regfile =='
 & $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_regfile $rf
 if ($LASTEXITCODE -ne 0) { $fail = 1 }
 
+Write-Output '== lint xianli32_tlb =='
+& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_tlb $tlb
+if ($LASTEXITCODE -ne 0) { $fail = 1 }
+
 Write-Output '== lint xianli32_core =='
-& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_core $pkg $decpkg $alu $dec $mem $muldiv $core
+& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_core $pkg $decpkg $alu $dec $mem $muldiv $mmu $tlb $core
 if ($LASTEXITCODE -ne 0) { $fail = 1 }
 
 Write-Output '== lint xianli32_uart16550 =='
@@ -54,7 +60,7 @@ Write-Output '== lint xianli32_pit8254 =='
 if ($LASTEXITCODE -ne 0) { $fail = 1 }
 
 Write-Output '== lint xianli32_soc =='
-& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_soc $pkg $decpkg $alu $dec $mem $muldiv $core $ram $uart $bootrom $pic $pit $soc
+& $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_soc $pkg $decpkg $alu $dec $mem $muldiv $mmu $tlb $core $ram $uart $bootrom $pic $pit $soc
 if ($LASTEXITCODE -ne 0) { $fail = 1 }
 
 if ($fail -ne 0) { Write-Output 'LINT FAIL'; exit 1 }

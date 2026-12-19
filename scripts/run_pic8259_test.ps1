@@ -37,7 +37,7 @@ if ($lintCode -ne 0 -or ($lintOut -match '%Warning|%Error')) {
 Write-Output 'RTL LINT CLEAN (0 warnings, 0 errors)' | Tee-Object -FilePath $log -Append
 
 Write-Output '== building xianli32_pic8259 test ==' | Tee-Object -FilePath $log -Append
-$buildOut = & $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_pic8259 --Mdir $obj -o xianli32_pic8259_test.exe --build-jobs 0 @($rtl, $tb) 2>&1 | ForEach-Object { "$_" }
+$buildOut = & $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_pic8259 --Mdir $obj -o xianli32_pic8259_test.exe --build-jobs 2 @($rtl, $tb) 2>&1 | ForEach-Object { "$_" }
 $buildCode = $LASTEXITCODE
 if ($buildCode -ne 0) {
   $buildOut | Tee-Object -FilePath $log -Append

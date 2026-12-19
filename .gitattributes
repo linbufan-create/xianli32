@@ -1,2 +1,10 @@
 * text=auto eol=lf
 /snapshots/** -text
+/rtl/** -text
+/sim/** -text
+/scripts/** -text
+/tools_s4a4/** -text
+/tools_s4a5/** -text
+/hotfix1_snapshot/** -text
+/examples/** -text
+/D2B_CANDIDATE_REPORT.md -text

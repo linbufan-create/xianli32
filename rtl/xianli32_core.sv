@@ -18,7 +18,10 @@ module xianli32_core
   import xianli32_pkg::*;
   import xianli32_dec_pkg::*;
 #(
-  parameter int TRACE_LEVEL = TRACE_FULL
+  parameter int TRACE_LEVEL = TRACE_FULL,
+  // S4a: 0 keeps the legacy terminal HLT behavior of earlier milestones.
+  // 1 opts in to the wakeable HLT contract (park when IF=0, sleep when IF=1).
+  parameter bit WAKEABLE_HLT = 1'b0
 ) (
   input  logic                 clk_i,
   input  logic                 rst_ni,
@@ -40,7 +43,14 @@ module xianli32_core
   output xianli32_exc_trace_t  exc_trace_o,
   input  logic [5:0]           dbg_reg_i,
   output logic [31:0]          dbg_data_o,
-  output logic                 halted_o
+  output logic                 halted_o,
+  // S3a-1 non-architectural TLB observability (isolated draft interface).
+  output logic [15:0]          tlb_valid_o,
+  output logic                 tlb_pend_valid_o,
+  // S4a observability: wakeable_hlt_o reflects the elaborated parameter;
+  // sleeping_o is high only in the interruptible S_SLEEP state.
+  output logic                 wakeable_hlt_o,
+  output logic                 sleeping_o
 );
 
   // --------------------------------------------------------------------------
@@ -80,7 +90,11 @@ module xianli32_core
     S_IO       = 4'd8,
     S_DESC     = 4'd9,
     S_INTR     = 4'd10,
-    S_SYS      = 4'd11
+    S_SYS      = 4'd11,
+    S_IRET     = 4'd12,
+    S_COMMIT   = 4'd13,
+    S_PRB      = 4'd14,
+    S_SLEEP    = 4'd15
   } state_e;
   state_e state_q;
 
@@ -140,6 +154,39 @@ module xianli32_core
   logic [7:0]  intr_cs_acc_q;
   logic [31:0] iret_eip_q, iret_efl_q;
   logic [15:0] iret_cs_q;
+  // Batch 4A: current privilege level and privilege-transition state.
+  logic [1:0]  cpl_q;
+  logic        intr_ext_q;        // vector came from the external IRQ pin
+  logic        intr_derived_q;    // delivering an exception raised by a failed delivery
+  logic        exc_derived_q;     // raise_exc_f source is a delivery failure
+  logic [3:0]  intr_ph_q;
+  logic [1:0]  intr_new_cpl_q;
+  // S2: privilege seen by the MMU for a load/store. Interrupt/exception
+  // delivery (S_INTR) performs its IDT/GDT/TSS descriptor reads and its
+  // outer frame pushes as supervisor accesses; when the delivery stays at
+  // the same privilege level (CPL3 -> CPL3 software interrupt gate) the
+  // frame push is checked with the old CPL3 like any other user write.
+  logic [1:0]  mmu_cpl_c;
+  always_comb begin
+    if ((state_q == S_INTR) && ((intr_ph_q < 4'd10) || (intr_new_cpl_q < cpl_q)))
+      mmu_cpl_c = 2'd0;
+    else
+      mmu_cpl_c = cpl_q;
+  end
+  logic [31:0] intr_esp0_q;
+  logic [15:0] intr_ss0_q;
+  logic [31:0] intr_ss0_base_q, intr_ss0_limit_q;
+  logic [7:0]  intr_ss0_acc_q;
+  logic [31:0] intr_frame_base_q, intr_frame_top_q;
+  logic [2:0]  intr_slot_q, intr_nslots_q;
+  logic [31:0] sys_base_q, sys_limit_q;
+  logic [7:0]  sys_acc_q;
+  logic [3:0]  iret_ph_q;
+  logic [31:0] iret_esp_q;
+  logic [15:0] iret_ss_q;
+  logic [31:0] iret_cs_base_q, iret_cs_limit_q;
+  logic [7:0]  iret_cs_acc_q;
+  logic        iret_outer_q;
   // External maskable IRQ state: shadow_q suppresses acceptance for exactly
   // one instruction boundary after STI or a committed MOV SS / POP SS.
   // int_ack_q is a registered one-clock acknowledge pulse per acceptance.
@@ -148,6 +195,10 @@ module xianli32_core
   // Set when POPF/POPFD actually raises IF from 0 to 1; consulted at S_TRACE
   // commit so only a real 0->1 transition arms the one-instruction shadow.
   logic        popf_if_rise_q;
+  // Set only when a legal STI actually raises the committed architectural
+  // IF from 0 to 1. Consulted at S_TRACE so STI with IF already 1 does not
+  // arm another one-instruction shadow.
+  logic        sti_if_rise_q;
   // Far CALL/RETF microcode: validated target CS attributes and push phase
   // (1 = return-CS slot in flight, 2 = return-EIP slot in flight). CS, EIP
   // and ESP are committed only after both stack writes complete.
@@ -175,21 +226,135 @@ module xianli32_core
   xianli32_width_e mem_width_req_q;
   logic [31:0]  mem_addr_req_q;
   logic [31:0]  mem_wdata_req_q;
+  logic [31:0]  mem_wdata_hi_req_q;
   logic         mem_done;
   logic         mem_err;
   logic [31:0]  mem_rdata;
 
+  // --------------------------------------------------------------------------
+  // Batch 4B S1: walker-only paging MMU integration.
+  // --------------------------------------------------------------------------
+  logic         mmu_pg_c, mmu_wp_c;
+  assign mmu_pg_c = cr0_q[31];
+  assign mmu_wp_c = cr0_q[16];
+
+  // Fetch line translation channel.
+  logic         mmu_f_req_q;
+  logic [31:0]  mmu_f_la_q;
+  logic         mmu_f_done, mmu_f_pf, mmu_f_mc;
+  logic [4:0]   mmu_f_err;
+  logic [31:0]  mmu_f_cr2;
+  logic         mmu_f_line_err;
+  logic [127:0] mmu_f_line_data;
+
+  // Internal data bus between u_mem (request generator) and the MMU.
+  xianli32_dmem_req_t ld_req;
+  xianli32_dmem_rsp_t ld_rsp;
+  logic         mmu_ld_ready;
+  logic         mmu_pf;
+  logic [4:0]   mmu_pf_err;
+  logic [31:0]  mmu_pf_cr2;
+
+  // INS destination write-permission probe channel.
+  logic         mmu_prb_req_q;
+  logic [31:0]  mmu_prb_la_q;
+  logic [2:0]   mmu_prb_nb_q;
+  logic         mmu_prb_done, mmu_prb_pf, mmu_prb_mc;
+  logic [4:0]   mmu_prb_err;
+  logic [31:0]  mmu_prb_cr2;
+
+  // Commit / abort controls.
+  logic         mmu_commit, mmu_commit_done, mmu_commit_mc, mmu_abort_q;
+  logic         commit_skip_trace_q;
+  assign mmu_commit = (state_q == S_COMMIT);
+
+  // S3a-1 TLB control. tlb_commit_c is the commit-stage install enable; the
+  // MMU itself installs the pending translation only on the clock edge where
+  // the commit actually completes successfully (buffer empty, or last
+  // buffered write acknowledged without a bus error). A failed commit (#MC)
+  // or an abort therefore never installs anything. TLB maintenance operations
+  // are single-cycle pulses consumed by the MMU one clock later (the
+  // maintenance instruction itself commits on that edge); a flush/INVLPG
+  // pulse coincides with that commit's completion edge and takes priority
+  // over the fill inside the TLB.
+  logic         tlb_commit_c;
+  logic         tlb_flush_all_q;
+  logic         tlb_invlpg_q;
+  logic [19:0]  tlb_invlpg_vpn_q;
+  logic [31:0]  tlb_invlpg_la_c;
+  assign tlb_commit_c = mmu_commit;
+  assign tlb_invlpg_la_c = seg_base_q[dec.seg] + ea_off_c;
+
+  // Pre-instruction architectural snapshot for precise #PF rollback.
+  logic [31:0]  gpr_s [0:7];
+  logic [31:0]  temps_s [0:6];
+  logic [31:0]  eflags_s;
+  logic [31:0]  pc_s;
+  logic         code32_s;
+  logic [1:0]   cpl_s;
+  logic [15:0]  seg_sel_s [0:5];
+  logic [31:0]  seg_base_s [0:5];
+  logic [31:0]  seg_limit_s [0:5];
+  logic [7:0]   seg_acc_s [0:5];
+  logic         seg_valid_s [0:5];
+  logic [31:0]  mem_data_s;
+  logic         pend_sp_s;
+  logic [31:0]  pend_sp_val_s;
+  xianli32_width_e pend_sp_w_s;
+  logic [31:0]  pop_dest_off_s;
+  logic [31:0]  op_tmp_s;
+  logic [31:0]  cmpx_lo_s;
+  logic [31:0]  lds_val_s;
+  logic [2:0]   lds_reg_s;
+  logic         lds_pend_s;
+  logic [31:0]  gdtr_base_s, gdtr_limit_s, idtr_base_s, idtr_limit_s;
+  logic [31:0]  ldt_base_s, ldt_limit_s;
+  logic [7:0]   ldt_acc_s;
+  logic         ldt_valid_s;
+  logic [15:0]  tr_sel_s;
+  logic [31:0]  tr_base_s, tr_limit_s;
+  logic [7:0]   tr_acc_s;
+  logic         tr_valid_s;
+  logic [15:0]  sys_sel_s;
+  logic [31:0]  sys_lo_s;
+  logic [15:0]  desc_sel_s;
+  logic [2:0]   desc_dst_s, desc_kind_s;
+  logic [31:0]  desc_off_s, desc_lo_s;
+  logic         seg_pop_pend_s;
+  logic [31:0]  iret_eip_s, iret_efl_s;
+  logic [15:0]  iret_cs_s;
+  logic [3:0]   iret_ph_s;
+  logic [31:0]  iret_esp_s;
+  logic [15:0]  iret_ss_s;
+  logic [31:0]  iret_cs_base_s, iret_cs_limit_s;
+  logic [7:0]   iret_cs_acc_s;
+  logic         iret_outer_s;
+  logic [31:0]  far_base_s, far_limit_s;
+  logic [7:0]   far_acc_s;
+  logic         far_db_s;
+  logic [1:0]   far_phase_s;
+  logic         popf_if_rise_s;
+  logic         sti_if_rise_s;
+  logic         io_write_s, io_accepted_s;
+  logic [15:0]  io_addr_s;
+  logic [1:0]   io_size_s;
+  logic [31:0]  io_wdata_s;
+
   // Trace / exception capture.
   logic [31:0]  trace_eip_q;
   logic         trace_halt_q;
+  // S4a wakeable HLT: set only by OP_HLT with WAKEABLE_HLT=1 and IF=1.
+  // Consumed in S_TRACE to enter S_SLEEP; cleared on every other completion
+  // path so it can never leak into a later instruction's trace.
+  logic         trace_sleep_q;
   logic         trace_rep_q;
   logic         trace_iter_last_q;
   logic         trace_continue_q;
   logic [31:0]  md_lo, md_hi;
   logic [5:0]   md_flags;
   logic         _unused_ok;
-  assign _unused_ok = &{1'b0, md_flags[4:1], ldt_acc_q, tr_acc_q, tr_base_q, tr_limit_q,
-                        tr_valid_q, tr_acc_q[0]};
+  assign _unused_ok = &{1'b0, md_flags[4:1], ldt_acc_q, tr_acc_q[7:4], tr_acc_q[0],
+                        intr_cnt_q, intr_esp_q, imem_pending_q};
   logic         md_err;
   logic [3:0]   md_op;
   logic [31:0]  md_a, md_b, md_hi_in;
@@ -408,6 +573,20 @@ module xianli32_core
     end
   endfunction
 
+  // 8-byte range variant for CMPXCHG8B m64: off+7 may not wrap and the
+  // whole qword must lie inside the cached effective segment limit.
+  function automatic logic seg_xlate_ok8_f(input logic [2:0] seg, input logic [31:0] off, input logic wr);
+    logic [32:0] last;
+    begin
+      last = {1'b0, off} + 33'd7;
+      seg_xlate_ok8_f = 1'b0;
+      if (seg_valid_q[seg] && (last[32] == 1'b0) && (last[31:0] <= seg_limit_q[seg])) begin
+        if (seg_acc_q[seg][3]) seg_xlate_ok8_f = (!wr) && seg_acc_q[seg][1];
+        else                   seg_xlate_ok8_f = (!wr) || seg_acc_q[seg][1];
+      end
+    end
+  endfunction
+
   always_comb begin
     seg_idx_c = (dec.alu_sel[2:0] > 3'd5) ? 3'd0 : dec.alu_sel[2:0];
   end
@@ -536,10 +715,9 @@ module xianli32_core
             shift_cf_c = oldcf;
             if (shift_count1_c) shift_of_c = val[wbits-1] ^ val[wbits-2];
           end
-        end
+      end
       endcase
-    end
-
+  end
     // SHLD/SHRD (16/32-bit): dst = r/m, src = ModRM.reg, count CL or imm8.
     shldsd_res_c = rm_val_c & mask;
     shldsd_cf_c = eflags_q[FLAG_CF_BIT];
@@ -740,9 +918,11 @@ module xianli32_core
     .width_i          (mem_width_req_q),
     .addr_i           (mem_addr_req_q),
     .wdata_i          (mem_wdata_req_q),
-    .dmem_req_o       (dmem_req_o),
-    .dmem_req_ready_i (dmem_req_ready_i),
-    .dmem_rsp_i       (dmem_rsp_i),
+    .wdata_hi_i       (mem_wdata_hi_req_q),
+    .flush_i          (mmu_abort_q),
+    .dmem_req_o       (ld_req),
+    .dmem_req_ready_i (mmu_ld_ready),
+    .dmem_rsp_i       (ld_rsp),
     .busy_o           (mem_busy_unused),
     .done_o           (mem_done),
     .rdata_o          (mem_rdata),
@@ -773,16 +953,72 @@ module xianli32_core
                             (dec_byte_req ? (line_hit && !line_err_q) : 1'b1);
   assign dec_byte_c = fetch_byte;
 
-  always_comb begin
-    imem_req_o.valid  = 1'b0;
-    imem_req_o.addr   = 32'd0;
-    imem_req_o.bypass = 1'b0;
-    if ((state_q == S_FETCH) && dec_active_q && !dec_done && dec_byte_req && fetch_pm_ok_c &&
-        !line_hit && !imem_pending_q && (insn_len_q < 4'd15)) begin
-      imem_req_o.valid = 1'b1;
-      imem_req_o.addr  = {fetch_pc_c[31:4], 4'b0000};
-    end
-  end
+  // --------------------------------------------------------------------------
+  // Paging MMU: single walker + write-staging buffer, sole physical bus master.
+  // --------------------------------------------------------------------------
+  logic unused_ld_req;
+  assign unused_ld_req = &{1'b0, ld_req.wdata_hi};
+  xianli32_mmu u_mmu (
+    .clk_i            (clk_i),
+    .rst_ni           (rst_ni),
+    .cr0_pg_i         (mmu_pg_c),
+    .cr0_wp_i         (mmu_wp_c),
+    .cr3_i            (cr3_q),
+    .cpl_i            (mmu_cpl_c),
+    .f_req_i          (mmu_f_req_q),
+    .f_la_i           (mmu_f_la_q),
+    .f_done_o         (mmu_f_done),
+    .f_pf_o           (mmu_f_pf),
+    .f_mc_o           (mmu_f_mc),
+    .f_err_o          (mmu_f_err),
+    .f_cr2_o          (mmu_f_cr2),
+    .f_line_err_o     (mmu_f_line_err),
+    .f_line_data_o    (mmu_f_line_data),
+    .ld_valid_i       (ld_req.valid),
+    .ld_write_i       (ld_req.write),
+    .ld_size_i        (ld_req.size),
+    .ld_be_i          (ld_req.be),
+    .ld_addr_i        (ld_req.addr),
+    .ld_wdata_i       (ld_req.wdata),
+    .ld_whi_i         (ld_req.wdata_hi),
+    .ld_bypass_i      (ld_req.bypass),
+    .ld_ready_o       (mmu_ld_ready),
+    .ld_rsp_valid_o   (ld_rsp.valid),
+    .ld_rdata_o       (ld_rsp.rdata),
+    .ld_err_o         (ld_rsp.err),
+    .pf_o             (mmu_pf),
+    .pf_err_o         (mmu_pf_err),
+    .pf_cr2_o         (mmu_pf_cr2),
+    .prb_req_i        (mmu_prb_req_q),
+    .prb_wr_i         (1'b1),
+    .prb_la_i         (mmu_prb_la_q),
+    .prb_nb_i         (mmu_prb_nb_q),
+    .prb_done_o       (mmu_prb_done),
+    .prb_pf_o         (mmu_prb_pf),
+    .prb_mc_o         (mmu_prb_mc),
+    .prb_err_o        (mmu_prb_err),
+    .prb_cr2_o        (mmu_prb_cr2),
+    .commit_i         (mmu_commit),
+    .commit_done_o    (mmu_commit_done),
+    .commit_mc_o      (mmu_commit_mc),
+    .abort_i          (mmu_abort_q),
+    .tlb_commit_i     (tlb_commit_c),
+    .tlb_flush_all_i  (tlb_flush_all_q),
+    .tlb_invlpg_i     (tlb_invlpg_q),
+    .tlb_invlpg_vpn_i (tlb_invlpg_vpn_q),
+    .tlb_valid_o      (tlb_valid_o),
+    .tlb_pend_valid_o (tlb_pend_valid_o),
+    .dmem_req_o       (dmem_req_o),
+    .dmem_req_ready_i (dmem_req_ready_i),
+    .dmem_rsp_i       (dmem_rsp_i),
+    .imem_req_o       (imem_req_o),
+    .imem_req_ready_i (imem_req_ready_i),
+    .imem_rsp_i       (imem_rsp_i)
+  );
+  logic unused_mmu;
+  assign unused_mmu = &{1'b0, mmu_f_err, mmu_f_cr2, mmu_f_line_err, mmu_f_line_data,
+                        mmu_prb_pf, mmu_prb_mc, mmu_prb_err, mmu_prb_cr2, mmu_pf_err, mmu_pf_cr2,
+                        tlb_invlpg_la_c[11:0]};
 
   // Port I/O request driven in S_IO; interrupts are not delivered yet.
   always_comb begin
@@ -793,6 +1029,8 @@ module xianli32_core
     io_req_o.wdata = io_wdata_q;
   end
   assign int_ack_o = int_ack_q;
+  assign wakeable_hlt_o = WAKEABLE_HLT;
+  assign sleeping_o = (state_q == S_SLEEP);
   logic unused_inputs;
   assign unused_inputs = &{1'b0, dec, fetch_pc_c[3:0], nmi_i, mem_busy_unused};
 
@@ -881,11 +1119,12 @@ module xianli32_core
     begin
       trace_eip_q <= insn_start_q;
       trace_halt_q <= 1'b0;
+      trace_sleep_q <= 1'b0;
       trace_rep_q <= 1'b0;
       trace_iter_last_q <= 1'b0;
       trace_continue_q <= 1'b0;
       dec_active_q <= 1'b0;
-      state_q <= S_TRACE;
+      state_q <= S_COMMIT;
     end
   endtask
 
@@ -893,11 +1132,12 @@ module xianli32_core
     begin
       trace_eip_q <= ret_eip;
       trace_halt_q <= 1'b0;
+      trace_sleep_q <= 1'b0;
       trace_rep_q <= is_rep;
       trace_iter_last_q <= is_last;
       trace_continue_q <= cont;
       if (!cont) dec_active_q <= 1'b0;
-      state_q <= S_TRACE;
+      state_q <= S_COMMIT;
     end
   endtask
 
@@ -961,12 +1201,60 @@ module xianli32_core
       exc_err_q <= err;
       exc_has_err_q <= has_err;
       exc_saved_eip_q <= saved;
+      exc_derived_q <= 1'b0;
       // A faulting LSS/LFS/LGS or POP Sreg must abandon any pending GPR/ESP
       // commit latched for the S_DESC completion path; otherwise a later,
       // unrelated descriptor load would replay the stale write.
       lds_pend_q <= 1'b0;
       seg_pop_pend_q <= 1'b0;
+      mmu_abort_q <= 1'b1;
       state_q <= S_EXC;
+    end
+  endtask
+
+  // Batch 4A: a failed protected-mode event delivery raises the architectural
+  // fault (#TS/#NP/#GP/#SS) with the target selector as error code. That
+  // derived fault is then delivered through the IDT. If the derived delivery
+  // itself fails, or #DF delivery fails, escalate to #DF(0) / halt.
+  task automatic intr_fault_f(input logic [7:0] vec, input logic [31:0] err);
+    begin
+      if (intr_vec_q == 16'd8) begin
+        df_halt_q <= 1'b1;
+        mmu_abort_q <= 1'b1;
+        state_q <= S_EXC_HALT;
+      end else if (intr_derived_q) begin
+        df_halt_q <= 1'b0;
+        raise_exc_f(EXC_DF, 32'd0, 1'b1, exc_saved_eip_q);
+      end else begin
+        exc_vec_q <= vec;
+        exc_err_q <= err;
+        exc_has_err_q <= 1'b1;
+        exc_saved_eip_q <= intr_sw_q ? insn_start_q : exc_saved_eip_q;
+        exc_derived_q <= 1'b1;
+        lds_pend_q <= 1'b0;
+        seg_pop_pend_q <= 1'b0;
+        mmu_abort_q <= 1'b1;
+        state_q <= S_EXC;
+      end
+    end
+  endtask
+
+  // Bus error while reading a descriptor during event delivery keeps the
+  // earlier escalation shape (software INT -> #GP, others -> #DF(0), #DF -> halt).
+  task automatic intr_bus_fail_f;
+    begin
+      logic [31:0] gcode;
+      gcode = {21'd0, intr_vec_q[7:0], 3'b010} | {31'd0, intr_ext_q};
+      if (intr_sw_q) begin
+        raise_exc_f(EXC_GP, gcode, 1'b1, insn_start_q);
+      end else if (intr_vec_q != 16'd8) begin
+        df_halt_q <= 1'b0;
+        raise_exc_f(EXC_DF, 32'd0, 1'b1, exc_saved_eip_q);
+      end else begin
+        df_halt_q <= 1'b1;
+        mmu_abort_q <= 1'b1;
+        state_q <= S_EXC_HALT;
+      end
     end
   endtask
 
@@ -977,7 +1265,37 @@ module xianli32_core
       mem_width_req_q <= w;
       mem_addr_req_q <= addr;
       mem_wdata_req_q <= data;
+      mem_wdata_hi_req_q <= 32'd0;
       state_q <= is_wr ? S_MEM_WR : S_MEM_RD;
+    end
+  endtask
+
+  // Single-transaction 8-byte atomic write (CMPXCHG8B equal path). The
+  // linear address must be 8-byte aligned and must not wrap past 4 GiB; the
+  // full 8-byte range is re-checked against the segment limit and write
+  // permission before the one size=2'b11 write is launched. No byte is sent
+  // on the bus when either check fails, and this core has no paging/TLB yet
+  // (a future MMU must validate both 4 KiB pages' rights before this point).
+  task automatic mem_atomic64_write_f(input logic [31:0] off, input logic [31:0] lo, input logic [31:0] hi);
+    logic [31:0] lin;
+    begin
+      lin = seg_base_q[dec.seg] + off;
+      if ((lin[2:0] != 3'b000) || (lin[31:3] == 29'h1FFF_FFFF)) begin
+        raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+      end else if (cr0_q[31] && (lin[11:0] == 12'hFF8)) begin
+        raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+      end else if (cr0_q[0] && !seg_xlate_ok8_f(dec.seg, off, 1'b1)) begin
+        if (dec.seg == 3'd2) raise_exc_f(EXC_SS, 32'd0, 1'b1, insn_start_q);
+        else                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+      end else begin
+        mem_start_q <= 1'b1;
+        mem_write_req_q <= 1'b1;
+        mem_width_req_q <= WIDTH_64;
+        mem_addr_req_q <= lin;
+        mem_wdata_req_q <= lo;
+        mem_wdata_hi_req_q <= hi;
+        state_q <= S_MEM_WR;
+      end
     end
   endtask
 
@@ -1054,6 +1372,7 @@ module xianli32_core
       mem_width_req_q <= w;
       mem_addr_req_q <= addr;
       mem_wdata_req_q <= 32'd0;
+      mem_wdata_hi_req_q <= 32'd0;
     end
   endtask
 
@@ -1064,6 +1383,21 @@ module xianli32_core
       mem_width_req_q <= WIDTH_32;
       mem_addr_req_q <= addr;
       mem_wdata_req_q <= data;
+      mem_wdata_hi_req_q <= 32'd0;
+    end
+  endtask
+
+  // S1: architected writes are handed to the MMU which translates them and
+  // buffers them; the physical write happens in S_COMMIT (no partial commit
+  // on #PF). Same handshake as mem_raw_write_f.
+  task automatic mem_stage_write_f(input logic [31:0] addr, input logic [31:0] data);
+    begin
+      mem_start_q <= 1'b1;
+      mem_write_req_q <= 1'b1;
+      mem_width_req_q <= WIDTH_32;
+      mem_addr_req_q <= addr;
+      mem_wdata_req_q <= data;
+      mem_wdata_hi_req_q <= 32'd0;
     end
   endtask
 
@@ -1079,6 +1413,7 @@ module xianli32_core
         seg_acc_q[i] <= (i == 1) ? 8'h9B : 8'h93;
       end
       code32_q <= 1'b0;
+      cpl_q <= 2'd0;
     end
   endtask
 
@@ -1095,6 +1430,7 @@ module xianli32_core
         seg_acc_q[i] <= (i == 1) ? 8'h9B : 8'h93;
       end
       code32_q <= 1'b0;
+      cpl_q <= 2'd0;
     end
   endtask
 
@@ -1116,6 +1452,7 @@ module xianli32_core
         raise_exc_f(EXC_DF, 32'd0, 1'b1, exc_saved_eip_q);
       end else begin
         df_halt_q <= 1'b1;
+        mmu_abort_q <= 1'b1;
         state_q <= S_EXC_HALT;
       end
     end
@@ -1129,6 +1466,152 @@ module xianli32_core
       eflags_q[FLAG_ZF_BIT] <= alu_flags.zf;
       eflags_q[FLAG_SF_BIT] <= alu_flags.sf;
       eflags_q[FLAG_OF_BIT] <= alu_flags.of;
+    end
+  endtask
+
+  // Pre-instruction snapshot. Taken at every instruction boundary and at the
+  // start of each completed REP iteration. Used to roll back every partial
+  // register/flag/segment/cache update when the instruction's data access (or
+  // INS write probe) raises #PF. The MMU separately discards buffered writes.
+  task automatic take_snap_f;
+    begin
+      for (int i = 0; i < 8; i++) gpr_s[i] <= gpr_q[i];
+      for (int i = 0; i < 7; i++) temps_s[i] <= temps_q[i];
+      eflags_s <= eflags_q;
+      pc_s <= pc_q;
+      code32_s <= code32_q;
+      cpl_s <= cpl_q;
+      for (int i = 0; i < 6; i++) begin
+        seg_sel_s[i] <= seg_sel_q[i];
+        seg_base_s[i] <= seg_base_q[i];
+        seg_limit_s[i] <= seg_limit_q[i];
+        seg_acc_s[i] <= seg_acc_q[i];
+        seg_valid_s[i] <= seg_valid_q[i];
+      end
+      mem_data_s <= mem_data_q;
+      pend_sp_s <= pend_sp_q;
+      pend_sp_val_s <= pend_sp_val_q;
+      pend_sp_w_s <= pend_sp_w_q;
+      pop_dest_off_s <= pop_dest_off_q;
+      op_tmp_s <= op_tmp_q;
+      cmpx_lo_s <= cmpx_lo_q;
+      lds_val_s <= lds_val_q;
+      lds_reg_s <= lds_reg_q;
+      lds_pend_s <= lds_pend_q;
+      gdtr_base_s <= gdtr_base_q;
+      gdtr_limit_s <= gdtr_limit_q;
+      idtr_base_s <= idtr_base_q;
+      idtr_limit_s <= idtr_limit_q;
+      ldt_base_s <= ldt_base_q;
+      ldt_limit_s <= ldt_limit_q;
+      ldt_acc_s <= ldt_acc_q;
+      ldt_valid_s <= ldt_valid_q;
+      tr_sel_s <= tr_sel_q;
+      tr_base_s <= tr_base_q;
+      tr_limit_s <= tr_limit_q;
+      tr_acc_s <= tr_acc_q;
+      tr_valid_s <= tr_valid_q;
+      sys_sel_s <= sys_sel_q;
+      sys_lo_s <= sys_lo_q;
+      desc_sel_s <= desc_sel_q;
+      desc_dst_s <= desc_dst_q;
+      desc_kind_s <= desc_kind_q;
+      desc_off_s <= desc_off_q;
+      desc_lo_s <= desc_lo_q;
+      seg_pop_pend_s <= seg_pop_pend_q;
+      iret_eip_s <= iret_eip_q;
+      iret_efl_s <= iret_efl_q;
+      iret_cs_s <= iret_cs_q;
+      iret_ph_s <= iret_ph_q;
+      iret_esp_s <= iret_esp_q;
+      iret_ss_s <= iret_ss_q;
+      iret_cs_base_s <= iret_cs_base_q;
+      iret_cs_limit_s <= iret_cs_limit_q;
+      iret_cs_acc_s <= iret_cs_acc_q;
+      iret_outer_s <= iret_outer_q;
+      far_base_s <= far_base_q;
+      far_limit_s <= far_limit_q;
+      far_acc_s <= far_acc_q;
+      far_db_s <= far_db_q;
+      far_phase_s <= far_phase_q;
+      popf_if_rise_s <= popf_if_rise_q;
+      sti_if_rise_s <= sti_if_rise_q;
+      io_write_s <= io_write_q;
+      io_addr_s <= io_addr_q;
+      io_size_s <= io_size_q;
+      io_wdata_s <= io_wdata_q;
+      io_accepted_s <= io_accepted_q;
+    end
+  endtask
+
+  task automatic restore_snap_f;
+    begin
+      for (int i = 0; i < 8; i++) gpr_q[i] <= gpr_s[i];
+      for (int i = 0; i < 7; i++) temps_q[i] <= temps_s[i];
+      eflags_q <= eflags_s;
+      pc_q <= pc_s;
+      code32_q <= code32_s;
+      cpl_q <= cpl_s;
+      for (int i = 0; i < 6; i++) begin
+        seg_sel_q[i] <= seg_sel_s[i];
+        seg_base_q[i] <= seg_base_s[i];
+        seg_limit_q[i] <= seg_limit_s[i];
+        seg_acc_q[i] <= seg_acc_s[i];
+        seg_valid_q[i] <= seg_valid_s[i];
+      end
+      mem_data_q <= mem_data_s;
+      pend_sp_q <= pend_sp_s;
+      pend_sp_val_q <= pend_sp_val_s;
+      pend_sp_w_q <= pend_sp_w_s;
+      pop_dest_off_q <= pop_dest_off_s;
+      op_tmp_q <= op_tmp_s;
+      cmpx_lo_q <= cmpx_lo_s;
+      lds_val_q <= lds_val_s;
+      lds_reg_q <= lds_reg_s;
+      lds_pend_q <= lds_pend_s;
+      gdtr_base_q <= gdtr_base_s;
+      gdtr_limit_q <= gdtr_limit_s;
+      idtr_base_q <= idtr_base_s;
+      idtr_limit_q <= idtr_limit_s;
+      ldt_base_q <= ldt_base_s;
+      ldt_limit_q <= ldt_limit_s;
+      ldt_acc_q <= ldt_acc_s;
+      ldt_valid_q <= ldt_valid_s;
+      tr_sel_q <= tr_sel_s;
+      tr_base_q <= tr_base_s;
+      tr_limit_q <= tr_limit_s;
+      tr_acc_q <= tr_acc_s;
+      tr_valid_q <= tr_valid_s;
+      sys_sel_q <= sys_sel_s;
+      sys_lo_q <= sys_lo_s;
+      desc_sel_q <= desc_sel_s;
+      desc_dst_q <= desc_dst_s;
+      desc_kind_q <= desc_kind_s;
+      desc_off_q <= desc_off_s;
+      desc_lo_q <= desc_lo_s;
+      seg_pop_pend_q <= seg_pop_pend_s;
+      iret_eip_q <= iret_eip_s;
+      iret_efl_q <= iret_efl_s;
+      iret_cs_q <= iret_cs_s;
+      iret_ph_q <= iret_ph_s;
+      iret_esp_q <= iret_esp_s;
+      iret_ss_q <= iret_ss_s;
+      iret_cs_base_q <= iret_cs_base_s;
+      iret_cs_limit_q <= iret_cs_limit_s;
+      iret_cs_acc_q <= iret_cs_acc_s;
+      iret_outer_q <= iret_outer_s;
+      far_base_q <= far_base_s;
+      far_limit_q <= far_limit_s;
+      far_acc_q <= far_acc_s;
+      far_db_q <= far_db_s;
+      far_phase_q <= far_phase_s;
+      popf_if_rise_q <= popf_if_rise_s;
+      sti_if_rise_q <= sti_if_rise_s;
+      io_write_q <= io_write_s;
+      io_addr_q <= io_addr_s;
+      io_size_q <= io_size_s;
+      io_wdata_q <= io_wdata_s;
+      io_accepted_q <= io_accepted_s;
     end
   endtask
 
@@ -1224,9 +1707,35 @@ module xianli32_core
       iret_eip_q <= 32'd0;
       iret_efl_q <= 32'd0;
       iret_cs_q <= 16'd0;
+      cpl_q <= 2'd0;
+      intr_ext_q <= 1'b0;
+      intr_derived_q <= 1'b0;
+      exc_derived_q <= 1'b0;
+      intr_ph_q <= 4'd0;
+      intr_new_cpl_q <= 2'd0;
+      intr_esp0_q <= 32'd0;
+      intr_ss0_q <= 16'd0;
+      intr_ss0_base_q <= 32'd0;
+      intr_ss0_limit_q <= 32'd0;
+      intr_ss0_acc_q <= 8'd0;
+      intr_frame_base_q <= 32'd0;
+      intr_frame_top_q <= 32'd0;
+      intr_slot_q <= 3'd0;
+      intr_nslots_q <= 3'd0;
+      sys_base_q <= 32'd0;
+      sys_limit_q <= 32'd0;
+      sys_acc_q <= 8'd0;
+      iret_ph_q <= 4'd0;
+      iret_esp_q <= 32'd0;
+      iret_ss_q <= 16'd0;
+      iret_cs_base_q <= 32'd0;
+      iret_cs_limit_q <= 32'd0;
+      iret_cs_acc_q <= 8'd0;
+      iret_outer_q <= 1'b0;
       shadow_q <= 1'b0;
       int_ack_q <= 1'b0;
       popf_if_rise_q <= 1'b0;
+      sti_if_rise_q <= 1'b0;
       far_base_q <= 32'd0;
       far_limit_q <= 32'd0;
       far_acc_q <= 8'd0;
@@ -1237,8 +1746,10 @@ module xianli32_core
       mem_width_req_q <= WIDTH_8;
       mem_addr_req_q <= 32'd0;
       mem_wdata_req_q <= 32'd0;
+      mem_wdata_hi_req_q <= 32'd0;
       trace_eip_q <= 32'd0;
       trace_halt_q <= 1'b0;
+      trace_sleep_q <= 1'b0;
       trace_rep_q <= 1'b0;
       trace_iter_last_q <= 1'b0;
       trace_continue_q <= 1'b0;
@@ -1251,13 +1762,55 @@ module xianli32_core
       exc_err_q <= 32'd0;
       exc_has_err_q <= 1'b0;
       exc_saved_eip_q <= 32'd0;
+      mmu_f_req_q <= 1'b0;
+      mmu_f_la_q <= 32'd0;
+      mmu_prb_req_q <= 1'b0;
+      mmu_prb_la_q <= 32'd0;
+      mmu_prb_nb_q <= 3'd0;
+      mmu_abort_q <= 1'b0;
+      commit_skip_trace_q <= 1'b0;
+      tlb_flush_all_q <= 1'b0;
+      tlb_invlpg_q <= 1'b0;
+      tlb_invlpg_vpn_q <= 20'd0;
     end else begin
       dec_start_q <= 1'b0;
       mem_start_q <= 1'b0;
       int_ack_q <= 1'b0;
+      mmu_abort_q <= 1'b0;
+      tlb_flush_all_q <= 1'b0;
+      tlb_invlpg_q <= 1'b0;
       // Free-running architectural timestamp counter: one increment per clock.
       tsc_q <= tsc_q + 64'd1;
 
+      if (mmu_f_pf) begin
+        // #PF on an instruction fetch line: saved EIP is the instruction
+        // start, CR2 is the 16-byte line base supplied by the MMU.
+        restore_snap_f();
+        cr2_q <= mmu_f_cr2;
+        mmu_f_req_q <= 1'b0;
+        raise_exc_f(EXC_PF, {27'd0, mmu_f_err}, 1'b1, insn_start_q);
+      end else if (mmu_pf && (state_q == S_INTR)) begin
+        // S1 delivery-failure policy (plan 5.4): a page fault raised while
+        // reading IDT/TSS/GDT or while staging the exception frame follows
+        // the existing delivery-failure upgrade: software INT -> #GP(ext),
+        // hardware exception/IRQ -> #DF(0) with the original saved EIP, and
+        // #DF itself failing -> halt. CR2 records the delivery fault address.
+        cr2_q <= mmu_pf_cr2;
+        intr_deliver_fail_f();
+      end else if (mmu_pf) begin
+        // ------------------------------------------------------------------
+        // Precise #PF (data path, fetch line, or INS probe): roll back every
+        // uncommitted architectural update, discard buffered writes in the
+        // MMU (abort pulse), latch CR2 and raise #PF(14) with error code.
+        // The handler is delivered through S_INTR; delivery-time faults take
+        // their own upgrade path (raise_exc_f -> #DF / halt).
+        // ------------------------------------------------------------------
+        restore_snap_f();
+        cr2_q <= mmu_pf_cr2;
+        mmu_f_req_q <= 1'b0;
+        mmu_prb_req_q <= 1'b0;
+        raise_exc_f(EXC_PF, {27'd0, mmu_pf_err}, 1'b1, insn_start_q);
+      end else begin
       case (state_q)
         // ------------------------------------------------------------------
         S_FETCH: begin
@@ -1276,9 +1829,12 @@ module xianli32_core
                 intr_vec_q <= {8'd0, int_vec_i};
                 intr_ret_q <= pc_q;
                 intr_sw_q <= 1'b0;
+                intr_ext_q <= 1'b1;
+                intr_derived_q <= 1'b0;
                 intr_ecode_q <= 1'b0;
                 intr_errval_q <= 32'd0;
                 intr_cnt_q <= 2'd0;
+                intr_ph_q <= 4'd0;
                 df_halt_q <= 1'b0;
                 shadow_q <= 1'b0;
                 int_ack_q <= 1'b1;
@@ -1287,6 +1843,7 @@ module xianli32_core
               end else begin
                 // Normal fetch start; a pending shadow suppress flag covers
                 // exactly this boundary and is consumed here.
+                take_snap_f();
                 shadow_q <= 1'b0;
                 dec_start_q <= 1'b1;
                 dec_active_q <= 1'b1;
@@ -1314,24 +1871,23 @@ module xianli32_core
                 pc_q <= code32_q ? (pc_q + 32'd1) : {16'd0, (pc_q[15:0] + 16'd1)};
               end
             end
-            // Instruction line fill handshake.
-            if (imem_pending_q) begin
-              if (imem_rsp_i.valid) begin
-                imem_pending_q <= 1'b0;
-                line_valid_q <= 1'b1;
-                line_err_q <= imem_rsp_i.err;
-                line_base_q <= {fetch_pc_c[31:4], 4'b0000};
-                line_data_q <= imem_rsp_i.data;
+            // Instruction line fill through the paging MMU (S1: every
+            // instruction line is translated; the MMU owns imem_req_o).
+            if (mmu_f_req_q) begin
+              if (mmu_f_done) begin
+                mmu_f_req_q <= 1'b0;
+                if (mmu_f_mc) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+                end else if (!mmu_f_pf) begin
+                  line_valid_q <= 1'b1;
+                  line_err_q <= mmu_f_line_err;
+                  line_base_q <= {mmu_f_la_q[31:4], 4'b0000};
+                  line_data_q <= mmu_f_line_data;
+                end
               end
-            end else if (imem_req_o.valid && imem_req_ready_i) begin
-              if (imem_rsp_i.valid) begin
-                line_valid_q <= 1'b1;
-                line_err_q <= imem_rsp_i.err;
-                line_base_q <= {fetch_pc_c[31:4], 4'b0000};
-                line_data_q <= imem_rsp_i.data;
-              end else begin
-                imem_pending_q <= 1'b1;
-              end
+            end else if (dec_byte_req && !line_hit) begin
+              mmu_f_req_q <= 1'b1;
+              mmu_f_la_q <= {fetch_pc_c[31:4], 4'b0000};
             end
           end
         end
@@ -1347,10 +1903,27 @@ module xianli32_core
             OP_CMC: begin eflags_q[FLAG_CF_BIT] <= ~eflags_q[FLAG_CF_BIT]; finish_insn_f(); end
             OP_CLD: begin eflags_q[FLAG_DF_BIT] <= 1'b0; finish_insn_f(); end
             OP_STD: begin eflags_q[FLAG_DF_BIT] <= 1'b1; finish_insn_f(); end
-            // CLI/STI only touch IF (allowed in real mode and ring 0; no
-            // interrupt shadow is modelled by this serial baseline).
-            OP_CLI: begin eflags_q[FLAG_IF_BIT] <= 1'b0; finish_insn_f(); end
-            OP_STI: begin eflags_q[FLAG_IF_BIT] <= 1'b1; finish_insn_f(); end
+            // CLI/STI only touch IF here (allowed in real mode, and in ring 0
+            // or when CPL <= IOPL). The interrupt shadow after a committed
+            // STI is armed in S_TRACE; see the S4a classification comment
+            // there (legacy STI arms it even when IF was already 1).
+            OP_CLI: begin
+              if (cr0_q[0] && (cpl_q > eflags_q[13:12]))
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              else begin
+                eflags_q[FLAG_IF_BIT] <= 1'b0;
+                finish_insn_f();
+              end
+            end
+            OP_STI: begin
+              if (cr0_q[0] && (cpl_q > eflags_q[13:12]))
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              else begin
+                sti_if_rise_q <= !eflags_q[FLAG_IF_BIT];
+                eflags_q[FLAG_IF_BIT] <= 1'b1;
+                finish_insn_f();
+              end
+            end
 
             OP_ALU_RM_REG, OP_ALU_REG_RM, OP_ALU_RM_IMM, OP_ALU_ACC_IMM: begin
               if (dec.is_mem && step_q == 3'd0) begin
@@ -1570,19 +2143,30 @@ module xianli32_core
               end
             end
 
-            // CMPXCHG8B m64 (0F C7 /1): two 32-bit reads, then either two
-            // 32-bit writes of ECX:EBX (equal, ZF=1) or EDX:EAX = m64
-            // (not equal, ZF=0). Only ZF is modified. The low write is
-            // committed before the high write; a fault on the high write
-            // leaves the low dword written and ZF unchanged.
+            // CMPXCHG8B m64 (0F C7 /1): two 32-bit reads, then either one
+            // single-transaction atomic 64-bit write of ECX:EBX (equal) or
+            // EDX:EAX = m64 (not equal, ZF=0). Only ZF is modified. The m64
+            // must have an 8-byte-aligned linear address that does not wrap
+            // past 4 GiB; otherwise #GP(0) is raised before any bus access.
+            // On equal, ZF is set only after the atomic write succeeds; a
+            // bus error raises #MC with both dwords, ZF and all GPRs unchanged.
             OP_CMPXCHG8B: begin
+              logic [31:0] cmp8_lin;
+              cmp8_lin = seg_base_q[dec.seg] + ea_off_c;
               if (step_q == 3'd0) begin
-                mem_ea_f(1'b0, WIDTH_32, ea_off_c, 32'd0, 1'b0);
+                if ((cmp8_lin[2:0] != 3'b000) || (cmp8_lin[31:3] == 29'h1FFF_FFFF)) begin
+                  raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+                end else if (cr0_q[31] && (cmp8_lin[11:0] == 12'hFF8)) begin
+                  // S1: PG=1 atomic 8-byte operand must not cross a 4 KiB page.
+                  raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+                end else begin
+                  mem_ea_f(1'b0, WIDTH_32, ea_off_c, 32'd0, 1'b0);
+                end
               end else if (step_q == 3'd1) begin
                 cmpx_lo_q <= mem_data_q;
                 mem_ea_f(1'b0, WIDTH_32, addr_inc_f(ea_off_c, 32'd4, dec.addr32), 32'd0, 1'b0);
               end else if ((gpr_q[0] == cmpx_lo_q) && (gpr_q[2] == mem_data_q)) begin
-                mem_ea_f(1'b1, WIDTH_32, ea_off_c, gpr_q[3], 1'b1);
+                mem_atomic64_write_f(ea_off_c, gpr_q[3], gpr_q[1]);
               end else begin
                 eflags_q[FLAG_ZF_BIT] <= 1'b0;
                 write_gpr_f(REG_EAX, cmpx_lo_q, WIDTH_32);
@@ -1618,19 +2202,25 @@ module xianli32_core
             // address size from 67. Port is always DX. I/O privilege matches
             // existing IN/OUT (always allowed at the core's ring-0-only model).
             OP_IO_STRING: begin
-              if ((step_q == 3'd0) && (dec.rep || dec.repne) && (str_count_c == 32'd0)) begin
+              if (cr0_q[0] && ((cpl_q > eflags_q[13:12]) ||
+                               ((cpl_q != 2'd0) && (eflags_q[13:12] != 2'd3)))) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if ((step_q == 3'd0) && (dec.rep || dec.repne) && (str_count_c == 32'd0)) begin
                 finish_rep_f(1'b0, 1'b0, pc_q, 1'b0);
               end else if (dec.alu_sel[0] == 1'b0) begin
                 if (step_q == 3'd0) begin
                   if (cr0_q[0] && !seg_xlate_ok_f(3'd0, str_di_off_c, nbytes_f(dec.width), 1'b1)) begin
                     raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
                   end else begin
-                    io_write_q   <= 1'b0;
-                    io_addr_q    <= gpr_q[2][15:0];
-                    io_size_q    <= (dec.width == WIDTH_8) ? 2'd0 : ((dec.width == WIDTH_16) ? 2'd1 : 2'd2);
-                    io_wdata_q   <= 32'd0;
-                    io_accepted_q <= 1'b0;
-                    state_q <= S_IO;
+                    // S1: validate the destination write permission for this
+                    // iteration (both pages if it crosses a 4 KiB boundary)
+                    // BEFORE the port read handshake. A #PF here leaves the
+                    // port untouched and the iteration uncommitted.
+                    mmu_prb_req_q <= 1'b1;
+                    mmu_prb_la_q  <= seg_base_q[0] + str_di_off_c;
+                    mmu_prb_nb_q  <= (dec.width == WIDTH_8) ? 3'd1 :
+                                     ((dec.width == WIDTH_16) ? 3'd2 : 3'd4);
+                    state_q <= S_PRB;
                   end
                 end else begin
                   string_advance_f();
@@ -2303,26 +2893,53 @@ module xianli32_core
             end
 
             OP_IN, OP_OUT: begin
-              io_write_q <= (dec.op == OP_OUT);
-              io_addr_q  <= dec.alu_sel[1] ? gpr_q[2][15:0] : {8'd0, dec.imm[7:0]};
-              io_size_q  <= (dec.width == WIDTH_8) ? 2'd0 : ((dec.width == WIDTH_16) ? 2'd1 : 2'd2);
-              io_wdata_q <= acc_val_c;
-              io_accepted_q <= 1'b0;
-              state_q <= S_IO;
+              if (cr0_q[0] && ((cpl_q > eflags_q[13:12]) ||
+                               ((cpl_q != 2'd0) && (eflags_q[13:12] != 2'd3)))) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else begin
+                io_write_q <= (dec.op == OP_OUT);
+                io_addr_q  <= dec.alu_sel[1] ? gpr_q[2][15:0] : {8'd0, dec.imm[7:0]};
+                io_size_q  <= (dec.width == WIDTH_8) ? 2'd0 : ((dec.width == WIDTH_16) ? 2'd1 : 2'd2);
+                io_wdata_q <= acc_val_c;
+                io_accepted_q <= 1'b0;
+                state_q <= S_IO;
+              end
             end
 
             OP_HLT: begin
-              trace_eip_q <= pc_q;
-              trace_halt_q <= 1'b1;
-              trace_rep_q <= 1'b0;
-              trace_iter_last_q <= 1'b0;
-              trace_continue_q <= 1'b0;
-              dec_active_q <= 1'b0;
-              state_q <= S_TRACE;
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (WAKEABLE_HLT) begin
+                // S4a: emit a normal HLT-start trace. IF=0 parks in S_HALT
+                // (halted=1, sleeping=0, reset-only exit). Protected-mode
+                // CPL=0 with IF=1 enters S_SLEEP after S_TRACE and can be
+                // woken only by a deliverable IRQ (S_FETCH delivery baseline
+                // is protected-mode only, so real-mode HLT parks instead).
+                trace_eip_q <= insn_start_q;
+                trace_halt_q <= !(cr0_q[0] && eflags_q[FLAG_IF_BIT]);
+                trace_sleep_q <= cr0_q[0] && eflags_q[FLAG_IF_BIT];
+                trace_rep_q <= 1'b0;
+                trace_iter_last_q <= 1'b0;
+                trace_continue_q <= 1'b0;
+                dec_active_q <= 1'b0;
+                state_q <= S_COMMIT;
+              end else begin
+                // Legacy (WAKEABLE_HLT=0): unchanged historical behavior.
+                trace_eip_q <= pc_q;
+                trace_halt_q <= 1'b1;
+                trace_sleep_q <= 1'b0;
+                trace_rep_q <= 1'b0;
+                trace_iter_last_q <= 1'b0;
+                trace_continue_q <= 1'b0;
+                dec_active_q <= 1'b0;
+                state_q <= S_COMMIT;
+              end
             end
 
             OP_LGDT, OP_LIDT: begin
-              if (step_q == 3'd0) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (step_q == 3'd0) begin
                 mem_ea_f(1'b0, WIDTH_32, ea_off_c, 32'd0, 1'b0);
               end else if (step_q == 3'd1) begin
                 desc_lo_q <= mem_data_q;
@@ -2351,7 +2968,9 @@ module xianli32_core
             end
 
             OP_LMSW: begin
-              if (dec.is_mem && step_q == 3'd0) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (dec.is_mem && step_q == 3'd0) begin
                 mem_ea_f(1'b0, WIDTH_16, ea_off_c, 32'd0, 1'b0);
               end else begin
                 // LMSW: bits 15:4 keep their old value (bits 7:4 are not
@@ -2368,7 +2987,9 @@ module xianli32_core
             end
 
             OP_MOV_CR: begin
-              if (dec.alu_sel[0] == 1'b0) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (dec.alu_sel[0] == 1'b0) begin
                 case (dec.reg_f)
                   3'd0: write_gpr_f({1'b0, dec.rm_f}, cr0_q, WIDTH_32);
                   3'd2: write_gpr_f({1'b0, dec.rm_f}, cr2_q, WIDTH_32);
@@ -2379,14 +3000,32 @@ module xianli32_core
               end else begin
                 case (dec.reg_f)
                   3'd0: begin
-                    if (rm_val_c[31]) begin
+                    // S1 CR0 write contract (32-bit MOV to CR0):
+                    //   MASK = 0xE001_003F, RESET = 0x6000_0010.
+                    //   (new & ~MASK) != 0 -> #GP(0), state kept
+                    //   new.PG && !new.PE  -> #GP(0), state kept
+                    //   old.PG && !new.PE  -> #GP(0), state kept
+                    //   otherwise commit new & MASK.
+                    // PG may be set or cleared (only while PE stays 1);
+                    // clearing PG leaves PE protected-mode state intact.
+                    if ((rm_val_c & ~32'hE001_003F) != 32'd0) begin
                       raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
-                    end else begin
-                      if (!cr0_q[0] && rm_val_c[0]) enter_pm_f();
-                      if (cr0_q[0] && !rm_val_c[0]) leave_pm_f();
-                      cr0_q <= {1'b0, rm_val_c[30:29], 23'd0, rm_val_c[5:0]};
-                      finish_insn_f();
-                    end
+                    end else if (rm_val_c[31] && !rm_val_c[0]) begin
+                      raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+                    end else if (cr0_q[31] && !rm_val_c[0]) begin
+                      raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+                  end else begin
+                    if (!cr0_q[0] && rm_val_c[0]) enter_pm_f();
+                    if (cr0_q[0] && !rm_val_c[0]) leave_pm_f();
+                    // S3a-1: a legal CR0 write that changes PG or PE flushes
+                    // every TLB entry. WP-only changes keep the entries; hit
+                    // permissions are re-checked against the current WP.
+                    if ((cr0_q[31] != rm_val_c[31]) || (cr0_q[0] != rm_val_c[0]))
+                      tlb_flush_all_q <= 1'b1;
+                    cr0_q <= rm_val_c & 32'hE001_003F;
+                    line_valid_q <= 1'b0;
+                    finish_insn_f();
+                  end
                   end
                   3'd2: begin
                     // CR2: page-fault linear address storage (no paging yet).
@@ -2399,7 +3038,12 @@ module xianli32_core
                     if (rm_val_c[11:5] != 7'd0) begin
                       raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
                     end else begin
+                      // S3a-1: every legal CR3 write - including a write of
+                      // the same value - flushes the whole TLB. An illegal
+                      // write (#GP) changes nothing.
+                      tlb_flush_all_q <= 1'b1;
                       cr3_q <= rm_val_c & 32'hFFFF_F018;
+                      line_valid_q <= 1'b0;
                       finish_insn_f();
                     end
                   end
@@ -2420,7 +3064,9 @@ module xianli32_core
             OP_MOV_DR: begin
               // DR0-DR3, DR6, DR7 are plain 32-bit storage (no breakpoint
               // hardware). DR4/DR5 alias DR6/DR7 only when CR4.DE=1, else #UD.
-              if ((dec.reg_f[2:1] == 2'b10) && !cr4_q[3]) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if ((dec.reg_f[2:1] == 2'b10) && !cr4_q[3]) begin
                 raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
               end else if (dec.alu_sel[0] == 1'b0) begin
                 write_gpr_f({1'b0, dec.rm_f},
@@ -2441,7 +3087,9 @@ module xianli32_core
 
             OP_RDMSR: begin
               // Minimal MSR file: only IA32_TIME_STAMP_COUNTER (0x10).
-              if (!cr0_q[0] || (read_gpr_f(REG_ECX, WIDTH_32) != 32'h0000_0010)) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (!cr0_q[0] || (read_gpr_f(REG_ECX, WIDTH_32) != 32'h0000_0010)) begin
                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
               end else begin
                 write_gpr_f(REG_EAX, tsc_q[31:0], WIDTH_32);
@@ -2451,7 +3099,9 @@ module xianli32_core
             end
 
             OP_WRMSR: begin
-              if (!cr0_q[0] || (read_gpr_f(REG_ECX, WIDTH_32) != 32'h0000_0010)) begin
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (!cr0_q[0] || (read_gpr_f(REG_ECX, WIDTH_32) != 32'h0000_0010)) begin
                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
               end else begin
                 tsc_q <= {read_gpr_f(REG_EDX, WIDTH_32), read_gpr_f(REG_EAX, WIDTH_32)};
@@ -2460,8 +3110,12 @@ module xianli32_core
             end
 
             OP_CLTS: begin
-              cr0_q[3] <= 1'b0;
-              finish_insn_f();
+              if (cr0_q[0] && (cpl_q != 2'd0)) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else begin
+                cr0_q[3] <= 1'b0;
+                finish_insn_f();
+              end
             end
 
             OP_SLDT, OP_STR, OP_LLDT, OP_LTR, OP_VERR, OP_VERW,
@@ -2483,8 +3137,11 @@ module xianli32_core
               end else begin
                 intr_vec_q <= vec;
                 intr_sw_q <= 1'b1;
+                intr_ext_q <= 1'b0;
+                intr_derived_q <= 1'b0;
                 intr_ecode_q <= 1'b0;
                 intr_ret_q <= pc_q;
+                intr_ph_q <= 4'd0;
                 df_halt_q <= 1'b0;
                 step_q <= 3'd0;
                 state_q <= S_INTR;
@@ -2504,12 +3161,21 @@ module xianli32_core
                 mem_ss_f(1'b0, WIDTH_32, stack_off_f(gpr_q[4] + 32'd8, WIDTH_32), 32'd0, 1'b0);
               end else if (step_q == 3'd3) begin
                 iret_efl_q <= mem_data_q;
-                desc_sel_q <= iret_cs_q;
-                desc_dst_q <= 3'd1;
-                desc_kind_q <= DK_CS_IRET;
-                desc_off_q <= iret_eip_q;
-                step_q <= 3'd0;
-                state_q <= S_DESC;
+                if (iret_cs_q[1:0] > cpl_q) begin
+                  mem_ss_f(1'b0, WIDTH_32, stack_off_f(gpr_q[4] + 32'd12, WIDTH_32), 32'd0, 1'b0);
+                end else begin
+                  iret_ph_q <= 4'd0;
+                  iret_outer_q <= 1'b0;
+                  state_q <= S_IRET;
+                end
+              end else if (step_q == 3'd4) begin
+                iret_esp_q <= mem_data_q;
+                mem_ss_f(1'b0, WIDTH_32, stack_off_f(gpr_q[4] + 32'd16, WIDTH_32), 32'd0, 1'b0);
+              end else if (step_q == 3'd5) begin
+                iret_ss_q <= mem_data_q[15:0];
+                iret_ph_q <= 4'd0;
+                iret_outer_q <= 1'b1;
+                state_q <= S_IRET;
               end
             end
 
@@ -2595,6 +3261,12 @@ module xianli32_core
                   if (cr0_q[0]) begin
                     if (dec.width == WIDTH_32) new_efl = (mem_rdata & EFLAGS_PM_MASK) | 32'h0000_0002;
                     else new_efl = {eflags_q[31:16], ((mem_rdata[15:0] & 16'h7FD5) | 16'h0002)};
+                    // Batch 4A: CPL>0 silently ignores IOPL writes; IF is
+                    // writable only when CPL <= current IOPL.
+                    if (cpl_q != 2'd0) begin
+                      new_efl[13:12] = eflags_q[13:12];
+                      if (cpl_q > eflags_q[13:12]) new_efl[FLAG_IF_BIT] = eflags_q[FLAG_IF_BIT];
+                    end
                   end else begin
                     new_efl = {16'd0, ((mem_rdata[15:0] & 16'h0FD5) | 16'h0002)};
                   end
@@ -2686,14 +3358,14 @@ module xianli32_core
                 default: raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
               endcase
             end else if (dec.op == OP_CMPXCHG8B) begin
-              // Second dword write (ECX) after the low dword (EBX). ZF is
-              // set only once both writes have completed.
+              // The single atomic 64-bit write of ECX:EBX (low=EBX,
+              // high=ECX) has completed. Commit ZF only now; ZF stays
+              // unchanged on any earlier fault.
               if (step_q == 3'd2) begin
-                mem_ea_f(1'b1, WIDTH_32, addr_inc_f(ea_off_c, 32'd4, dec.addr32), gpr_q[1], 1'b1);
-                step_q <= 3'd3;
-              end else begin
                 eflags_q[FLAG_ZF_BIT] <= 1'b1;
                 finish_insn_f();
+              end else begin
+                raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
               end
             end else begin
               if (pend_sp_q) begin
@@ -2737,21 +3409,84 @@ module xianli32_core
         // ------------------------------------------------------------------
         S_TRACE: begin
           popf_if_rise_q <= 1'b0;
+          sti_if_rise_q <= 1'b0;
+          commit_skip_trace_q <= 1'b0;
           if (trace_halt_q) state_q <= S_HALT;
+          else if (trace_sleep_q) begin
+            trace_sleep_q <= 1'b0;
+            state_q <= S_SLEEP;
+          end
           else if (trace_continue_q) begin
+            take_snap_f();
             state_q <= S_EXEC;
             step_q <= 3'd0;
           end
           else begin
-            // Successful commit of STI, MOV SS / POP SS, or POPF/POPFD that
-            // raises IF 0->1 arms the one-instruction interrupt shadow.
+            // S4a4-sti-fix: STI arms the one-instruction shadow only when
+            // its legal execution raised IF from 0 to 1 (sti_if_rise_q).
+            // MOV SS / POP SS always arm here. POPF/POPFD or IRET/IRETD
+            // arm only when IF rose 0->1; those two arming cases remain
+            // documented implementation approximations, not claimed as
+            // guaranteed x86 behavior. Faulting STI never reaches S_TRACE.
             // Faulting attempts never reach S_TRACE, so they never arm it.
-            if (dec.op == OP_STI ||
+            if ((dec.op == OP_STI && sti_if_rise_q) ||
                 ((dec.op == OP_MOV_SREG_RM || dec.op == OP_POP_SEG) &&
                  (seg_idx_c == 3'd2)) ||
-                (dec.op == OP_POPF && popf_if_rise_q))
+                (dec.op == OP_POPF && popf_if_rise_q) ||
+                (dec.op == OP_IRET && popf_if_rise_q))
               shadow_q <= 1'b1;
             state_q <= S_FETCH;
+          end
+        end
+
+        // ------------------------------------------------------------------
+        // S_COMMIT: drain the MMU write-staging buffer to the physical bus.
+        // A bus error here cannot be attributed to a restartable instruction
+        // (earlier accesses already committed), so it is reported as #MC with
+        // saved EIP = current instruction start. #PF is impossible: all
+        // permissions were resolved at buffer time.
+        // ------------------------------------------------------------------
+        S_COMMIT: begin
+          if (mmu_commit_done) begin
+            if (mmu_commit_mc) begin
+              commit_skip_trace_q <= 1'b0;
+              restore_snap_f();
+              raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+            end else if (commit_skip_trace_q) begin
+              // Any successful data write conservatively invalidates the
+              // 16-byte fetch line buffer (self-modifying code visibility).
+              line_valid_q <= 1'b0;
+              commit_skip_trace_q <= 1'b0;
+              state_q <= S_FETCH;
+            end else begin
+              line_valid_q <= 1'b0;
+              state_q <= S_TRACE;
+            end
+          end
+        end
+
+        // ------------------------------------------------------------------
+        // S_PRB: INS destination write-permission probe (one page).
+        // Done before the port handshake; a fault rolls back the iteration.
+        // ------------------------------------------------------------------
+        S_PRB: begin
+          if (mmu_prb_done) begin
+            mmu_prb_req_q <= 1'b0;
+            if (mmu_prb_mc) begin
+              raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+            end else if (mmu_prb_pf) begin
+              restore_snap_f();
+              cr2_q <= mmu_prb_cr2;
+              raise_exc_f(EXC_PF, {27'd0, mmu_prb_err}, 1'b1, insn_start_q);
+            end else begin
+              io_write_q    <= 1'b0;
+              io_addr_q     <= gpr_q[2][15:0];
+              io_size_q     <= (dec.width == WIDTH_8) ? 2'd0 :
+                               ((dec.width == WIDTH_16) ? 2'd1 : 2'd2);
+              io_wdata_q    <= 32'd0;
+              io_accepted_q <= 1'b0;
+              state_q <= S_IO;
+            end
           end
         end
 
@@ -2778,7 +3513,36 @@ module xianli32_core
         end
 
         S_HALT: begin
-          // Wait for reset.
+          // Parked: legacy terminal HLT, or S4a WAKEABLE_HLT HLT with IF=0.
+          // Wait for reset; maskable interrupts cannot leave this state.
+        end
+
+        // ------------------------------------------------------------------
+        // S4a: interruptible HLT sleep. Entry is only from S_TRACE after a
+        // committed WAKEABLE_HLT HLT with IF=1. While sleeping, no fetch,
+        // decode, data write or trace occurs. Acceptance mirrors S_FETCH:
+        // protected mode, IF=1, shadow clear, PIC IRQ and vector valid.
+        // saved/return EIP is pc_q, which already points after HLT.
+        // ------------------------------------------------------------------
+        S_SLEEP: begin
+          if (cr0_q[0] && eflags_q[FLAG_IF_BIT] && !shadow_q &&
+              irq_i && int_vec_valid_i) begin
+            exc_saved_eip_q <= pc_q;
+            intr_vec_q <= {8'd0, int_vec_i};
+            intr_ret_q <= pc_q;
+            intr_sw_q <= 1'b0;
+            intr_ext_q <= 1'b1;
+            intr_derived_q <= 1'b0;
+            intr_ecode_q <= 1'b0;
+            intr_errval_q <= 32'd0;
+            intr_cnt_q <= 2'd0;
+            intr_ph_q <= 4'd0;
+            df_halt_q <= 1'b0;
+            shadow_q <= 1'b0;
+            int_ack_q <= 1'b1;
+            step_q <= 3'd0;
+            state_q <= S_INTR;
+          end
         end
 
         // ------------------------------------------------------------------
@@ -2810,6 +3574,12 @@ module xianli32_core
                   lds_pend_q <= 1'b0;
                 end
                 finish_insn_f();
+              end else if ((cpl_q != 2'd0) &&
+                           ((desc_kind_q == DK_CS_JMP) || (desc_kind_q == DK_CS_CALL) ||
+                            (desc_kind_q == DK_CS_RETF))) begin
+                // 4A has no cross-privilege far control transfer; ring3 far
+                // jumps/calls/returns fault visibly instead of bypassing CPL.
+                raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
               end else if (sel[15:3] == 13'd0) begin
                 if (desc_kind_q == DK_DATA) begin
                   seg_sel_q[desc_dst_q] <= sel;
@@ -2827,12 +3597,18 @@ module xianli32_core
                     lds_pend_q <= 1'b0;
                   end
                   finish_insn_f();
+                end else if ((desc_kind_q == DK_SS) && (cpl_q != 2'd0)) begin
+                  raise_exc_f(EXC_SS, 32'd0, 1'b1, insn_start_q);
                 end else begin
                   raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
                 end
               end else if (sel[2] || ((idx32 + 32'd7) > gdtr_limit_q)) begin
-                raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
-              end else if ((desc_kind_q != DK_DATA) && (sel[1:0] != 2'b00)) begin
+                if ((desc_kind_q == DK_SS) && (cpl_q != 2'd0))
+                  raise_exc_f(EXC_SS, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                else
+                  raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+              end else if ((desc_kind_q != DK_DATA) && (sel[1:0] != 2'b00) &&
+                           !((desc_kind_q == DK_SS) && (cpl_q != 2'd0))) begin
                 raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
               end else begin
                 mem_raw_read_f(gdtr_base_q + idx32, WIDTH_32);
@@ -2865,7 +3641,8 @@ module xianli32_core
                     DK_DATA: begin
                       if (!acc[7]) begin
                         raise_exc_f(EXC_NP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
-                      end else if (!(acc[4] && !acc[3] && !acc[2]) || (sel[1:0] > acc[6:5])) begin
+                      end else if (!(acc[4] && !acc[3] && !acc[2]) || (sel[1:0] > acc[6:5]) ||
+                                   (cpl_q > acc[6:5])) begin
                         raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
                       end else begin
                         seg_sel_q[desc_dst_q] <= sel;
@@ -2889,9 +3666,17 @@ module xianli32_core
                       // Hotfix O1: not present -> #SS; present non-writable
                       // data/code, or DPL != 0 -> #GP. Present writable data
                       // (including expand-down) with DPL 0 loads.
-                      if (!acc[7]) begin
+                      // Batch 4A: at CPL>0 every non-null SS violation is #SS
+                      // and RPL=DPL=CPL plus writable present data is required.
+                      // CPL0 keeps the earlier error codes.
+                      if ((cpl_q != 2'd0) &&
+                          (!acc[7] || !(acc[4] && !acc[3] && acc[1]) ||
+                           (acc[6:5] != cpl_q) || (sel[1:0] != cpl_q))) begin
                         raise_exc_f(EXC_SS, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
-                      end else if (!(acc[4] && !acc[3] && acc[1]) || (acc[6:5] != 2'd0)) begin
+                      end else if ((cpl_q == 2'd0) && !acc[7]) begin
+                        raise_exc_f(EXC_SS, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                      end else if ((cpl_q == 2'd0) &&
+                                   (!(acc[4] && !acc[3] && acc[1]) || (acc[6:5] != 2'd0))) begin
                         raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
                       end else begin
                         seg_sel_q[desc_dst_q] <= sel;
@@ -2994,143 +3779,309 @@ module xianli32_core
         end
 
         // ------------------------------------------------------------------
-        // Ring-0 32-bit interrupt/trap gate delivery: reads the IDT gate,
-        // checks the target code descriptor, pushes EFLAGS/CS/EIP on the
-        // current SS:ESP (no privilege change since CPL is always 0) and
-        // transfers to the handler. Software INT commits at the end; faults
-        // delivered through the IDT resume fetch without a commit trace.
+        // Batch 4A: protected-mode 32-bit interrupt/trap gate delivery. The
+        // gate, target CS descriptor and (for CPL3 -> ring0) the TSS/SS0/stack
+        // capacity are fully validated before the first stack write. Frame
+        // slots are then written one by one and all architectural state is
+        // committed only after the last write completes. Software INT commits
+        // at the end; faults delivered through the IDT resume fetch without a
+        // commit trace.
         S_INTR: begin
-          logic [31:0] d0, off, gbase, glimit, nesp;
-          logic [7:0] acc;
-          logic ok;
-          d0 = intr_d0_q;
-          off = 32'd0; gbase = 32'd0; glimit = 32'd0; nesp = 32'd0;
-          acc = 8'd0; ok = 1'b0;
-          case (step_q)
-            3'd0: begin
+          logic [31:0] gcode, gbase, glimit, pushed_efl, newefl;
+          logic [31:0] wdata, waddr, nd, nesp, fbytes;
+          logic [15:0] tgt_sel, ss0_sel;
+          logic [2:0]  ns;
+          logic [7:0]  acc;
+          logic [3:0]  gtype, nslots;
+          logic [1:0]  tdpl, trpl;
+          logic        ok;
+          gbase = 32'd0; glimit = 32'd0; acc = 8'd0; gtype = 4'd0;
+          tdpl = 2'd0; trpl = 2'd0; ok = 1'b0;
+          wdata = 32'd0; waddr = 32'd0; nd = 32'd0; ns = 3'd0;
+          nesp = 32'd0; fbytes = 32'd0;
+          nslots = 4'd0;
+          gcode = {21'd0, intr_vec_q[7:0], 3'b010} | {31'd0, intr_ext_q};
+          pushed_efl = (intr_eflags_q & EFLAGS_PM_MASK) | 32'h0000_0002;
+          newefl = pushed_efl;
+          newefl[FLAG_TF_BIT] = 1'b0;
+          newefl[14] = 1'b0;
+          if (!intr_trap_q) newefl[FLAG_IF_BIT] = 1'b0;
+          tgt_sel = intr_cs_sel_q;
+          ss0_sel = intr_ss0_q;
+          case (intr_ph_q)
+            4'd0: begin
               if (({12'd0, intr_vec_q, 3'b000} + 32'd7) > idtr_limit_q) begin
-                intr_deliver_fail_f();
+                intr_fault_f(EXC_GP, gcode);
               end else begin
                 mem_raw_read_f(idtr_base_q + {12'd0, intr_vec_q, 3'b000}, WIDTH_32);
-                step_q <= 3'd1;
+                intr_ph_q <= 4'd1;
               end
             end
-            3'd1: begin
+            4'd1: begin
               if (mem_done) begin
-                if (mem_err) raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
-                else begin
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, intr_sw_q ? insn_start_q : exc_saved_eip_q);
+                end else begin
                   intr_d0_q <= mem_rdata;
                   mem_raw_read_f(idtr_base_q + {12'd0, intr_vec_q, 3'b000} + 32'd4, WIDTH_32);
-                  step_q <= 3'd2;
+                  intr_ph_q <= 4'd2;
                 end
               end
             end
-            3'd2: begin
+            4'd2: begin
               if (mem_done) begin
-                if (mem_err) raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
-                else begin
-                  intr_gate_off_q <= {mem_rdata[31:16], d0[15:0]};
-                  ok = (mem_rdata[4:0] == 5'd0) && mem_rdata[15] &&
-                       ((mem_rdata[11:8] == 4'hE) || (mem_rdata[11:8] == 4'hF)) &&
-                       (d0[31:19] != 13'd0) && !d0[18] && (d0[17:16] == 2'b00) &&
-                       (({16'd0, d0[31:19], 3'b111}) <= gdtr_limit_q);
-                  if (!ok) begin
-                    intr_deliver_fail_f();
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, intr_sw_q ? insn_start_q : exc_saved_eip_q);
+                end else begin
+                  gtype = mem_rdata[11:8];
+                  tdpl  = mem_rdata[14:13];
+                  ok = (mem_rdata[4:0] == 5'd0) &&
+                       ((gtype == 4'hE) || (gtype == 4'hF));
+                  if (!mem_rdata[15]) begin
+                    // Batch 4A contract 3.3: a not-present or null IDT gate is a
+                    // #NP(11) with error code (vector<<3)|2|ext.
+                    intr_fault_f(EXC_NP, gcode);
+                  end else if (!ok) begin
+                    intr_fault_f(EXC_GP, gcode);
+                  end else if (intr_sw_q && (tdpl < cpl_q)) begin
+                    intr_fault_f(EXC_GP, gcode);
                   end else begin
-                    intr_trap_q <= (mem_rdata[11:8] == 4'hF);
-                    intr_cs_sel_q <= d0[31:16];
-                    intr_gdt_addr_q <= gdtr_base_q + {16'd0, d0[31:19], 3'b000};
-                    mem_raw_read_f(gdtr_base_q + {16'd0, d0[31:19], 3'b000}, WIDTH_32);
-                    step_q <= 3'd3;
+                    tgt_sel = intr_d0_q[31:16];
+                    intr_trap_q <= (gtype == 4'hF);
+                    intr_gate_off_q <= {mem_rdata[31:16], intr_d0_q[15:0]};
+                    intr_cs_sel_q <= tgt_sel;
+                    if ((tgt_sel[15:3] == 13'd0) || intr_d0_q[18] ||
+                        (({16'd0, tgt_sel[15:3], 3'b000} + 32'd7) > gdtr_limit_q)) begin
+                      intr_fault_f(EXC_GP, {16'd0, tgt_sel[15:2], 2'b00});
+                    end else begin
+                      intr_gdt_addr_q <= gdtr_base_q + {16'd0, tgt_sel[15:3], 3'b000};
+                      mem_raw_read_f(gdtr_base_q + {16'd0, tgt_sel[15:3], 3'b000}, WIDTH_32);
+                      intr_ph_q <= 4'd3;
+                    end
                   end
                 end
               end
             end
-            3'd3: begin
+            4'd3: begin
               if (mem_done) begin
-                if (mem_err) intr_deliver_fail_f();
-                else begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else begin
                   intr_d0_q <= mem_rdata;
                   mem_raw_read_f(intr_gdt_addr_q + 32'd4, WIDTH_32);
-                  step_q <= 3'd4;
+                  intr_ph_q <= 4'd4;
                 end
               end
             end
-            3'd4: begin
+            4'd4: begin
               if (mem_done) begin
-                if (mem_err) intr_deliver_fail_f();
-                else begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else begin
                   gbase = {mem_rdata[31:24], mem_rdata[7:0], intr_d0_q[31:16]};
                   if (mem_rdata[23])
                     glimit = {mem_rdata[19:16], intr_d0_q[15:0], 12'hFFF};
                   else
                     glimit = {12'd0, mem_rdata[19:16], intr_d0_q[15:0]};
                   acc = mem_rdata[15:8];
-                  ok = acc[7] && acc[4] && acc[3] && !acc[2] && (acc[6:5] == 2'b00) && mem_rdata[22];
-                  if (!ok) begin
-                    intr_deliver_fail_f();
+                  tgt_sel = intr_cs_sel_q;
+                  trpl = tgt_sel[1:0];
+                  tdpl = acc[6:5];
+                  if (!acc[7]) begin
+                    intr_fault_f(EXC_NP, {16'd0, tgt_sel[15:2], 2'b00});
+                  // Target CS must be present, non-conforming readable code
+                  // (S=1, E=1, DC=0, RW=1) with the 32-bit default flag.
+                  end else if (!(acc[4] && acc[3] && !acc[2] && acc[1] && mem_rdata[22])) begin
+                    intr_fault_f(EXC_GP, {16'd0, tgt_sel[15:2], 2'b00});
+                  end else if (!(((trpl == 2'd0) && (tdpl == 2'd0)) ||
+                                 ((trpl == 2'd3) && (tdpl == 2'd3)))) begin
+                    intr_fault_f(EXC_GP, {16'd0, tgt_sel[15:2], 2'b00});
+                  end else if (tdpl > cpl_q) begin
+                    intr_fault_f(EXC_GP, {16'd0, tgt_sel[15:2], 2'b00});
+                  end else if (intr_gate_off_q > glimit) begin
+                    intr_fault_f(EXC_GP, {16'd0, tgt_sel[15:2], 2'b00});
                   end else begin
                     intr_cs_base_q <= gbase;
                     intr_cs_limit_q <= glimit;
                     intr_cs_acc_q <= acc;
                     intr_off_q <= intr_gate_off_q;
-                    intr_esp_q <= gpr_q[4];
                     intr_eflags_q <= eflags_q;
-                    intr_cnt_q <= 2'd0;
-                    step_q <= 3'd5;
+                    intr_new_cpl_q <= tdpl;
+                    if (tdpl < cpl_q) begin
+                      // CPL3 -> ring0: stack switch through the TSS.
+                      intr_ph_q <= 4'd5;
+                    end else begin
+                      // Same-level (CPL0 -> ring0) frame on the current SS:ESP.
+                      nslots = 4'd3 + {3'd0, intr_ecode_q};
+                      ok = seg_valid_q[2] && !seg_acc_q[2][3] && seg_acc_q[2][1] &&
+                           (gpr_q[4] >= ({28'd0, nslots} << 2)) &&
+                           ((gpr_q[4] - 32'd1) <= seg_limit_q[2]);
+                      if (!ok) begin
+                        if (intr_sw_q) begin
+                          raise_exc_f(EXC_GP, gcode, 1'b1, insn_start_q);
+                        end else if (intr_vec_q != 16'd8) begin
+                          df_halt_q <= 1'b0;
+                          raise_exc_f(EXC_DF, 32'd0, 1'b1, exc_saved_eip_q);
+                        end else begin
+                          df_halt_q <= 1'b1;
+                          state_q <= S_EXC_HALT;
+                        end
+                      end else begin
+                        intr_frame_base_q <= seg_base_q[2];
+                        intr_frame_top_q <= gpr_q[4];
+                        intr_nslots_q <= nslots[2:0];
+                        intr_slot_q <= 3'd0;
+                        intr_ph_q <= 4'd10;
+                      end
+                    end
                   end
                 end
               end
             end
-            3'd5: begin
-              off = intr_esp_q - 32'd4;
-              if (!seg_xlate_ok_f(3'd2, off, 3'd4, 1'b1)) begin
-                intr_deliver_fail_f();
+            4'd5: begin
+              ok = tr_valid_q &&
+                   ((tr_acc_q[3:0] == 4'h9) || (tr_acc_q[3:0] == 4'hB)) &&
+                   (tr_limit_q >= 32'h0000_0067);
+              if (!ok) begin
+                intr_fault_f(EXC_TS, {16'd0, tr_sel_q[15:2], 2'b00});
               end else begin
-                mem_raw_write_f(seg_base_q[2] + off, (intr_eflags_q & 32'h0000_7FD5) | 32'h0000_0002);
-                step_q <= 3'd6;
+                mem_raw_read_f(tr_base_q + 32'd4, WIDTH_32);
+                intr_ph_q <= 4'd6;
               end
             end
-            3'd6: begin
+            4'd6: begin
               if (mem_done) begin
                 if (mem_err) begin
-                  intr_deliver_fail_f();
+                  intr_bus_fail_f();
                 end else begin
-                  nesp = intr_esp_q - 32'd4;
-                  intr_esp_q <= nesp;
-                  if (intr_cnt_q == 2'd0) begin
-                    if (!seg_xlate_ok_f(3'd2, nesp - 32'd4, 3'd4, 1'b1)) begin
-                      intr_deliver_fail_f();
-                    end else begin
-                      mem_raw_write_f(seg_base_q[2] + (nesp - 32'd4), {16'd0, seg_sel_q[1]});
-                      intr_cnt_q <= 2'd1;
-                    end
-                  end else if (intr_cnt_q == 2'd1) begin
-                    if (!seg_xlate_ok_f(3'd2, nesp - 32'd4, 3'd4, 1'b1)) begin
-                      intr_deliver_fail_f();
-                    end else begin
-                      mem_raw_write_f(seg_base_q[2] + (nesp - 32'd4), intr_ret_q);
-                      intr_cnt_q <= 2'd2;
-                    end
-                  end else if (intr_cnt_q == 2'd2) begin
-                    if (intr_ecode_q) begin
-                      if (!seg_xlate_ok_f(3'd2, nesp - 32'd4, 3'd4, 1'b1)) begin
-                        intr_deliver_fail_f();
-                      end else begin
-                        mem_raw_write_f(seg_base_q[2] + (nesp - 32'd4), intr_errval_q);
-                        intr_cnt_q <= 2'd3;
-                      end
-                    end else begin
-                      step_q <= 3'd7;
-                    end
+                  intr_esp0_q <= mem_rdata;
+                  mem_raw_read_f(tr_base_q + 32'd8, WIDTH_32);
+                  intr_ph_q <= 4'd7;
+                end
+              end
+            end
+            4'd7: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else begin
+                  ss0_sel = mem_rdata[15:0];
+                  if (ss0_sel[15:3] == 13'd0) begin
+                    intr_fault_f(EXC_TS, 32'd0);
+                  end else if ((ss0_sel[1:0] != 2'd0) || ss0_sel[2] ||
+                               (({16'd0, ss0_sel[15:3], 3'b000} + 32'd7) > gdtr_limit_q)) begin
+                    intr_fault_f(EXC_TS, {16'd0, ss0_sel[15:2], 2'b00});
                   end else begin
-                    step_q <= 3'd7;
+                    intr_ss0_q <= ss0_sel;
+                    intr_gdt_addr_q <= gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000};
+                    mem_raw_read_f(gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000}, WIDTH_32);
+                    intr_ph_q <= 4'd8;
                   end
                 end
               end
             end
-            3'd7: begin
-              write_gpr_f(REG_ESP, intr_esp_q, WIDTH_32);
+            4'd8: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else begin
+                  intr_d0_q <= mem_rdata;
+                  mem_raw_read_f(intr_gdt_addr_q + 32'd4, WIDTH_32);
+                  intr_ph_q <= 4'd9;
+                end
+              end
+            end
+            4'd9: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else begin
+                  gbase = {mem_rdata[31:24], mem_rdata[7:0], intr_d0_q[31:16]};
+                  if (mem_rdata[23])
+                    glimit = {mem_rdata[19:16], intr_d0_q[15:0], 12'hFFF};
+                  else
+                    glimit = {12'd0, mem_rdata[19:16], intr_d0_q[15:0]};
+                  acc = mem_rdata[15:8];
+                  nslots = 4'd5 + {3'd0, intr_ecode_q};
+                  fbytes = {26'd0, nslots, 2'b00};
+                  ss0_sel = intr_ss0_q;
+                  // TSS.ss0 must name a present, writable, DPL0 data segment.
+                  ok = acc[7] && acc[4] && !acc[3] && acc[1] && (acc[6:5] == 2'd0);
+                  if (!ok || (intr_esp0_q < fbytes) || ((intr_esp0_q - 32'd1) > glimit)) begin
+                    intr_fault_f(EXC_TS, {16'd0, ss0_sel[15:2], 2'b00});
+                  end else begin
+                    intr_ss0_base_q <= gbase;
+                    intr_ss0_limit_q <= glimit;
+                    intr_ss0_acc_q <= acc;
+                    intr_frame_base_q <= gbase;
+                    intr_frame_top_q <= intr_esp0_q;
+                    intr_nslots_q <= nslots[2:0];
+                    intr_slot_q <= 3'd0;
+                    intr_ph_q <= 4'd10;
+                  end
+                end
+              end
+            end
+            4'd10: begin
+              // Slots are written from the highest address downward. The
+              // contract frame is Intel order from low to high:
+              //   outer   : EIP, CS, EFLAGS, oldESP, oldSS [, error code]
+              //   same CPL: EIP, CS, EFLAGS [, error code]
+              // so slot 0 (top-4) is the first-pushed word.
+              if (intr_new_cpl_q < cpl_q) begin
+                if (intr_slot_q == 3'd0) wdata = {16'd0, seg_sel_q[2]};
+                else if (intr_slot_q == 3'd1) wdata = gpr_q[4];
+                else if (intr_slot_q == 3'd2) wdata = pushed_efl;
+                else if (intr_slot_q == 3'd3) wdata = {16'd0, seg_sel_q[1]};
+                else if (intr_slot_q == 3'd4) wdata = intr_ret_q;
+                else wdata = intr_errval_q;
+              end else begin
+                if (intr_slot_q == 3'd0) wdata = pushed_efl;
+                else if (intr_slot_q == 3'd1) wdata = {16'd0, seg_sel_q[1]};
+                else if (intr_slot_q == 3'd2) wdata = intr_ret_q;
+                else wdata = intr_errval_q;
+              end
+              waddr = intr_frame_base_q + intr_frame_top_q -
+                      (({29'd0, intr_slot_q} + 32'd1) << 2);
+              // Stage the frame word; the MMU translates it (paging active)
+              // and buffers it until the whole frame is validated.
+              mem_stage_write_f(waddr, wdata);
+              intr_slot_q <= 3'd1;
+              intr_ph_q <= 4'd11;
+            end
+            4'd11: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  intr_bus_fail_f();
+                end else if ({29'd0, intr_slot_q} >= {29'd0, intr_nslots_q}) begin
+                  intr_ph_q <= 4'd12;
+                end else begin
+                  ns = intr_slot_q;
+                  if (intr_new_cpl_q < cpl_q) begin
+                    if (ns == 3'd0) nd = {16'd0, seg_sel_q[2]};
+                    else if (ns == 3'd1) nd = gpr_q[4];
+                    else if (ns == 3'd2) nd = pushed_efl;
+                    else if (ns == 3'd3) nd = {16'd0, seg_sel_q[1]};
+                    else if (ns == 3'd4) nd = intr_ret_q;
+                    else nd = intr_errval_q;
+                  end else begin
+                    if (ns == 3'd0) nd = pushed_efl;
+                    else if (ns == 3'd1) nd = {16'd0, seg_sel_q[1]};
+                    else if (ns == 3'd2) nd = intr_ret_q;
+                    else nd = intr_errval_q;
+                  end
+                  waddr = intr_frame_base_q + intr_frame_top_q -
+                          (({29'd0, ns} + 32'd1) << 2);
+                  intr_slot_q <= ns + 3'd1;
+                  mem_stage_write_f(waddr, nd);
+                end
+              end
+            end
+            4'd12: begin
+              nslots = {1'b0, intr_nslots_q};
+              fbytes = {26'd0, nslots, 2'b00};
+              nesp = intr_frame_top_q - fbytes;
+              write_gpr_f(REG_ESP, nesp, WIDTH_32);
               seg_sel_q[1] <= intr_cs_sel_q;
               seg_base_q[1] <= intr_cs_base_q;
               seg_limit_q[1] <= intr_cs_limit_q;
@@ -3138,23 +4089,186 @@ module xianli32_core
               seg_valid_q[1] <= 1'b1;
               code32_q <= 1'b1;
               pc_q <= intr_off_q;
-              if (!intr_trap_q) eflags_q[9] <= 1'b0;
-              eflags_q[8] <= 1'b0;
-              eflags_q[14] <= 1'b0;
+              if (intr_new_cpl_q < cpl_q) begin
+                seg_sel_q[2] <= intr_ss0_q;
+                seg_base_q[2] <= intr_ss0_base_q;
+                seg_limit_q[2] <= intr_ss0_limit_q;
+                seg_acc_q[2] <= intr_ss0_acc_q;
+                seg_valid_q[2] <= 1'b1;
+              end
+              cpl_q <= intr_new_cpl_q;
+              eflags_q <= newefl;
+              shadow_q <= 1'b0;
               if (intr_sw_q) begin
                 finish_insn_f();
-                // Software INT/INT3/INTO commit trace.eip is the sequential
-                // next EIP (architectural pc_q), not the fault-start EIP.
                 trace_eip_q <= intr_ret_q;
               end else begin
                 trace_eip_q <= intr_ret_q;
                 trace_halt_q <= 1'b0;
+                trace_sleep_q <= 1'b0;
                 trace_rep_q <= 1'b0;
                 trace_iter_last_q <= 1'b0;
                 trace_continue_q <= 1'b0;
                 dec_active_q <= 1'b0;
-                shadow_q <= 1'b0;
-                state_q <= S_FETCH;
+                commit_skip_trace_q <= 1'b1;
+                state_q <= S_COMMIT;
+              end
+            end
+            default: raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
+          endcase
+        end
+
+        // ------------------------------------------------------------------
+        // Batch 4A: protected-mode 32-bit IRETD descriptor validation and
+        // atomic commit. EIP/CS/EFLAGS (and newESP/newSS for an outer return)
+        // were already read from the current stack by S_EXEC; that stack is
+        // never written. CS is checked first, then SS for an outer return.
+        // Any failure leaves CS/SS/ESP/EIP/EFLAGS/CPL unchanged.
+        S_IRET: begin
+          logic [15:0] cs_sel, ss_sel;
+          logic [31:0] base, limit, newefl, oldm;
+          logic [7:0]  acc;
+          logic [1:0]  tdpl, trpl;
+          logic        cs_ok;
+          cs_sel = iret_cs_q;
+          ss_sel = iret_ss_q;
+          base = 32'd0; limit = 32'd0; acc = 8'd0;
+          tdpl = 2'd0; trpl = 2'd0; cs_ok = 1'b0;
+          oldm = EFLAGS_PM_MASK;
+          newefl = (eflags_q & ~oldm) | (iret_efl_q & oldm) | 32'h0000_0002;
+          if (cpl_q != 2'd0) begin
+            newefl[13:12] = eflags_q[13:12];
+            if (cpl_q > eflags_q[13:12]) newefl[FLAG_IF_BIT] = eflags_q[FLAG_IF_BIT];
+          end
+          case (iret_ph_q)
+            4'd0: begin
+              if (cs_sel[15:3] == 13'd0) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+              end else if (cs_sel[2] ||
+                           (({16'd0, cs_sel[15:3], 3'b000} + 32'd7) > gdtr_limit_q)) begin
+                raise_exc_f(EXC_GP, {16'd0, cs_sel[15:2], 2'b00}, 1'b1, insn_start_q);
+              end else begin
+                mem_raw_read_f(gdtr_base_q + {16'd0, cs_sel[15:3], 3'b000}, WIDTH_32);
+                iret_ph_q <= 4'd4;
+              end
+            end
+            4'd4: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+                end else begin
+                  desc_lo_q <= mem_rdata;
+                  mem_raw_read_f(gdtr_base_q + {16'd0, cs_sel[15:3], 3'b000} + 32'd4, WIDTH_32);
+                  iret_ph_q <= 4'd5;
+                end
+              end
+            end
+            4'd5: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+                end else begin
+                  base = {mem_rdata[31:24], mem_rdata[7:0], desc_lo_q[31:16]};
+                  if (mem_rdata[23])
+                    limit = {mem_rdata[19:16], desc_lo_q[15:0], 12'hFFF};
+                  else
+                    limit = {12'd0, mem_rdata[19:16], desc_lo_q[15:0]};
+                  acc = mem_rdata[15:8];
+                  tdpl = acc[6:5];
+                  trpl = cs_sel[1:0];
+                  // Same-level: RPL=DPL=CPL. Outer (only ring0->ring3):
+                  // RPL=DPL=3 with old CPL=0. RPL=DPL invariant is common.
+                  // Target CS must be non-conforming readable code
+                  // (S=1, E=1, DC=0, RW=1) with the 32-bit default flag.
+                  cs_ok = acc[4] && acc[3] && !acc[2] && acc[1] && mem_rdata[22] &&
+                          (trpl == tdpl);
+                  if (iret_outer_q) cs_ok = cs_ok && (cpl_q == 2'd0) &&
+                                            (trpl == 2'd3) && (tdpl == 2'd3);
+                  else              cs_ok = cs_ok && (trpl == cpl_q);
+                  if (!acc[7]) begin
+                    raise_exc_f(EXC_NP, {16'd0, cs_sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  end else if (!cs_ok || (iret_eip_q > limit)) begin
+                    raise_exc_f(EXC_GP, {16'd0, cs_sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  end else begin
+                    iret_cs_base_q <= base;
+                    iret_cs_limit_q <= limit;
+                    iret_cs_acc_q <= acc;
+                    if (!iret_outer_q) begin
+                      // Same-level return: commit CS, EIP, ESP, EFLAGS atomically.
+                      seg_sel_q[1] <= cs_sel;
+                      seg_base_q[1] <= base;
+                      seg_limit_q[1] <= limit;
+                      seg_acc_q[1] <= acc;
+                      seg_valid_q[1] <= 1'b1;
+                      code32_q <= 1'b1;
+                      pc_q <= iret_eip_q;
+                      write_gpr_f(REG_ESP, gpr_q[4] + 32'd12, WIDTH_32);
+                      eflags_q <= newefl;
+                      popf_if_rise_q <= !eflags_q[FLAG_IF_BIT] && newefl[FLAG_IF_BIT];
+                      finish_insn_f();
+                    end else begin
+                      // Outer return: validate newSS before committing anything.
+                      if (ss_sel[15:3] == 13'd0) begin
+                        raise_exc_f(EXC_SS, 32'd0, 1'b1, insn_start_q);
+                      end else if (ss_sel[2] ||
+                                   (({16'd0, ss_sel[15:3], 3'b000} + 32'd7) > gdtr_limit_q)) begin
+                        raise_exc_f(EXC_SS, {16'd0, ss_sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                      end else begin
+                        mem_raw_read_f(gdtr_base_q + {16'd0, ss_sel[15:3], 3'b000}, WIDTH_32);
+                        iret_ph_q <= 4'd6;
+                      end
+                    end
+                  end
+                end
+              end
+            end
+            4'd6: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+                end else begin
+                  desc_lo_q <= mem_rdata;
+                  mem_raw_read_f(gdtr_base_q + {16'd0, ss_sel[15:3], 3'b000} + 32'd4, WIDTH_32);
+                  iret_ph_q <= 4'd7;
+                end
+              end
+            end
+            4'd7: begin
+              if (mem_done) begin
+                if (mem_err) begin
+                  raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
+                end else begin
+                  base = {mem_rdata[31:24], mem_rdata[7:0], desc_lo_q[31:16]};
+                  if (mem_rdata[23])
+                    limit = {mem_rdata[19:16], desc_lo_q[15:0], 12'hFFF};
+                  else
+                    limit = {12'd0, mem_rdata[19:16], desc_lo_q[15:0]};
+                  acc = mem_rdata[15:8];
+                  cs_ok = acc[7] && acc[4] && !acc[3] && acc[1] &&
+                          (acc[6:5] == 2'd3) && (ss_sel[1:0] == 2'd3);
+                  if (!cs_ok || (iret_esp_q > limit)) begin
+                    raise_exc_f(EXC_SS, {16'd0, ss_sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  end else begin
+                    // All five slots validated: single atomic outer commit.
+                    seg_sel_q[1] <= cs_sel;
+                    seg_base_q[1] <= iret_cs_base_q;
+                    seg_limit_q[1] <= iret_cs_limit_q;
+                    seg_acc_q[1] <= iret_cs_acc_q;
+                    seg_valid_q[1] <= 1'b1;
+                    code32_q <= 1'b1;
+                    pc_q <= iret_eip_q;
+                    seg_sel_q[2] <= ss_sel;
+                    seg_base_q[2] <= base;
+                    seg_limit_q[2] <= limit;
+                    seg_acc_q[2] <= acc;
+                    seg_valid_q[2] <= 1'b1;
+                    write_gpr_f(REG_ESP, iret_esp_q, WIDTH_32);
+                    cpl_q <= 2'd3;
+                    eflags_q <= newefl;
+                    popf_if_rise_q <= !eflags_q[FLAG_IF_BIT] && newefl[FLAG_IF_BIT];
+                    finish_insn_f();
+                  end
+                end
               end
             end
             default: raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
@@ -3172,6 +4286,7 @@ module xianli32_core
           logic [7:0]  acc;
           logic [3:0]  ty;
           logic        present, is_sys, conform, priv_ok, ok64, type_ok;
+          logic [31:0] tss_limit;
           sel = sys_sel_q;
           idx = {16'd0, sel[15:3], 3'b000};
           tbl_base = sel[2] ? ldt_base_q : gdtr_base_q;
@@ -3186,6 +4301,7 @@ module xianli32_core
           type_ok = 1'b0;
           eff = 32'd0;
           res32 = 32'd0;
+          tss_limit = 32'd0;
           case (dec.op)
             OP_SLDT, OP_STR: begin
               if (!dec.is_mem) begin
@@ -3214,6 +4330,8 @@ module xianli32_core
               if (step_q == 3'd0) begin
                 if (!cr0_q[0]) begin
                   raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
+                end else if (cpl_q != 2'd0) begin
+                  raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
                 end else if (!dec.is_mem) begin
                   sys_sel_q <= rm_val_c[15:0];
                   step_q <= 3'd2;
@@ -3246,12 +4364,19 @@ module xianli32_core
                     ldt_valid_q <= 1'b0;
                     finish_insn_f();
                   end else begin
-                    raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+                    // Batch 4A LTR: a null source selector is #NP(0).
+                    raise_exc_f(EXC_NP, 32'd0, 1'b1, insn_start_q);
                   end
                 end else if (sel[2]) begin
-                  raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  if (dec.op == OP_LTR)
+                    raise_exc_f(EXC_NP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  else
+                    raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
                 end else if (({1'b0, idx} + 33'd7) > {1'b0, gdtr_limit_q}) begin
-                  raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  if (dec.op == OP_LTR)
+                    raise_exc_f(EXC_NP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                  else
+                    raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
                 end else begin
                   mem_start_q <= 1'b1;
                   mem_write_req_q <= 1'b0;
@@ -3280,25 +4405,38 @@ module xianli32_core
                   end else begin
                     acc = mem_rdata[15:8];
                     ty = acc[3:0];
-                    if (dec.op == OP_LLDT) type_ok = (!acc[4]) && (ty == 4'h2);
-                    else                   type_ok = (!acc[4]) && ((ty == 4'h1) || (ty == 4'h9));
-                    if (!type_ok) begin
-                      raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                    tss_limit = mem_rdata[23] ?
+                                {mem_rdata[19:16], sys_lo_q[15:0], 12'hFFF} :
+                                {12'd0, mem_rdata[19:16], sys_lo_q[15:0]};
+                    if (dec.op == OP_LLDT) begin
+                      type_ok = (!acc[4]) && (ty == 4'h2);
+                      if (!acc[7]) begin
+                        raise_exc_f(EXC_NP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                      end else if (!type_ok) begin
+                        raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                      end else begin
+                        ldtr_sel_q <= sel;
+                        ldt_base_q <= {mem_rdata[31:24], mem_rdata[7:0], sys_lo_q[31:16]};
+                        ldt_limit_q <= {12'd0, mem_rdata[19:16], sys_lo_q[15:0]};
+                        ldt_acc_q <= acc;
+                        ldt_valid_q <= 1'b1;
+                        finish_insn_f();
+                      end
                     end else if (!acc[7]) begin
+                      // Batch 4A LTR: not present -> #NP first.
                       raise_exc_f(EXC_NP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
-                    end else if (dec.op == OP_LLDT) begin
-                      ldtr_sel_q <= sel;
-                      ldt_base_q <= {mem_rdata[31:24], mem_rdata[7:0], sys_lo_q[31:16]};
-                      ldt_limit_q <= {12'd0, mem_rdata[19:16], sys_lo_q[15:0]};
-                      ldt_acc_q <= acc;
-                      ldt_valid_q <= 1'b1;
-                      finish_insn_f();
+                    end else if (acc[4] || (ty != 4'h9)) begin
+                      // Only present 32-bit available TSS descriptors load.
+                      raise_exc_f(EXC_GP, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
+                    end else if (tss_limit < 32'h0000_0067) begin
+                      raise_exc_f(EXC_TS, {16'd0, sel[15:2], 2'b00}, 1'b1, insn_start_q);
                     end else begin
                       // Stage the TR hidden cache, then mark the available TSS
-                      // busy by writing the type back to the GDT.
-                      tr_base_q <= {mem_rdata[31:24], mem_rdata[7:0], sys_lo_q[31:16]};
-                      tr_limit_q <= {12'd0, mem_rdata[19:16], sys_lo_q[15:0]};
-                      tr_acc_q <= acc | 8'h02;
+                      // busy by writing the type back to the GDT. TR commits
+                      // only when the busy write completes.
+                      sys_base_q <= {mem_rdata[31:24], mem_rdata[7:0], sys_lo_q[31:16]};
+                      sys_limit_q <= tss_limit;
+                      sys_acc_q <= acc | 8'h02;
                       mem_start_q <= 1'b1;
                       mem_write_req_q <= 1'b1;
                       mem_width_req_q <= WIDTH_32;
@@ -3313,6 +4451,9 @@ module xianli32_core
                   if (mem_err) raise_exc_f(EXC_MC, 32'd0, 1'b0, insn_start_q);
                   else begin
                     tr_sel_q <= sel;
+                    tr_base_q <= sys_base_q;
+                    tr_limit_q <= sys_limit_q;
+                    tr_acc_q <= sys_acc_q;
                     tr_valid_q <= 1'b1;
                     finish_insn_f();
                   end
@@ -3360,11 +4501,21 @@ module xianli32_core
             OP_INVLPG: begin
               if (!cr0_q[0]) begin
                 raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
+              end else if (cpl_q != 2'd0) begin
+                raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
               end else if (!seg_xlate_ok_f(dec.seg, ea_off_c, 3'd1, 1'b0)) begin
                 if (dec.seg == 3'd2) raise_exc_f(EXC_SS, 32'd0, 1'b1, insn_start_q);
                 else                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
               end else begin
-                // No TLB is implemented: validated architectural no-op.
+                // S3a-1: validated INVLPG invalidates only the TLB entry whose
+                // tag matches linear[31:12] (the TLB ignores the low 12 bits
+                // itself). No memory operand is accessed and no architectural
+                // register or memory state changes. The cached fetch line is
+                // dropped too: a stale prefetched line for the same page must
+                // not survive the invalidation.
+                tlb_invlpg_q     <= 1'b1;
+                tlb_invlpg_vpn_q <= tlb_invlpg_la_c[31:12];
+                line_valid_q     <= 1'b0;
                 finish_insn_f();
               end
             end
@@ -3492,9 +4643,12 @@ module xianli32_core
             intr_vec_q <= {8'd0, exc_vec_q};
             intr_ret_q <= exc_saved_eip_q;
             intr_sw_q <= 1'b0;
+            intr_ext_q <= 1'b0;
+            intr_derived_q <= exc_derived_q;
             intr_ecode_q <= exc_has_err_q;
             intr_errval_q <= exc_err_q;
             intr_cnt_q <= 2'd0;
+            intr_ph_q <= 4'd0;
             df_halt_q <= 1'b0;
             step_q <= 3'd0;
             state_q <= S_INTR;
@@ -3507,6 +4661,7 @@ module xianli32_core
 
         default: state_q <= S_HALT;
       endcase
+      end
     end
   end
 

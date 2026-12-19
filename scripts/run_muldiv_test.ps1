@@ -31,7 +31,7 @@ Write-Output '== lint xianli32_muldiv (RTL only, -Wall) =='
 if ($LASTEXITCODE -ne 0) { Write-Output 'RTL LINT FAIL'; exit 1 }
 
 Write-Output '== building xianli32_muldiv test =='
-& $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_muldiv --Mdir $obj -o xianli32_muldiv_test.exe --build-jobs 0 @($rtl, $tb)
+& $verilator --binary --timing -Wall -Wno-fatal --top-module tb_xianli32_muldiv --Mdir $obj -o xianli32_muldiv_test.exe --build-jobs 2 @($rtl, $tb)
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
 Write-Output '== running xianli32_muldiv test =='

@@ -1302,10 +1302,12 @@ halt:
 ;   Scenario A : hardware #NP(0x28) with IDT[11] absent -> #DF(0) caught via
 ;                IDT[8], frame + EFLAGS checks, handler redirects EIP and
 ;                IRETDs back to df_resume_a; core continues.
-;   Scenario C1: software INT 0x80 with IDT[0x80] absent -> #GP(ext) caught
-;                through IDT[13] with error code 0x80*16+2 = 0x802.
-;   Scenario C2: same bad INT with IDT[13] also absent -> one #DF(0) via
-;                IDT[8], saved EIP = the INT instruction; recovers.
+;   Scenario C1: software INT 0x80 with IDT[0x80] absent -> #NP (sync, ext=0)
+;                caught through IDT[11] with error code (0x80<<3)|2 = 0x402.
+;                (Batch 4A contract 3.3: a not-present gate is #NP(gatecode).)
+;   Scenario C2: same bad INT with IDT[11] also absent -> the derived #NP
+;                delivery fails -> one #DF(0) via IDT[8], saved EIP = the INT
+;                instruction; recovers.
 ;   Scenario B : hardware #NP(0x28) with IDT[11] AND IDT[8] absent -> the
 ;                failed #DF delivery terminates the core (df_halt_q=1).
 ; ===========================================================================
@@ -1436,7 +1438,7 @@ df_c1_int:
     int 0x80
 df_c1_after:
     nop
-    cmp dword [obs_vec], 13
+    cmp dword [obs_vec], 11
     je .c1a
     fail 110
 .c1a:
@@ -1444,7 +1446,7 @@ df_c1_after:
     je .c1b
     fail 111
 .c1b:
-    cmp dword [obs_ecode], 0x00000802
+    cmp dword [obs_ecode], 0x00000402
     je .c1c
     fail 112
 .c1c:
@@ -1464,8 +1466,8 @@ df_c1_after:
     mov dword [0x0BF4], 0xDF00000B
 
     ; ---- Scenario C2 ----
-    mov dword [idt + 13*8], 0
-    mov dword [idt + 13*8 + 4], 0
+    mov dword [idt + 11*8], 0
+    mov dword [idt + 11*8 + 4], 0
     mov dword [df_seen_count], 0
     mov dword [df_seen_ecode], 0xFFFFFFFF
     mov dword [df_seen_eip], 0

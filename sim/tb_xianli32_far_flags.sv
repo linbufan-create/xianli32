@@ -154,7 +154,13 @@ module tb_xianli32_far_flags;
         end else if (exc_trace.vector == 8'd8) begin
           if (!exc_trace.has_error || exc_trace.error_code != 32'd0) exc_bad = exc_bad + 1;
         end else if (exc_trace.vector == 8'd11) begin
-          if (!exc_trace.has_error || !(exc_trace.error_code == 32'h28 || exc_trace.error_code == 32'h48)) exc_bad = exc_bad + 1;
+          // Batch 4A contract 3.3: besides the legacy #NP selector errors,
+          // vector 11 is now also raised when an IDT gate is not present, with
+          // the unified gate code (vector<<3)|2|ext, ext=0 for sync/software
+          // events: #NP(11) hardware gate -> 0x5A; INT 0x80 missing gate ->
+          // 0x402. (Phase 2 A and B add #NP(0x5A); C1/C2 add #NP(0x402).)
+          if (!exc_trace.has_error || !(exc_trace.error_code == 32'h28 || exc_trace.error_code == 32'h48 ||
+                                        exc_trace.error_code == 32'h5A || exc_trace.error_code == 32'h402)) exc_bad = exc_bad + 1;
         end else if (exc_trace.vector == 8'd12) begin
           if (!exc_trace.has_error || exc_trace.error_code != 32'd0) exc_bad = exc_bad + 1;
         end else if (exc_trace.vector == 8'd13) begin
@@ -177,10 +183,14 @@ module tb_xianli32_far_flags;
     end
     exp_counts[6] = 1;
     exp_counts[8] = 3;
-    exp_counts[11] = 7;
+    // Batch 4A contract 3.3: missing gates now raise #NP(gatecode) instead of
+    // the old #GP(ext) path. Phase 2 gains four #NP events: A #NP(0x5A),
+    // B #NP(0x5A), C1 #NP(0x402), C2 #NP(0x402); the two old #GP(ext) events
+    // (C1 and C2) disappear, so vec11 7->11 (+4) and vec13 16->14 (-2).
+    exp_counts[11] = 11;
     exp_counts[12] = 2;
-    exp_counts[13] = 16;
-    total_expected = 29;
+    exp_counts[13] = 14;
+    total_expected = 31;
     for (k = 0; k < 1048576; k = k + 1) mem[k] = 8'h00;
     $readmemh("build/far_flags_smoke.hex", mem);
     // Reset trampoline: far jump 0000:1000.
@@ -305,8 +315,8 @@ module tb_xianli32_far_flags;
         df_ok = 1'b0;
       end
     end
-    if (exc_vec[8] != 3 || (exc_seen - p1_exc) != 7) begin
-      $display("RESULT FAIL: phase2 #DF count=%0d phase2 exc=%0d expected 3 and 7", exc_vec[8], exc_seen - p1_exc);
+    if (exc_vec[8] != 3 || (exc_seen - p1_exc) != 9) begin
+      $display("RESULT FAIL: phase2 #DF count=%0d phase2 exc=%0d expected 3 and 9", exc_vec[8], exc_seen - p1_exc);
       df_ok = 1'b0;
     end
     if (last_exc_vec != 8'd8 || !last_exc_has_err || last_exc_code != 32'd0 || last_exc_eip != df_exp_eip) begin
@@ -332,7 +342,7 @@ module tb_xianli32_far_flags;
              tr_count, exc_seen, exc_vec[6], exc_vec[8], exc_vec[11], exc_vec[12], exc_vec[13], final_eax);
     $display("  checks: PM POPF16 white-box eflags=%08x (high16 preserved), leave-PM eflags=%08x (bits15:12/high16 clear), RM terminal #SS saved_eip=%08x, sentinels [FFFF]=5A [10000]=A5, SW INT trace.eip=%08x expected=%08x",
              wb_eflags_seen, rm_eflags_seen, last_exc_eip, swint_eip_seen, swint_expected);
-    $display("  #DF checks: phase2 #DF delivered=%0d (expect 3: A hw-NP, C2 bad-INT+bad-IDT13, B hw-NP), phase2 exceptions=%0d, terminal S_EXC_HALT df_halt_q=%0d halted=%0d EAX=%08x ESP=%08x, markers A/B/C=%02x/%02x/%02x, stack sentinel intact, terminal #DF saved_eip=%08x",
+    $display("  #DF checks: phase2 #DF delivered=%0d (expect 3: A hw-NP gate fail, C2 bad-INT+bad-IDT11 derived fail, B hw-NP), phase2 exceptions=%0d (expect 9: 3 #DF + 9-3=6 other incl. A #NP(0x5A), C1 #NP(0x402), C2 #NP(0x402)), terminal S_EXC_HALT df_halt_q=%0d halted=%0d EAX=%08x ESP=%08x, markers A/B/C=%02x/%02x/%02x, stack sentinel intact, terminal #DF saved_eip=%08x",
              exc_vec[8], exc_seen - p1_exc, dut.df_halt_q, halted, df_eax_seen, df_esp_seen, mem[20'hBF0], mem[20'hBF4], mem[20'hBF8], last_exc_eip);
     $finish;
   end

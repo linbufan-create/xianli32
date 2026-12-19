@@ -59,6 +59,8 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'rtl\xianli32_bringup_ram.sv'),
   (Join-Path $root 'rtl\xianli32_uart16550.sv'),
@@ -69,7 +71,7 @@ $files = @(
   (Join-Path $root 'sim\tb_xianli32_soc_uart.sv')
 )
 '== building xianli32_soc UART test ==' | Tee-Object -FilePath $log -Append
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_soc_uart --Mdir $obj -o xianli32_soc_uart.exe --build-jobs 0 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_soc_uart --Mdir $obj -o xianli32_soc_uart.exe --build-jobs 2 @files 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $log -Append
 $rc = $LASTEXITCODE
 if ($rc -ne 0) {
   'BUILD FAIL' | Tee-Object -FilePath $log -Append

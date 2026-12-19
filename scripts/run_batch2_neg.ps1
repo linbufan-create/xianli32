@@ -8,14 +8,15 @@ $mainroot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $root))
 $verilator = 'C:\msys64\ucrt64\bin\verilator_bin.exe'
 $env:VERILATOR_ROOT = 'C:\msys64\ucrt64\share\verilator'
 $build = Join-Path $root 'build'
-$obj = Join-Path $build 'obj_neg'
-New-Item -ItemType Directory -Force -Path $build | Out-Null
+$outdir = Join-Path $build 'c190_batch2'
+$obj = Join-Path $outdir 'obj_neg'
+New-Item -ItemType Directory -Force -Path $outdir | Out-Null
 
 $nasm = (Get-Command nasm -ErrorAction SilentlyContinue).Source
 if (-not $nasm) { $nasm = 'C:\Strawberry\c\bin\nasm.exe' }
-$bin = Join-Path $build 'batch2_neg.bin'
-$hex = Join-Path $build 'batch2_neg.hex'
-$lst = Join-Path $build 'batch2_neg.lst'
+$bin = Join-Path $outdir 'batch2_neg.bin'
+$hex = Join-Path $outdir 'batch2_neg.hex'
+$lst = Join-Path $outdir 'batch2_neg.lst'
 & $nasm -f bin -l $lst -o $bin (Join-Path $root 'sim\tests\batch2_neg.asm')
 if ($LASTEXITCODE -ne 0) { Write-Output 'NASM FAIL'; exit 1 }
 $bytes = [System.IO.File]::ReadAllBytes($bin)
@@ -39,14 +40,16 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'sim\tb_xianli32_batch2_neg.sv')
 )
 Write-Output '== building xianli32_core batch2 negative test =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-TIMESCALEMOD --top-module tb_xianli32_batch2_neg --Mdir $obj -o xianli32_batch2_neg.exe --build-jobs 0 @files
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED -Wno-TIMESCALEMOD --top-module tb_xianli32_batch2_neg --Mdir $obj -o xianli32_batch2_neg.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 Write-Output '== running xianli32_core batch2 negative test =='
-Push-Location $mainroot
+Push-Location $root
 try {
   & (Join-Path $obj 'xianli32_batch2_neg.exe') @args
   $rc = $LASTEXITCODE

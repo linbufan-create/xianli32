@@ -65,11 +65,20 @@ module tb_xianli32_batch2_selftest;
   end
   always_ff @(posedge clk) begin
     if (rst_n && dmem_req.valid && dmem_req.write) begin
-      widx = 0;
-      for (wbk = 0; wbk < 4; wbk = wbk + 1) begin
-        if (dmem_req.be[wbk]) begin
-          mem[{dmem_req.addr[19:2], 2'b00} + wbk[19:0]] <= 8'(dmem_req.wdata >> (8 * widx));
-          widx = widx + 1;
+      if (dmem_req.size == 2'd3) begin
+        // Single-transaction atomic 64-bit write: both dwords commit on
+        // this one clock edge (addr[2:0]==0, be==4'hF, wdata/wdata_hi).
+        for (wbk = 0; wbk < 4; wbk = wbk + 1) begin
+          mem[{dmem_req.addr[19:3], 3'b000} + wbk[19:0]] <= 8'(dmem_req.wdata >> (8 * wbk));
+          mem[{dmem_req.addr[19:3], 3'b000} + wbk[19:0] + 20'd4] <= 8'(dmem_req.wdata_hi >> (8 * wbk));
+        end
+      end else begin
+        widx = 0;
+        for (wbk = 0; wbk < 4; wbk = wbk + 1) begin
+          if (dmem_req.be[wbk]) begin
+            mem[{dmem_req.addr[19:2], 2'b00} + wbk[19:0]] <= 8'(dmem_req.wdata >> (8 * widx));
+            widx = widx + 1;
+          end
         end
       end
     end

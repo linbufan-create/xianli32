@@ -63,7 +63,9 @@ module xianli32_soc
   parameter int TRACE_LEVEL = TRACE_COMPACT,
   parameter int unsigned UART_DEFAULT_DIVISOR = 12,
   parameter bit BOOT_ROM_ENABLE = 1'b0,
-  parameter int unsigned PIT_TICK_DIV = 4
+  parameter int unsigned PIT_TICK_DIV = 4,
+  // S4a: default 0 preserves the legacy terminal-HLT SoC behavior.
+  parameter bit WAKEABLE_HLT = 1'b0
 ) (
   input  logic                  clk_i,
   input  logic                  rst_ni,
@@ -76,7 +78,9 @@ module xianli32_soc
   output xianli32_exc_trace_t   exc_trace_o,
   output logic                  halted_o,
   output logic                  uart_txd_o,
-  input  logic                  uart_rxd_i
+  input  logic                  uart_rxd_i,
+  output logic                  sleeping_o,
+  output logic                  wakeable_hlt_o
 );
 
   // ---------------------------------------------------------------------
@@ -101,7 +105,10 @@ module xianli32_soc
   assign cpu_io_rsp.done  = cpu_io_rsp_done;
   assign cpu_io_rsp.rdata = cpu_io_rsp_rdata;
 
-  xianli32_core #(.TRACE_LEVEL(TRACE_LEVEL)) u_core (
+  // S3a-1 non-architectural TLB observability: not exported by the SoC.
+  logic [15:0]                  tlb_valid_unused;
+  logic                         tlb_pend_valid_unused;
+  xianli32_core #(.TRACE_LEVEL(TRACE_LEVEL), .WAKEABLE_HLT(WAKEABLE_HLT)) u_core (
     .clk_i              (clk_i),
     .rst_ni             (rst_ni),
     .imem_req_o         (cpu_imem_req),
@@ -122,7 +129,11 @@ module xianli32_soc
     .exc_trace_o        (exc_trace_o),
     .dbg_reg_i          (dbg_reg_i),
     .dbg_data_o         (dbg_data_o),
-    .halted_o           (halted_o)
+    .halted_o           (halted_o),
+    .tlb_valid_o        (tlb_valid_unused),
+    .tlb_pend_valid_o   (tlb_pend_valid_unused),
+    .wakeable_hlt_o     (wakeable_hlt_o),
+    .sleeping_o         (sleeping_o)
   );
 
   // ---------------------------------------------------------------------
@@ -360,6 +371,6 @@ module xianli32_soc
   // Cascade address (the slave IRQ pins are tied inactive) and the full PIT
   // OUT bus (channel 0 is routed through pit_irq) are intentionally unused.
   logic _unused_ok;
-  assign _unused_ok = &{1'b0, pic_cas, pit_out};
+  assign _unused_ok = &{1'b0, pic_cas, pit_out, tlb_valid_unused, tlb_pend_valid_unused};
 
 endmodule : xianli32_soc

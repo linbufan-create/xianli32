@@ -2,13 +2,16 @@
 # The copy lives under build/c190_verify_<Tag>/proj and never shares build
 # directories with the main checkout. ASCII only.
 param(
-  [string]$Tag = 'run1',
+  [string]$Tag = '',
   [string[]]$Names = @('lint','run_smoke','run_core_smoke','run_m2_selftest',
                        'run_batch1_selftest','run_moffs_selftest',
                        'run_far_flags_test','run_muldiv_test',
                        'run_protected_smoke','run_uart_test','run_ext_irq_test')
 )
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($Tag)) {
+  $Tag = 'run_' + [DateTime]::Now.ToString('yyyyMMdd_HHmmss_fff') + '_' + $PID
+}
 $root = Split-Path -Parent $PSScriptRoot
 $verify = Join-Path $root ('build\c190_verify_' + $Tag)
 $proj = Join-Path $verify 'proj'

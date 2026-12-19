@@ -35,11 +35,13 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'sim\tb_xianli32_batch1.sv')
 )
 Write-Output '== building xianli32_core batch1 selftest =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_batch1 --Mdir $obj -o xianli32_batch1.exe --build-jobs 0 @files
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_batch1 --Mdir $obj -o xianli32_batch1.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 Write-Output '== running xianli32_core batch1 selftest =='
 Push-Location $root

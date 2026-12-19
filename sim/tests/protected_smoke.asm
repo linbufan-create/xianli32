@@ -481,11 +481,13 @@ pm_entry:
     fail 63
 .ro_wr_ok:
 
-    ; ---- MOV CR0 with PG=1 -> #GP(0), PE stays set ----
+    ; ---- MOV CR0 with reserved bit28 set -> #GP(0), PE stays set ----
+    ; (Batch 4B S1: PG bit31 is a legal CR0 bit; keep this negative test on a
+    ;  truly reserved bit instead of relying on the pre-S1 PG=#GP rule.)
     mov dword [exp_vec], 13
     mov dword [exp_ecode], 0
     mov eax, cr0
-    or eax, 0x80000000
+    or eax, 0x10000000
     arm_fault .f16, .r16
     mov cr0, eax
 .r16:

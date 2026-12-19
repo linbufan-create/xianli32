@@ -1,6 +1,6 @@
-# 星璃核 Xianli-32 发布基线索引 (D2a 文档统一)
+# 星璃核 Xianli-32 发布基线索引 (D2 root 接受)
 
-状态: 2026-12-19. **D2a 文档统一已完成, 等待 root 整体裁定; 主树 RTL 未提升, 未正式发布.** 本页是当前发布状态、只读快照与独立验证证据的唯一索引入口, 优先于各技术文档中保留的历史“当前状态”段落. D2a 只统一文档与证据索引, 不修改任何 RTL、测试、冻结快照或官方验证证据. D2b 仅是可丢弃的隔离只读候选, 官方独立只读复核已完成, 但**不是 root 验收, 不等提升或正式发布**, 详见[第 7 节](#7-d2b-独立只读复核结果与只读候选文档勘误).
+状态: 2026-12-19. **D2 干净发布候选已获 root 裁定接受并完成本地主树提升; 代码提升提交尚未推送, 未创建发布 tag.** 本页是当前发布状态、只读快照与独立验证证据的唯一索引入口, 优先于各技术文档中保留的历史“当前状态”段落. root 裁定与两处残余例外见 [d2_release_acceptance.md](d2_release_acceptance.md). D2a 只统一文档与证据索引; D2b 是原只读候选; D2c 是在原载荷基础上只改两份说明文档并脱敏后的干净候选, 经官方增量独立复核后由 root 最终裁定. 详见[第 7 节](#7-d2b-独立只读复核结果与只读候选文档勘误).
 
 ## 1. 唯一 canonical accepted baseline
 
@@ -28,16 +28,16 @@ D1 固定证据: 扁平镜像 SHA256 `ac405a9cb1ed907600441d82ef83da1ce38849bde0
 
 ## 3. 验证索引
 
-- [verification.md](verification.md) v3.17 是官方验证正式记录: 第 0.13q 节 D2b 独立只读复核(验证侧结论, 非 root 验收), 第 0.13p 节独立 UART 时序审查(6760 条实跑), 第 0.13o 节 D1, 第 0.13n 节 S4a5; 历史版本行保留为沿革, 不代表当前基线.
+- [verification.md](verification.md) v3.18 是官方验证正式记录: 第 0.13r 节 D2c 干净候选增量独立复核(结论 `PASS_WITH_DISCLOSED_RESIDUALS`, 最终裁定见 [d2_release_acceptance.md](d2_release_acceptance.md)), 第 0.13q 节 D2b 独立只读复核, 第 0.13p 节独立 UART 时序审查(6760 条实跑), 第 0.13o 节 D1, 第 0.13n 节 S4a5; 历史版本行保留为沿革, 不代表当前基线.
 - [verification/README.md](../verification/README.md) 是实测速查与证据路径入口; 官方原始证据在 `verification/results/`, 独立探针与原始运行记录在 `verification/prep/`, 各阶段只追加不改写.
 - S4a5 官方证据: `verification/results/s4a5_4a977ced_independent_*`; D1 官方证据: `verification/results/d1_c_smoke_ac405a9c_independent_check.log`, `.json`, `..._evidence_manifest.json`; D2b 独立只读复核证据: `verification/results/d2b_independent_summary.json`, `verification/results/d2b_independent_evidence_manifest.json` 及 `verification/prep/d2b_review/` 下自写 runner/探针, 官方记录见 v3.17 第 0.13q 节.
 - 契约与边界见 [s4a5_callret_contract.md](s4a5_callret_contract.md), [d1_c_smoke_contract.md](d1_c_smoke_contract.md) 第 0 节, [demo_v0_1_gap_inventory.md](demo_v0_1_gap_inventory.md); 指令缺口仍以 [isa_gap_audit.md](isa_gap_audit.md) 与各独立验证记录为准, 不把局部通过写成完整 i386.
 
-## 4. 主树与 candidate 的关系 (提升前)
+## 4. 主树与 candidate 的关系
 
-- **当前主树 `rtl/`** 仍是 14 模块 `final_251c67c5` 基线, 是历史已独立验收的旧核, 提供保守旧功能, **不是包含 paging/TLB/ring3/PIT唤醒增量的 canonical RTL**. 当前 README 的处理器能力描述以 canonical S4a5 快照为准, 源码位置按路径区分; 主树尚未并入这些增量.
-- **D2a (文档统一已完成, 等待 root 整体裁定; 主树 RTL 未提升, 未正式发布)**: 只把 README、架构/微架构顶部现状、里程碑、指令盘点、演示盘点与验证索引统一到本页; 旧冻结包、历史证据、RTL 与测试逐字节不动. D2a 本身不是发布验收, 不改变 canonical 基线.
-- **D2b (仅隔离只读候选; 设计侧自测与官方独立只读复核均已完成, 非 root 验收; 等待 root 整体裁定, 未提升/未正式发布)**: 候选在 `build/d2_release_candidate_4a977ced`, 从只读 S4a5 快照复制待提升的 RTL/测试/脚本/工具, 并把 D1 已验源、最小平台桩与隔离重建/路径核对收进 `examples/d1_c_demo/`. 候选与报告保持只读, 设计侧自测只算设计证据, 官方独立结论见 v3.17 第 0.13q 节及本节第 7 节; 只有 root 另行裁定后, 才可提升主树或讨论 git 发布. commit/push/tag 须用户另行确认.
+- **当前主树 `rtl/`** 已由 root 从 D2c 干净候选逐字节提升, 17 个文件为 16 个 S4a5 canonical RTL 源加 `SHA256SUMS.txt`, 聚合 SHA256 `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c`. 它同时是当前发布基线源码和 S4a5/D1 证据对应的逐字节 RTL; 旧 `final_251c67c5` 仅留作历史保守基线.
+- **D2a (文档统一, 历史阶段)**: 只把 README、架构/微架构顶部现状、里程碑、指令盘点、演示盘点与验证索引统一到本页; 旧冻结包、历史证据、RTL 与测试逐字节不动. D2a 本身不是发布验收, 不改变 canonical 基线; 后续状态以本次 D2 root 裁定为准.
+- **D2b/D2c (候选与裁定)**: 原只读候选在 `build/d2_release_candidate_4a977ced`, 保持只读供审计; D2c 干净候选在 `release_candidates/d2c_clean`, 包含 151 个普通文件, 2,072,225 字节, 清单哈希 `5a11505033585127150ab611675dfda1634d6259c9ec7024aa4d7da4593d2da2`. 官方独立结论见 v3.17 第 0.13q 节与 v3.18 第 0.13r 节. root 已于 2026-12-19 接受官方披露的两处冻结件残余并授权本地提升, 详见 [d2_release_acceptance.md](d2_release_acceptance.md); 提升本身不新增实测, 远程推送, 发布 tag 和对外发布说明仍须用户确认后单独执行.
 - **D2b 核验结果性质**: 官方独立只读复核认可的是隔离候选的静态载荷完整性、本轮用验证侧自写 runner 对候选 D1 的全新编译/双跑/引脚验证, 以及对逐字节相同 RTL 上既有已签 S4a5 独立证据的复用; 本轮官方未重跑 S4a5, 也未独立重跑 38 脚本旧全量. 设计侧 S4a5 自测 697 PASS / 0 FAIL 与旧全量 38 PASS + 2 条已知历史红(`run_batch4b_s2_selftest` 的 OBS_SIG 与 `run_s2v2_cpu_directed` 的 PT0)只是设计自报, 不称官方独立复跑; 候选未改 RTL/测试期望或掩盖旧红. 独立复核结论仍不是 root 验收, 不解除 commit/push/tag 须用户另行确认或旧快照只读约束.
 
 ## 5. 历史基线与状态用词
@@ -47,8 +47,9 @@ D1 固定证据: 扁平镜像 SHA256 `ac405a9cb1ed907600441d82ef83da1ce38849bde0
 | `snapshots/xianli32_s4a5_callret_4a977ced3acb` | canonical accepted baseline, 只读 | 当前唯一发布 RTL 基线; 内部 RTL 相对 S4a4 零差分, 新增独立证据只支持 S4a5 列举增量 |
 | `snapshots/xianli32_s4a4_sti_4a977ced3acb` | 已阶段验收, 只读历史 | IF=0 挂起后开中断交付与 IF=1 STI 条件影子修正; 已被 S4a5 基线的 RTL 继承 |
 | `snapshots/xianli32_s4a1/s4a2/s4a3/s4a4` 及更早 S1/S2/S3a1/final_251c 等 | 历史阶段/草稿/旧基线, 只读 | 各自只证明当时范围; draft 与废弃候选不作当前发布基线; 旧红和负控保留, 不删除或改写 |
-| 主树 `rtl/` (`final_251c67c5`) | 旧代保守基线, 待 D2b 决策 | D2a 不改; 提升成功前不称最新核已进主树 |
-| `build/d2_release_candidate_4a977ced` | 隔离只读候选, 设计侧自测与官方独立只读复核已完成(非验收), 待 root 整体裁定 | 保持只读; 不是冻结快照也不是已验收/已发布版本; 独立复核 PASS 只限第 4/7 节所述范围, 不得写成 root 已验收或已提升 |
+| 主树 `rtl/` (`xianli32_s4a5_callret_4a977ced3acb` 同字节) | 已由 root 本地提升的发布基线源码 | 151 件与 D2c 干净候选逐字节一致; 旧 `final_251c67c5` 只留历史, 不再称当前主树 |
+| `build/d2_release_candidate_4a977ced` | 原 D2b 只读候选, 历史审计归档 | 含 332 项(发布载荷加 `D2B_VALIDATION/`), 整目录不是发布包; 保持只读 |
+| `release_candidates/d2c_clean` | root 接受的 D2 干净发布候选, 只读归档 | 151 件全为发布载荷, 清单 `5a115050...3d2da2`; 本地已逐字节提升, 不把复制动作写成新验证; 远程推送和 tag 待用户确认 |
 
 里程碑 M0-M6 的完整退出条件仍见 [milestones.md](milestones.md). 当前已阶段验收的只是上述窄化功能切片与后续规划无关; 未完成项包括但不限于完整整数/边界语义、页保护与可恢复缺页、RTOS、自包含冷启动、真实内核与 BusyBox、FPGA 综合上板. 任何“通过”须带切片名、范围、官方独立证据与阶段裁定, 不外推为完整 i386/Linux.
 

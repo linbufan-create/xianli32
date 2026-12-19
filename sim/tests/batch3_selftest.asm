@@ -717,7 +717,7 @@ pm_entry:
     exc_sel_fault 4604, 13, 0x00000038, 0x003B, ltr          ; LDT type, RPL3
     exc_sel_fault 4605, 13, 0x00000058, 0x005B, ltr          ; busy TSS, RPL3
     exc_sel_fault 4606, 11, 0x000000B0, 0x00B3, ltr          ; not-present TSS32, RPL3
-    exc_sel_fault 4607, 13, 0x00000000, 0x0003, ltr          ; null selector with RPL3 -> #GP(0)
+    exc_sel_fault 4607, 11, 0x00000000, 0x0003, ltr          ; Batch 4A: null LTR source -> #NP(0)
     ; LLDT memory operand with DS limit 0x12345: address 0xC080 is outside.
     dslimit_fault 496, .r_lldt_ds, lldt word [SCRATCH + 0x10080], 497
     sldt cx
@@ -741,9 +741,11 @@ pm_entry:
     expect_eax 500, 0x55550000
     no_fault 5001
 
-    exc_sel_fault 501, 13, 0x00000000, 0x0000, ltr
-    exc_sel_fault 502, 13, 0x0000000C, 0x000C, ltr
-    exc_sel_fault 503, 13, 0x000000B8, SEL_OOB, ltr
+    ; Batch 4A LTR contract: null / non-GDT / out-of-limit source -> #NP,
+    ; present descriptor with a non-available-32-bit-TSS type -> #GP.
+    exc_sel_fault 501, 11, 0x00000000, 0x0000, ltr
+    exc_sel_fault 502, 11, 0x0000000C, 0x000C, ltr
+    exc_sel_fault 503, 11, 0x000000B8, SEL_OOB, ltr
     exc_sel_fault 504, 13, 0x00000010, SEL_DATA, ltr
     exc_sel_fault 505, 13, 0x00000038, SEL_LDT, ltr
     exc_sel_fault 506, 13, 0x00000058, SEL_TSSBUSY, ltr
@@ -771,20 +773,19 @@ pm_entry:
     expect_eax 516, 0x88880048
 
     clear_obs
-    mov ax, SEL_TSS16
-    ltr ax
-    no_fault 517
+    ; Batch 4A: only present 32-bit available TSS (type 9) loads via LTR;
+    ; the 16-bit type 1 TSS descriptor is rejected with #GP(0x50).
+    exc_sel_fault 517, 13, 0x00000050, SEL_TSS16, ltr
     mov eax, 0x9999EEEE
     str ax
-    expect_eax 518, 0x99990050
-    dd32 519, lar, SEL_TSS16, 1, 0x00008300
-    exc_sel_fault 520, 13, 0x00000050, SEL_TSS16, ltr
+    expect_eax 518, 0x99990048
+    dd32 519, lar, SEL_TSS16, 1, 0x00008100
     mov eax, 0xAAA0FFFF
     str ax
-    expect_eax 521, 0xAAA00050
+    expect_eax 521, 0xAAA00048
     mov dword [SCRATCH + 0x88], 0x11223344
     str word [SCRATCH + 0x88]
-    chk_dword 522, SCRATCH + 0x88, 0x11220050
+    chk_dword 522, SCRATCH + 0x88, 0x11220048
     no_fault 523
 
     ; =====================================================================
@@ -896,8 +897,10 @@ pm_entry:
     mov eax, cr4
     expect_eax 624, 0x00000040
 
-    ; CR0 bit31 write still #GP(0); CR0 unchanged.
-    mov eax, 0x80000011
+    ; CR0 reserved bit28 write is still #GP(0); CR0 unchanged.
+    ; (Batch 4B S1 makes PG bit31 legal; the reserved-bit negative case moves
+    ;  to bit28 so the #GP(0) path stays covered.)
+    mov eax, 0x90000011
     mov dword [exp_vec], 13
     mov dword [exp_ecode], 0
     arm_fault .f_cr0_b31, .r_cr0_b31
@@ -1270,7 +1273,7 @@ pm_entry:
     expect_eax 991, 0x00000038
     mov eax, 0x12345678
     str ax
-    expect_eax 992, 0x12340050
+    expect_eax 992, 0x12340048
     clear_obs
     no_fault 993
     ; Publish independently checkable counters: signature, total delivered

@@ -38,11 +38,13 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'hotfix1_snapshot\tb_xianli32_hotfix.sv')
 )
 Write-Output '== building xianli32_core hotfix1 directed test =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_hotfix --Mdir $obj -o xianli32_hotfix.exe --build-jobs 0 @files | Select-Object -Last 4
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_hotfix --Mdir $obj -o xianli32_hotfix.exe --build-jobs 2 @files | Select-Object -Last 4
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 Write-Output '== running xianli32_core hotfix1 directed test =='
 Push-Location $root

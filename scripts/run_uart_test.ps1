@@ -16,7 +16,7 @@ $files = @(
 )
 
 Write-Output '== building xianli32_uart16550 test =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_uart16550 --Mdir $obj -o xianli32_uart_smoke.exe --build-jobs 0 @files
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_xianli32_uart16550 --Mdir $obj -o xianli32_uart_smoke.exe --build-jobs 2 @files
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 
 Write-Output '== running xianli32_uart16550 test =='

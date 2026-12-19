@@ -116,7 +116,8 @@ package xianli32_pkg;
   typedef enum logic [1:0] {
     WIDTH_8  = 2'd0,
     WIDTH_16 = 2'd1,
-    WIDTH_32 = 2'd2
+    WIDTH_32 = 2'd2,
+    WIDTH_64 = 2'd3   // atomic 8-byte write only (CMPXCHG8B m64 commit)
   } xianli32_width_e;
 
   // Packed order is {cf, pf, af, zf, sf, of}.
@@ -250,12 +251,23 @@ package xianli32_pkg;
   typedef struct packed {
     logic        valid;
     logic        write;
-    logic [1:0]  size;
-    logic [3:0]  be;
-    logic [31:0] addr;    // physical, aligned to size
-    logic [31:0] wdata;
+    logic [1:0]  size;    // 0:1B 1:2B 2:4B 3:atomic 8B write (see below)
+    logic [3:0]  be;      // lanes inside the addressed dword; 4'hF for size=3
+    logic [31:0] addr;    // physical, aligned to size; size=3 requires addr[2:0]==0
+    logic [31:0] wdata;   // low dword / right-justified for size 0..2
+    logic [31:0] wdata_hi;// high dword, used only when size=3 and write=1
     logic        bypass;  // page walker / uncached access
   } xianli32_dmem_req_t;
+
+  // size=2'b11 is a single-transaction atomic 64-bit write:
+  //   - write=1, addr[2:0]==3'b000, be==4'hF (both dwords, all byte lanes);
+  //   - wdata is the low dword at addr, wdata_hi the high dword at addr+4;
+  //   - the slave commits both dwords on one clock edge or, if it reports
+  //     err=1, changes no byte at all; it must never split the request into
+  //     two 32-bit transactions and must not synthesize a successful commit
+  //     for an unsupported (read / misaligned / partial-be) size=3 request.
+  //   - cores issue it only for an 8-byte-aligned linear address that fits
+  //     in the 32-bit physical space and passes the 8-byte segment check.
 
   typedef struct packed {
     logic        valid;

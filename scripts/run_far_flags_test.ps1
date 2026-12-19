@@ -36,11 +36,13 @@ $files = @(
   (Join-Path $root 'rtl\xianli32_decoder.sv'),
   (Join-Path $root 'rtl\xianli32_mem.sv'),
   (Join-Path $root 'rtl\xianli32_muldiv.sv'),
+  (Join-Path $root 'rtl\xianli32_mmu.sv'),
+  (Join-Path $root 'rtl\xianli32_tlb.sv'),
   (Join-Path $root 'rtl\xianli32_core.sv'),
   (Join-Path $root 'sim\tb_xianli32_far_flags.sv')
 )
 Write-Output '== building xianli32_core far-flags selftest =='
-& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --public-flat-rw --top-module tb_xianli32_far_flags --Mdir $obj -o xianli32_far_flags.exe --build-jobs 0 @files | Select-Object -Last 6
+& $verilator --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --public-flat-rw --top-module tb_xianli32_far_flags --Mdir $obj -o xianli32_far_flags.exe --build-jobs 2 @files | Select-Object -Last 6
 if ($LASTEXITCODE -ne 0) { Write-Output 'BUILD FAIL'; exit 1 }
 Write-Output '== running xianli32_core far-flags selftest =='
 Push-Location $root
