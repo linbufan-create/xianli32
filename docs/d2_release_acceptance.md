@@ -25,6 +25,6 @@ root 接受 `release_candidates/d2c_clean/` 作为 D2 干净发布候选. 依据
 
 root 于 2026-12-19 把干净候选的完整发布载荷 151 件逐字节复制进主树相同相对路径, 覆盖旧 `rtl/`, `sim/`, `scripts/`, 新增 `tools_s4a4/`, `tools_s4a5/`, `hotfix1_snapshot/`, `examples/` 和根报告 `D2B_CANDIDATE_REPORT.md`. 同时从主树移除了 29 个不在发布载荷内的旧文件: 过期的嵌套 `sim/sim/` 28 件, 以及旧整理脚本 `scripts/verify_snapshot_manifest.ps1`. 旧文件仍可从 Git 历史和只读快照追溯.
 
-提升后逐件比较主树与只读候选的 SHA256, 151 件全部相同; 清单哈希保持 `5a115050...3d2da2`. 主仓库 `.gitattributes` 把发布载荷目录和根报告标为 `-text`, 让 Git 原样保存其 CRLF/LF 字节; 暂存后再从 Git 对象库逐件取回核对, 151 件暂存字节与候选逐一相同. 该操作是本地主树同步和提升, 不新增验证结论. 冻结快照, 旧候选, 官方验证存证均未修改.
+提升后逐件比较主树与只读候选的 SHA256, 151 件全部相同; 清单哈希保持 `5a115050...3d2da2`. 主仓库 `.gitattributes` 把发布载荷目录和根报告标为 `-text`, 让 Git 原样保存其 CRLF/LF 字节; 暂存后再从 Git 对象库逐件取回核对, 151 件暂存字节与候选逐一相同. 该操作是本地主树同步和提升, 不新增验证结论. 冻结快照, 旧候选, 官方验证存证均未修改. 本地提交为 `94a7622` (`Promote verified D2c release baseline to main tree`). root 提升后重跑了主树 `scripts/lint.ps1` 得 `LINT PASS`, 并重跑 `scripts/run_core_smoke.ps1` 得 M1 smoke `RESULT PASS`, 169 committed instructions, `final EAX=600d600d`; 这两项只复核提升后的主树可运行, 不替代官方独立证据.
 
 本地候选裁定已完成; 公开发布相关的远程推送与标签仍按用户确认单独记录.
