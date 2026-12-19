@@ -1,0 +1,104 @@
+=== [1/4] RTL hashes ===
+== S4a5 RTL hash evidence (RTL unchanged from accepted baseline) ==
+snapshot = C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_s4a4_sti_4a977ced3acb
+manifest aggregate_sha256 = 4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c
+xianli32_alu.sv  proj=77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  snapshot=77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  IDENTICAL
+xianli32_boot_rom.sv  proj=59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f  snapshot=59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f  IDENTICAL
+xianli32_bringup_ram.sv  proj=02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112  snapshot=02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112  IDENTICAL
+xianli32_core.sv  proj=f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501  snapshot=f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501  IDENTICAL
+xianli32_dec_pkg.sv  proj=bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac  snapshot=bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac  IDENTICAL
+xianli32_decoder.sv  proj=847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c  snapshot=847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c  IDENTICAL
+xianli32_mem.sv  proj=406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135  snapshot=406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135  IDENTICAL
+xianli32_mmu.sv  proj=4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56  snapshot=4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56  IDENTICAL
+xianli32_muldiv.sv  proj=99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  snapshot=99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  IDENTICAL
+xianli32_pic8259.sv  proj=408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51  snapshot=408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51  IDENTICAL
+xianli32_pit8254.sv  proj=173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886  snapshot=173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886  IDENTICAL
+xianli32_pkg.sv  proj=1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c  snapshot=1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c  IDENTICAL
+xianli32_regfile.sv  proj=22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d  snapshot=22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d  IDENTICAL
+xianli32_soc.sv  proj=6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec  snapshot=6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec  IDENTICAL
+xianli32_tlb.sv  proj=31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5  snapshot=31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5  IDENTICAL
+xianli32_uart16550.sv  proj=09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1  snapshot=09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1  IDENTICAL
+rtl file count = 16
+differing RTL files proj vs snapshot = 0
+computed snapshot aggregate (16 sorted rows + LF) = 4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c
+computed proj aggregate     (16 sorted rows + LF) = 4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c
+snapshot aggregate matches manifest = True
+proj aggregate matches manifest     = True
+
+== S4a5 new harness files inside proj ==
+e1bdbb3f5154194af9b3a7808a72e411476dda70d35d770fa65e2cf9ec402d01  sim/tb_xianli32_s4a5_callret.sv
+bb92cf5053ff50808cce3d69fc76d44f6836ca6f03f8b51deeaf4c7c321504ff  sim/tests/s4a5_callret.asm
+7f510e7bd5ef29627dfd93c88131155f2c00c9624e463cca8e73cc11c3fba9e1  scripts/run_s4a5_callret.ps1
+2199a0467dc5781221abb099ae5e31faafcbae594471de398f86e406bcc87658  tools_s4a5/build_image.py
+3e036f5d2d84498e3082bc39499141dd7f84a2efc4e00ec0c5f60b8c45d19f84  sim/s4a5_symbols.svh (generated)
+
+== inherited harness path-only portability edit inside isolated proj ==
+scripts/run_s4a3_ring3_preempt.ps1: root now PSScriptRoot parent, outroot proj parent; avoids writing old c190_s4a3 evidence. No RTL/test semantic change.
+All isolated proj scripts/run_*.ps1: Verilator --build-jobs capped to 2 (was 0 auto / 8 in five scripts) to limit host CPU contention; no RTL or harness logic change.
+Note: the snapshot baseline scripts remain untouched; these build-job edits exist only in this isolated proj. RTL byte-identical.
+
+== outer scripts ==
+48ef9ad091d1dff3362f8fa3de37a4b03cf7c491793abd94a2185db976b5e616  prep_proj.ps1
+ae81fed878c45cea098947950379255144e4bc388ae235d68a076c78f58bb052  make_hashes.ps1
+8e38232c28ec1ef146496a03a118392aaabd9828b0d1db69a43b89e53c789142  run_s4a5_callret.ps1
+
+HASH EVIDENCE PASS
+=== [2/4] Isolated Verilator lint ===
+lint rc=0 LINT PASS log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\logs\lint_isolated_s4a5.log
+=== [3/4] New S4a5 real-SoC directed test ===
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:1072: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 4ms; walltime 0.714 s; speed 5.571 ms/s
+- Verilator: cpu 0.641 s on 1 threads; allocated 6 MB
+S4A5 CALL/RET TEST PASS
+directed log: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\logs\s4a5_callret_directed.log RESULT_PASS_lines=1 RESULT_FAIL_lines=0 S4A5_CHECKS_DONE pass=697 fail=0 rx_bytes=845
+=== [4/4] Old full regression on fixed isolated RTL ===
+== S4a5 old regression summary (from raw old_regression_console.log) ==
+Run in this task isolated proj: accepted S4a4-fix RTL 4a977ced3acb, unchanged. Inherited test harness scripts were isolated: run_s4a3 root made portable; all run_*.ps1 --build-jobs values capped to 2. No RTL/harness logic changed.
+Scripts executed by run_regression.ps1: lint.ps1 + all run_*.ps1 except run_regression.ps1 itself (includes new run_s4a5_callret.ps1).
+PASS  rc=0   lint.ps1
+PASS  rc=0   run_batch1_regression.ps1
+PASS  rc=0   run_batch1_selftest.ps1
+PASS  rc=0   run_batch2_lint.ps1
+PASS  rc=0   run_batch2_neg.ps1
+PASS  rc=0   run_batch2_selftest.ps1
+PASS  rc=0   run_batch3_selftest.ps1
+PASS  rc=0   run_batch4a_neg_selftest.ps1
+PASS  rc=0   run_batch4a_selftest.ps1
+PASS  rc=0   run_batch4b_s1_selftest.ps1
+FAIL  rc=1   run_batch4b_s2_selftest.ps1
+PASS  rc=0   run_bringup_ram_atomic_test.ps1
+PASS  rc=0   run_cmp8_atomic_test.ps1
+PASS  rc=0   run_core_smoke.ps1
+PASS  rc=0   run_ext_irq_test.ps1
+PASS  rc=0   run_far_flags_test.ps1
+PASS  rc=0   run_hotfix1_test.ps1
+PASS  rc=0   run_m2_selftest.ps1
+PASS  rc=0   run_moffs_selftest.ps1
+PASS  rc=0   run_muldiv_test.ps1
+PASS  rc=0   run_pic8259_test.ps1
+PASS  rc=0   run_pit8254_test.ps1
+PASS  rc=0   run_protected_smoke.ps1
+FAIL  rc=1   run_s2v2_cpu_directed.ps1
+PASS  rc=0   run_s2v2_mmu_directed.ps1
+PASS  rc=0   run_s3a1_cpu_directed.ps1
+PASS  rc=0   run_s3a1_mmu_directed.ps1
+PASS  rc=0   run_s3a1_s2_tlb_adapt.ps1
+PASS  rc=0   run_s3a1_s2v2_cpu_compat.ps1
+PASS  rc=0   run_s3a1_tlb_unit.ps1
+PASS  rc=0   run_s4a_selftest.ps1
+PASS  rc=0   run_s4a3_ring3_preempt.ps1
+PASS  rc=0   run_s4a4_if0_enable.ps1
+PASS  rc=0   run_s4a5_callret.ps1
+PASS  rc=0   run_smoke.ps1
+PASS  rc=0   run_soc_irq_test.ps1
+PASS  rc=0   run_soc_smoke.ps1
+PASS  rc=0   run_soc_uart_bootrom_test.ps1
+PASS  rc=0   run_soc_uart_test.ps1
+PASS  rc=0   run_uart_test.ps1
+TOTAL=40 PASS=38 FAIL=2
+Known baseline reds present: run_batch4b_s2_selftest.ps1, run_s2v2_cpu_directed.ps1
+Unexpected failures: 0
+=== REGRESSION SUMMARY === present: True
+OLD REGRESSION AS EXPECTED: 40 scripts = 38 PASS (lint + 37 run scripts incl new S4a5) + 2 known baseline reds
+S4A5 OUTER RESULT: PASS

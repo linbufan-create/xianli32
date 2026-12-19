@@ -1,0 +1,181 @@
+{
+  "name": "xianli32_s4a3_ring3_c5b2be1466fe",
+  "title": "xianli32 S4a3 CPL3 ring3 multi-tick PIT/PIC preemption directed selftest",
+  "status": "design self-test passed; frozen read-only candidate; pending official independent verification; NOT full S4a/S4b/M4/Linux sign-off",
+  "generated_local": "2026-12-19T10:12:45+08:00",
+  "baseline": {
+    "rtl_files": 16,
+    "changed_rtl_files": [],
+    "unchanged_rtl_files": 16,
+    "snapshot": "C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a2_soc_c5b2be1466fe",
+    "rtl_unchanged_vs_accepted_s4a2": true
+  },
+  "aggregate_sha256": "c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae",
+  "aggregate_definition": "SHA256 of bytes of rtl/SHA256SUMS.txt (16 sorted lines: sha256 two spaces basename LF); identical to accepted c5b2be1466fe because RTL untouched",
+  "new_files_aggregate_sha256": "59c1eef78b18ea1579ec6f8094bcf6dfd66ddb937014598db74d41e5d97e3894",
+  "new_files_aggregate_definition": "SHA256 of bytes of S4A3_NEW_FILES_SHA256.txt (three added files, sha256 two spaces proj-relative path LF)",
+  "rtl": {
+    "xianli32_core.sv": {
+      "sha256": "20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 205194
+    },
+    "xianli32_mmu.sv": {
+      "sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 29662
+    },
+    "xianli32_tlb.sv": {
+      "sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 5373
+    },
+    "xianli32_muldiv.sv": {
+      "sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 8214
+    },
+    "xianli32_boot_rom.sv": {
+      "sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 6188
+    },
+    "xianli32_pic8259.sv": {
+      "sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 18122
+    },
+    "xianli32_pkg.sv": {
+      "sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 16632
+    },
+    "xianli32_uart16550.sv": {
+      "sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 16702
+    },
+    "xianli32_dec_pkg.sv": {
+      "sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 3952
+    },
+    "xianli32_mem.sv": {
+      "sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 6808
+    },
+    "xianli32_decoder.sv": {
+      "sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 45015
+    },
+    "xianli32_soc.sv": {
+      "sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 15577
+    },
+    "xianli32_bringup_ram.sv": {
+      "sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 6951
+    },
+    "xianli32_regfile.sv": {
+      "sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 1732
+    },
+    "xianli32_alu.sv": {
+      "sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 5617
+    },
+    "xianli32_pit8254.sv": {
+      "sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "baseline": "same_as_accepted_c5b2be1466fe",
+      "size": 17929
+    }
+  },
+  "new_files": [
+    {
+      "sha256": "540189cfcb0eb3cd9566b7a15d924897235be6006a96d0a4cde16af4fd0eda68",
+      "size": 43796,
+      "path": "sim/tb_xianli32_s4a3_ring3_preempt.sv"
+    },
+    {
+      "sha256": "0061f3cafefa3890b99298f671e25ff95a6011e20fca167314696eeb2362482e",
+      "size": 20985,
+      "path": "sim/tests/s4a3_ring3_preempt.asm"
+    },
+    {
+      "sha256": "f60878bbdec457034ca350a099dd9fc0220f8302d3d20da986177ed33a24d865",
+      "size": 4965,
+      "path": "scripts/run_s4a3_ring3_preempt.ps1"
+    }
+  ],
+  "directed_selftest": {
+    "user_cpl": 3,
+    "real_irq_deliveries": 5,
+    "saved_eip": [
+      "0x240",
+      "0x239",
+      "0x240",
+      "0x233",
+      "0x233"
+    ],
+    "total_cycles": 153563,
+    "irq_vector": "0x20",
+    "log": "logs/s4a3_ring3_run.log",
+    "checks_failed": 0,
+    "pit_ch0_mode": 2,
+    "final_signature": "0x53344133",
+    "uart_frame_errors": 0,
+    "saved_eax": [
+      226,
+      285,
+      348,
+      407,
+      471
+    ],
+    "pit_count": "0x1800",
+    "tick_period_clocks": 24576,
+    "uart_bytes": 169,
+    "checks_passed": 292,
+    "eoi_count": 5
+  },
+  "regression": {
+    "failed": 2,
+    "known_baseline_fail": [
+      "run_batch4b_s2_selftest.ps1",
+      "run_s2v2_cpu_directed.ps1"
+    ],
+    "scripts_total": 38,
+    "new_script_passed": true,
+    "passed": 36,
+    "lint": "PASS zero warnings/errors",
+    "log": "logs/regression_full.log"
+  },
+  "logs_included": [
+    "s4a3_ring3_run.log",
+    "s4a3_checks.log",
+    "s4a3_key_cycles.log",
+    "lint.log",
+    "regression_full.log",
+    "outer_summary.log",
+    "rtl_hash_verify.log",
+    "rtl_hash_before.txt",
+    "rtl_hash_after.txt",
+    "rtl_hash_snapshot_reference.txt",
+    "rtl_hash_verify.log"
+  ],
+  "limitations": [
+    "CPL3 ring3 IF=1 only, PIT ch0 mode2 count 0x1800 -> master 8259 IRQ0 vector 0x20; no other IRQ/chip/mode/NMI",
+    "preemption only at five ordinary user-loop instruction boundaries; not CALL/RET/INT/IRET/REP/page-fault boundaries",
+    "non-HLT IF=0 pending then STI/POPF delivery not in this increment",
+    "TB drives SoC top-level ports; external UART RX-byte evidence primary, hierarchical reads only for corroboration (no force, no internal drives)",
+    "RTL is zero-diff from accepted c5b2be1466fe; this candidate adds tests/report/logs only; not merged into main RTL",
+    "Verilator RTL simulation only; no FPGA synthesis/timing, no real C/RTOS/Linux boot",
+    "two known baseline reds remain in isolated full regression; not described as all-green"
+  ],
+  "notes": "This bundle layers S4a3 test evidence over an exact read-only copy of accepted S4a2 bundle; embedded S4A2 manifest/report/logs are historical baseline artifacts. This S4A3_MANIFEST.json is authoritative for the new candidate."
+}

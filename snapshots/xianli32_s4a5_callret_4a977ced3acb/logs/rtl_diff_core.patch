@@ -1,0 +1,85 @@
+diff --git "a/C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a2_soc_c5b2be1466fe\\rtl\\xianli32_core.sv" "b/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a4_sti_fix\\proj\\rtl\\xianli32_core.sv"
+index b8bd8e8..da2db30 100644
+--- "a/C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a2_soc_c5b2be1466fe\\rtl\\xianli32_core.sv"
++++ "b/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a4_sti_fix\\proj\\rtl\\xianli32_core.sv"
+@@ -195,6 +195,10 @@ module xianli32_core
+   // Set when POPF/POPFD actually raises IF from 0 to 1; consulted at S_TRACE
+   // commit so only a real 0->1 transition arms the one-instruction shadow.
+   logic        popf_if_rise_q;
++  // Set only when a legal STI actually raises the committed architectural
++  // IF from 0 to 1. Consulted at S_TRACE so STI with IF already 1 does not
++  // arm another one-instruction shadow.
++  logic        sti_if_rise_q;
+   // Far CALL/RETF microcode: validated target CS attributes and push phase
+   // (1 = return-CS slot in flight, 2 = return-EIP slot in flight). CS, EIP
+   // and ESP are committed only after both stack writes complete.
+@@ -330,6 +334,7 @@ module xianli32_core
+   logic         far_db_s;
+   logic [1:0]   far_phase_s;
+   logic         popf_if_rise_s;
++  logic         sti_if_rise_s;
+   logic         io_write_s, io_accepted_s;
+   logic [15:0]  io_addr_s;
+   logic [1:0]   io_size_s;
+@@ -1530,6 +1535,7 @@ module xianli32_core
+       far_db_s <= far_db_q;
+       far_phase_s <= far_phase_q;
+       popf_if_rise_s <= popf_if_rise_q;
++      sti_if_rise_s <= sti_if_rise_q;
+       io_write_s <= io_write_q;
+       io_addr_s <= io_addr_q;
+       io_size_s <= io_size_q;
+@@ -1600,6 +1606,7 @@ module xianli32_core
+       far_db_q <= far_db_s;
+       far_phase_q <= far_phase_s;
+       popf_if_rise_q <= popf_if_rise_s;
++      sti_if_rise_q <= sti_if_rise_s;
+       io_write_q <= io_write_s;
+       io_addr_q <= io_addr_s;
+       io_size_q <= io_size_s;
+@@ -1728,6 +1735,7 @@ module xianli32_core
+       shadow_q <= 1'b0;
+       int_ack_q <= 1'b0;
+       popf_if_rise_q <= 1'b0;
++      sti_if_rise_q <= 1'b0;
+       far_base_q <= 32'd0;
+       far_limit_q <= 32'd0;
+       far_acc_q <= 8'd0;
+@@ -1911,6 +1919,7 @@ module xianli32_core
+               if (cr0_q[0] && (cpl_q > eflags_q[13:12]))
+                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
+               else begin
++                sti_if_rise_q <= !eflags_q[FLAG_IF_BIT];
+                 eflags_q[FLAG_IF_BIT] <= 1'b1;
+                 finish_insn_f();
+               end
+@@ -3400,6 +3409,7 @@ module xianli32_core
+         // ------------------------------------------------------------------
+         S_TRACE: begin
+           popf_if_rise_q <= 1'b0;
++          sti_if_rise_q <= 1'b0;
+           commit_skip_trace_q <= 1'b0;
+           if (trace_halt_q) state_q <= S_HALT;
+           else if (trace_sleep_q) begin
+@@ -3412,14 +3422,14 @@ module xianli32_core
+             step_q <= 3'd0;
+           end
+           else begin
+-            // Legacy shadow behavior, preserved unchanged by S4a. Standard
+-            // positive cases are STI when IF 0->1, MOV SS, and POP SS. The
+-            // baseline also arms after every committed STI (even if IF was
+-            // already 1) and after POPF/POPFD or IRET/IRETD only when IF rose
+-            // 0->1; those extra arming cases are documented implementation
+-            // approximations, not claimed as guaranteed x86 shadow behavior.
++            // S4a4-sti-fix: STI arms the one-instruction shadow only when
++            // its legal execution raised IF from 0 to 1 (sti_if_rise_q).
++            // MOV SS / POP SS always arm here. POPF/POPFD or IRET/IRETD
++            // arm only when IF rose 0->1; those two arming cases remain
++            // documented implementation approximations, not claimed as
++            // guaranteed x86 behavior. Faulting STI never reaches S_TRACE.
+             // Faulting attempts never reach S_TRACE, so they never arm it.
+-            if (dec.op == OP_STI ||
++            if ((dec.op == OP_STI && sti_if_rise_q) ||
+                 ((dec.op == OP_MOV_SREG_RM || dec.op == OP_POP_SEG) &&
+                  (seg_idx_c == 3'd2)) ||
+                 (dec.op == OP_POPF && popf_if_rise_q) ||

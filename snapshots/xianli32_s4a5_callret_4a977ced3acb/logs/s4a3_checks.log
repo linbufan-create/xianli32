@@ -1,0 +1,293 @@
+CHECK PASS [1] terminal HLT reached (halted_o high)
+CHECK PASS [2] never entered sleep at terminal halt
+CHECK PASS [3] handler fail_code is zero got=0x00000000
+CHECK PASS [4] five real timer deliveries counted got=0x00000005
+CHECK PASS [5] five non-specific EOIs sent got=0x00000005
+CHECK PASS [6] handler raised shared done flag got=0x00000001
+CHECK PASS [7] INT80 marked completion got=0x00000001
+CHECK PASS [8] INT80 final signature got=0x53344133
+CHECK PASS [9] top-level debug port EAX equals signature got=0x53344133
+CHECK PASS [10] UART transmitter empty before completion got=0x00000001
+CHECK PASS [11] handler masked all master IRQs after tick 5 got=0x000000ff
+CHECK PASS [12] no exception trace emitted got=0x00000000
+CHECK PASS [13] no S_SLEEP cycles got=0x00000000
+CHECK PASS [14] no S_EXC/S_EXC_HALT cycles got=0x00000000
+CHECK PASS [15] terminal S_HALT observed
+CHECK PASS [16] halted_o never high before completion got=0x00000000
+CHECK PASS [17] wakeable_hlt_o stayed high got=0x00000000
+CHECK PASS [18] IRETD state machine executed
+CHECK PASS [19] user entered CPL3 and published boot marker got=0x1234abcd
+CHECK PASS [20] user-visible EFLAGS after POPFD (IF=1,IOPL=0) got=0x00000a96
+CHECK PASS [21] user reached done path after final return got=0x5a5a1234
+CHECK PASS [22] final user EAX equals published progress got=0x000001d7
+CHECK PASS [23] final memory progress equals user EAX got=0x000001d7
+CHECK PASS [24] user observed done flag = 1 in ECX got=0x00000001
+CHECK PASS [25] final user EDX marker preserved until done got=0x44444444
+CHECK PASS [26] final user EBX marker preserved got=0x22222222
+CHECK PASS [27] final user EBP marker preserved got=0x77777777
+CHECK PASS [28] final user ESI marker preserved got=0x55555555
+CHECK PASS [29] final user EDI marker preserved got=0x66666666
+CHECK PASS [30] final user ESP restored got=0x00030000
+CHECK PASS [31] final user EFLAGS still IF=1 as set got=0x00000a96
+CHECK PASS [32] exactly one INT 0x80 from user got=0x00000001
+CHECK PASS [33] INT80 saved user EAX = 0x80 got=0x00000080
+CHECK PASS [34] INT80 used TSS kernel entry stack got=0x0003efec
+CHECK PASS [35] INT80 saved EIP after INT instruction got=0x00000294
+CHECK PASS [36] INT80 saved CS=0x1B got=0x0000001b
+CHECK PASS [37] INT80 saved EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [38] INT80 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [39] INT80 saved user SS=0x23 got=0x00000023
+CHECK PASS [40] INT80 pushad saved EAX=0x80 got=0x00000080
+CHECK PASS [41] INT80 pushad saved ECX=1 got=0x00000001
+CHECK PASS [42] INT80 pushad saved EDX=EFLAGS captured before call got=0x00000a96
+CHECK PASS [43] INT80 pushad saved EBX marker got=0x22222222
+CHECK PASS [44] INT80 pushad saved EBP marker got=0x77777777
+CHECK PASS [45] INT80 pushad saved ESI marker got=0x55555555
+CHECK PASS [46] INT80 pushad saved EDI marker got=0x66666666
+CHECK PASS [47] INT80 pushad-saved ESP is kernel entry ESP=0x3EFEC (user ESP is in hardware frame) got=0x0003efec
+CHECK PASS [48] boundary table entry 1 strictly ascending
+CHECK PASS [49] boundary table entry 2 strictly ascending
+CHECK PASS [50] boundary table entry 3 strictly ascending
+CHECK PASS [51] boundary table entry 4 strictly ascending
+CHECK PASS [52] top-level cpu_int_ack pulses count got=0x00000005
+CHECK PASS [53] acknowledged vectors all 0x20 got=0x00000005
+CHECK PASS [54] no unexpected PIC vector acknowledged got=0x00000000
+CHECK PASS [55] every ack had pic_int asserted got=0x00000000
+CHECK PASS [56] cpu_int_ack never high for more than one cycle got=0x00000000
+CHECK PASS [57] maximum cpu_int_ack high run is one cycle got=0x00000001
+CHECK PASS [58] handler tick count equals hardware acks got=0x00000005
+CHECK PASS [59] EOI count equals hardware acks got=0x00000005
+CHECK PASS [60] ack #1 pic_int high got=0x00000001
+CHECK PASS [61] ack #1 vector is 0x20 got=0x00000020
+CHECK PASS [62] ack #1 accepted while CPL=3 got=0x00000003
+CHECK PASS [63] ack #1 sampled user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [64] tick 1 saved EIP equals core pc at ack got=0x00000240
+CHECK PASS [65] ack #2 pic_int high got=0x00000001
+CHECK PASS [66] ack #2 vector is 0x20 got=0x00000020
+CHECK PASS [67] ack #2 accepted while CPL=3 got=0x00000003
+CHECK PASS [68] ack #2 sampled user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [69] tick 2 saved EIP equals core pc at ack got=0x00000239
+CHECK PASS [70] ack #3 pic_int high got=0x00000001
+CHECK PASS [71] ack #3 vector is 0x20 got=0x00000020
+CHECK PASS [72] ack #3 accepted while CPL=3 got=0x00000003
+CHECK PASS [73] ack #3 sampled user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [74] tick 3 saved EIP equals core pc at ack got=0x00000240
+CHECK PASS [75] ack #4 pic_int high got=0x00000001
+CHECK PASS [76] ack #4 vector is 0x20 got=0x00000020
+CHECK PASS [77] ack #4 accepted while CPL=3 got=0x00000003
+CHECK PASS [78] ack #4 sampled user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [79] tick 4 saved EIP equals core pc at ack got=0x00000233
+CHECK PASS [80] ack #5 pic_int high got=0x00000001
+CHECK PASS [81] ack #5 vector is 0x20 got=0x00000020
+CHECK PASS [82] ack #5 accepted while CPL=3 got=0x00000003
+CHECK PASS [83] ack #5 sampled user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [84] tick 5 saved EIP equals core pc at ack got=0x00000233
+CHECK PASS [85] tick 1 had a preceding PIT OUT rising edge
+CHECK PASS [86] tick 1 ack follows PIT rising edge within 32 clocks
+CHECK PASS [87] tick 1 maps to a distinct later PIT rising edge
+CHECK PASS [88] tick 2 had a preceding PIT OUT rising edge
+CHECK PASS [89] tick 2 ack follows PIT rising edge within 32 clocks
+CHECK PASS [90] tick 2 maps to a distinct later PIT rising edge
+CHECK PASS [91] ack #1-#2 interval within period 24576 +/- 64 clocks (got 24576)
+CHECK PASS [92] tick 3 had a preceding PIT OUT rising edge
+CHECK PASS [93] tick 3 ack follows PIT rising edge within 32 clocks
+CHECK PASS [94] tick 3 maps to a distinct later PIT rising edge
+CHECK PASS [95] ack #2-#3 interval within period 24576 +/- 64 clocks (got 24577)
+CHECK PASS [96] tick 4 had a preceding PIT OUT rising edge
+CHECK PASS [97] tick 4 ack follows PIT rising edge within 32 clocks
+CHECK PASS [98] tick 4 maps to a distinct later PIT rising edge
+CHECK PASS [99] ack #3-#4 interval within period 24576 +/- 64 clocks (got 24573)
+CHECK PASS [100] tick 5 had a preceding PIT OUT rising edge
+CHECK PASS [101] tick 5 ack follows PIT rising edge within 32 clocks
+CHECK PASS [102] tick 5 maps to a distinct later PIT rising edge
+CHECK PASS [103] ack #4-#5 interval within period 24576 +/- 64 clocks (got 24587)
+CHECK PASS [104] at least one PIT OUT rising edge occurred while user CPL3 IF=1 was executing
+CHECK PASS [105] six CPL3 entries: initial IRETD + five returns after timer handlers got=0x00000006
+CHECK PASS [106] CPL3 re-entered after ack #1 at 45399 before next event
+CHECK PASS [107] CPL3 re-entered after ack #2 at 69702 before next event
+CHECK PASS [108] CPL3 re-entered after ack #3 at 94577 before next event
+CHECK PASS [109] CPL3 re-entered after ack #4 at 118687 before next event
+CHECK PASS [110] CPL3 re-entered after ack #5 at 143409 before next event
+CHECK PASS [111] user executed committed instructions at CPL3 after tick 1 return
+CHECK PASS [112] user made at least 4 instruction commits after tick 1 return (got 299)
+CHECK PASS [113] user executed committed instructions at CPL3 after tick 2 return
+CHECK PASS [114] user made at least 4 instruction commits after tick 2 return (got 313)
+CHECK PASS [115] user executed committed instructions at CPL3 after tick 3 return
+CHECK PASS [116] user made at least 4 instruction commits after tick 3 return (got 298)
+CHECK PASS [117] user executed committed instructions at CPL3 after tick 4 return
+CHECK PASS [118] user made at least 4 instruction commits after tick 4 return (got 321)
+CHECK PASS [119] user executed committed instructions at CPL3 after tick 5 return
+CHECK PASS [120] user made at least 4 instruction commits after tick 5 return (got 18)
+CHECK PASS [121] user instructions committed at CPL3 with IF=1 in EFLAGS
+CHECK PASS [122] tick 1 saved EIP is registered user boundary
+CHECK PASS [123] tick 1 boundary index matches TB lookup got=0x00000003
+CHECK PASS [124] tick 1 saved user CS=0x1B (RPL3) got=0x0000001b
+CHECK PASS [125] tick 1 saved user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [126] tick 1 saved user SS=0x23 (RPL3) got=0x00000023
+CHECK PASS [127] tick 1 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [128] tick 1 saved user EDX marker got=0x44444444
+CHECK PASS [129] tick 1 saved user EBX marker got=0x22222222
+CHECK PASS [130] tick 1 saved user EBP marker got=0x77777777
+CHECK PASS [131] tick 1 saved user ESI marker got=0x55555555
+CHECK PASS [132] tick 1 saved user EDI marker got=0x66666666
+CHECK PASS [133] tick 1 saved user ECX=done flag read (0 while running) got=0x00000000
+CHECK PASS [134] tick 1 TSS ring switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [135] tick 1 pushad-saved kernel ESP=0x3EFEC got=0x0003efec
+CHECK PASS [136] tick 1 handler live CS=0x08 got=0x00000008
+CHECK PASS [137] tick 1 handler live SS=0x10 got=0x00000010
+CHECK PASS [138] tick 1 handler entry EFLAGS IF=0 got=0x00000000
+CHECK PASS [139] tick 1 handler entry EFLAGS IOPL=0 got=0x00000000
+CHECK PASS [140] tick 1 handler entry EFLAGS bit1=1 got=0x00000002
+CHECK PASS [141] tick 1 master ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [142] tick 1 master IRR pre-EOI = 0 got=0x00000000
+CHECK PASS [143] tick 1 master ISR post-EOI = 0 got=0x00000000
+CHECK PASS [144] tick 1 master IRR post-EOI = 0 got=0x00000000
+CHECK PASS [145] tick 1 pre-EOI checksum equals TB recomputation got=0x8cab4933
+CHECK PASS [146] tick 1 post-EOI checksum equals TB recomputation got=0x8cab4933
+CHECK PASS [147] tick 1 saved frame unchanged across EOI
+CHECK PASS [148] tick 1 saved EAX consistent with [V_PROGRESS] (diff 0 or 1)
+CHECK PASS [149] tick 1 saved user EAX strictly advanced (prev=0 now=226)
+CHECK PASS [150] tick 1 recorded EAX delta matches TB subtraction got=0x000000e2
+CHECK PASS [151] tick 1 real user computation advanced EAX by at least 16 (got 226)
+CHECK PASS [152] tick 1 published progress marker nonzero
+CHECK PASS [153] tick 2 saved EIP is registered user boundary
+CHECK PASS [154] tick 2 boundary index matches TB lookup got=0x00000001
+CHECK PASS [155] tick 2 saved user CS=0x1B (RPL3) got=0x0000001b
+CHECK PASS [156] tick 2 saved user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [157] tick 2 saved user SS=0x23 (RPL3) got=0x00000023
+CHECK PASS [158] tick 2 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [159] tick 2 saved user EDX marker got=0x44444444
+CHECK PASS [160] tick 2 saved user EBX marker got=0x22222222
+CHECK PASS [161] tick 2 saved user EBP marker got=0x77777777
+CHECK PASS [162] tick 2 saved user ESI marker got=0x55555555
+CHECK PASS [163] tick 2 saved user EDI marker got=0x66666666
+CHECK PASS [164] tick 2 saved user ECX=done flag read (0 while running) got=0x00000000
+CHECK PASS [165] tick 2 TSS ring switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [166] tick 2 pushad-saved kernel ESP=0x3EFEC got=0x0003efec
+CHECK PASS [167] tick 2 handler live CS=0x08 got=0x00000008
+CHECK PASS [168] tick 2 handler live SS=0x10 got=0x00000010
+CHECK PASS [169] tick 2 handler entry EFLAGS IF=0 got=0x00000000
+CHECK PASS [170] tick 2 handler entry EFLAGS IOPL=0 got=0x00000000
+CHECK PASS [171] tick 2 handler entry EFLAGS bit1=1 got=0x00000002
+CHECK PASS [172] tick 2 master ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [173] tick 2 master IRR pre-EOI = 0 got=0x00000000
+CHECK PASS [174] tick 2 master ISR post-EOI = 0 got=0x00000000
+CHECK PASS [175] tick 2 master IRR post-EOI = 0 got=0x00000000
+CHECK PASS [176] tick 2 pre-EOI checksum equals TB recomputation got=0x753b4930
+CHECK PASS [177] tick 2 post-EOI checksum equals TB recomputation got=0x753b4930
+CHECK PASS [178] tick 2 saved frame unchanged across EOI
+CHECK PASS [179] tick 2 saved EAX consistent with [V_PROGRESS] (diff 0 or 1)
+CHECK PASS [180] tick 2 saved user EAX strictly advanced (prev=226 now=285)
+CHECK PASS [181] tick 2 recorded EAX delta matches TB subtraction got=0x0000003b
+CHECK PASS [182] tick 2 real user computation advanced EAX by at least 16 (got 59)
+CHECK PASS [183] tick 2 published progress marker nonzero
+CHECK PASS [184] tick 3 saved EIP is registered user boundary
+CHECK PASS [185] tick 3 boundary index matches TB lookup got=0x00000003
+CHECK PASS [186] tick 3 saved user CS=0x1B (RPL3) got=0x0000001b
+CHECK PASS [187] tick 3 saved user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [188] tick 3 saved user SS=0x23 (RPL3) got=0x00000023
+CHECK PASS [189] tick 3 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [190] tick 3 saved user EDX marker got=0x44444444
+CHECK PASS [191] tick 3 saved user EBX marker got=0x22222222
+CHECK PASS [192] tick 3 saved user EBP marker got=0x77777777
+CHECK PASS [193] tick 3 saved user ESI marker got=0x55555555
+CHECK PASS [194] tick 3 saved user EDI marker got=0x66666666
+CHECK PASS [195] tick 3 saved user ECX=done flag read (0 while running) got=0x00000000
+CHECK PASS [196] tick 3 TSS ring switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [197] tick 3 pushad-saved kernel ESP=0x3EFEC got=0x0003efec
+CHECK PASS [198] tick 3 handler live CS=0x08 got=0x00000008
+CHECK PASS [199] tick 3 handler live SS=0x10 got=0x00000010
+CHECK PASS [200] tick 3 handler entry EFLAGS IF=0 got=0x00000000
+CHECK PASS [201] tick 3 handler entry EFLAGS IOPL=0 got=0x00000000
+CHECK PASS [202] tick 3 handler entry EFLAGS bit1=1 got=0x00000002
+CHECK PASS [203] tick 3 master ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [204] tick 3 master IRR pre-EOI = 0 got=0x00000000
+CHECK PASS [205] tick 3 master ISR post-EOI = 0 got=0x00000000
+CHECK PASS [206] tick 3 master IRR post-EOI = 0 got=0x00000000
+CHECK PASS [207] tick 3 pre-EOI checksum equals TB recomputation got=0xf0ab4930
+CHECK PASS [208] tick 3 post-EOI checksum equals TB recomputation got=0xf0ab4930
+CHECK PASS [209] tick 3 saved frame unchanged across EOI
+CHECK PASS [210] tick 3 saved EAX consistent with [V_PROGRESS] (diff 0 or 1)
+CHECK PASS [211] tick 3 saved user EAX strictly advanced (prev=285 now=348)
+CHECK PASS [212] tick 3 recorded EAX delta matches TB subtraction got=0x0000003f
+CHECK PASS [213] tick 3 real user computation advanced EAX by at least 16 (got 63)
+CHECK PASS [214] tick 3 published progress marker nonzero
+CHECK PASS [215] tick 4 saved EIP is registered user boundary
+CHECK PASS [216] tick 4 boundary index matches TB lookup got=0x00000000
+CHECK PASS [217] tick 4 saved user CS=0x1B (RPL3) got=0x0000001b
+CHECK PASS [218] tick 4 saved user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [219] tick 4 saved user SS=0x23 (RPL3) got=0x00000023
+CHECK PASS [220] tick 4 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [221] tick 4 saved user EDX marker got=0x44444444
+CHECK PASS [222] tick 4 saved user EBX marker got=0x22222222
+CHECK PASS [223] tick 4 saved user EBP marker got=0x77777777
+CHECK PASS [224] tick 4 saved user ESI marker got=0x55555555
+CHECK PASS [225] tick 4 saved user EDI marker got=0x66666666
+CHECK PASS [226] tick 4 saved user ECX=done flag read (0 while running) got=0x00000000
+CHECK PASS [227] tick 4 TSS ring switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [228] tick 4 pushad-saved kernel ESP=0x3EFEC got=0x0003efec
+CHECK PASS [229] tick 4 handler live CS=0x08 got=0x00000008
+CHECK PASS [230] tick 4 handler live SS=0x10 got=0x00000010
+CHECK PASS [231] tick 4 handler entry EFLAGS IF=0 got=0x00000000
+CHECK PASS [232] tick 4 handler entry EFLAGS IOPL=0 got=0x00000000
+CHECK PASS [233] tick 4 handler entry EFLAGS bit1=1 got=0x00000002
+CHECK PASS [234] tick 4 master ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [235] tick 4 master IRR pre-EOI = 0 got=0x00000000
+CHECK PASS [236] tick 4 master ISR post-EOI = 0 got=0x00000000
+CHECK PASS [237] tick 4 master IRR post-EOI = 0 got=0x00000000
+CHECK PASS [238] tick 4 pre-EOI checksum equals TB recomputation got=0x619b4931
+CHECK PASS [239] tick 4 post-EOI checksum equals TB recomputation got=0x619b4931
+CHECK PASS [240] tick 4 saved frame unchanged across EOI
+CHECK PASS [241] tick 4 saved EAX consistent with [V_PROGRESS] (diff 0 or 1)
+CHECK PASS [242] tick 4 saved user EAX strictly advanced (prev=348 now=407)
+CHECK PASS [243] tick 4 recorded EAX delta matches TB subtraction got=0x0000003b
+CHECK PASS [244] tick 4 real user computation advanced EAX by at least 16 (got 59)
+CHECK PASS [245] tick 4 published progress marker nonzero
+CHECK PASS [246] tick 5 saved EIP is registered user boundary
+CHECK PASS [247] tick 5 boundary index matches TB lookup got=0x00000000
+CHECK PASS [248] tick 5 saved user CS=0x1B (RPL3) got=0x0000001b
+CHECK PASS [249] tick 5 saved user EFLAGS=0xA96 (IF=1) got=0x00000a96
+CHECK PASS [250] tick 5 saved user SS=0x23 (RPL3) got=0x00000023
+CHECK PASS [251] tick 5 saved user ESP=0x30000 got=0x00030000
+CHECK PASS [252] tick 5 saved user EDX marker got=0x44444444
+CHECK PASS [253] tick 5 saved user EBX marker got=0x22222222
+CHECK PASS [254] tick 5 saved user EBP marker got=0x77777777
+CHECK PASS [255] tick 5 saved user ESI marker got=0x55555555
+CHECK PASS [256] tick 5 saved user EDI marker got=0x66666666
+CHECK PASS [257] tick 5 saved user ECX=done flag read (0 while running) got=0x00000000
+CHECK PASS [258] tick 5 TSS ring switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [259] tick 5 pushad-saved kernel ESP=0x3EFEC got=0x0003efec
+CHECK PASS [260] tick 5 handler live CS=0x08 got=0x00000008
+CHECK PASS [261] tick 5 handler live SS=0x10 got=0x00000010
+CHECK PASS [262] tick 5 handler entry EFLAGS IF=0 got=0x00000000
+CHECK PASS [263] tick 5 handler entry EFLAGS IOPL=0 got=0x00000000
+CHECK PASS [264] tick 5 handler entry EFLAGS bit1=1 got=0x00000002
+CHECK PASS [265] tick 5 master ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [266] tick 5 master IRR pre-EOI = 0 got=0x00000000
+CHECK PASS [267] tick 5 master ISR post-EOI = 0 got=0x00000000
+CHECK PASS [268] tick 5 master IRR post-EOI = 0 got=0x00000000
+CHECK PASS [269] tick 5 pre-EOI checksum equals TB recomputation got=0xe19b4931
+CHECK PASS [270] tick 5 post-EOI checksum equals TB recomputation got=0xe19b4931
+CHECK PASS [271] tick 5 saved frame unchanged across EOI
+CHECK PASS [272] tick 5 saved EAX consistent with [V_PROGRESS] (diff 0 or 1)
+CHECK PASS [273] tick 5 saved user EAX strictly advanced (prev=407 now=471)
+CHECK PASS [274] tick 5 recorded EAX delta matches TB subtraction got=0x00000040
+CHECK PASS [275] tick 5 real user computation advanced EAX by at least 16 (got 64)
+CHECK PASS [276] tick 5 published progress marker nonzero
+CHECK PASS [277] final user progress not below tick 5 saved EAX
+CHECK PASS [278] after tick 5 return user completes current iteration (final EAX - tick5 EAX <= 1)
+CHECK PASS [279] UART decoder saw zero framing errors got=0x00000000
+CHECK PASS [280] external UART byte count = 5*29 + 24 = 169 got=0x000000a9
+CHECK PASS [281] external UART progress line 1 matches saved-frame values: T1 EIP=00000240 EAX=000000e2
+CHECK PASS [282] UART line 1 EAX field decoded from pin equals frame EAX got=0x000000e2
+CHECK PASS [283] external UART progress line 2 matches saved-frame values: T2 EIP=00000239 EAX=0000011d
+CHECK PASS [284] UART line 2 EAX field decoded from pin equals frame EAX got=0x0000011d
+CHECK PASS [285] external UART progress line 3 matches saved-frame values: T3 EIP=00000240 EAX=0000015c
+CHECK PASS [286] UART line 3 EAX field decoded from pin equals frame EAX got=0x0000015c
+CHECK PASS [287] external UART progress line 4 matches saved-frame values: T4 EIP=00000233 EAX=00000197
+CHECK PASS [288] UART line 4 EAX field decoded from pin equals frame EAX got=0x00000197
+CHECK PASS [289] external UART progress line 5 matches saved-frame values: T5 EIP=00000233 EAX=000001d7
+CHECK PASS [290] UART line 5 EAX field decoded from pin equals frame EAX got=0x000001d7
+CHECK PASS [291] external UART final success line matches exactly
+CHECK PASS [292] all received UART bytes accounted for by expected lines got=0x000000a9
+RESULT PASS: s4a3 ring3 PIT preemption (292 checks, 5 deliveries, 169 UART bytes)

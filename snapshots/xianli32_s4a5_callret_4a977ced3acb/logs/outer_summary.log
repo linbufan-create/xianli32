@@ -1,0 +1,12 @@
+== S4a3 RING3 OUTER RUN ==
+RTL BEFORE HASH: PASS (16 files identical to frozen snapshot)
+DIRECTED S4A3: PASS rc=0 CHECK_PASS=292 CHECK_FAIL=0
+  RESULT PASS: s4a3 ring3 PIT preemption (292 checks, 5 deliveries, 169 UART bytes)
+LINT: PASS rc=0 warnings=0 errors=0
+OLD FULL REGRESSION: 38 scripts, 36 PASS, 2 KNOWN BASELINE FAIL (rc=1; unchanged from S4a2 baseline)
+  KNOWN BASELINE FAIL: run_batch4b_s2_selftest.ps1, run_s2v2_cpu_directed.ps1
+  NEW SCRIPT IN REGRESSION: run_s4a3_ring3_preempt.ps1 PASS
+  Per-script raw logs: logs\regress_raw\regress_*.log
+RTL AFTER HASH: PASS (16 files, before==after==snapshot, zero RTL edits)
+
+OUTER RESULT: PASS (new directed increment PASS; old regression carries only the two documented baseline reds)

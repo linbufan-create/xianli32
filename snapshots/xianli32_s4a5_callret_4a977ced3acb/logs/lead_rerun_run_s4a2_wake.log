@@ -1,0 +1,153 @@
+== assembling C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tests\s4a2_wake_soc.asm ==
+program binary: 3782 bytes
+== building S4a2-A wake test ==
+== running S4a2-A wake test ==
+STATE @2096 4->15 pc=0x00000158 efl=0x00000246 shadow=0 irq=0 int_ack=0 vec=0x27
+SLEEP_ENTER #1 @2096 halted=0 wakeable_hlt=1 pit_out=0 pic_irr=0x00 pic_isr=0x00 irq=0 int_vec_valid=0 int_vec=0x27
+PIT_TICK #1 @4680 state=15 pc=0x00000158 efl=0x00000246 irq=0 int_vec_valid=0 int_vec=0x27
+STATE @4682 15->10 pc=0x00000158 efl=0x00000246 shadow=0 irq=1 int_ack=1 vec=0x20
+PIC_ACK #1 @4682 vec=0x20 pic_int=1 pic_isr=0x00 pic_irr=0x01 cpu_state=10 sleeping=0 halted=0 pit_out=1
+STATE @4728 10->13 pc=0x000002d7 efl=0x00000046 shadow=0 irq=0 int_ack=0 vec=0x27
+STATE @6193 4->15 pc=0x000001a7 efl=0x00000246 shadow=0 irq=0 int_ack=0 vec=0x27
+SLEEP_ENTER #2 @6193 halted=0 wakeable_hlt=1 pit_out=0 pic_irr=0x00 pic_isr=0x00 irq=0 int_vec_valid=0 int_vec=0x27
+PIT_TICK #2 @7752 state=15 pc=0x000001a7 efl=0x00000246 irq=0 int_vec_valid=0 int_vec=0x27
+STATE @7754 15->10 pc=0x000001a7 efl=0x00000246 shadow=0 irq=1 int_ack=1 vec=0x20
+PIC_ACK #2 @7754 vec=0x20 pic_int=1 pic_isr=0x00 pic_irr=0x01 cpu_state=10 sleeping=0 halted=0 pit_out=1
+STATE @7800 10->13 pc=0x000002d7 efl=0x00000046 shadow=0 irq=0 int_ack=0 vec=0x27
+STATE @9259 4->15 pc=0x000001f6 efl=0x00000246 shadow=0 irq=0 int_ack=0 vec=0x27
+SLEEP_ENTER #3 @9259 halted=0 wakeable_hlt=1 pit_out=0 pic_irr=0x00 pic_isr=0x00 irq=0 int_vec_valid=0 int_vec=0x27
+PIT_TICK #3 @10824 state=15 pc=0x000001f6 efl=0x00000246 irq=0 int_vec_valid=0 int_vec=0x27
+STATE @10826 15->10 pc=0x000001f6 efl=0x00000246 shadow=0 irq=1 int_ack=1 vec=0x20
+PIC_ACK #3 @10826 vec=0x20 pic_int=1 pic_isr=0x00 pic_irr=0x01 cpu_state=10 sleeping=0 halted=0 pit_out=1
+STATE @10872 10->13 pc=0x000002d7 efl=0x00000046 shadow=0 irq=0 int_ack=0 vec=0x27
+STATE @12331 4->15 pc=0x00000245 efl=0x00000246 shadow=0 irq=0 int_ack=0 vec=0x27
+SLEEP_ENTER #4 @12331 halted=0 wakeable_hlt=1 pit_out=0 pic_irr=0x00 pic_isr=0x00 irq=0 int_vec_valid=0 int_vec=0x27
+PIT_TICK #4 @13896 state=15 pc=0x00000245 efl=0x00000246 irq=0 int_vec_valid=0 int_vec=0x27
+STATE @13898 15->10 pc=0x00000245 efl=0x00000246 shadow=0 irq=1 int_ack=1 vec=0x20
+PIC_ACK #4 @13898 vec=0x20 pic_int=1 pic_isr=0x00 pic_irr=0x01 cpu_state=10 sleeping=0 halted=0 pit_out=1
+STATE @13944 10->13 pc=0x000002d7 efl=0x00000046 shadow=0 irq=0 int_ack=0 vec=0x27
+UART_RX_FRAME 0 byte=0x53 stop=1
+UART_RX_FRAME 1 byte=0x34 stop=1
+UART_RX_FRAME 2 byte=0x41 stop=1
+UART_RX_FRAME 3 byte=0x2d stop=1
+UART_RX_FRAME 4 byte=0x57 stop=1
+UART_RX_FRAME 5 byte=0x41 stop=1
+PIT_TICK #5 @16968 state=0 pc=0x0000029d efl=0x00000002 irq=0 int_vec_valid=0 int_vec=0x27
+UART_RX_FRAME 6 byte=0x4b stop=1
+UART_RX_FRAME 7 byte=0x45 stop=1
+UART_RX_FRAME 8 byte=0x20 stop=1
+UART_RX_FRAME 9 byte=0x50 stop=1
+UART_RX_FRAME 10 byte=0x41 stop=1
+UART_RX_FRAME 11 byte=0x53 stop=1
+UART_RX_FRAME 12 byte=0x53 stop=1
+UART_RX_FRAME 13 byte=0x0a stop=1
+STATE @18625 4->5 pc=0x000002d2 efl=0x00000002 shadow=0 irq=1 int_ack=0 vec=0x20
+S4A2_WAKE_STATE cycles=18624 traces=497 exc=0 EAX=53414132 fail_code=00000000 done_flag=1
+S4A2_WAKE_PROGRESS timer_count=4 isr_eoi_count=4 hlt_entries=4 after_hlt_count=4 uart_tx_count=14 uart_done=1
+S4A2_WAKE_HANDLER entry_esp=0x00037ff4 handler_cs=0x0008 handler_ss=0x0010 live_efl=0x00000046 post_isr=0x00 post_irr=0x00
+S4A2_WAKE_DELIVERY #1 hlt=0x00000157 after=0x00000158 saved_eip=0x00000158 saved_cs=0x0008 saved_efl=0x00000246 entry_esp=0x00037ff4 pre_isr=0x01 pre_irr=0x00
+S4A2_WAKE_DELIVERY #2 hlt=0x000001a6 after=0x000001a7 saved_eip=0x000001a7 saved_cs=0x0008 saved_efl=0x00000246 entry_esp=0x00037ff4 pre_isr=0x01 pre_irr=0x00
+S4A2_WAKE_DELIVERY #3 hlt=0x000001f5 after=0x000001f6 saved_eip=0x000001f6 saved_cs=0x0008 saved_efl=0x00000246 entry_esp=0x00037ff4 pre_isr=0x01 pre_irr=0x00
+S4A2_WAKE_DELIVERY #4 hlt=0x00000244 after=0x00000245 saved_eip=0x00000245 saved_cs=0x0008 saved_efl=0x00000246 entry_esp=0x00037ff4 pre_isr=0x01 pre_irr=0x00
+S4A2_WAKE_HLT_TRACES hlt1=1 hlt2=1 hlt3=1 hlt4=1 after1=1 after2=1 after3=1 after4=1
+S4A2_WAKE_MONITOR ack_total=4 ack_vec20=4 ack_other=0 ack_no_int=0 ack_bad_pulse=0 sleep_entries=4 sleep_halt_overlap=0 wakeable_bad=0 halted_cycles=32 halted_exc_cycles=0 parked_cycles=32
+S4A2_WAKE_SLEEP #1 start=2096 end=4681 sleep_cycles=2586 ack_cycle=4682 ack_vec=0x20 ack_pic_int=1 ack_minus_sleep_end=1
+S4A2_WAKE_SLEEP #2 start=6193 end=7753 sleep_cycles=1561 ack_cycle=7754 ack_vec=0x20 ack_pic_int=1 ack_minus_sleep_end=1
+S4A2_WAKE_SLEEP #3 start=9259 end=10825 sleep_cycles=1567 ack_cycle=10826 ack_vec=0x20 ack_pic_int=1 ack_minus_sleep_end=1
+S4A2_WAKE_SLEEP #4 start=12331 end=13897 sleep_cycles=1567 ack_cycle=13898 ack_vec=0x20 ack_pic_int=1 ack_minus_sleep_end=1
+S4A2_WAKE_ACK_INTERVAL #1->#2 cycles=3072 expected_period=3072
+S4A2_WAKE_ACK_INTERVAL #2->#3 cycles=3072 expected_period=3072
+S4A2_WAKE_ACK_INTERVAL #3->#4 cycles=3072 expected_period=3072
+UART_RX_TEXT: S4A-WAKE PASS<LF>
+CHECK PASS [1] zero unexpected CPU exception traces
+CHECK PASS [2] final halted EAX is S4a2-A success signature 0x53414132
+CHECK PASS [3] program fail_code is 0
+CHECK PASS [4] program reached final done_flag=1
+CHECK PASS [5] program observed UART TEMT and set uart_done=1
+CHECK PASS [6] program queued all 14 UART bytes
+CHECK PASS [7] final state is parked HLT: halted=1 and sleeping=0
+CHECK PASS [8] wakeable_hlt_o stayed 1 on every monitored cycle
+CHECK PASS [9] sleeping_o and halted_o never overlapped
+CHECK PASS [10] halted_o never pulsed for an exception redirect
+CHECK PASS [11] halted_o rose only for the terminal parked HLT and stayed high
+CHECK PASS [12] timer_count is exactly 4
+CHECK PASS [13] isr_eoi_count is exactly 4
+CHECK PASS [14] main reached all four HLT entry markers
+CHECK PASS [15] main resumed after all four HLTs
+CHECK PASS [16] ISR ran in ring0 with CS=0x08 and SS=0x10
+CHECK PASS [17] interrupt gate cleared IF inside the ISR
+CHECK PASS [18] ISR entry ESP is ring0 top 0x38000 minus 12 bytes of interrupt frame
+CHECK PASS [19] master PIC ISR read 0 after EOI
+CHECK PASS [20] master PIC IRR read 0 right after EOI (tick not yet due)
+CHECK PASS [21] delivery #1 saved EIP equals instruction after distinct HLT (0x00000158)
+CHECK PASS [22] delivery #1 saved CS is ring0 0x08
+CHECK PASS [23] delivery #1 saved EFLAGS has IF=1 restored by IRETD and observed at next wake
+CHECK PASS [24] delivery #1 ISR entry ESP=0x00037FF4
+CHECK PASS [25] delivery #1 master PIC ISR bit0 set before EOI, IRR0 clear
+CHECK PASS [26] hardware HLT #1 emitted exactly one HLT-start trace (no re-execution)
+CHECK PASS [27] resume label after HLT #1 executed exactly once as a traced instruction
+CHECK PASS [28] delivery #2 saved EIP equals instruction after distinct HLT (0x000001a7)
+CHECK PASS [29] delivery #2 saved CS is ring0 0x08
+CHECK PASS [30] delivery #2 saved EFLAGS has IF=1 restored by IRETD and observed at next wake
+CHECK PASS [31] delivery #2 ISR entry ESP=0x00037FF4
+CHECK PASS [32] delivery #2 master PIC ISR bit0 set before EOI, IRR0 clear
+CHECK PASS [33] hardware HLT #2 emitted exactly one HLT-start trace (no re-execution)
+CHECK PASS [34] resume label after HLT #2 executed exactly once as a traced instruction
+CHECK PASS [35] delivery #3 saved EIP equals instruction after distinct HLT (0x000001f6)
+CHECK PASS [36] delivery #3 saved CS is ring0 0x08
+CHECK PASS [37] delivery #3 saved EFLAGS has IF=1 restored by IRETD and observed at next wake
+CHECK PASS [38] delivery #3 ISR entry ESP=0x00037FF4
+CHECK PASS [39] delivery #3 master PIC ISR bit0 set before EOI, IRR0 clear
+CHECK PASS [40] hardware HLT #3 emitted exactly one HLT-start trace (no re-execution)
+CHECK PASS [41] resume label after HLT #3 executed exactly once as a traced instruction
+CHECK PASS [42] delivery #4 saved EIP equals instruction after distinct HLT (0x00000245)
+CHECK PASS [43] delivery #4 saved CS is ring0 0x08
+CHECK PASS [44] delivery #4 saved EFLAGS has IF=1 restored by IRETD and observed at next wake
+CHECK PASS [45] delivery #4 ISR entry ESP=0x00037FF4
+CHECK PASS [46] delivery #4 master PIC ISR bit0 set before EOI, IRR0 clear
+CHECK PASS [47] hardware HLT #4 emitted exactly one HLT-start trace (no re-execution)
+CHECK PASS [48] resume label after HLT #4 executed exactly once as a traced instruction
+CHECK PASS [49] PIC delivered no unexpected interrupt vectors
+CHECK PASS [50] every CPU int_ack pulse occurred while PIC was requesting
+CHECK PASS [51] no int_ack stayed high for two consecutive cycles
+CHECK PASS [52] independent monitor counted exactly 4 int_ack pulses
+CHECK PASS [53] all 4 accepts were vector 0x20 and equal timer_count
+CHECK PASS [54] ack count equals number of executed EOIs
+CHECK PASS [55] ack #1 carried pic_int=1 and vector 0x20
+CHECK PASS [56] ack #2 carried pic_int=1 and vector 0x20
+CHECK PASS [57] ack #3 carried pic_int=1 and vector 0x20
+CHECK PASS [58] ack #4 carried pic_int=1 and vector 0x20
+CHECK PASS [59] core entered real sleep exactly 4 times
+CHECK PASS [60] sleep episode #1 lasted positive cycles (2586) and ended at wake ack #1
+CHECK PASS [61] sleep episode #2 lasted positive cycles (1561) and ended at wake ack #2
+CHECK PASS [62] sleep episode #2 began after previous wake ack #1
+CHECK PASS [63] sleep episode #3 lasted positive cycles (1567) and ended at wake ack #3
+CHECK PASS [64] sleep episode #3 began after previous wake ack #2
+CHECK PASS [65] sleep episode #4 lasted positive cycles (1567) and ended at wake ack #4
+CHECK PASS [66] sleep episode #4 began after previous wake ack #3
+CHECK PASS [67] sleep episode #1 occurred after reset
+CHECK PASS [68] ack interval #1->#2 is 3072 cycles (PIT period 3072 +/- 8)
+CHECK PASS [69] ack interval #2->#3 is 3072 cycles (PIT period 3072 +/- 8)
+CHECK PASS [70] ack interval #3->#4 is 3072 cycles (PIT period 3072 +/- 8)
+CHECK PASS [71] zero UART framing errors on uart_txd_o
+CHECK PASS [72] decoded 14 bytes from top-level uart_txd_o pin
+CHECK PASS [73] UART byte[0] = 0x53 expected 0x53
+CHECK PASS [74] UART byte[1] = 0x34 expected 0x34
+CHECK PASS [75] UART byte[2] = 0x41 expected 0x41
+CHECK PASS [76] UART byte[3] = 0x2d expected 0x2d
+CHECK PASS [77] UART byte[4] = 0x57 expected 0x57
+CHECK PASS [78] UART byte[5] = 0x41 expected 0x41
+CHECK PASS [79] UART byte[6] = 0x4b expected 0x4b
+CHECK PASS [80] UART byte[7] = 0x45 expected 0x45
+CHECK PASS [81] UART byte[8] = 0x20 expected 0x20
+CHECK PASS [82] UART byte[9] = 0x50 expected 0x50
+CHECK PASS [83] UART byte[10] = 0x41 expected 0x41
+CHECK PASS [84] UART byte[11] = 0x53 expected 0x53
+CHECK PASS [85] UART byte[12] = 0x53 expected 0x53
+CHECK PASS [86] UART byte[13] = 0x0a expected 0x0a
+RESULT PASS: S4a2-A SoC PIT->PIC->WAKEABLE_HLT sleep/wake test, PASS_COUNT=86, timer_irqs=4, acks=4, sleeps=4, uart_bytes=14, EAX=53414132, cycles=18624
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tb_xianli32_s4a2_wake.sv:613: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 207us; walltime 0.043 s; speed 4.827 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+S4A2 WAKE TEST PASS

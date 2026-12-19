@@ -1,0 +1,157 @@
+== running S4a2-B test=B1 ==
+S4A2_PRIV_START test=B1 hex=build/s4a2_priv_b1.hex
+EXC_EVENT #0 @5323 vec=0x0d err=0x00000000 has_err=1 saved_eip=0x000011cf core_state=6 pic_irr=0x01 pic_isr=0x00 pic_int=1 cpu_int_ack=0 sleeping=0 halted=1 wakeable_hlt=1
+CORE_HALT_ENTER @7892 EIP=0x00000000 eflags=0x00003046 EAX=0x0000b1a5
+S4A2_PRIV_STATE test=B1 cycles=7892 traces=363 exc_events=1 core_state=5 EAX=0000b1a5 complete=1 fail_code=0x00000000 wakeable_hlt=1 halted=1 sleeping=0
+S4A2_PRIV_BOOKKEEPING test=B1 gp_count=1 df_count=0 int80_count=1 int80_service=0x00000080 expect_hlt=0x000011cf expect_post=0x000011d0 hlt_tr=0 post_tr=1
+S4A2_PRIV_USER test=B1 user_efl=0x00003896 user_pre=0xcafebabe user_post=0x12345678
+S4A2_PRIV_GP_FRAME err=0x00000000 eip=0x000011cf cs=0x001b efl=0x00003896 uesp=0x00078000 uss=0x0023
+S4A2_PRIV_GP_HANDLER live_cs=0x0008 live_ss=0x0010 entry_esp=0x0008ffe8 pushad_orig_esp=0x0008ffe8
+S4A2_PRIV_GP_GPR eax=11111111 ecx=33333333 edx=44444444 ebx=22222222 ebp=77777777 esi=55555555 edi=66666666
+S4A2_PRIV_AFTER eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777 esp=00078000 efl=00003896
+S4A2_PRIV_DF_FRAME err=0x00000000 eip=0x00000000 cs=0x0000 efl=0x00000000 uesp=0x00000000 uss=0x0000
+S4A2_PRIV_DF_HANDLER live_cs=0x0000 live_ss=0x0000 entry_esp=0x00000000 pushad_orig_esp=0x00000000
+S4A2_PRIV_DF_GPR eax=00000000 ecx=00000000 edx=00000000 ebx=00000000 ebp=00000000 esi=00000000 edi=00000000
+S4A2_PRIV_EXC_LOG #0 cycle=5323 vec=13 err=0x00000000 has_err=1 saved_eip=0x000011cf irr0=1 sleeping=0 halted_at_sample=1 core_state=6
+S4A2_PRIV_MONITOR ack_total=0 pic_int_cycles=2987 pic_isr_cycles=0 sleeping_cycles=0 state_sleep_cycles=0 state_exchalt_cycles=0 wakeable_bad=0
+S4A2_PRIV_HALT_MONITOR halted_cycles=42 halted_exc_cycles=1 halted_before_complete=0 halted_after_complete=41 halt_entries=1 exc_state_cycles=1
+CHECK PASS [1] wakeable_hlt_o stayed 1 every cycle
+CHECK PASS [2] core never entered S_SLEEP and sleeping_o stayed 0
+CHECK PASS [3] core never entered S_EXC_HALT
+CHECK PASS [4] exactly one entry into terminal S_HALT (the kernel park HLT, IF=0)
+CHECK PASS [5] halted_o never asserted outside S_EXC before the kernel completion marker
+CHECK PASS [6] final state is terminal kernel park: halted_o=1, sleeping_o=0
+CHECK PASS [7] PIC never acknowledged any IRQ during the whole test
+CHECK PASS [8] master PIC ISR bit0 never set (no EOI/ack side effect)
+CHECK PASS [9] PIC IRQ0 was actively requesting (pic_int high) while pending
+CHECK PASS [10] user-captured EFLAGS equals expected 0x00003896 (IOPL3, IF0, SF/OF/AF/PF)
+CHECK PASS [11] user executed up to HLT and wrote pre-HLT marker
+CHECK PASS [12] CPL3 HLT at hlt_user never produced a normal commit trace
+CHECK PASS [13] program self-check fail_code is 0
+CHECK PASS [14] kernel handler marked completion exactly once
+CHECK PASS [15] program published non-zero HLT and resume addresses
+CHECK PASS [16] B1 produced exactly one exception acceptance trace (#GP)
+CHECK PASS [17] B1 exc trace: vector 13 with error code 0 has_error=1
+CHECK PASS [18] B1 exc trace saved_eip equals HLT start address
+CHECK PASS [19] B1 at #GP acceptance PIT tick was pending in master PIC IRR0
+CHECK PASS [20] B1 sleeping_o was 0 at #GP acceptance
+CHECK PASS [21] B1 #GP handler ran once and #DF handler never ran
+CHECK PASS [22] B1 handler frame error code is 0
+CHECK PASS [23] B1 handler frame saved EIP is precise HLT start
+CHECK PASS [24] B1 handler frame saved CS=0x1B (RPL3)
+CHECK PASS [25] B1 handler frame saved EFLAGS equals user pre-HLT EFLAGS
+CHECK PASS [26] B1 handler frame saved user ESP=0x78000 and SS=0x23
+CHECK PASS [27] B1 handler ran in ring0 with live CS=0x08, SS=0x10 (TSS stack switch)
+CHECK PASS [28] B1 handler entry ESP=KERNEL_TOP-24 (6-dword error-code frame)
+CHECK PASS [29] B1 pushad-saved kernel ESP confirms ring switch
+CHECK PASS [30] B1 handler entry saved GPR[0] = 0x11111111 (no HLT side effect)
+CHECK PASS [31] B1 handler entry saved GPR[1] = 0x33333333 (no HLT side effect)
+CHECK PASS [32] B1 handler entry saved GPR[2] = 0x44444444 (no HLT side effect)
+CHECK PASS [33] B1 handler entry saved GPR[3] = 0x22222222 (no HLT side effect)
+CHECK PASS [34] B1 handler entry saved GPR[4] = 0x77777777 (no HLT side effect)
+CHECK PASS [35] B1 handler entry saved GPR[5] = 0x55555555 (no HLT side effect)
+CHECK PASS [36] B1 handler entry saved GPR[6] = 0x66666666 (no HLT side effect)
+CHECK PASS [37] B1 user executed post_hlt_user and wrote resume marker
+CHECK PASS [38] B1 post_hlt_user resume label executed as a normal traced instruction
+CHECK PASS [39] B1 ring3 after-resume state[0] = 0x11111111 matches pre-HLT value
+CHECK PASS [40] B1 ring3 after-resume state[1] = 0x22222222 matches pre-HLT value
+CHECK PASS [41] B1 ring3 after-resume state[2] = 0x33333333 matches pre-HLT value
+CHECK PASS [42] B1 ring3 after-resume state[3] = 0x44444444 matches pre-HLT value
+CHECK PASS [43] B1 ring3 after-resume state[4] = 0x55555555 matches pre-HLT value
+CHECK PASS [44] B1 ring3 after-resume state[5] = 0x66666666 matches pre-HLT value
+CHECK PASS [45] B1 ring3 after-resume state[6] = 0x77777777 matches pre-HLT value
+CHECK PASS [46] B1 ring3 after-resume state[7] = 0x00078000 matches pre-HLT value
+CHECK PASS [47] B1 ring3 after-resume state[8] = 0x00003896 matches pre-HLT value
+CHECK PASS [48] B1 user EFLAGS after IRETD equals EFLAGS before HLT
+CHECK PASS [49] B1 ring3 resumed code completed through INT 0x80 service 0x80
+CHECK PASS [50] B1 final kernel signature in EAX = 0x0000B1A5
+CHECK PASS [51] B1 halted_o during #GP acceptance equals S_EXC cycles only (legacy halted_o convention)
+RESULT PASS: S4a2-B test=B1 PASS_COUNT=51 EAX=0000b1a5 exc_events=1 cycles=7892
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tb_xianli32_s4a2_priv.sv:549: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 233us; walltime 0.047 s; speed 4.923 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+S4A2 PRIV B1 PASS
+== running S4a2-B test=B2 ==
+S4A2_PRIV_START test=B2 hex=build/s4a2_priv_b2.hex
+EXC_EVENT #0 @5323 vec=0x0d err=0x00000000 has_err=1 saved_eip=0x000011cf core_state=6 pic_irr=0x01 pic_isr=0x00 pic_int=1 cpu_int_ack=0 sleeping=0 halted=1 wakeable_hlt=1
+EXC_EVENT #1 @5339 vec=0x0b err=0x0000006a has_err=1 saved_eip=0x000011cf core_state=6 pic_irr=0x01 pic_isr=0x00 pic_int=1 cpu_int_ack=0 sleeping=0 halted=1 wakeable_hlt=1
+EXC_EVENT #2 @5355 vec=0x08 err=0x00000000 has_err=1 saved_eip=0x000011cf core_state=6 pic_irr=0x01 pic_isr=0x00 pic_int=1 cpu_int_ack=0 sleeping=0 halted=1 wakeable_hlt=1
+CORE_HALT_ENTER @7035 EIP=0x00000000 eflags=0x00003046 EAX=0x0000b2a5
+S4A2_PRIV_STATE test=B2 cycles=7035 traces=339 exc_events=3 core_state=5 EAX=0000b2a5 complete=1 fail_code=0x00000000 wakeable_hlt=1 halted=1 sleeping=0
+S4A2_PRIV_BOOKKEEPING test=B2 gp_count=0 df_count=1 int80_count=0 int80_service=0x00000000 expect_hlt=0x000011cf expect_post=0x000011d0 hlt_tr=0 post_tr=0
+S4A2_PRIV_USER test=B2 user_efl=0x00003896 user_pre=0xcafebabe user_post=0xdeadbeef
+S4A2_PRIV_GP_FRAME err=0x00000000 eip=0x00000000 cs=0x0000 efl=0x00000000 uesp=0x00000000 uss=0x0000
+S4A2_PRIV_GP_HANDLER live_cs=0x0000 live_ss=0x0000 entry_esp=0x00000000 pushad_orig_esp=0x00000000
+S4A2_PRIV_GP_GPR eax=00000000 ecx=00000000 edx=00000000 ebx=00000000 ebp=00000000 esi=00000000 edi=00000000
+S4A2_PRIV_AFTER eax=deadbeef ebx=deadbeef ecx=deadbeef edx=deadbeef esi=deadbeef edi=deadbeef ebp=deadbeef esp=deadbeef efl=deadbeef
+S4A2_PRIV_DF_FRAME err=0x00000000 eip=0x000011cf cs=0x001b efl=0x00003896 uesp=0x00078000 uss=0x0023
+S4A2_PRIV_DF_HANDLER live_cs=0x0008 live_ss=0x0010 entry_esp=0x0008ffe8 pushad_orig_esp=0x0008ffe8
+S4A2_PRIV_DF_GPR eax=11111111 ecx=33333333 edx=44444444 ebx=22222222 ebp=77777777 esi=55555555 edi=66666666
+S4A2_PRIV_EXC_LOG #0 cycle=5323 vec=13 err=0x00000000 has_err=1 saved_eip=0x000011cf irr0=1 sleeping=0 halted_at_sample=1 core_state=6
+S4A2_PRIV_EXC_LOG #1 cycle=5339 vec=11 err=0x0000006a has_err=1 saved_eip=0x000011cf irr0=1 sleeping=0 halted_at_sample=1 core_state=6
+S4A2_PRIV_EXC_LOG #2 cycle=5355 vec=8 err=0x00000000 has_err=1 saved_eip=0x000011cf irr0=1 sleeping=0 halted_at_sample=1 core_state=6
+S4A2_PRIV_MONITOR ack_total=0 pic_int_cycles=2130 pic_isr_cycles=0 sleeping_cycles=0 state_sleep_cycles=0 state_exchalt_cycles=0 wakeable_bad=0
+S4A2_PRIV_HALT_MONITOR halted_cycles=44 halted_exc_cycles=3 halted_before_complete=0 halted_after_complete=41 halt_entries=1 exc_state_cycles=3
+CHECK PASS [1] wakeable_hlt_o stayed 1 every cycle
+CHECK PASS [2] core never entered S_SLEEP and sleeping_o stayed 0
+CHECK PASS [3] core never entered S_EXC_HALT
+CHECK PASS [4] exactly one entry into terminal S_HALT (the kernel park HLT, IF=0)
+CHECK PASS [5] halted_o never asserted outside S_EXC before the kernel completion marker
+CHECK PASS [6] final state is terminal kernel park: halted_o=1, sleeping_o=0
+CHECK PASS [7] PIC never acknowledged any IRQ during the whole test
+CHECK PASS [8] master PIC ISR bit0 never set (no EOI/ack side effect)
+CHECK PASS [9] PIC IRQ0 was actively requesting (pic_int high) while pending
+CHECK PASS [10] user-captured EFLAGS equals expected 0x00003896 (IOPL3, IF0, SF/OF/AF/PF)
+CHECK PASS [11] user executed up to HLT and wrote pre-HLT marker
+CHECK PASS [12] CPL3 HLT at hlt_user never produced a normal commit trace
+CHECK PASS [13] program self-check fail_code is 0
+CHECK PASS [14] kernel handler marked completion exactly once
+CHECK PASS [15] program published non-zero HLT and resume addresses
+CHECK PASS [16] B2 produced exactly three exception acceptance traces (#GP, derived #NP, then #DF)
+CHECK PASS [17] B2 exc #0: vector 13 with error code 0 has_error=1
+CHECK PASS [18] B2 exc #0 saved_eip equals HLT start address
+CHECK PASS [19] B2 exc #1: derived #NP vector 11 with error code 0x6A (IDT selector 13<<3|2, EXT=0)
+CHECK PASS [20] B2 exc #1 (#NP) saved_eip retains original HLT start address
+CHECK PASS [21] B2 exc #2: escalated #DF vector 8 with error code 0 has_error=1
+CHECK PASS [22] B2 exc #2 (#DF) saved_eip retains original HLT start address
+CHECK PASS [23] B2 exception acceptance order is #GP cycle < derived #NP cycle < #DF cycle
+CHECK PASS [24] B2 PIT tick remained pending (IRR0=1) at all three exception acceptances
+CHECK PASS [25] B2 sleeping_o was 0 at all three exception acceptances
+CHECK PASS [26] B2 #GP handler never ran; #DF handler ran once
+CHECK PASS [27] B2 INT 0x80 service never ran
+CHECK PASS [28] B2 #DF frame error code is 0
+CHECK PASS [29] B2 #DF handler frame saved EIP is original HLT start
+CHECK PASS [30] B2 #DF frame saved CS=0x1B (RPL3)
+CHECK PASS [31] B2 #DF frame saved EFLAGS equals user pre-HLT EFLAGS
+CHECK PASS [32] B2 #DF frame saved user ESP=0x78000 and SS=0x23
+CHECK PASS [33] B2 #DF handler ran in ring0 with live CS=0x08, SS=0x10 (nested TSS stack switch)
+CHECK PASS [34] B2 #DF handler entry ESP=KERNEL_TOP-24 (6-dword error-code frame)
+CHECK PASS [35] B2 #DF pushad-saved kernel ESP confirms ring switch
+CHECK PASS [36] B2 #DF handler entry saved GPR[0] = 0x11111111 (no HLT side effect)
+CHECK PASS [37] B2 #DF handler entry saved GPR[1] = 0x33333333 (no HLT side effect)
+CHECK PASS [38] B2 #DF handler entry saved GPR[2] = 0x44444444 (no HLT side effect)
+CHECK PASS [39] B2 #DF handler entry saved GPR[3] = 0x22222222 (no HLT side effect)
+CHECK PASS [40] B2 #DF handler entry saved GPR[4] = 0x77777777 (no HLT side effect)
+CHECK PASS [41] B2 #DF handler entry saved GPR[5] = 0x55555555 (no HLT side effect)
+CHECK PASS [42] B2 #DF handler entry saved GPR[6] = 0x66666666 (no HLT side effect)
+CHECK PASS [43] B2 user post-HLT marker was never written (remains poison)
+CHECK PASS [44] B2 post_hlt_user was never fetched or traced as a normal instruction
+CHECK PASS [45] B2 user after-HLT capture[0] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [46] B2 user after-HLT capture[1] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [47] B2 user after-HLT capture[2] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [48] B2 user after-HLT capture[3] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [49] B2 user after-HLT capture[4] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [50] B2 user after-HLT capture[5] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [51] B2 user after-HLT capture[6] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [52] B2 user after-HLT capture[7] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [53] B2 user after-HLT capture[8] remains poison 0xdeadbeef (no user side effect)
+CHECK PASS [54] B2 final kernel signature in EAX = 0x0000B2A5
+CHECK PASS [55] B2 halted_o asserted only during S_EXC acceptance cycles before kernel completion
+RESULT PASS: S4a2-B test=B2 PASS_COUNT=55 EAX=0000b2a5 exc_events=3 cycles=7035
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tb_xianli32_s4a2_priv.sv:549: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 224us; walltime 0.044 s; speed 5.101 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+S4A2 PRIV B2 PASS
+S4A2 PRIV TEST PASS

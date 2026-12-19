@@ -1,0 +1,344 @@
+== RUN lint.ps1 ==
+  - Verilator: Walltime 0.015 s (elab=0.002, cvt=0.008, bld=0.000); cpu 0.000 s on 1 threads; allocated 18.996 MB
+  == lint xianli32_soc ==
+  - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+  - Verilator: Built from 2.867 MB sources in 17 modules, into 6.690 MB in 6 C++ files needing 0.000 MB
+  - Verilator: Walltime 0.863 s (elab=0.034, cvt=0.750, bld=0.000); cpu 0.000 s on 1 threads; allocated 80.578 MB
+  LINT PASS
+  -> PASS (rc=0, log=build/regress_lint.log)
+== RUN run_batch1_regression.ps1 ==
+    - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\build\c190_verify_run_20261219_100514_712_23064\proj\sim\tb_xianli32_ext_irq.sv:531: Verilog $finish
+    - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+    - Verilator: $finish at 190us; walltime 0.052 s; speed 3.620 ms/s
+    - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  REGRESSION_SUMMARY failed=0 total=11 verify=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\build\c190_verify_run_20261219_100514_712_23064
+  ISOLATED REGRESSION PASS
+  -> PASS (rc=0, log=build/regress_run_batch1_regression.log)
+== RUN run_batch1_selftest.ps1 ==
+  RESULT PASS: xianli32_core batch1 selftest, 708 committed instructions, final EAX=600d0001
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch1.sv:134: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 144us; walltime 0.026 s; speed 5.623 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  BATCH1 SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch1_selftest.log)
+== RUN run_batch2_lint.ps1 ==
+  == lint xianli32_soc ==
+  - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+  - Verilator: Built from 2.867 MB sources in 17 modules, into 6.690 MB in 6 C++ files needing 0.000 MB
+  - Verilator: Walltime 0.859 s (elab=0.033, cvt=0.747, bld=0.000); cpu 0.000 s on 1 threads; allocated 80.270 MB
+  LINT OK: xianli32_soc
+  LINT PASS
+  -> PASS (rc=0, log=build/regress_run_batch2_lint.log)
+== RUN run_batch2_neg.ps1 ==
+  RESULT PASS: xianli32_core batch2 negative tests, 5554 committed instructions, final EAX=600db002, exceptions=66, io_handshakes=0
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch2_neg.sv:176: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 1ms; walltime 0.237 s; speed 5.941 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  BATCH2 NEG TEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch2_neg.log)
+== RUN run_batch2_selftest.ps1 ==
+  RESULT PASS: xianli32_core batch2 selftest, 805 committed instructions, final EAX=600d0002, io_writes=20 io_reads=18
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch2_selftest.sv:284: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 162us; walltime 0.032 s; speed 5.101 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  BATCH2 SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch2_selftest.log)
+== RUN run_batch3_selftest.ps1 ==
+  RESULT PASS: xianli32_core batch3 directed selftest: 73 PM hardware exceptions, 9 RM phases, 6451 committed instructions
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch3.sv:285: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 2ms; walltime 0.247 s; speed 6.392 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  BATCH3 SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch3_selftest.log)
+== RUN run_batch4a_neg_selftest.ps1 ==
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch4a_neg.sv:593: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 140us; walltime 0.032 s; speed 4.369 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  CASE PASS neg_tss_12
+  BATCH4A NEG SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch4a_neg_selftest.log)
+== RUN run_batch4a_selftest.ps1 ==
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch4a.sv:418: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 43us; walltime 0.023 s; speed 1.857 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  CASE PASS tss
+  BATCH4A SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch4a_selftest.log)
+== RUN run_batch4b_s1_selftest.ps1 ==
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 724us; walltime 0.125 s; speed 5.812 ms/s
+  - Verilator: cpu 0.109 s on 1 threads; allocated 7 MB
+  CASE PASS enter
+  BATCH4B S1 SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_batch4b_s1_selftest.log)
+== RUN run_batch4b_s2_selftest.ps1 ==
+  CHECK FAIL: OBS_SIG success expected=5a5a1234 actual=bad0f00d
+  [3615786000] %Fatal: tb_xianli32_batch4b_s2.sv:170: Assertion failed in tb_xianli32_batch4b_s2.eq32
+  %Error: C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_batch4b_s2.sv:170: Verilog $stop
+  Aborting...
+  CASE FAIL s2_main rc=1
+  BATCH4B S2 SELFTEST FAIL failed=1
+  -> FAIL (rc=1, log=build/regress_run_batch4b_s2_selftest.log)
+== RUN run_bringup_ram_atomic_test.ps1 ==
+  RESULT PASS: bringup_ram atomic 64-bit contract, 156 checks
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_bringup_ram_atomic.sv:216: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 2us; walltime 0.000 s; speed 0.000 s/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  BRINGUP RAM ATOMIC TEST PASS
+  -> PASS (rc=0, log=build/regress_run_bringup_ram_atomic_test.log)
+== RUN run_cmp8_atomic_test.ps1 ==
+  RESULT PASS: CMPXCHG8B m64 atomic contract (delay_rsp=0): single 8-byte atomic write on equal; error commits zero bytes and leaves ZF/GPRs/ESP precise on #MC; misaligned raises #GP(0) with zero bus requests; equal/unequal/register/memory results correct
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_cmp8_atomic.sv:595: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 61us; walltime 0.014 s; speed 4.340 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  CMP8 ATOMIC TEST PASS
+  -> PASS (rc=0, log=build/regress_run_cmp8_atomic_test.log)
+== RUN run_core_smoke.ps1 ==
+  == running xianli32_core smoke ==
+  RESULT PASS: xianli32_core M1 smoke, 169 committed instructions, final EAX=600d600d
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_core.sv:423: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 32us; walltime 0.006 s; speed 5.051 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  -> PASS (rc=0, log=build/regress_run_core_smoke.log)
+== RUN run_ext_irq_test.ps1 ==
+    DF upgrade: #DF event #1 vec=08 has_error=1 err=00000000 saved_eip=000016c8 (== ack #11 ret_eip) after bad-gate vec=28; h_df IRETD resumed main at s11_bad_gate, h_count unchanged
+    handler checks in asm: IF0 hold + frame + IRETD, STI shadow, STI;CLI, MOV SS/POP SS shadow, POPFD IF-rise shadow, POPFD old IF=1 no-shadow, REP ret EIP, trap-gate IF/TF/NT, nested IRQ in handler, valid=0/irq=0 no-accept, bad-gate IRQ -> #DF -> IRETD
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_ext_irq.sv:531: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 190us; walltime 0.046 s; speed 4.104 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  -> PASS (rc=0, log=build/regress_run_ext_irq_test.log)
+== RUN run_far_flags_test.ps1 ==
+    checks: PM POPF16 white-box eflags=abcd7fd7 (high16 preserved), leave-PM eflags=00000702 (bits15:12/high16 clear), RM terminal #SS saved_eip=0000329b, sentinels [FFFF]=5A [10000]=A5, SW INT trace.eip=000015b6 expected=000015b6
+    #DF checks: phase2 #DF delivered=3 (expect 3: A hw-NP gate fail, C2 bad-INT+bad-IDT11 derived fail, B hw-NP), phase2 exceptions=9 (expect 9: 3 #DF + 9-3=6 other incl. A #NP(0x5A), C1 #NP(0x402), C2 #NP(0x402)), terminal S_EXC_HALT df_halt_q=1 halted=1 EAX=dfdf0002 ESP=00070000, markers A/B/C=0a/0b/0c, stack sentinel intact, terminal #DF saved_eip=0000329b
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_far_flags.sv:347: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 568us; walltime 0.130 s; speed 4.366 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  -> PASS (rc=0, log=build/regress_run_far_flags_test.log)
+== RUN run_hotfix1_test.ps1 ==
+  RESULT PASS: EAX=5a5a1234 traces=394 exceptions=6 last_eip=00001575
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\hotfix1_snapshot\tb_xianli32_hotfix.sv:136: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 94us; walltime 0.020 s; speed 4.806 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  HOTFIX1 DIRECTED PASS
+  -> PASS (rc=0, log=build/regress_run_hotfix1_test.log)
+== RUN run_m2_selftest.ps1 ==
+  TRACE 299 eip=00001645 eax=5a5a1234 ecx=00000000 edx=ffff0081 ebx=00000007 esi=0000164b edi=0000166b eflags=00000046 rep=0 last=0
+  RESULT PASS: xianli32_core M2 slice selftest, 300 committed instructions, final EAX=5a5a1234
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_m2_selftest.sv:170: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 55us; walltime 0.010 s; speed 5.445 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  -> PASS (rc=0, log=build/regress_run_m2_selftest.log)
+== RUN run_moffs_selftest.ps1 ==
+  RESULT PASS: illegal prefix F0 a3 raised #UD vector=6 saved_eip=0000100c has_error=0, only reset trampoline committed, no memory side effect
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 366ns; walltime 0.001 s; speed 366.201 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  MOFFS SELFTEST ALL PASS (positive + 4 illegal prefix cases)
+  -> PASS (rc=0, log=build/regress_run_moffs_selftest.log)
+== RUN run_muldiv_test.ps1 ==
+  xianli32_muldiv vector counts: MUL=126896 IMUL=126896 DIV=92272 IDIV=92272
+  RESULT PASS: xianli32_muldiv 438336 vectors verified, 0 errors
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_muldiv.sv:585: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 438ns; walltime 0.063 s; speed 6.910 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_muldiv_test.log)
+== RUN run_pic8259_test.ps1 ==
+  RESULT PASS: tb_xianli32_pic8259 checks=240 errors=0
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_pic8259.sv:843: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 8ns; walltime 0.002 s; speed 5.198 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  PIC8259 TEST PASS
+  -> PASS (rc=0, log=build/regress_run_pic8259_test.log)
+== RUN run_pit8254_test.ps1 ==
+  RESULT PASS: tb_xianli32_pit8254 checks=240 errors=0
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_pit8254.sv:438: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 11ns; walltime 0.001 s; speed 10.775 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  PIT8254 TEST PASS
+  -> PASS (rc=0, log=build/regress_run_pit8254_test.log)
+== RUN run_protected_smoke.ps1 ==
+  TRACE 1134 eip=0000214d eax=5a5a1234 ecx=00002052 edx=cafebabe ebx=4444bbbb esi=00002796 edi=0000279e eflags=00000046 rep=0 last=0
+  RESULT PASS: xianli32_core protected-mode slice selftest, 1135 committed instructions, 17 hardware exceptions delivered, final EAX=5a5a1234
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_protected.sv:136: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 342us; walltime 0.060 s; speed 5.732 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  -> PASS (rc=0, log=build/regress_run_protected_smoke.log)
+== RUN run_s2v2_cpu_directed.ps1 ==
+  CPU_DIRECTED_SUMMARY checks_passed=51 checks_failed=1 io_count=1 exc_seen=1 pf_count=1
+  CPU_DIRECTED_RESULT FAIL
+  [1199546000] %Fatal: tb_xianli32_s2v2_cpu.sv:325: Assertion failed in tb_xianli32_s2v2_cpu
+  %Error: C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s2v2_cpu.sv:325: Verilog $stop
+  Aborting...
+  === end (Tag=new) sim_rc=1 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\build\s2v2_cpu_new.log ===
+  -> FAIL (rc=1, log=build/regress_run_s2v2_cpu_directed.log)
+== RUN run_s2v2_mmu_directed.ps1 ==
+  DIRECTED_MMU_RESULT PASS
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_mmu_s2v2.sv:906: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 10us; walltime 0.004 s; speed 2.964 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 12 MB
+  === end (new) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\build\s2v2_mmu_new.log ===
+  -> PASS (rc=0, log=build/regress_run_s2v2_mmu_directed.log)
+== RUN run_s3a1_cpu_directed.ps1 ==
+  CPU_DIRECTED_RESULT PASS
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s3a1_cpu.sv:290: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 703us; walltime 0.106 s; speed 6.638 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  === end (tag=s3a1) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\logs_s3a1\s3a1_cpu_directed_s3a1.log ===
+  -> PASS (rc=0, log=build/regress_run_s3a1_cpu_directed.log)
+== RUN run_s3a1_mmu_directed.ps1 ==
+  S3A1 MMU DIRECTED PASS
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s3a1_mmu.sv:1177: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 23ns; walltime 0.003 s; speed 9.308 us/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  s3a1 mmu directed rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\logs_s3a1\s3a1_mmu_directed.log
+  -> PASS (rc=0, log=build/regress_run_s3a1_mmu_directed.log)
+== RUN run_s3a1_s2_tlb_adapt.ps1 ==
+  BATCH4B S2 SELFTEST PASS test=s2_main_tlb_adapt checks completed
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s3a1_s2_tlb_adapt.sv:607: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 3ms; walltime 0.410 s; speed 6.698 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 8 MB
+  CASE PASS s2_main_tlb_adapt
+  -> PASS (rc=0, log=build/regress_run_s3a1_s2_tlb_adapt.log)
+== RUN run_s3a1_s2v2_cpu_compat.ps1 ==
+  CPU_DIRECTED_RESULT PASS
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s3a1_s2v2_cpu_compat.sv:365: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 1ms; walltime 0.210 s; speed 5.700 ms/s
+  - Verilator: cpu 0.188 s on 1 threads; allocated 7 MB
+  === end (tag=s3a1) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\logs_s3a1\s3a1_s2v2_cpu_compat_s3a1.log ===
+  -> PASS (rc=0, log=build/regress_run_s3a1_s2v2_cpu_compat.log)
+== RUN run_s3a1_tlb_unit.ps1 ==
+  TLB UNIT PASS
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_tlb.sv:398: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 1ns; walltime 0.000 s; speed 0.000 s/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  tlb unit rc=0 log=C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\logs_s3a1\tlb_unit.log
+  -> PASS (rc=0, log=build/regress_run_s3a1_tlb_unit.log)
+== RUN run_s4a_selftest.ps1 ==
+  RESULT PASS: S4a wakeable HLT shadow/sleep/wake/park directed test
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s4a.sv:232: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 54us; walltime 0.016 s; speed 3.264 ms/s
+  - Verilator: cpu 0.016 s on 1 threads; allocated 7 MB
+  S4A SELFTEST PASS
+  -> PASS (rc=0, log=build/regress_run_s4a_selftest.log)
+== RUN run_s4a3_ring3_preempt.ps1 ==
+  RESULT PASS: s4a3 ring3 PIT preemption (292 checks, 5 deliveries, 169 UART bytes)
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_s4a3_ring3_preempt.sv:887: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 2ms; walltime 0.310 s; speed 5.390 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+  S4A3 RING3 PREEMPT TEST PASS
+  -> PASS (rc=0, log=build/regress_run_s4a3_ring3_preempt.log)
+== RUN run_smoke.ps1 ==
+  ok   RF  unwritten      0        0        0       
+  SMOKE PASS: xianli32_alu + xianli32_regfile
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_smoke.sv:186: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 52ps; walltime 0.000 s; speed 0.000 s/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_smoke.log)
+== RUN run_soc_irq_test.ps1 ==
+  RESULT PASS: xianli32_soc IRQ self-test, PASS_COUNT=31, timer_irqs=39, uart_irqs=10, uart_bytes=13, EAX=534f4351, cycles=26593
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_soc_irq.sv:429: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 277us; walltime 0.053 s; speed 5.206 ms/s
+  - Verilator: cpu 0.031 s on 1 threads; allocated 6 MB
+  SOC IRQ TEST PASS
+  -> PASS (rc=0, log=build/regress_run_soc_irq_test.log)
+== RUN run_soc_smoke.ps1 ==
+  == running xianli32_soc smoke ==
+  RESULT PASS: xianli32_soc M0/M1 smoke, 20 committed instructions, EAX=11223344 ECX=00002345 EDX=11221144 EBP=00001122
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_soc_smoke.sv:152: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 4us; walltime 0.001 s; speed 4.294 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_soc_smoke.log)
+== RUN run_soc_uart_bootrom_test.ps1 ==
+  BOOT_ROM_EVIDENCE: boot_we_i never asserted; halt EIP=000001c7 CS_BASE=ffff0000
+  RESULT PASS: xianli32_soc BOOT_ROM_ENABLE=1 cold boot from FFFFFFF0 with zero RAM preload, marker XIANLI32-SOC-PASS, 19 bytes, CS_BASE=ffff0000, traces=253, cycles=4262
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_soc_bootrom.sv:243: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 43us; walltime 0.007 s; speed 6.568 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_soc_uart_bootrom_test.log)
+== RUN run_soc_uart_test.ps1 ==
+  UART_RX_8N1: 19 bytes decoded from uart_txd_o, bit_clks=16, framing_errors=0
+  RESULT PASS: xianli32_soc 16550 COM1 UART hello, marker XIANLI32-SOC-PASS, 19 bytes, EAX=55415254, traces=309, cycles=5432
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_soc_uart.sv:259: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 65us; walltime 0.016 s; speed 4.050 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_soc_uart_test.log)
+== RUN run_uart_test.ps1 ==
+  -- phase 9: final checks
+  RESULT PASS: xianli32_uart16550 reset/DLAB/TX(13 frames)/RX/FIFO(16+OE)/loopback/IRQ RDA+THRE+RLS+MSI, errors=0 mon_err=0
+  - C:\Tools\x86_cpu_from_scratch\build\c190_s4a3\proj\sim\tb_xianli32_uart16550.sv:528: Verilog $finish
+  - S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+  - Verilator: $finish at 295us; walltime 0.021 s; speed 14.314 ms/s
+  - Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+  -> PASS (rc=0, log=build/regress_run_uart_test.log)
+== REGRESSION SUMMARY ==
+PASS   rc=0   lint.ps1
+PASS   rc=0   run_batch1_regression.ps1
+PASS   rc=0   run_batch1_selftest.ps1
+PASS   rc=0   run_batch2_lint.ps1
+PASS   rc=0   run_batch2_neg.ps1
+PASS   rc=0   run_batch2_selftest.ps1
+PASS   rc=0   run_batch3_selftest.ps1
+PASS   rc=0   run_batch4a_neg_selftest.ps1
+PASS   rc=0   run_batch4a_selftest.ps1
+PASS   rc=0   run_batch4b_s1_selftest.ps1
+FAIL   rc=1   run_batch4b_s2_selftest.ps1
+PASS   rc=0   run_bringup_ram_atomic_test.ps1
+PASS   rc=0   run_cmp8_atomic_test.ps1
+PASS   rc=0   run_core_smoke.ps1
+PASS   rc=0   run_ext_irq_test.ps1
+PASS   rc=0   run_far_flags_test.ps1
+PASS   rc=0   run_hotfix1_test.ps1
+PASS   rc=0   run_m2_selftest.ps1
+PASS   rc=0   run_moffs_selftest.ps1
+PASS   rc=0   run_muldiv_test.ps1
+PASS   rc=0   run_pic8259_test.ps1
+PASS   rc=0   run_pit8254_test.ps1
+PASS   rc=0   run_protected_smoke.ps1
+FAIL   rc=1   run_s2v2_cpu_directed.ps1
+PASS   rc=0   run_s2v2_mmu_directed.ps1
+PASS   rc=0   run_s3a1_cpu_directed.ps1
+PASS   rc=0   run_s3a1_mmu_directed.ps1
+PASS   rc=0   run_s3a1_s2_tlb_adapt.ps1
+PASS   rc=0   run_s3a1_s2v2_cpu_compat.ps1
+PASS   rc=0   run_s3a1_tlb_unit.ps1
+PASS   rc=0   run_s4a_selftest.ps1
+PASS   rc=0   run_s4a3_ring3_preempt.ps1
+PASS   rc=0   run_smoke.ps1
+PASS   rc=0   run_soc_irq_test.ps1
+PASS   rc=0   run_soc_smoke.ps1
+PASS   rc=0   run_soc_uart_bootrom_test.ps1
+PASS   rc=0   run_soc_uart_test.ps1
+PASS   rc=0   run_uart_test.ps1
+REGRESSION FAIL: 2 script(s) failed

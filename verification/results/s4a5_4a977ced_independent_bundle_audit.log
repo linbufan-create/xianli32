@@ -1,0 +1,19 @@
+PASS manifest_raw_sha256 90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4
+PASS new_files_list_raw_sha256 4ac73aaae57c7d650aaf2fde98e038b05e9091f57d2bb4185369ef13879d52c2
+PASS candidate_file_count_254 254
+PASS all_candidate_files_and_dirs_readonly writable=0
+PASS baseline_file_count_235 235
+PASS no_removed_vs_baseline
+PASS manifest_aggregate_matches_expected
+PASS manifest_new_aggregate_matches_expected
+PASS rtl_hash_file_raw_is_aggregate
+PASS justified_new_list_aggregate
+PASS manifest_bundle_files_hash_and_size []
+PASS sixteen_rtl_files_listed rows=16 actual=16
+PASS all_rtl_equal_manifest_sha4a4_and_isolated_copy []
+PASS core_sha256_matches_manifest_baseline
+PASS baseline_rtl_set_equal
+PASS new_rows_51_equal_manifest_paths 51
+PASS all_51_new_files_hash_and_size []
+AUDIT_ADDED=19 REMOVED=0 CHANGED_COMMON=37 RTL_CHANGED=0
+SUMMARY audit pass=17 fail=0

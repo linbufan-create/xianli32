@@ -1,0 +1,55 @@
+CHECK_4A_CHANGES_PRESERVED_IN_MERGED eq=False base_to_4a_lines=678 cmp8_to_merged_lines=678
+MISMATCH[360] base_to_4a=<+                  end else begin> cmp8_to_merged=<+                    intr_ss0_q <= ss0_sel;>
+MISMATCH[361] base_to_4a=<+                    intr_ss0_q <= ss0_sel;> cmp8_to_merged=<+                    intr_gdt_addr_q <= gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000};>
+MISMATCH[362] base_to_4a=<+                    intr_gdt_addr_q <= gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000};> cmp8_to_merged=<+                    mem_raw_read_f(gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000}, WIDTH_32);>
+MISMATCH[363] base_to_4a=<+                    mem_raw_read_f(gdtr_base_q + {16'd0, ss0_sel[15:3], 3'b000}, WIDTH_32);> cmp8_to_merged=<+                    intr_ph_q <= 4'd8;>
+MISMATCH[364] base_to_4a=<+                    intr_ph_q <= 4'd8;> cmp8_to_merged=<+            4'd8: begin>
+MISMATCH[365] base_to_4a=<+                  end> cmp8_to_merged=<+              if (mem_done) begin>
+MISMATCH[366] base_to_4a=<+                end> cmp8_to_merged=<+                if (mem_err) begin>
+MISMATCH[367] base_to_4a=<+              end> cmp8_to_merged=<+                  intr_bus_fail_f();>
+MISMATCH[368] base_to_4a=<+            end> cmp8_to_merged=<+                end else begin>
+MISMATCH[369] base_to_4a=<+            4'd8: begin> cmp8_to_merged=<+                  intr_d0_q <= mem_rdata;>
+MISMATCH[370] base_to_4a=<+              if (mem_done) begin> cmp8_to_merged=<+                  mem_raw_read_f(intr_gdt_addr_q + 32'd4, WIDTH_32);>
+MISMATCH[371] base_to_4a=<+                if (mem_err) begin> cmp8_to_merged=<+                  intr_ph_q <= 4'd9;>
+MISMATCH[372] base_to_4a=<+                  intr_bus_fail_f();> cmp8_to_merged=<+                end>
+MISMATCH[373] base_to_4a=<+                end else begin> cmp8_to_merged=<+              end>
+MISMATCH[374] base_to_4a=<+                  intr_d0_q <= mem_rdata;> cmp8_to_merged=<+            end>
+MISMATCH[375] base_to_4a=<+                  mem_raw_read_f(intr_gdt_addr_q + 32'd4, WIDTH_32);> cmp8_to_merged=<+            4'd9: begin>
+MISMATCH[376] base_to_4a=<+                  intr_ph_q <= 4'd9;> cmp8_to_merged=<+              if (mem_done) begin>
+MISMATCH[377] base_to_4a=<+                end> cmp8_to_merged=<+                if (mem_err) begin>
+MISMATCH[378] base_to_4a=<+              end> cmp8_to_merged=<+                  intr_bus_fail_f();>
+MISMATCH[379] base_to_4a=<+            end> cmp8_to_merged=<+                end else begin>
+MISMATCH[380] base_to_4a=<+            4'd9: begin> cmp8_to_merged=<+                  gbase = {mem_rdata[31:24], mem_rdata[7:0], intr_d0_q[31:16]};>
+MISMATCH[381] base_to_4a=<+              if (mem_done) begin> cmp8_to_merged=<+                  if (mem_rdata[23])>
+MISMATCH[382] base_to_4a=<+                if (mem_err) begin> cmp8_to_merged=<+                    glimit = {mem_rdata[19:16], intr_d0_q[15:0], 12'hFFF};>
+MISMATCH[383] base_to_4a=<+                  intr_bus_fail_f();> cmp8_to_merged=<+                  else>
+CHECK_CMP8_CHANGES_PRESERVED_IN_MERGED eq=True final_to_cmp8_lines=67 4a_to_merged_lines=67
+ANCHOR intr_fault_f count=15 lines=1016,3262,3291,3293,3295,3303,3339,3341,3344,3346,3348,3392,3416,3419,3457
+ANCHOR intr_bus_fail_f count=8 lines=1039,3316,3327,3401,3412,3432,3443,3498
+ANCHOR S_IRET count=6 lines=84,184,2708,2717,3202,3568
+ANCHOR cpl_q count=47 lines=145,150,1194,1211,1341,1346,1496,1504,1786,1787,2474,2475,2488,2502,2533,2552,2606,2629,2641,2652,2703,2805,2807,3025,3048,3054,3059,3093,3120,3122,3124,3126,3294,3345,3355,3356,3477,3503,3535,3542,3580,3582,3624,3626,3705,3772,3943
+ANCHOR intr_new_cpl_q count=7 lines=150,1346,3355,3477,3503,3535,3542
+ANCHOR intr_esp0_q count=5 lines=151,1347,3403,3456,3463
+ANCHOR sys_base_q count=4 lines=157,1356,3876,3893
+ANCHOR iret_ph_q count=9 lines=159,1359,2706,2715,3584,3593,3603,3657,3671
+ANCHOR iret_outer_q count=6 lines=164,1365,2707,2716,3624,3635
+ANCHOR OP_INT count=4 lines=2666,2669,2670,2672
+ANCHOR OP_IRET count=2 lines=2690,2964
+ANCHOR OP_IRETD count=0 lines=
+ANCHOR OP_INT3 count=2 lines=2666,2670
+ANCHOR OP_INTO count=2 lines=2666,2672
+ANCHOR OP_CLI count=1 lines=1495
+ANCHOR OP_STI count=2 lines=1503,2960
+ANCHOR OP_HLT count=1 lines=2487
+ANCHOR OP_LGDT count=2 lines=2501,2510
+ANCHOR OP_IN count=7 lines=2473,2661,2666,2669,2670,2672,3940
+ANCHOR OP_OUT count=2 lines=2473,2478
+ANCHOR mem_wdata_hi_req_q count=7 lines=200,780,1062,1088,1167,1178,1379
+ANCHOR mem_atomic64_write_f count=2 lines=1073,1750
+ANCHOR seg_xlate_ok8_f count=5 lines=436,440,442,443,1079
+ANCHOR WIDTH_64 count=1 lines=1085
+ANCHOR OP_CMPXCHG8B count=2 lines=1737,2899
+ANCHOR dmem_req_t count=1 lines=28
+ANCHOR wdata_hi_o count=0 lines=
+ANCHOR wdata_hi_i count=1 lines=780
+ANCHOR S_MEM_WR count=9 lines=75,1063,1089,1137,2067,2139,2843,2934,2976

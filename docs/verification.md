@@ -1,6 +1,6 @@
 # xianli32 独立验证与 Bring-up 方案
 
-版本: v3.13 (2026-12-19)。负责人: cpu-verify-planner。对象为自研 32 位 x86 兼容软核「星璃核 Xianli-32」。本文与 `verification/` 下的测试计划、工具脚本配套；不规定微架构实现，也不替代 `docs/architecture.md`、`docs/microarchitecture.md`、`docs/milestones.md`。当前实测状态以 0.13m 节为准；0.13l 及更早保留历史快照，不是现状。
+版本: v3.14 (2026-12-19)。负责人: cpu-verify-planner。对象为自研 32 位 x86 兼容软核「星璃核 Xianli-32」。本文与 `verification/` 下的测试计划、工具脚本配套；不规定微架构实现，也不替代 `docs/architecture.md`、`docs/microarchitecture.md`、`docs/milestones.md`。当前实测状态以 0.13n 节为准；0.13m 及更早保留历史快照，不是现状。
 
 ## 0. 范围、依据与当前工具现状
 
@@ -20,6 +20,36 @@
 - 机器检查(已定案并写入 pkg 注释，是相对标准 x86 的文档化偏差): `imem_rsp.err=1` 或 `dmem_rsp.err=1` 表示物理总线错误，最终以机器检查 #MC(向量 18，无错误码，不压错误码)报告，不实现 IA32_MCG_STATUS 等 MSR。**数据侧**: 在访问当拍生效，出错指令不提交任何 GPR/EFLAGS 修改、对失败访问不发有效写、冲刷流水；REP 已完成迭代保留且 `saved_eip` 指回 REP 指令；非 REP 指令 `saved_eip`=该指令起始 EIP；进入异常时总是发一次 `xianli32_exc_trace_t.valid(vector=18, saved_eip=上述 EIP)`。**取指侧**: 出错行只标记 bad，不立刻报错(推测预取)；只有当取指/译码确实需要执行该行内指令时才报 #MC，`saved_eip`=该指令起始 EIP；若该行位于已跳走路径则永不报。若复位早期或当前模式/IDT 尚不可用(如 IDT limit=0)，或 #MC 交付期间再次出错，则进入终止态 `halted=1` 不再取指，但仍保持那一次 `trc_exc_valid`(vector=18)。数据/取指规则详见 `docs/architecture.md`。
 
 本次工作环境实测(未安装或下载任何工具、QEMU、Linux 或测试套件): Python 3.15.2、clang 22.1.8、NASM 2.16.01、GNU binutils(as/ld/objdump/objcopy/readelf)、Strawberry gcc、make、cmake、cargo/rustc、Node 可用。`C:\msys64\ucrt64\bin\verilator_bin.exe`(Verilator 5.054，`VERILATOR_ROOT=C:\msys64\ucrt64\share\verilator`)可用；验证侧用它编译了自己的 M1 golden 测试台(10.6 s)并对当前 RTL 跑了 12 个镜像(约 2 s)。PATH 中没有 `qemu-system-i386`/`qemu-i386`，也没有 32 位 Linux 交叉 gcc；未跑综合/布局布线/上板/长仿真。下文依赖 QEMU、vmon、Linux 镜像与 FPGA 工具的部分仍是接入步骤。
+
+### 0.13n v3.14 S4a5 只读候选 `xianli32_s4a5_callret_4a977ced3acb`：独立自写顶层探针 605 PASS / 0 FAIL，root 已阶段验收
+
+> **root 阶段验收备注（2026-12-19 13:28:34 +08:00，仅追加于验证侧文档，冻结包、RTL、设计测试、独立原始日志、run manifest 与 evidence manifest 均不改）**：root 已亲读独立 checker 日志与 evidence manifest 摘要，并现场重算校验：独立 `check.log` SHA256 `bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f`，evidence manifest SHA256 `f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135`，候选 `S4A5_MANIFEST.json` SHA256 `90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4`，与验证侧报告一致；独立 checker 末行 `SUMMARY s4a5_independent pass=605 fail=0`。root 正式裁定：**接受只读候选 `xianli32_s4a5_callret_4a977ced3acb` 为 S4a5 阶段增量「o32 保护模式平坦形态下所列 CALL/RET 族的真实外部 PIT→8259→CPU 中断交付、内部命中与两例边界、两项负控」阶段验收。** 本次相对已验收 S4a4 为零 RTL 改动；新增独立证据支持既有 RTL 在所列十二正例与两负控中的行为，不表示新增 RTL 功能，也不代表完整 S4a5、完整 CALL/RET、所有特权级或边界、REP/缺页边界、嵌套/异常/spurious IRQ 已验收。设计自报与历史基线红均未计入独立证据；legacy 返回契约沿既有范围，不外推通用 x86 黄金、Linux 或 FPGA。冻结包、RTL 与全部原始证据保持不变。
+
+- **结论与边界**：验证侧对只读候选 `snapshots/xianli32_s4a5_callret_4a977ced3acb` 独立实跑 **605 PASS / 0 FAIL，`SUMMARY s4a5_independent pass=605 fail=0`**。未发现本组自写向量可复现的新 RTL 失败；root 已据此作出上方阶段验收备注。覆盖仅限下表的 CALL/RET 真实中断、内部命中与两例边界、两类负控；不证明完整 S4a5、完整 CALL/RET 语义、所有特权级/边界或通用流水线原子性。
+- **只读完整性、零 RTL 差分、隔离编译**：未运行候选包任何脚本，未使用其 TB/ASM/runner 结果；设计自报 697/0、旧全量 38 通过+2 已知历史红均不计独立证据。验证侧只读检查实测 **254 文件及目录均只读**，相对 accepted S4a4 `xianli32_s4a4_sti_4a977ced3acb`（235 文件）新增 19、删除 0、公共文件变更 37（`logs/`、设计 runner 等非 RTL），**RTL 变更 0**。重算 `S4A5_MANIFEST.json` SHA256 `90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4`、`S4A5_NEW_FILES_SHA256.txt` SHA256 `4ac73aaae57c7d650aaf2fde98e038b05e9091f57d2bb4185369ef13879d52c2`；RTL 聚合/`rtl/SHA256SUMS.txt` `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c`，16 项逐文件与 S4a4 清单一致，core `f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501`，51 新文件哈希/大小一致。`audit_bundle.py` **17 PASS / 0 FAIL**；仅将 16 RTL 复制至验证侧 `isolated_rtl/` 并核对后，用自写 TB 隔离编译（GCC 13、`--build-jobs 2`），不调用本地 Qwen。证据 `verification/results/s4a5_4a977ced_independent_bundle_audit.log`。
+- **独立资产**：`verification/prep/batch4b/s4a5/official_candidate/independent_probe/{s4a5_guest.asm,tb_s4a5_independent.sv,run_s4a5.py,check_s4a5_independent.py,audit_bundle.py,README.md}`。guest/GDT/IDT/TSS/8259/8254/16550/handler 全自写；TB 仅顶层端口，无 force、无层次激励，顶层 8N1 TX 字节与真实退休 `TR3/TRK` 交叉。已验证 obj/trials 临时构建已清理，仅保留源码与隔离 RTL。复现命令：在本目录 `VERILATOR_ROOT=C:\msys64\ucrt64\share\verilator`，`python -B .\run_s4a5.py all`、`python -B .\audit_bundle.py`、`python -B .\check_s4a5_independent.py`（重跑 `all` 会覆盖结果；只复查应直接用现有日志跑 checker）。
+- **十二正例**：真实 PIT0→8259 IRQ0，自算 rising=`18081+4*count`、PICINT 下一拍；每例 UART 147B、`complete=1/frame_err=0/halted=1`、一次真实 IRQ 入口与单次 HLT 提交。每例 handler 实际提交端口 20 写序列 `[0x0b,0x0a,0x20,0x0b,0x0a]`：已提交 EOI 前读 ISR/IRR，真实 EOI `OUT 0x20,AL=0x20`（IF=0），之后 post 读；PIC pre `ISR=01/IRR=00`、post `00/00`。首例 E8 count `0x84`：PITOUT0 边沿 9、PICINT 18610、IACK 18623、真实 handler PUSHAD 退休 18797、EOI 提交 19187、IRETD 51031。**十二例逐一满足 `IACK < 真实 handler 入口 <= 已提交 EOI < 已提交 IRETD`**，与 UART F 帧、终签和提交 trace 交叉；未直接观察 PIC 内部锁存器，PIC pre/post 是 handler 经 OCW3 读取的软件快照，IRQ 接受计数是 TB 对顶层信号的采样。
+- **真实 CALL/RET 向量**（内部命中=目标在 IACK 前已退休，IACK 时新 CS/ESP 已生效且以后只退休一次）：
+
+| 用例 | PIT count | 关键实测（周期） |
+|---|---:|---|
+| `E8_INTERNAL_CPL3` | 0x84 | near rel16；target 退休 18621 < IACK 18623；saved CS=1b |
+| `FF2_REG_INTERNAL_CPL3` | 0x84 | CALL r/m32 寄存器；18618 < 18620 |
+| `FF2_MEM32_INTERNAL_CPL3` | 0x84 | CALL m32 内部；18630 < 18632 |
+| `FF2_MEM32_BOUNDARY_CPL3` | 0x7c | CALL m32 边界：IRETD 52067 < target 首次退休 52102，此前无 target 执行；saved ESP=30000，target 返回前后 `[m]` 哨兵核对 |
+| `9A_INTERNAL_CPL0` | 0x30 | 远 CALL 内部：18310 < 18312；saved CS=30、ESP=3eff8，saved EIP/栈三 dword 一致 |
+| `9A_BOUNDARY_CPL0` | 0x20 | 远 CALL 边界：IRETD 50436 < target 首次退休 50486，saved CS=8、ESP=3f000 |
+| `C3_INTERNAL_CPL3` | 0x88 | near ret 内部；18643 < 18645 |
+| `C2_SMALL_INTERNAL_CPL3` | 0x88 | ret imm16 小立即数；18645 < 18647，ESP 清栈匹配 |
+| `C2_LARGE_INTERNAL_CPL3` | 0x88 | ret imm16 大立即数；18645 < 18647，ESP 清栈匹配 |
+| `CB_INTERNAL_CPL0` | 0x40 | far ret 内部；18356 < 18358；saved CS=8、ESP=3f000 |
+| `CA_SMALL_INTERNAL_CPL0` | 0x40 | retf imm16 小立即数；18358 < 18360，ESP 清栈匹配 |
+| `CA_LARGE_INTERNAL_CPL0` | 0x40 | retf imm16 大立即数；18358 < 18360，ESP 清栈匹配 |
+
+  F 帧/strace 交叉：CPL3 saved SS=0x23、EFLAGS=0x3202；CPL0 saved CS=0x08 或远 CALL 后 0x30、EFLAGS=0x0246。CPL0 为同特权不切栈，guest 把帧中 raw ESP/SS 槽标为 `FFFFFFFF` 表示 N/A，**不是硬件输出值**；GPR/栈快照由 guest `pushad` 后读取，GPR 恢复由 IRETD 提交后的 TRK/TR3 寄存器快照核对。`CA_SMALL_INTERNAL_CPL0` 同一特权 INT80 在栈顶向下压帧，合法覆盖 `3f000` 的逻辑 ESP 哨兵，另核 guard/保留区，不把该哨兵误报为被破坏。正例使用本核既有 legacy `HLT;HLT` 返回路径，不当作公开 x86 通用中断黄金。
+- **两类负控（仅观测窗）**：`NEG_PENDING_IF0_CPL0`：count `0x1e`，到期 18273、PICINT 18274、PIC 采样 ISR=00/IRR=01/INT=1，确已挂起；IF 全程 0，无 IACK、无 EOI、无 handler/异常/IRETD，到期后真实用户 `INC [progress]` 于 18376 退休（EAX/EDI/ESP 保持），UART 仅 58B Z，终签 `magic=53343501/irq=0/eoi=0/callee=0/progress=1/logicESP=3f000`。`NEG_NO_PIT_CPL3`：未编程 PIT、无 rising 仅复位边沿 9，无 PICINT，IF=1，用户真实 `INC progress` 于 18597 退休，无 IACK/EOI/异常，仅 58B Z，终签 `magic=53343501/irq=0/eoi=0/callee=1/progress=1/EDI=ca11ca11/ESP=30000`；TB 唯一 `iret` 是外圈返回用户而非 IRQ handler。二者证明已观测窗内无凭空中断，不证明后续 STI/POPF 立即交付或延迟上界。
+- **验证侧自纠留痕（均非 RTL 红）**：初版 checker 对 handler 入口 EIP、tag 提交后 CS 归属、PUSHAD/mov ECX 地址、ECX=0x340、ring0 raw N/A、PENDING 的 EDI、9A 边界目标 CS、启动/int80 SS 槽和软件 EOI 序列等假设过强或笔误，逐项以原始日志/guest 源码核实修正。最终 PASS 605 条覆盖完整性、UART 解码、PIC/PIT 时序、提交与 RX 交叉、帧/GPR/返回后状态、CALL/RET 命中或边界；早期误红不销案、也不计成硬件缺陷。独立证据清单记录 18 个日志/元数据和 6 个探针源码，README 亦入清单；`check.log` SHA256 `bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f`，evidence manifest SHA256 `f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135`（含其生成时间，按字节重算）。冻结包、设计测试/日志未改。
+- **未覆盖/不外推**：边界仅 `FF2_MEM32` 与 `9A` 各一例，C3/C2/CB/CA 的边界及另一特权级、E8/FF2_REG 边界、不同返回组合多中断等未测；REP 边界、缺页/页保护抢占、TLB shootdown、stale EOI 对照、异常/DF/嵌套与同优先级/spurious IRQ、STI/POPF 解除挂起的延迟、通用中断时延、完整 4B/4A/Linux/FPGA 均未由本候选证明。此节只作独立验证记录并交 root 与设计；签核状态以 root 后续正式裁定为准。
 
 ### 0.13m v3.13 S4a4 候选 `xianli32_s4a4_sti_4a977ced3acb`：独立顶层 SoC 探针验证 STI IF 已为1不再续影，254 PASS / 0 FAIL，root 已阶段验收
 

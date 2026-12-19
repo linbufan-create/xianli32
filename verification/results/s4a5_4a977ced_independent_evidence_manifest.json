@@ -1,0 +1,96 @@
+{
+  "baseline_snapshot": "xianli32_s4a4_sti_4a977ced3acb",
+  "candidate": "xianli32_s4a5_callret_4a977ced3acb",
+  "core_sha256": "f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501",
+  "evidence_logs_and_metadata": {
+    "s4a5_4a977ced_independent_9A_BOUNDARY_CPL0.log": {
+      "bytes": 727043,
+      "sha256": "840d4a241a53e1fa0cf933e3a25bc97877278b9b7fb6824840f9ba8d0dea5518"
+    },
+    "s4a5_4a977ced_independent_9A_INTERNAL_CPL0.log": {
+      "bytes": 727042,
+      "sha256": "e541806eb63204c6ac37878db5bdf60665ca983537494008eba16f2f4364aacd"
+    },
+    "s4a5_4a977ced_independent_C2_LARGE_INTERNAL_CPL3.log": {
+      "bytes": 730062,
+      "sha256": "e02eb6596da1c99fa7cc281f34b0af8adebb8cc650185cbe7a9368713b469284"
+    },
+    "s4a5_4a977ced_independent_C2_SMALL_INTERNAL_CPL3.log": {
+      "bytes": 730062,
+      "sha256": "088df86c567995b568ca919339ad93a9e518a4b2c6a21d360f687808c698f572"
+    },
+    "s4a5_4a977ced_independent_C3_INTERNAL_CPL3.log": {
+      "bytes": 730062,
+      "sha256": "696ab15b5d3fb41cc70bf29823f2a58eb9d29f3b31a7ac8df8d08d296091a252"
+    },
+    "s4a5_4a977ced_independent_CA_LARGE_INTERNAL_CPL0.log": {
+      "bytes": 726662,
+      "sha256": "71096b8ebb1acbb1c6c83ef123391256ca6f197c227f6081cf9e7bf3d5d695d4"
+    },
+    "s4a5_4a977ced_independent_CA_SMALL_INTERNAL_CPL0.log": {
+      "bytes": 726662,
+      "sha256": "0a9d9340548a8f1faf359f35c2f94134660fa9d3f6685cdf8e40845f6401f389"
+    },
+    "s4a5_4a977ced_independent_CB_INTERNAL_CPL0.log": {
+      "bytes": 726662,
+      "sha256": "5381aebf4be79ba3bc1b6439493d4776ef3bfdaf4d8cb8e643c1118d9568bda1"
+    },
+    "s4a5_4a977ced_independent_E8_INTERNAL_CPL3.log": {
+      "bytes": 730468,
+      "sha256": "329f73664ce03e1d303fca7b7ad7bf7b4cbf89f41f26f1f9e5f55e7f41849656"
+    },
+    "s4a5_4a977ced_independent_FF2_MEM32_BOUNDARY_CPL3.log": {
+      "bytes": 730468,
+      "sha256": "89683aa4d88f3de4b695fc21a5ed185d208c21bd0dfe1652f8852e680ab1cc27"
+    },
+    "s4a5_4a977ced_independent_FF2_MEM32_INTERNAL_CPL3.log": {
+      "bytes": 730468,
+      "sha256": "1d77b4ab52d97a58648f0efc650f85f4b01d098cb54f9f80ab962b3f41fe7ed0"
+    },
+    "s4a5_4a977ced_independent_FF2_REG_INTERNAL_CPL3.log": {
+      "bytes": 730468,
+      "sha256": "8fe0c0f26c1e031f2fcddd8394e7e1c4ba9f6a3fe749e2766b1e0ccf65ccd685"
+    },
+    "s4a5_4a977ced_independent_NEG_NO_PIT_CPL3.log": {
+      "bytes": 406966,
+      "sha256": "7691425a47ac2cad837afe7edef9cc9008f2d93a6172391fe34a7eb1226e2781"
+    },
+    "s4a5_4a977ced_independent_NEG_PENDING_IF0_CPL0.log": {
+      "bytes": 405614,
+      "sha256": "d4c26b84d7c50a1e739d96b01d571fc524b2837c42a0c8736012ac048ceeadc1"
+    },
+    "s4a5_4a977ced_independent_build.log": {
+      "bytes": 51320,
+      "sha256": "02a2738e722885520980a02db287466bcc93e0aa976b3d8e159e442a77dd566b"
+    },
+    "s4a5_4a977ced_independent_bundle_audit.log": {
+      "bytes": 895,
+      "sha256": "3f6a51740db5d8ec328da5134fa6d6f067753519f9873dac93571be2cc1e914c"
+    },
+    "s4a5_4a977ced_independent_cases.json": {
+      "bytes": 26808,
+      "sha256": "3e001e4d8d48a7350f487373a211a975dcfd75c167cf33e0a516d4b062c0ccef"
+    },
+    "s4a5_4a977ced_independent_check.log": {
+      "bytes": 69618,
+      "sha256": "bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f"
+    }
+  },
+  "generated_local": "2026-12-19T13:26:57+08:00",
+  "independent_checker_summary": "SUMMARY s4a5_independent pass=605 fail=0",
+  "independent_sources": {
+    "README.md": "70334b0f8e342dcc45864c768697b6c6e7f9ba02e994e5848aaf7cbfeb62100b",
+    "audit_bundle.py": "625d79ecbabfa38a79e6cefc943fd98bbf5cc6a8e9d77085f7d10a4eca28d848",
+    "check_s4a5_independent.py": "b6eac680ab7def9a45c377383e368f639e2b146685fec182f1121b7707f112e6",
+    "run_s4a5.py": "4209c0b2aff73ec0b79f88b7e2f0e4ea35b7360cef41a74b69e62b5ccf04fd86",
+    "s4a5_guest.asm": "45ce2200623804e02f19a906a89dd9e654a33cef2b99a6062d291f15aa852d7a",
+    "tb_s4a5_independent.sv": "fff5c3fc535f51e00953f6e5cbdb6bef6101bcda0a07dae7b42047795c3e915e"
+  },
+  "kind": "verifier-produced-s4a5-independent-evidence",
+  "new_files_evidence_sha256": "4ac73aaae57c7d650aaf2fde98e038b05e9091f57d2bb4185369ef13879d52c2",
+  "outer_manifest_sha256": "90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4",
+  "rtl_catalog_sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+  "rtl_changed_vs_baseline": 0,
+  "rtl_files": 16,
+  "verification_scope": "Independent isolated-verifier run only; not design self-test and not root signoff. Positive IRQ return uses the existing legacy HLT+HLT contract. CPL0 interrupts are same-privilege: raw SS/ESP FFFFFFFF entries are guest N/A markers, not hardware values. GPR snapshots are guest pushad reads; IRETD post-state is checked from trace. Boundary coverage is limited to FF2_MEM32 and 9A. Negative controls are observation windows, not STI/POPF delivery tests."
+}

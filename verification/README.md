@@ -1,6 +1,15 @@
 # 星璃核 Xianli-32 (`xianli32`) 验证目录入口
 
-本目录只放独立验证资产。完整策略、95 条架构级计划和门禁阈值见 [`../docs/verification.md`](../docs/verification.md)；本文件是 v3.13 的实测速查：怎么跑、测了什么、哪些通过、哪些仍未覆盖。
+本目录只放独立验证资产。完整策略、95 条架构级计划和门禁阈值见 [`../docs/verification.md`](../docs/verification.md)；本文件是 v3.14 的实测速查：怎么跑、测了什么、哪些通过、哪些仍未覆盖。
+
+## v3.14 (2026-12-19)：S4a5 只读候选 `xianli32_s4a5_callret_4a977ced3acb` 独立实跑 605 PASS / 0 FAIL（待 root 阶段裁定）
+
+- **结论**：验证侧自写顶层 SoC guest/TB/runner/checker 隔离编译实跑 `SUMMARY s4a5_independent pass=605 fail=0`。这是独立验证通过，不是 root 签核；root 尚未裁定。设计自报 697/0、旧全量 38 通过+2 历史红及其日志均未计作独立证据，未执行候选包脚本。结论只限本包实跑向量，不外推完整 S4a5、完整 CALL/RET、所有特权级/边界、通用流水线原子性或 Linux/FPGA。
+- **只读与隔离**：实测候选 **254 文件全只读**；相对 S4a4 新增 19、删除 0、公共变更 37（非 RTL 日志/runner 等），**16 RTL 逐字节零改动**、RTL core `f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501`。重算外层 manifest SHA256 `90a6f42a7d72693c110bfdbbf705373592fa62d10a65ce044cfce3299b7306a4`、新文件清单 SHA256 `4ac73aaae57c7d650aaf2fde98e038b05e9091f57d2bb4185369ef13879d52c2`、聚合 `4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c`；`audit_bundle.py` **17 PASS / 0 FAIL**。仅复制 RTL 到验证侧 `isolated_rtl/` 后编译，GCC13、`--build-jobs 2`，全程未调用本地 Qwen；自有 obj/trials 已清理。
+- **自写资产**：`prep/batch4b/s4a5/official_candidate/independent_probe/{README.md,s4a5_guest.asm,tb_s4a5_independent.sv,run_s4a5.py,check_s4a5_independent.py,audit_bundle.py}`。无 force、无层次激励；顶层 UART 8N1 RX 与真实退休 TRK/TR3/IACK/PIT/PIC 端口观测交叉。复现见探针 README；`run_s4a5.py all` 会重写结果，只复查应直接对已冻结 raw 跑 checker。
+- **真实 CALL/RET 正例十二个**：E8、FF2_REG、FF2_MEM32、9A（CPL0 远）、C3、C2 小/大立即数、CB、CA 小/大立即数；其中内部命中 10 例，边界仅 FF2_MEM32 与 9A 各 1 例。均真实 PIT→8259 IRQ0，147B UART/`complete=1/halted=1`，handler 提交端口20序列 `[0b,0a,20,0b,0a]`，pre ISR/IRR=01/00、post=00/00；十二例逐一 `IACK < 真实 PUSHAD 入口 <= 真实 EOI < IRETD`，终签与 F 帧、顶层 RX/TRK 核验一致。E8 count `0x84`：边沿9、PICINT18610、IACK18623、入口18797、EOI19187、IRETD51031、target 18621 已早于 IACK。FF2_MEM32 边界：IRETD52067 < target首退休52102；9A 边界：IRETD50436 < target首退休50486、saved CS=8；两目标均此前未执行、以后恰一次。CPL3 saved CS=1b/SS=23/EFLAGS=3202；CPL0 saved CS=08或30/EFLAGS=0246；同特权 CPL0 的 raw SS/ESP `FFFFFFFF` 是 guest 的 N/A 标记非硬件值。正例返回用户沿用本核既有 legacy `HLT;HLT` 契约，非公开 x86 通用黄金。
+- **负控两例**：`NEG_PENDING_IF0_CPL0` count=0x1e，到期/PICINT=18273/18274，PIC ISR0/IRR1/INT1 真挂起；IF全程0，无IACK/EOI/F/异常/IRETD，到期后真实用户 INC退休18376，仅58B Z，`magic=53343501/irq0/eoi0/callee0/progress1/ESP3f000`。`NEG_NO_PIT_CPL3` 未编程 PIT、仅复位边沿9、无PICINT，IF1，真实 INC退休18597，无IACK/EOI/F/异常，仅58B Z，`magic=53343501/irq0/eoi0/callee1/progress1/EDIca11ca11/ESP30000`；TB `iret=1` 为外圈返用户，不是 IRQ handler。仅证观测窗内无凭空中断，未测之后 STI/POPF 解除延迟。
+- **证据与局限**：`results/s4a5_4a977ced_independent_{check.log,build.log,bundle_audit.log,cases.json,evidence_manifest.json}` 与 14 份 `..._<CASE>.log`；check SHA256 `bb086638b3567a1962f600bfd876de6d3d1cbfa465c4d87998ba334b43a6388f`；evidence manifest SHA256 `f55aabe3980e8bd496084e2140359f5f2bf495d54cc04a3ae82f224283d47135`（18日志/元数据+6探针文件，含本说明）。初版 checker 误红均为验证侧过约束/笔误，经日志与 guest 核实修正，最终无真实 RTL 红，早期诊断保留在探针 README。未测：其它 CALL/RET 边界或另一特权级、REP/缺页/页保护边界、stale EOI/TLB shootdown、异常/DF/嵌套/spurious IRQ、通用时延或完整 Linux/FPGA。冻结包、设计测试/日志未改。
 
 ## v3.13 (2026-12-19)：S4a4 候选 `xianli32_s4a4_sti_4a977ced3acb` 独立通过，root 已阶段验收
 

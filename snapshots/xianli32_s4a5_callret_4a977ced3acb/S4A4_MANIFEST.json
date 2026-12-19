@@ -1,0 +1,286 @@
+{
+  "name": "xianli32_s4a4_sti_4a977ced3acb",
+  "title": "xianli32 S4a4 IF=0 pending then IF-enable on real SoC, with STI shadow-if-rise fix",
+  "status": "design self-test and lead rerun passed; frozen read-only candidate; pending official independent verification; NOT full S4a/S4b/M4/Linux sign-off",
+  "generated_local": "2026-12-19T11:07:01+08:00",
+  "baseline": {
+    "snapshot": "C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a3_ring3_c5b2be1466fe",
+    "baseline_files": 215,
+    "rtl_files": 16,
+    "changed_rtl_files": [
+      "xianli32_core.sv"
+    ],
+    "unchanged_rtl_files": 15,
+    "previous_rtl_aggregate": "c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae"
+  },
+  "aggregate_sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+  "aggregate_definition": "SHA256 of bytes of rtl/SHA256SUMS.txt (16 sorted lines: lowercase sha256, two spaces, basename, LF)",
+  "new_files_aggregate_sha256": "d7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1",
+  "new_files_aggregate_definition": "SHA256 of bytes of S4A4_NEW_FILES_SHA256.txt (new or replaced test/report/log artifacts, lowercase sha256, two spaces, snapshot-relative path, LF)",
+  "rtl": {
+    "xianli32_muldiv.sv": {
+      "sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "size": 8214,
+      "baseline_sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_boot_rom.sv": {
+      "sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "size": 6188,
+      "baseline_sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_alu.sv": {
+      "sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "size": 5617,
+      "baseline_sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_dec_pkg.sv": {
+      "sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "size": 3952,
+      "baseline_sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_mem.sv": {
+      "sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "size": 6808,
+      "baseline_sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_uart16550.sv": {
+      "sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "size": 16702,
+      "baseline_sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_mmu.sv": {
+      "sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "size": 29662,
+      "baseline_sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_core.sv": {
+      "sha256": "f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501",
+      "size": 205653,
+      "baseline_sha256": "20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c",
+      "changed_vs_s4a3": true
+    },
+    "xianli32_pkg.sv": {
+      "sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "size": 16632,
+      "baseline_sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_regfile.sv": {
+      "sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "size": 1732,
+      "baseline_sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_pit8254.sv": {
+      "sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "size": 17929,
+      "baseline_sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_tlb.sv": {
+      "sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "size": 5373,
+      "baseline_sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_decoder.sv": {
+      "sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "size": 45015,
+      "baseline_sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_bringup_ram.sv": {
+      "sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "size": 6951,
+      "baseline_sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_soc.sv": {
+      "sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "size": 15577,
+      "baseline_sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "changed_vs_s4a3": false
+    },
+    "xianli32_pic8259.sv": {
+      "sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "size": 18122,
+      "baseline_sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "changed_vs_s4a3": false
+    }
+  },
+  "new_files": [
+    {
+      "path": "sim/tb_xianli32_s4a4_if0_enable.sv",
+      "sha256": "b82d5c74564454174230cc87cd04db1e81951ee26e65995c9b25474f567528a3",
+      "size": 72025
+    },
+    {
+      "path": "sim/tests/s4a4_if0_enable.asm",
+      "sha256": "fccfa913056c491e80ecd3bf13e2e1edd4aba7a21d674d496a3b7548972688f0",
+      "size": 19702
+    },
+    {
+      "path": "sim/s4a4_symbols.svh",
+      "sha256": "81e5319a98f08145dacbabc88c820e28c74e2e4793c3b775b5c5536df1110fac",
+      "size": 2605
+    },
+    {
+      "path": "scripts/run_s4a4_if0_enable.ps1",
+      "sha256": "bc3389ef528a7ddd8ceb51955e081f10b84f735c4c75df61e55a33de00e85134",
+      "size": 3604
+    },
+    {
+      "path": "tools_s4a4/build_image.py",
+      "sha256": "2f3608b8dfeaca72bb32202cacb5ee7ac6939c59050367c0cdabfd6ec94d8c95",
+      "size": 3174
+    },
+    {
+      "path": "S4A4_STI_FIX_REPORT.md",
+      "sha256": "a174ecf2e7122b958c3be7547fbddb37afb3b1c0889b91b85b9733f39cdeea83",
+      "size": 24406
+    },
+    {
+      "path": "S4A4_IF0_STAGE1_REPORT.md",
+      "sha256": "8f79904b92246708c38dab9de658fd972f12fe6969ed8e9a0f27f4070fcd3526",
+      "size": 20323
+    },
+    {
+      "path": "logs/s4a4_if0_directed.log",
+      "sha256": "9f835a1f6be909a23ddaba7d40d44591578ed8d3b0a050d0726dc8a24cea4b14",
+      "size": 124063
+    },
+    {
+      "path": "logs/lead_rerun_directed.log",
+      "sha256": "3c3943ba084502565b2850e081790bf2ccaf41c9d2ebc343fc0e1af97410462d",
+      "size": 62560
+    },
+    {
+      "path": "logs/fixed_regression_console.log",
+      "sha256": "8a0decbcf26b293db2771844ea7a841d8250e7d6ffa7a40ec4794b86ecbb499f",
+      "size": 22849
+    },
+    {
+      "path": "logs/fixed_regression_summary.txt",
+      "sha256": "bf233ad75bdd1a42af0499416f22607c01268eb38f6a6b6e63e060d8e8a801cf",
+      "size": 4170
+    },
+    {
+      "path": "logs/rtl_diff_core.patch",
+      "sha256": "57460d2227f6bb627dd27781bca0163d7883cdb95d296323c3b74136ca9dde81",
+      "size": 4326
+    },
+    {
+      "path": "logs/rtl_hash_evidence.txt",
+      "sha256": "117e4c493795494dca595102de8af7e020c457035e28d990274912e11b907f7e",
+      "size": 7400
+    },
+    {
+      "path": "logs/rtl_after_sti_fix.sha256",
+      "sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+      "size": 1355
+    },
+    {
+      "path": "logs/rtl_before_frozen_c5b2.sha256",
+      "sha256": "c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae",
+      "size": 1355
+    },
+    {
+      "path": "logs/rtl_manifest_names_sha256_after.txt",
+      "sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+      "size": 1355
+    },
+    {
+      "path": "logs/rtl_manifest_names_sha256_before.txt",
+      "sha256": "c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae",
+      "size": 1355
+    },
+    {
+      "path": "logs/legacy_negative_control_directed.log",
+      "sha256": "274a87fa502716cde7fec14be1daf257c3cd034f91b6945941ecb18bc018e166",
+      "size": 120487
+    }
+  ],
+  "rtl_change_summary": "Only xianli32_core.sv differs from the accepted S4a3/S4a2 baseline: add sti_if_rise_q driven by legal STI old committed IF==0 and gated OP_STI shadow arming on it; clear at S_TRACE. POPF/POPFD and IRET/IRETD legacy paths unchanged. Patch is logs/rtl_diff_core.patch.",
+  "directed_selftest": {
+    "result": "PASS: s4a4 sti_if_rise-fix real-SoC",
+    "checks_passed": 352,
+    "checks_failed": 0,
+    "ack_total": 9,
+    "irq_count": 9,
+    "eoi_count": 9,
+    "uart_bytes": 421,
+    "uart_frame_errors": 0,
+    "uart_overrun": 0,
+    "traces": 25929,
+    "ring3_if0_commits": 6530,
+    "logs": [
+      "logs/s4a4_if0_directed.log",
+      "logs/lead_rerun_directed.log"
+    ],
+    "g3_golden": {
+      "real_cpl": 3,
+      "iopl": 3,
+      "if_at_sti_entry": 1,
+      "movss_commit_cycle": 474925,
+      "pit_rise_cycle": 474932,
+      "pic_irr_rise_cycle": 474933,
+      "sti_commit_cycle": 474940,
+      "ack9_cycle": 474942,
+      "saved_eip": "0x00000332",
+      "saved_eip_meaning": "g3_next immediately after STI; not executed before delivery",
+      "g3_next_executed_after_return_once": true,
+      "shadow_rises_after_if1_sti": 0,
+      "uart_line": "I9 EIP=00000332 EFL=00003246",
+      "uart_markers": [
+        "EIF_STI_IF1_GOLDEN_OK",
+        "S4A4 STI FIX PASS"
+      ],
+      "legacy_negative_control_log": "logs/legacy_negative_control_directed.log",
+      "legacy_negative_control_observed": "old RTL arms shadow at 474941, executes g3_next at 474975, ACK9 at 474977 saved EIP=0x338, expected 0x332 FAIL (intentional)"
+    },
+    "standard_groups": [
+      "A/C/E retained",
+      "G1/G2 real CPL3/IOPL3 STI 0->1 shadow",
+      "G4 MOV SS shadow plus STI 0->1 shadow composition protects only next instruction",
+      "NEG CPL3/IOPL0 STI -> #GP(13,0), IF unchanged, shadow never rises, no ACK"
+    ],
+    "legacy_approximations_not_golden": [
+      "POPF/POPFD IF 0->1 and IRET/IRETD IF 0->1 still arm one-instruction delay; preserved unchanged, disclosed, not claimed as standard-golden"
+    ]
+  },
+  "regression": {
+    "scripts_total": 38,
+    "passed": 36,
+    "failed": 2,
+    "unexpected_fail": 0,
+    "known_baseline_red": [
+      "run_batch4b_s2_selftest.ps1",
+      "run_s2v2_cpu_directed.ps1"
+    ],
+    "new_script_passed": true,
+    "lint": "PASS (baseline non-fatal warnings remain; not zero warnings)",
+    "log": "logs/fixed_regression_console.log",
+    "summary": "logs/fixed_regression_summary.txt"
+  },
+  "reproduction": {
+    "directed": "pwsh -NoProfile -File <snapshot>\\scripts\\run_s4a4_if0_enable.ps1 (use a writable copy; frozen bundle is read-only)",
+    "build_image": "tools_s4a4/build_image.py rebuilds sim image from sim/tests/s4a4_if0_enable.asm",
+    "full_regression": "pwsh -NoProfile -File <writable-copy>\\scripts\\run_regression.ps1 (expected rc=1 only for the two known baseline reds)"
+  },
+  "limitations": [
+    "TB instantiates real xianli32_soc #(.WAKEABLE_HLT(1)); top-level ports are clock/reset/RAM preload/UART RX/debug read; primary evidence is UART TX bit sampling and architectural memory/trace; internal shadow probes are corroboration only",
+    "G3 external pending-aligned golden is real CPL3/IOPL3 via MOV SS one-instruction window with real PIT ch0 mode-4 one-shot edge; ring0 IF-already-1 external edge alignment not separately tested",
+    "legacy POPF/POPFD and IRET/IRETD shadow behavior remains approximation, not golden; 16-bit POPF and 16-bit IRET not separately tested in this increment",
+    "only real PIT ch0 -> master 8259 IRQ0 vector 0x20; no slave/other IRQ/NMI/task gate/nesting/IF-in-handler/page faults/paging",
+    "no FPGA synthesis/timing/area or real C/RTOS/Linux boot; no claim of full S4a/S4b/M4/Linux",
+    "main tree RTL unchanged; official independent verification pending"
+  ],
+  "notes": "Layered read-only bundle over exact copy of accepted S4a3 baseline plus fixed core and S4a4 harness/evidence. Embedded S4A3/S4A2 manifests and their rtl/SHA256SUMS references are historical baseline artifacts; this S4A4_MANIFEST.json plus rtl/SHA256SUMS.txt and S4A4_NEW_FILES_SHA256.txt are authoritative for this candidate. Input c190_s4a4 stage 1 evidence remains outside this frozen directory under build/c190_s4a4."
+}

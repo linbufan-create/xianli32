@@ -1,0 +1,65 @@
+== Fixed S4a4 STI-fix regression summary (from logs\fixed_regression_console.log) ==
+TOTAL=38 PASS=36 FAIL=2 UNEXPECTED_FAIL=0 EXPECTED_BASELINE_RED_MISSING=0
+known baseline reds expected: run_batch4b_s2_selftest.ps1, run_s2v2_cpu_directed.ps1
+
+== per-script rows in execution order ==
+PASS rc=0  lint.ps1  log=build/regress_lint.log
+PASS rc=0  run_batch1_regression.ps1  log=build/regress_run_batch1_regression.log
+PASS rc=0  run_batch1_selftest.ps1  log=build/regress_run_batch1_selftest.log
+PASS rc=0  run_batch2_lint.ps1  log=build/regress_run_batch2_lint.log
+PASS rc=0  run_batch2_neg.ps1  log=build/regress_run_batch2_neg.log
+PASS rc=0  run_batch2_selftest.ps1  log=build/regress_run_batch2_selftest.log
+PASS rc=0  run_batch3_selftest.ps1  log=build/regress_run_batch3_selftest.log
+PASS rc=0  run_batch4a_neg_selftest.ps1  log=build/regress_run_batch4a_neg_selftest.log
+PASS rc=0  run_batch4a_selftest.ps1  log=build/regress_run_batch4a_selftest.log
+PASS rc=0  run_batch4b_s1_selftest.ps1  log=build/regress_run_batch4b_s1_selftest.log
+FAIL rc=1  run_batch4b_s2_selftest.ps1 [known baseline red]  log=build/regress_run_batch4b_s2_selftest.log
+PASS rc=0  run_bringup_ram_atomic_test.ps1  log=build/regress_run_bringup_ram_atomic_test.log
+PASS rc=0  run_cmp8_atomic_test.ps1  log=build/regress_run_cmp8_atomic_test.log
+PASS rc=0  run_core_smoke.ps1  log=build/regress_run_core_smoke.log
+PASS rc=0  run_ext_irq_test.ps1  log=build/regress_run_ext_irq_test.log
+PASS rc=0  run_far_flags_test.ps1  log=build/regress_run_far_flags_test.log
+PASS rc=0  run_hotfix1_test.ps1  log=build/regress_run_hotfix1_test.log
+PASS rc=0  run_m2_selftest.ps1  log=build/regress_run_m2_selftest.log
+PASS rc=0  run_moffs_selftest.ps1  log=build/regress_run_moffs_selftest.log
+PASS rc=0  run_muldiv_test.ps1  log=build/regress_run_muldiv_test.log
+PASS rc=0  run_pic8259_test.ps1  log=build/regress_run_pic8259_test.log
+PASS rc=0  run_pit8254_test.ps1  log=build/regress_run_pit8254_test.log
+PASS rc=0  run_protected_smoke.ps1  log=build/regress_run_protected_smoke.log
+FAIL rc=1  run_s2v2_cpu_directed.ps1 [known baseline red]  log=build/regress_run_s2v2_cpu_directed.log
+PASS rc=0  run_s2v2_mmu_directed.ps1  log=build/regress_run_s2v2_mmu_directed.log
+PASS rc=0  run_s3a1_cpu_directed.ps1  log=build/regress_run_s3a1_cpu_directed.log
+PASS rc=0  run_s3a1_mmu_directed.ps1  log=build/regress_run_s3a1_mmu_directed.log
+PASS rc=0  run_s3a1_s2_tlb_adapt.ps1  log=build/regress_run_s3a1_s2_tlb_adapt.log
+PASS rc=0  run_s3a1_s2v2_cpu_compat.ps1  log=build/regress_run_s3a1_s2v2_cpu_compat.log
+PASS rc=0  run_s3a1_tlb_unit.ps1  log=build/regress_run_s3a1_tlb_unit.log
+PASS rc=0  run_s4a_selftest.ps1  log=build/regress_run_s4a_selftest.log
+PASS rc=0  run_s4a4_if0_enable.ps1  log=build/regress_run_s4a4_if0_enable.log
+PASS rc=0  run_smoke.ps1  log=build/regress_run_smoke.log
+PASS rc=0  run_soc_irq_test.ps1  log=build/regress_run_soc_irq_test.log
+PASS rc=0  run_soc_smoke.ps1  log=build/regress_run_soc_smoke.log
+PASS rc=0  run_soc_uart_bootrom_test.ps1  log=build/regress_run_soc_uart_bootrom_test.log
+PASS rc=0  run_soc_uart_test.ps1  log=build/regress_run_soc_uart_test.log
+PASS rc=0  run_uart_test.ps1  log=build/regress_run_uart_test.log
+
+== raw failure evidence ==
+--- run_batch4b_s2_selftest.ps1 (build/regress_run_batch4b_s2_selftest.log) ---
+CHECK FAIL: OBS_SIG success expected=5a5a1234 actual=bad0f00d
+[3615786000] %Fatal: tb_xianli32_batch4b_s2.sv:170: Assertion failed in tb_xianli32_batch4b_s2.eq32
+BATCH4B S2 SELFTEST FAIL failed=1
+
+--- run_s2v2_cpu_directed.ps1 (build/regress_run_s2v2_cpu_directed.log) ---
+CHECK FAIL: PT0[0x80] read count >= 3 (normal ld read, write, readback)
+CPU_DIRECTED_SUMMARY checks_passed=51 checks_failed=1 io_count=1 exc_seen=1 pf_count=1
+CPU_DIRECTED_RESULT FAIL
+[1199546000] %Fatal: tb_xianli32_s2v2_cpu.sv:325: Assertion failed in tb_xianli32_s2v2_cpu
+
+CONSOLE_TAIL:
+PASS   rc=0   run_s4a4_if0_enable.ps1
+PASS   rc=0   run_smoke.ps1
+PASS   rc=0   run_soc_irq_test.ps1
+PASS   rc=0   run_soc_smoke.ps1
+PASS   rc=0   run_soc_uart_bootrom_test.ps1
+PASS   rc=0   run_soc_uart_test.ps1
+PASS   rc=0   run_uart_test.ps1
+REGRESSION FAIL: 2 script(s) failed

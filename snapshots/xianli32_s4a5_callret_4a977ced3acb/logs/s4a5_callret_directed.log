@@ -1,0 +1,1514 @@
+
+== assembling s4a5_callret.asm ==
+program binary: 3647 bytes
+image words: 912 (0x00e40 bytes)
+SYM start                    = 0x00000000
+SYM pm_entry                 = 0x00000098
+SYM user_start               = 0x00000452
+SYM timer_isr                = 0x00000AEC
+SYM int80_handler            = 0x00000C57
+SYM r0_call9a_instr          = 0x0000023F
+SYM r0_9a_callee             = 0x000009E8
+SYM r0_9a_after_call         = 0x00000246
+SYM r0_cb_retf_instr         = 0x00000A2D
+SYM r0_cb_callee             = 0x00000A2D
+SYM r0_cb_inner_return       = 0x00000A20
+SYM r0_cb_outer_after        = 0x000002AA
+SYM r0_ca10_retf_instr       = 0x00000A64
+SYM r0_ca10_callee           = 0x00000A64
+SYM r0_ca10_inner_return     = 0x00000A57
+SYM r0_ca10_outer_after      = 0x0000030E
+SYM r0_ca100_retf_instr      = 0x00000A9E
+SYM r0_ca100_callee          = 0x00000A9E
+SYM r0_ca100_inner_return    = 0x00000A91
+SYM r0_ca100_outer_after     = 0x00000372
+SYM r0_neg_call_instr        = 0x000003E0
+SYM r0_neg_callee            = 0x00000AA1
+SYM r0_neg_after_call        = 0x000003E7
+SYM r0_neg_resume            = 0x0000042A
+SYM r3_e8_call_instr         = 0x0000048E
+SYM r3_e8_callee             = 0x00000952
+SYM r3_e8_after_call         = 0x00000493
+SYM r3_ffreg_call_instr      = 0x000004F3
+SYM r3_ffreg_callee          = 0x00000970
+SYM r3_ffreg_after_call      = 0x000004F5
+SYM r3_ffmem_call_instr      = 0x0000055A
+SYM r3_ffmem_callee          = 0x0000098E
+SYM r3_ffmem_after_call      = 0x00000560
+SYM r3_c3_ret_instr          = 0x000005C5
+SYM r3_c3_target             = 0x000005C6
+SYM r3_c210_ret_instr        = 0x00000662
+SYM r3_c210_target           = 0x00000665
+SYM r3_c2100_ret_instr       = 0x0000070B
+SYM r3_c2100_target          = 0x0000070E
+SYM pre_e8_call_instr        = 0x000007A6
+SYM pre_e8_callee            = 0x000009AC
+SYM pre_e8_after_call        = 0x000007AB
+SYM pre_c3_ret_instr         = 0x00000820
+SYM pre_c3_target            = 0x00000821
+SYM r3_neg_e8_call_instr     = 0x000008A8
+SYM r3_neg_callee            = 0x000009CA
+SYM r3_neg_after_call        = 0x000008AD
+SYM r3_neg_c2_ret_instr      = 0x000008D6
+SYM r3_neg_c2_target         = 0x000008D9
+SYM r3_neg_resume            = 0x0000092B
+== building S4a5 CALL/RET test ==
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | package xianli32_dec_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module xianli32_alu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_decoder
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_mem.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_mem
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   23 | module xianli32_muldiv (
+      |        ^~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_core
+      |        ^~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_bringup_ram.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_bringup_ram
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_uart16550.sv:48:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   48 | module xianli32_uart16550 #(
+      |        ^~~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_boot_rom.sv:26:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   26 | module xianli32_boot_rom (
+      |        ^~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pic8259.sv:101:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+  101 | module xianli32_pic8259 (
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pit8254.sv:112:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+  112 | module xianli32_pit8254 (
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_soc.sv:59:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   59 | module xianli32_soc
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:396:20: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  396 |       prev_pit_out <= dut.u_pit.out_o[0];
+      |                    ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:397:17: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  397 |       prev_irr0 <= dut.u_pic.m_irr_q[0];
+      |                 ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:401:72: Operator EQCASE expects 32 bits on the RHS, but RHS's CONST '1'h0' generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  401 |       if (monitor_armed && dut.u_pit.out_o[0] === 1'b1 && prev_pit_out === 1'b0) begin
+      |                                                                        ^~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:443:21: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  443 |         last_tr_cpl <= dut.u_core.cpl_q;
+      |                     ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:449:29: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  449 |         hist_instr[hist_wr] <= trace.instr[7:0];
+      |                             ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:451:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  451 |         hist_cpl[hist_wr] <= dut.u_core.cpl_q;
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:461:31: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  461 |           w_retire_instr[m_w] <= trace.instr[7:0];
+      |                               ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:486:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'pic_int_vec' generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  486 |           ack_vec[m_h] <= dut.pic_int_vec;
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:487:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  487 |           ack_cpl[m_h] <= dut.u_core.cpl_q;
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:500:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'pic_int' generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  500 |           ack_picint[m_h] <= dut.pic_int;
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:501:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  501 |           ack_pitout[m_h] <= dut.u_pit.out_o[0];
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:502:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  502 |           ack_irr[m_h] <= dut.u_pic.m_irr_q[0];
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:503:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  503 |           ack_isr[m_h] <= dut.u_pic.m_isr_q[0];
+      |                        ^~
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a5_callret/proj/build/obj_s4a5_callret'
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_dpi.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_dpi.cpp
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:32:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:60:13: warning: 'const char* svDpiVersion()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   60 | const char* svDpiVersion() { return "1800-2005"; }
+      |             ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:65:7: warning: 'svBit svGetBitselBit(const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   65 | svBit svGetBitselBit(const svBitVecVal* sp, int bit) { return VL_BITRSHIFT_W(sp, bit) & 1; }
+      |       ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:66:9: warning: 'svLogic svGetBitselLogic(const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   66 | svLogic svGetBitselLogic(const svLogicVecVal* sp, int bit) {
+      |         ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:73:6: warning: 'void svPutBitselBit(svBitVecVal*, int, svBit)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   73 | void svPutBitselBit(svBitVecVal* dp, int bit, svBit s) {
+      |      ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:76:6: warning: 'void svPutBitselLogic(svLogicVecVal*, int, svLogic)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   76 | void svPutBitselLogic(svLogicVecVal* dp, int bit, svLogic s) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:84:6: warning: 'void svGetPartselBit(svBitVecVal*, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   84 | void svGetPartselBit(svBitVecVal* dp, const svBitVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:108:6: warning: 'void svGetPartselLogic(svLogicVecVal*, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  108 | void svGetPartselLogic(svLogicVecVal* dp, const svLogicVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:134:6: warning: 'void svPutPartselBit(svBitVecVal*, svBitVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  134 | void svPutPartselBit(svBitVecVal* dp, const svBitVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:158:6: warning: 'void svPutPartselLogic(svLogicVecVal*, svLogicVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  158 | void svPutPartselLogic(svLogicVecVal* dp, const svLogicVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:204:5: warning: 'int svLeft(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  204 | int svLeft(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->left(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:205:5: warning: 'int svRight(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  205 | int svRight(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->right(d); }
+      |     ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:206:5: warning: 'int svLow(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  206 | int svLow(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->low(d); }
+      |     ^~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:207:5: warning: 'int svHigh(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  207 | int svHigh(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->high(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:208:5: warning: 'int svIncrement(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  208 | int svIncrement(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->increment(d); }
+      |     ^~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:209:5: warning: 'int svSize(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  209 | int svSize(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->elements(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:210:5: warning: 'int svDimensions(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  210 | int svDimensions(const svOpenArrayHandle h) { return _vl_openhandle_varp(h)->udims(); }
+      |     ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:213:7: warning: 'void* svGetArrayPtr(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  213 | void* svGetArrayPtr(const svOpenArrayHandle h) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:219:5: warning: 'int svSizeOfArray(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  219 | int svSizeOfArray(const svOpenArrayHandle h) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:428:7: warning: 'void* svGetArrElemPtr(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  428 | void* svGetArrElemPtr(const svOpenArrayHandle h, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:452:7: warning: 'void* svGetArrElemPtr1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  452 | void* svGetArrElemPtr1(const svOpenArrayHandle h, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:455:7: warning: 'void* svGetArrElemPtr2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  455 | void* svGetArrElemPtr2(const svOpenArrayHandle h, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:458:7: warning: 'void* svGetArrElemPtr3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  458 | void* svGetArrElemPtr3(const svOpenArrayHandle h, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:462:6: warning: 'void svPutBitArrElemVecVal(svOpenArrayHandle, const svBitVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  462 | void svPutBitArrElemVecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:483:6: warning: 'void svPutBitArrElem1VecVal(svOpenArrayHandle, const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  483 | void svPutBitArrElem1VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:486:6: warning: 'void svPutBitArrElem2VecVal(svOpenArrayHandle, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  486 | void svPutBitArrElem2VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:490:6: warning: 'void svPutBitArrElem3VecVal(svOpenArrayHandle, const svBitVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  490 | void svPutBitArrElem3VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:494:6: warning: 'void svPutLogicArrElemVecVal(svOpenArrayHandle, const svLogicVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  494 | void svPutLogicArrElemVecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:515:6: warning: 'void svPutLogicArrElem1VecVal(svOpenArrayHandle, const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  515 | void svPutLogicArrElem1VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:518:6: warning: 'void svPutLogicArrElem2VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  518 | void svPutLogicArrElem2VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:522:6: warning: 'void svPutLogicArrElem3VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  522 | void svPutLogicArrElem3VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:530:6: warning: 'void svGetBitArrElemVecVal(svBitVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  530 | void svGetBitArrElemVecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:551:6: warning: 'void svGetBitArrElem1VecVal(svBitVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  551 | void svGetBitArrElem1VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:554:6: warning: 'void svGetBitArrElem2VecVal(svBitVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  554 | void svGetBitArrElem2VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:557:6: warning: 'void svGetBitArrElem3VecVal(svBitVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  557 | void svGetBitArrElem3VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:561:6: warning: 'void svGetLogicArrElemVecVal(svLogicVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  561 | void svGetLogicArrElemVecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:582:6: warning: 'void svGetLogicArrElem1VecVal(svLogicVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  582 | void svGetLogicArrElem1VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:585:6: warning: 'void svGetLogicArrElem2VecVal(svLogicVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  585 | void svGetLogicArrElem2VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:588:6: warning: 'void svGetLogicArrElem3VecVal(svLogicVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  588 | void svGetLogicArrElem3VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:593:7: warning: 'svBit svGetBitArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  593 | svBit svGetBitArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:616:7: warning: 'svBit svGetBitArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  616 | svBit svGetBitArrElem1(const svOpenArrayHandle s, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:619:7: warning: 'svBit svGetBitArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  619 | svBit svGetBitArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:622:7: warning: 'svBit svGetBitArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  622 | svBit svGetBitArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:625:9: warning: 'svLogic svGetLogicArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  625 | svLogic svGetLogicArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |         ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:649:9: warning: 'svLogic svGetLogicArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  649 | svLogic svGetLogicArrElem1(const svOpenArrayHandle s, int indx1) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:653:9: warning: 'svLogic svGetLogicArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  653 | svLogic svGetLogicArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:657:9: warning: 'svLogic svGetLogicArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  657 | svLogic svGetLogicArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:662:6: warning: 'void svPutBitArrElem(svOpenArrayHandle, svBit, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  662 | void svPutBitArrElem(const svOpenArrayHandle d, svBit value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:683:6: warning: 'void svPutBitArrElem1(svOpenArrayHandle, svBit, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  683 | void svPutBitArrElem1(const svOpenArrayHandle d, svBit value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:686:6: warning: 'void svPutBitArrElem2(svOpenArrayHandle, svBit, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  686 | void svPutBitArrElem2(const svOpenArrayHandle d, svBit value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:689:6: warning: 'void svPutBitArrElem3(svOpenArrayHandle, svBit, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  689 | void svPutBitArrElem3(const svOpenArrayHandle d, svBit value, int indx1, int indx2, int indx3) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:692:6: warning: 'void svPutLogicArrElem(svOpenArrayHandle, svLogic, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  692 | void svPutLogicArrElem(const svOpenArrayHandle d, svLogic value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:714:6: warning: 'void svPutLogicArrElem1(svOpenArrayHandle, svLogic, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  714 | void svPutLogicArrElem1(const svOpenArrayHandle d, svLogic value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:718:6: warning: 'void svPutLogicArrElem2(svOpenArrayHandle, svLogic, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  718 | void svPutLogicArrElem2(const svOpenArrayHandle d, svLogic value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:722:6: warning: 'void svPutLogicArrElem3(svOpenArrayHandle, svLogic, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  722 | void svPutLogicArrElem3(const svOpenArrayHandle d, svLogic value, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:731:9: warning: 'void* svGetScope()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  731 | svScope svGetScope() {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:740:9: warning: 'void* svSetScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  740 | svScope svSetScope(const svScope scope) {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:748:13: warning: 'const char* svGetNameFromScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  748 | const char* svGetNameFromScope(const svScope scope) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:753:9: warning: 'void* svGetScopeFromName(const char*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  753 | svScope svGetScopeFromName(const char* scopeName) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:758:5: warning: 'int svPutUserData(svScope, void*, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  758 | int svPutUserData(const svScope scope, void* userKey, void* userData) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:763:7: warning: 'void* svGetUserData(svScope, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  763 | void* svGetUserData(const svScope scope, void* userKey) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:767:5: warning: 'int svGetCallerInfo(const char**, int*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  767 | int svGetCallerInfo(const char** fileNamepp, int* lineNumberp) {
+      |     ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:780:5: warning: 'int svGetTime(svScope, svTimeVal*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  780 | int svGetTime(const svScope /*scope*/, svTimeVal* time) {
+      |     ^~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_s4a5_callret__pch.h -o Vtb_xianli32_s4a5_callret__pch.h.fast.gch
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_s4a5_callret__pch.h -o Vtb_xianli32_s4a5_callret__pch.h.slow.gch
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_s4a5_callret__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_s4a5_callret__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret__ConstPool__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret___024root__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret___024root__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret__Syms__Slow.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__3.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__4.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__5.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_xianli32_s4a5_callret__ALL.a    -pthread -lpthread -latomic   -o xianli32_s4a5_callret.exe
+rm Vtb_xianli32_s4a5_callret__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a5_callret/proj/build/obj_s4a5_callret'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 3.326 MB sources in 18 modules, into 10.438 MB in 13 C++ files needing 0.010 MB
+- Verilator: Walltime 15.704 s (elab=0.038, cvt=0.993, bld=14.514); cpu 1.031 s on 2 threads; allocated 102.754 MB
+== running S4a5 CALL/RET test ==
+TUNE_USED[0]=19 ticks (76 clocks)
+TUNE_USED[1]=21 ticks (84 clocks)
+TUNE_USED[2]=18 ticks (72 clocks)
+TUNE_USED[3]=16 ticks (64 clocks)
+TUNE_USED[4]=17 ticks (68 clocks)
+TUNE_USED[5]=17 ticks (68 clocks)
+TUNE_USED[6]=28 ticks (112 clocks)
+TUNE_USED[7]=45 ticks (180 clocks)
+TUNE_USED[8]=80 ticks (320 clocks)
+TUNE_USED[9]=82 ticks (328 clocks)
+TUNE_USED[10]=18 ticks (72 clocks)
+TUNE_USED[11]=18 ticks (72 clocks)
+WATCH_START w=0 R0_FAR_CALL_9A addr=0x0000023f @39528 cpl=0 efl=0x00000246 shadow=0
+PIT_OUT_RISE #1 @39552 state=3 pc=0x00000246 efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #1 @39553 state=3 pc=0x00000246 efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=0 R0_FAR_CALL_9A addr=0x0000023f @39560 eip=0x0000023f efl=0x00000246 cpl=0 instr=0x9a
+PIC_ACK #1 @39562 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x000009e8 pit_out=1 tr=2196 commits_since_irr=1 pending_if0_cycles=0 pit_rise=39552 irr_rise=39553 shadow=0
+ TR_HIST ack=1 age=11 @39324 eip=0x0000022a instr=0xb0 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=10 @39341 eip=0x0000022c instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=9 @39365 eip=0x0000022d instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=8 @39394 eip=0x00000231 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=7 @39411 eip=0x00000237 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=6 @39427 eip=0x00000238 instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=5 @39444 eip=0x0000023a instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=4 @39459 eip=0x0000023b instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=3 @39474 eip=0x0000023c instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=2 @39489 eip=0x0000023d instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=1 @39504 eip=0x0000023e instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=0 @39560 eip=0x0000023f instr=0x9a efl=0x00000246 cpl=0
+WATCH_START w=1 R0_RETF_CB addr=0x00000a2d @63582 cpl=0 efl=0x00000246 shadow=0
+PIT_OUT_RISE #2 @63584 state=2 pc=0x00000a2e efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #2 @63585 state=2 pc=0x00000a2e efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=1 R0_RETF_CB addr=0x00000a2d @63616 eip=0x00000a2d efl=0x00000246 cpl=0 instr=0xcb
+PIC_ACK #2 @63618 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x00000a20 pit_out=1 tr=3391 commits_since_irr=1 pending_if0_cycles=0 pit_rise=63584 irr_rise=63585 shadow=0
+ TR_HIST ack=2 age=11 @63331 eip=0x00000291 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=10 @63360 eip=0x00000295 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=9 @63377 eip=0x0000029b instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=8 @63393 eip=0x0000029c instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=7 @63410 eip=0x0000029e instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=6 @63425 eip=0x0000029f instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=5 @63440 eip=0x000002a0 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=4 @63455 eip=0x000002a1 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=3 @63470 eip=0x000002a2 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=2 @63520 eip=0x000002a3 instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=1 @63570 eip=0x00000a19 instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=0 @63616 eip=0x00000a2d instr=0xcb efl=0x00000246 cpl=0
+WATCH_START w=2 R0_RETF_CA10 addr=0x00000a64 @87554 cpl=0 efl=0x00000206 shadow=0
+PIT_OUT_RISE #3 @87556 state=2 pc=0x00000a67 efl=0x00000206 cpl=0 shadow=0
+PIC_IRR0_RISE #3 @87557 state=2 pc=0x00000a67 efl=0x00000206 cpl=0 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=2 R0_RETF_CA10 addr=0x00000a64 @87588 eip=0x00000a64 efl=0x00000206 cpl=0 instr=0xca
+PIC_ACK #3 @87590 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000206 pc=0x00000a57 pit_out=1 tr=4582 commits_since_irr=1 pending_if0_cycles=0 pit_rise=87556 irr_rise=87557 shadow=0
+ TR_HIST ack=3 age=11 @87257 eip=0x00000303 instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=10 @87272 eip=0x00000304 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=9 @87287 eip=0x00000305 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=8 @87302 eip=0x00000306 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=7 @87352 eip=0x00000307 instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=6 @87375 eip=0x00000a2e instr=0x83 efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=5 @87403 eip=0x00000a31 instr=0xc7 efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=4 @87432 eip=0x00000a38 instr=0xc7 efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=3 @87461 eip=0x00000a40 instr=0xc7 efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=2 @87490 eip=0x00000a48 instr=0xc7 efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=1 @87540 eip=0x00000a50 instr=0x9a efl=0x00000206 cpl=0
+ TR_HIST ack=3 age=0 @87588 eip=0x00000a64 instr=0xca efl=0x00000206 cpl=0
+WATCH_START w=3 R0_RETF_CA100 addr=0x00000a9e @112228 cpl=0 efl=0x00000202 shadow=0
+PIT_OUT_RISE #4 @112236 state=1 pc=0x00000aa1 efl=0x00000202 cpl=0 shadow=0
+PIC_IRR0_RISE #4 @112237 state=2 pc=0x00000aa1 efl=0x00000202 cpl=0 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=3 R0_RETF_CA100 addr=0x00000a9e @112262 eip=0x00000a9e efl=0x00000202 cpl=0 instr=0xca
+PIC_ACK #4 @112264 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x00000a91 pit_out=1 tr=5806 commits_since_irr=1 pending_if0_cycles=0 pit_rise=112236 irr_rise=112237 shadow=0
+ TR_HIST ack=4 age=11 @111912 eip=0x00000366 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=10 @111927 eip=0x00000367 instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=9 @111942 eip=0x00000368 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=8 @111957 eip=0x00000369 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=7 @111972 eip=0x0000036a instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=6 @112028 eip=0x0000036b instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=5 @112048 eip=0x00000a67 instr=0x81 efl=0x00000202 cpl=0
+ TR_HIST ack=4 age=4 @112082 eip=0x00000a6d instr=0xc7 efl=0x00000202 cpl=0
+ TR_HIST ack=4 age=3 @112114 eip=0x00000a74 instr=0xc7 efl=0x00000202 cpl=0
+ TR_HIST ack=4 age=2 @112152 eip=0x00000a7f instr=0xc7 efl=0x00000202 cpl=0
+ TR_HIST ack=4 age=1 @112208 eip=0x00000a8a instr=0x9a efl=0x00000202 cpl=0
+ TR_HIST ack=4 age=0 @112262 eip=0x00000a9e instr=0xca efl=0x00000202 cpl=0
+PIT_OUT_RISE #5 @137148 state=0 pc=0x00000ac6 efl=0x00000046 cpl=0 shadow=0
+PIC_IRR0_RISE #5 @137149 state=0 pc=0x00000ac6 efl=0x00000046 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #5 @138047 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x0000042a pit_out=1 tr=7086 commits_since_irr=36 pending_if0_cycles=879 pit_rise=137148 irr_rise=137149 shadow=0
+ TR_HIST ack=5 age=11 @137788 eip=0x00000402 instr=0xb0 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=10 @137805 eip=0x00000404 instr=0xee efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=9 @137822 eip=0x00000405 instr=0xec efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=8 @137839 eip=0x00000406 instr=0x0f efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=7 @137866 eip=0x00000409 instr=0x89 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=6 @137899 eip=0x0000040f instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=5 @137927 eip=0x00000414 instr=0xa1 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=4 @137954 eip=0x00000419 instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=3 @137988 eip=0x0000041e instr=0xa1 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=2 @138015 eip=0x00000423 instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=1 @138030 eip=0x00000428 instr=0xfb efl=0x00000202 cpl=0
+ TR_HIST ack=5 age=0 @138045 eip=0x00000429 instr=0x90 efl=0x00000202 cpl=0
+WATCH_START w=4 R3_CALL_E8 addr=0x0000048e @161451 cpl=3 efl=0x00003202 shadow=0
+PIT_OUT_RISE #6 @161456 state=3 pc=0x00000493 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #6 @161457 state=13 pc=0x00000952 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=4 R3_CALL_E8 addr=0x0000048e @161461 eip=0x0000048e efl=0x00003202 cpl=3 instr=0xe8
+PIC_ACK #6 @161463 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x00000952 pit_out=1 tr=8253 commits_since_irr=1 pending_if0_cycles=879 pit_rise=161456 irr_rise=161457 shadow=0
+ TR_HIST ack=6 age=11 @161248 eip=0x00000476 instr=0x66 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=10 @161264 eip=0x0000047a instr=0xb0 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=9 @161281 eip=0x0000047c instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=8 @161305 eip=0x0000047d instr=0x66 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=7 @161334 eip=0x00000481 instr=0x66 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=6 @161351 eip=0x00000487 instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=5 @161367 eip=0x00000488 instr=0x88 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=4 @161384 eip=0x0000048a instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=3 @161399 eip=0x0000048b instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=2 @161414 eip=0x0000048c instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=1 @161429 eip=0x0000048d instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=0 @161461 eip=0x0000048e instr=0xe8 efl=0x00003202 cpl=3
+WATCH_START w=5 R3_CALL_FF_REG addr=0x000004f3 @185325 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #7 @185328 state=3 pc=0x000004f5 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #7 @185329 state=3 pc=0x000004f5 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=5 R3_CALL_FF_REG addr=0x000004f3 @185335 eip=0x000004f3 efl=0x00003246 cpl=3 instr=0xff
+PIC_ACK #7 @185337 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x00000970 pit_out=1 tr=9440 commits_since_irr=1 pending_if0_cycles=879 pit_rise=185328 irr_rise=185329 shadow=0
+ TR_HIST ack=7 age=11 @185128 eip=0x000004da instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=10 @185145 eip=0x000004dc instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=9 @185169 eip=0x000004dd instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=8 @185198 eip=0x000004e1 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=7 @185215 eip=0x000004e7 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=6 @185231 eip=0x000004e8 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=5 @185248 eip=0x000004ea instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=4 @185267 eip=0x000004eb instr=0xb8 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=3 @185282 eip=0x000004f0 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=2 @185297 eip=0x000004f1 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=1 @185312 eip=0x000004f2 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=0 @185335 eip=0x000004f3 instr=0xff efl=0x00003246 cpl=3
+WATCH_START w=6 R3_CALL_FF_MEM addr=0x0000055a @210226 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #8 @210232 state=2 pc=0x00000560 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #8 @210233 state=2 pc=0x00000560 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=6 R3_CALL_FF_MEM addr=0x0000055a @210244 eip=0x0000055a efl=0x00003246 cpl=3 instr=0xff
+PIC_ACK #8 @210246 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x0000098e pit_out=1 tr=10678 commits_since_irr=1 pending_if0_cycles=879 pit_rise=210232 irr_rise=210233 shadow=0
+ TR_HIST ack=8 age=11 @210028 eip=0x00000542 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=10 @210044 eip=0x00000546 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=9 @210061 eip=0x00000548 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=8 @210079 eip=0x00000549 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=7 @210114 eip=0x0000054d instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=6 @210131 eip=0x00000553 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=5 @210147 eip=0x00000554 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=4 @210164 eip=0x00000556 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=3 @210179 eip=0x00000557 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=2 @210194 eip=0x00000558 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=1 @210209 eip=0x00000559 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=0 @210244 eip=0x0000055a instr=0xff efl=0x00003246 cpl=3
+WATCH_START w=7 R3_RET_C3 addr=0x000005c5 @235158 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #9 @235160 state=2 pc=0x000005c6 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #9 @235161 state=2 pc=0x000005c6 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=7 R3_RET_C3 addr=0x000005c5 @235168 eip=0x000005c5 efl=0x00003246 cpl=3 instr=0xc3
+PIC_ACK #9 @235170 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x000005c6 pit_out=1 tr=11917 commits_since_irr=1 pending_if0_cycles=879 pit_rise=235160 irr_rise=235161 shadow=0
+ TR_HIST ack=9 age=11 @234965 eip=0x000005ad instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=10 @234981 eip=0x000005b1 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=9 @234998 eip=0x000005b3 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=8 @235016 eip=0x000005b4 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=7 @235045 eip=0x000005b8 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=6 @235062 eip=0x000005be instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=5 @235084 eip=0x000005bf instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=4 @235101 eip=0x000005c1 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=3 @235116 eip=0x000005c2 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=2 @235131 eip=0x000005c3 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=1 @235146 eip=0x000005c4 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=0 @235168 eip=0x000005c5 instr=0xc3 efl=0x00003246 cpl=3
+WATCH_START w=8 R3_RET_C2_10 addr=0x00000662 @259100 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #10 @259104 state=2 pc=0x00000665 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #10 @259105 state=2 pc=0x00000665 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=8 R3_RET_C2_10 addr=0x00000662 @259110 eip=0x00000662 efl=0x00003246 cpl=3 instr=0xc2
+PIC_ACK #10 @259112 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x00000665 pit_out=1 tr=13106 commits_since_irr=1 pending_if0_cycles=879 pit_rise=259104 irr_rise=259105 shadow=0
+ TR_HIST ack=10 age=11 @258911 eip=0x0000064a instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=10 @258927 eip=0x0000064e instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=9 @258944 eip=0x00000650 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=8 @258962 eip=0x00000651 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=7 @258991 eip=0x00000655 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=6 @259008 eip=0x0000065b instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=5 @259024 eip=0x0000065c instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=4 @259041 eip=0x0000065e instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=3 @259056 eip=0x0000065f instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=2 @259071 eip=0x00000660 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=1 @259086 eip=0x00000661 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=0 @259110 eip=0x00000662 instr=0xc2 efl=0x00003246 cpl=3
+WATCH_START w=9 R3_RET_C2_100 addr=0x0000070b @283791 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #11 @283796 state=2 pc=0x0000070e efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #11 @283797 state=2 pc=0x0000070e efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=9 R3_RET_C2_100 addr=0x0000070b @283801 eip=0x0000070b efl=0x00003246 cpl=3 instr=0xc2
+PIC_ACK #11 @283803 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x0000070e pit_out=1 tr=14331 commits_since_irr=1 pending_if0_cycles=879 pit_rise=283796 irr_rise=283797 shadow=0
+ TR_HIST ack=11 age=11 @283596 eip=0x000006f3 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=10 @283612 eip=0x000006f7 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=9 @283629 eip=0x000006f9 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=8 @283647 eip=0x000006fa instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=7 @283682 eip=0x000006fe instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=6 @283699 eip=0x00000704 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=5 @283715 eip=0x00000705 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=4 @283732 eip=0x00000707 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=3 @283747 eip=0x00000708 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=2 @283762 eip=0x00000709 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=1 @283777 eip=0x0000070a instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=0 @283801 eip=0x0000070b instr=0xc2 efl=0x00003246 cpl=3
+WATCH_START w=12 PREV_MOV_EDX_FOR_PRE_E8 addr=0x000007a0 @309090 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #12 @309096 state=2 pc=0x000007a6 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #12 @309097 state=2 pc=0x000007a6 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=12 PREV_MOV_EDX_FOR_PRE_E8 addr=0x000007a0 @309101 eip=0x000007a0 efl=0x00003246 cpl=3 instr=0x8b
+PIC_ACK #12 @309103 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x000007a6 pit_out=1 tr=15587 commits_since_irr=1 pending_if0_cycles=879 pit_rise=309096 irr_rise=309097 shadow=0
+ TR_HIST ack=12 age=11 @308892 eip=0x00000788 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=10 @308908 eip=0x0000078c instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=9 @308925 eip=0x0000078e instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=8 @308949 eip=0x0000078f instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=7 @308978 eip=0x00000793 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=6 @308995 eip=0x00000799 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=5 @309011 eip=0x0000079a instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=4 @309028 eip=0x0000079c instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=3 @309043 eip=0x0000079d instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=2 @309058 eip=0x0000079e instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=1 @309073 eip=0x0000079f instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=0 @309101 eip=0x000007a0 instr=0x8b efl=0x00003246 cpl=3
+WATCH_START w=10 PRE_CALL_E8_BOUNDARY addr=0x000007a6 @327735 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=10 PRE_CALL_E8_BOUNDARY addr=0x000007a6 @327745 eip=0x000007a6 efl=0x00003246 cpl=3 instr=0xe8
+WATCH_START w=13 PREV_MOV_EDX_FOR_PRE_C3 addr=0x0000081a @333717 cpl=3 efl=0x00003246 shadow=0
+PIT_OUT_RISE #13 @333724 state=2 pc=0x00000820 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #13 @333725 state=1 pc=0x00000820 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+WATCH_RETIRE w=13 PREV_MOV_EDX_FOR_PRE_C3 addr=0x0000081a @333728 eip=0x0000081a efl=0x00003246 cpl=3 instr=0x8b
+PIC_ACK #13 @333730 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x00000820 pit_out=1 tr=16809 commits_since_irr=1 pending_if0_cycles=879 pit_rise=333724 irr_rise=333725 shadow=0
+ TR_HIST ack=13 age=11 @333519 eip=0x00000802 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=10 @333535 eip=0x00000806 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=9 @333552 eip=0x00000808 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=8 @333570 eip=0x00000809 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=7 @333605 eip=0x0000080d instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=6 @333622 eip=0x00000813 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=5 @333638 eip=0x00000814 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=4 @333655 eip=0x00000816 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=3 @333670 eip=0x00000817 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=2 @333685 eip=0x00000818 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=1 @333700 eip=0x00000819 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=0 @333728 eip=0x0000081a instr=0x8b efl=0x00003246 cpl=3
+WATCH_START w=11 PRE_RET_C3_BOUNDARY addr=0x00000820 @352336 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=11 PRE_RET_C3_BOUNDARY addr=0x00000820 @352346 eip=0x00000820 efl=0x00003246 cpl=3 instr=0xc3
+PIT_OUT_RISE #14 @358304 state=13 pc=0x00000ac7 efl=0x00003046 cpl=3 shadow=0
+PIC_IRR0_RISE #14 @358305 state=13 pc=0x00000ac7 efl=0x00003046 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #14 @359494 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000092b pit_out=1 tr=18082 commits_since_irr=50 pending_if0_cycles=2049 pit_rise=358304 irr_rise=358305 shadow=0
+ TR_HIST ack=14 age=11 @359241 eip=0x00000903 instr=0xb0 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=10 @359258 eip=0x00000905 instr=0xee efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=9 @359275 eip=0x00000906 instr=0xec efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=8 @359292 eip=0x00000907 instr=0x0f efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=7 @359319 eip=0x0000090a instr=0x89 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=6 @359346 eip=0x00000910 instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=5 @359374 eip=0x00000915 instr=0xa1 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=4 @359401 eip=0x0000091a instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=3 @359435 eip=0x0000091f instr=0xa1 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=2 @359462 eip=0x00000924 instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=14 age=1 @359477 eip=0x00000929 instr=0xfb efl=0x00003202 cpl=3
+ TR_HIST ack=14 age=0 @359492 eip=0x0000092a instr=0x90 efl=0x00003202 cpl=3
+S4A5_STATE cycles=396999 traces=19966 user_traces=2745 hlt_commits=1 hlt_before_done=0 exc=0 ack=14 vec20=14 other=0 noint=0 badpulse=0 maxrun=1 ack_if0=0
+S4A5_POWER sleep_cycles=0 halt_cycles=39 exc_state_cycles=0 intr_state_cycles=1080 pending_if0_cycles=2049 pending_if0_commits=82 pit_rises=14 irr_rises=14
+S4A5_RAM irq_count=14 eoi_count=14 got_gp=0 done=1 phase=40 if1_iters=300 if1_irq=0 if1_post=0
+S4A5_DBG IDT020=00080aec/00008e00 IDT00D=00080acc/00008e00 GDT08=0000ffff/00cf9a00 GDT10=0000ffff/00cf9200
+REC_SUM r=0 eip=0x000009e8 cs=0x0040 efl=0x00000246 esp=0x00037ff8 ss=0x0010 live=0x00000046 entry=0x00037fec ebp=0x00037fcc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021104 mark_val=0x00000000 oldeoi=0 phase=10 snap=00000246/00000008/11223344/00000000
+REC_SUM r=1 eip=0x00000a20 cs=0x0040 efl=0x00000246 esp=0x00037ff8 ss=0x0010 live=0x00000046 entry=0x00037fec ebp=0x00037fcc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021124 mark_val=0x00000000 oldeoi=1 phase=11 snap=000002aa/00000008/11223344/00000000
+REC_SUM r=2 eip=0x00000a57 cs=0x0040 efl=0x00000206 esp=0x00037ff8 ss=0x0010 live=0x00000006 entry=0x00037fec ebp=0x00037fcc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021134 mark_val=0x00000000 oldeoi=2 phase=12 snap=0000030e/00000008/11223344/00000000
+REC_SUM r=3 eip=0x00000a91 cs=0x0040 efl=0x00000202 esp=0x00037ff8 ss=0x0010 live=0x00000002 entry=0x00037fec ebp=0x00037fcc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021144 mark_val=0x00000000 oldeoi=3 phase=13 snap=00000372/00000008/11223344/00000000
+REC_SUM r=4 eip=0x0000042a cs=0x0008 efl=0x00000202 esp=0x00038000 ss=0x0010 live=0x00000002 entry=0x00037ff4 ebp=0x00037fd4 kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021164 mark_val=0x00000001 oldeoi=4 phase=14 snap=11223344/00000000/00000000/00000000
+REC_SUM r=5 eip=0x00000952 cs=0x001b efl=0x00003202 esp=0x0002fffc ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021200 mark_val=0x00000000 oldeoi=5 phase=20 snap=00000493/11223344/00000000/00000000
+REC_SUM r=6 eip=0x00000970 cs=0x001b efl=0x00003246 esp=0x0002fffc ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021218 mark_val=0x00000000 oldeoi=6 phase=21 snap=000004f5/11223344/00000000/00000000
+REC_SUM r=7 eip=0x0000098e cs=0x001b efl=0x00003246 esp=0x0002fffc ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021230 mark_val=0x00000000 oldeoi=7 phase=22 snap=00000560/11223344/00000000/00000000
+REC_SUM r=8 eip=0x000005c6 cs=0x001b efl=0x00003246 esp=0x00030004 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021248 mark_val=0x00000000 oldeoi=8 phase=23 snap=a5a5c3c3/00000000/00000000/00000000
+REC_SUM r=9 eip=0x00000665 cs=0x001b efl=0x00003246 esp=0x00030014 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021258 mark_val=0x00000000 oldeoi=9 phase=24 snap=00000000/00000000/00000000/00000000
+REC_SUM r=10 eip=0x0000070e cs=0x001b efl=0x00003246 esp=0x00030104 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021270 mark_val=0x00000000 oldeoi=10 phase=25 snap=00000000/00000000/00000000/00000000
+REC_SUM r=11 eip=0x000007a6 cs=0x001b efl=0x00003246 esp=0x00030000 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021288 mark_val=0x00000000 oldeoi=11 phase=26 snap=11223344/11111111/20202020/30303030
+REC_SUM r=12 eip=0x00000820 cs=0x001b efl=0x00003246 esp=0x00030000 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x000212a0 mark_val=0x00000000 oldeoi=12 phase=27 snap=00000821/a5a5c3c4/20202020/30303030
+REC_SUM r=13 eip=0x0000092b cs=0x001b efl=0x00003202 esp=0x0002f000 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x000212c0 mark_val=0x00000001 oldeoi=13 phase=30 snap=00000000/00000000/00000000/00000000
+REC_SUM r=14 eip=0x00000000 cs=0x0000 efl=0x00000000 esp=0x00000000 ss=0x0000 live=0x00000000 entry=0x00000000 ebp=0x00000000 kind=0 isrpre=0x00 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0000 es=0x0000 mark_ptr=0x00000000 mark_val=0x00000000 oldeoi=0 phase=0 snap=00000000/00000000/00000000/00000000
+REC_SUM r=15 eip=0x00000000 cs=0x0000 efl=0x00000000 esp=0x00000000 ss=0x0000 live=0x00000000 entry=0x00000000 ebp=0x00000000 kind=0 isrpre=0x00 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0000 es=0x0000 mark_ptr=0x00000000 mark_val=0x00000000 oldeoi=0 phase=0 snap=00000000/00000000/00000000/00000000
+REC_SUM r=16 eip=0x00000000 cs=0x0000 efl=0x00000000 esp=0x00000000 ss=0x0000 live=0x00000000 entry=0x00000000 ebp=0x00000000 kind=0 isrpre=0x00 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0000 es=0x0000 mark_ptr=0x00000000 mark_val=0x00000000 oldeoi=0 phase=0 snap=00000000/00000000/00000000/00000000
+ACK_SUM ack=1 @39562 vec=0x20 cpl=0 efl=0x00000246 pc=0x000009e8 pit_rise=39552 irr_rise=39553 pit_cnt=1 irr_cnt=1 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x0000023f@39560 w_start=1 w_retire=1
+ACK_SUM ack=2 @63618 vec=0x20 cpl=0 efl=0x00000246 pc=0x00000a20 pit_rise=63584 irr_rise=63585 pit_cnt=2 irr_cnt=2 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a2d@63616 w_start=1 w_retire=1
+ACK_SUM ack=3 @87590 vec=0x20 cpl=0 efl=0x00000206 pc=0x00000a57 pit_rise=87556 irr_rise=87557 pit_cnt=3 irr_cnt=3 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a64@87588 w_start=1 w_retire=1
+ACK_SUM ack=4 @112264 vec=0x20 cpl=0 efl=0x00000202 pc=0x00000a91 pit_rise=112236 irr_rise=112237 pit_cnt=4 irr_cnt=4 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a9e@112262 w_start=1 w_retire=1
+ACK_SUM ack=5 @138047 vec=0x20 cpl=0 efl=0x00000202 pc=0x0000042a pit_rise=137148 irr_rise=137149 pit_cnt=5 irr_cnt=5 commits_since_irr=36 pend_if0_cyc=879 last_tr=0x00000429@138045 w_start=-1 w_retire=-1
+ACK_SUM ack=6 @161463 vec=0x20 cpl=3 efl=0x00003202 pc=0x00000952 pit_rise=161456 irr_rise=161457 pit_cnt=6 irr_cnt=6 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x0000048e@161461 w_start=1 w_retire=1
+ACK_SUM ack=7 @185337 vec=0x20 cpl=3 efl=0x00003246 pc=0x00000970 pit_rise=185328 irr_rise=185329 pit_cnt=7 irr_cnt=7 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x000004f3@185335 w_start=1 w_retire=1
+ACK_SUM ack=8 @210246 vec=0x20 cpl=3 efl=0x00003246 pc=0x0000098e pit_rise=210232 irr_rise=210233 pit_cnt=8 irr_cnt=8 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x0000055a@210244 w_start=1 w_retire=1
+ACK_SUM ack=9 @235170 vec=0x20 cpl=3 efl=0x00003246 pc=0x000005c6 pit_rise=235160 irr_rise=235161 pit_cnt=9 irr_cnt=9 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x000005c5@235168 w_start=1 w_retire=1
+ACK_SUM ack=10 @259112 vec=0x20 cpl=3 efl=0x00003246 pc=0x00000665 pit_rise=259104 irr_rise=259105 pit_cnt=10 irr_cnt=10 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x00000662@259110 w_start=1 w_retire=1
+ACK_SUM ack=11 @283803 vec=0x20 cpl=3 efl=0x00003246 pc=0x0000070e pit_rise=283796 irr_rise=283797 pit_cnt=11 irr_cnt=11 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x0000070b@283801 w_start=1 w_retire=1
+ACK_SUM ack=12 @309103 vec=0x20 cpl=3 efl=0x00003246 pc=0x000007a6 pit_rise=309096 irr_rise=309097 pit_cnt=12 irr_cnt=12 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x000007a0@309101 w_start=0 w_retire=0
+ACK_SUM ack=13 @333730 vec=0x20 cpl=3 efl=0x00003246 pc=0x00000820 pit_rise=333724 irr_rise=333725 pit_cnt=13 irr_cnt=13 commits_since_irr=1 pend_if0_cyc=879 last_tr=0x0000081a@333728 w_start=0 w_retire=0
+ACK_SUM ack=14 @359494 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000092b pit_rise=358304 irr_rise=358305 pit_cnt=14 irr_cnt=14 commits_since_irr=50 pend_if0_cyc=2049 last_tr=0x0000092a@359492 w_start=-1 w_retire=-1
+ACK_SUM ack=15 @-1 vec=0xffffffff cpl=-1 efl=0x00000000 pc=0x00000000 pit_rise=-1 irr_rise=-1 pit_cnt=0 irr_cnt=0 commits_since_irr=0 pend_if0_cyc=0 last_tr=0x00000000@-1 w_start=-1 w_retire=-1
+ACK_SUM ack=16 @-1 vec=0xffffffff cpl=-1 efl=0x00000000 pc=0x00000000 pit_rise=-1 irr_rise=-1 pit_cnt=0 irr_cnt=0 commits_since_irr=0 pend_if0_cyc=0 last_tr=0x00000000@-1 w_start=-1 w_retire=-1
+ACK_SUM ack=17 @-1 vec=0xffffffff cpl=-1 efl=0x00000000 pc=0x00000000 pit_rise=-1 irr_rise=-1 pit_cnt=0 irr_cnt=0 commits_since_irr=0 pend_if0_cyc=0 last_tr=0x00000000@-1 w_start=-1 w_retire=-1
+WATCH_SUM w=0 R0_FAR_CALL_9A start=@39528 retire=@39560 start_cnt=1 retire_cnt=1 instr=0x9a
+WATCH_SUM w=1 R0_RETF_CB start=@63582 retire=@63616 start_cnt=1 retire_cnt=1 instr=0xcb
+WATCH_SUM w=2 R0_RETF_CA10 start=@87554 retire=@87588 start_cnt=1 retire_cnt=1 instr=0xca
+WATCH_SUM w=3 R0_RETF_CA100 start=@112228 retire=@112262 start_cnt=1 retire_cnt=1 instr=0xca
+WATCH_SUM w=4 R3_CALL_E8 start=@161451 retire=@161461 start_cnt=1 retire_cnt=1 instr=0xe8
+WATCH_SUM w=5 R3_CALL_FF_REG start=@185325 retire=@185335 start_cnt=1 retire_cnt=1 instr=0xff
+WATCH_SUM w=6 R3_CALL_FF_MEM start=@210226 retire=@210244 start_cnt=1 retire_cnt=1 instr=0xff
+WATCH_SUM w=7 R3_RET_C3 start=@235158 retire=@235168 start_cnt=1 retire_cnt=1 instr=0xc3
+WATCH_SUM w=8 R3_RET_C2_10 start=@259100 retire=@259110 start_cnt=1 retire_cnt=1 instr=0xc2
+WATCH_SUM w=9 R3_RET_C2_100 start=@283791 retire=@283801 start_cnt=1 retire_cnt=1 instr=0xc2
+WATCH_SUM w=10 PRE_CALL_E8_BOUNDARY start=@327735 retire=@327745 start_cnt=1 retire_cnt=1 instr=0xe8
+WATCH_SUM w=11 PRE_RET_C3_BOUNDARY start=@352336 retire=@352346 start_cnt=1 retire_cnt=1 instr=0xc3
+WATCH_SUM w=12 PREV_MOV_EDX_FOR_PRE_E8 start=@309090 retire=@309101 start_cnt=1 retire_cnt=1 instr=0x8b
+WATCH_SUM w=13 PREV_MOV_EDX_FOR_PRE_C3 start=@333717 retire=@333728 start_cnt=1 retire_cnt=1 instr=0x8b
+GUEST_MARKERS IF1_ITERS=300 IF1_IRQ=0 IF1_POST=0
+GUEST_MARKERS A9A=1/1/229368/582/8/287454020/64/229376 CB=1/229368/1/229376 CA10=1/229368/1/229376 CA100=1/229368/1/229376
+GUEST_MARKERS E8=1/1/196604/1171/287454020/196608 FFR=1/1/196604/1269/287454020/196608 FFM=1/1/196604/1376/287454020/196608
+GUEST_MARKERS C3=1/196612/1478/2779104195 C210=1/196628/269488144/538976288/1077952576/1637 C2100=1/196868/286331153/2223277188/3405691582/1806
+GUEST_MARKERS PRE_E8=1/1/196604/1963/287454020/196608 PRE_C3=1/196612/2779104196/2081
+GUEST_NEG0 before_irq=4 before_eoi=4 irr_still=1 isr=0x00 post_irq=4 post_eoi=4 callee=1 callee_esp=0x00037ff8 slot0=0x000003e7 slot1=0x00000008 post=1 obs_esp=0x00038000
+GUEST_NEG3 before_irq=13 before_eoi=13 irr_still=1 isr=0x00 post_irq=13 post_eoi=13 callee=1 callee_esp=0x0002fffc slot0=0x000008ad slot1=0x11223344 call_ret=1 c2_ret=1 c2_obs_esp=0x00030014 c2_skip=0x13572468 resume=1
+UART_DECODED_BEGIN count=845 frame_err=0 overrun=0
+S4A5_IF1_NOPIT_OK
+I0 EIP=000009E8 CS=00000040 EFL=00000246
+S4A5_R0_9A_OK
+I1 EIP=00000A20 CS=00000040 EFL=00000246
+S4A5_R0_CB_OK
+I2 EIP=00000A57 CS=00000040 EFL=00000206
+S4A5_R0_CA10_OK
+I3 EIP=00000A91 CS=00000040 EFL=00000202
+S4A5_R0_CA100_OK
+I4 EIP=0000042A CS=00000008 EFL=00000202
+S4A5_NEG0_OK
+I5 EIP=00000952 CS=0000001B EFL=00003202
+S4A5_R3_E8_OK
+I6 EIP=00000970 CS=0000001B EFL=00003246
+S4A5_R3_FFREG_OK
+I7 EIP=0000098E CS=0000001B EFL=00003246
+S4A5_R3_FFMEM_OK
+I8 EIP=000005C6 CS=0000001B EFL=00003246
+S4A5_R3_C3_OK
+I9 EIP=00000665 CS=0000001B EFL=00003246
+S4A5_R3_C210_OK
+I10 EIP=0000070E CS=0000001B EFL=00003246
+S4A5_R3_C2100_OK
+I11 EIP=000007A6 CS=0000001B EFL=00003246
+S4A5_PRE_E8_OK
+I12 EIP=00000820 CS=0000001B EFL=00003246
+S4A5_PRE_C3_OK
+I13 EIP=0000092B CS=0000001B EFL=00003202
+S4A5_NEG3_OK
+S4A5_FINAL_IRQ_EOI 0000000E 0000000E
+UART_DECODED_END
+CHECK PASS [1] top-level halted_o asserted at final HLT
+CHECK PASS [2] V_DONE=1 set after UART TEMT got=0x00000001
+CHECK PASS [3] no unexpected #GP got=0x00000000
+CHECK PASS [4] final guest phase=40 got=0x00000028
+CHECK PASS [5] guest normal handler entries=14 got=0x0000000e
+CHECK PASS [6] guest EOI count=14 got=0x0000000e
+CHECK PASS [7] IF1/no-PIT spin completed 300 increments got=0x0000012c
+CHECK PASS [8] IF1/no-PIT observed IRQ count=0 got=0x00000000
+CHECK PASS [9] IF1/no-PIT post IRQ count=0 got=0x00000000
+CHECK PASS [10] SLEEP state never entered got=0 lim=0
+CHECK PASS [11] exactly one HLT retirement (final shutdown) got=0x00000001
+CHECK PASS [12] no HLT retired before V_DONE got=0x00000000
+CHECK PASS [13] zero exception traces got=0x00000000
+CHECK PASS [14] exactly 14 PIC/CPU accepts got=0x0000000e
+CHECK PASS [15] all accepts vector 0x20 got=0x0000000e
+CHECK PASS [16] no other vectors got=0x00000000
+CHECK PASS [17] every ACK preceded by pic_int got=0x00000000
+CHECK PASS [18] no multi-cycle ACK pulse got=0x00000000
+CHECK PASS [19] ACK high run never longer than one cycle got=1 lim=1
+CHECK PASS [20] no ACK while architectural IF=0 got=0x00000000
+CHECK PASS [21] 14 real PIT mode-0 one-shot rising edges got=0x0000000e
+CHECK PASS [22] 14 real master PIC IRR0 rising edges got=0x0000000e
+CHECK PASS [23] UART external RX frame errors = 0 got=0 lim=0
+CHECK PASS [24] UART RX buffer no overflow got=0 lim=0
+CHECK PASS [25] rec0 saved EIP got=0x000009e8
+CHECK PASS [26] rec0 external ACK pc_q=expected saved EIP got=0x000009e8
+CHECK PASS [27] rec0 saved CS got=0x00000040
+CHECK PASS [28] rec0 saved EFLAGS got=0x00000246
+CHECK PASS [29] rec0 pre-interrupt/saved ESP got=0x00037ff8
+CHECK PASS [30] rec0 saved SS got=0x00000010
+CHECK PASS [31] rec0 frame kind same/cross got=0x00000000
+CHECK PASS [32] rec0 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [33] rec0 handler live EFLAGS = saved flags with IF cleared got=0x00000046
+CHECK PASS [34] rec0 ring0 hardware entry ESP got=0x00037fec
+CHECK PASS [35] rec0 EBP after PUSHAD got=0x00037fcc
+CHECK PASS [36] rec0 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [37] rec0 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [38] rec0 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [39] rec0 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [40] rec0 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [41] rec0 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [42] rec0 old EOI count equals index got=0x00000000
+CHECK PASS [43] rec0 guest phase got=0x0000000a
+CHECK PASS [44] rec0 snapshot marker pointer got=0x00021104
+CHECK PASS [45] rec0 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [46] ack1 vector 0x20 got=0x00000020
+CHECK PASS [47] ack1 interrupted CPL got=0x00000000
+CHECK PASS [48] ack1 core EFLAGS at accept got=0x00000246
+CHECK PASS [49] ack1 pic_int high got=0x00000001
+CHECK PASS [50] ack1 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [51] ack1 PIT rise ordinal got=0x00000001
+CHECK PASS [52] ack1 IRR0 rise ordinal got=0x00000001
+CHECK PASS [53] ack1 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [54] rec1 saved EIP got=0x00000a20
+CHECK PASS [55] rec1 external ACK pc_q=expected saved EIP got=0x00000a20
+CHECK PASS [56] rec1 saved CS got=0x00000040
+CHECK PASS [57] rec1 saved EFLAGS got=0x00000246
+CHECK PASS [58] rec1 pre-interrupt/saved ESP got=0x00037ff8
+CHECK PASS [59] rec1 saved SS got=0x00000010
+CHECK PASS [60] rec1 frame kind same/cross got=0x00000000
+CHECK PASS [61] rec1 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [62] rec1 handler live EFLAGS = saved flags with IF cleared got=0x00000046
+CHECK PASS [63] rec1 ring0 hardware entry ESP got=0x00037fec
+CHECK PASS [64] rec1 EBP after PUSHAD got=0x00037fcc
+CHECK PASS [65] rec1 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [66] rec1 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [67] rec1 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [68] rec1 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [69] rec1 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [70] rec1 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [71] rec1 old EOI count equals index got=0x00000001
+CHECK PASS [72] rec1 guest phase got=0x0000000b
+CHECK PASS [73] rec1 snapshot marker pointer got=0x00021124
+CHECK PASS [74] rec1 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [75] ack2 vector 0x20 got=0x00000020
+CHECK PASS [76] ack2 interrupted CPL got=0x00000000
+CHECK PASS [77] ack2 core EFLAGS at accept got=0x00000246
+CHECK PASS [78] ack2 pic_int high got=0x00000001
+CHECK PASS [79] ack2 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [80] ack2 PIT rise ordinal got=0x00000002
+CHECK PASS [81] ack2 IRR0 rise ordinal got=0x00000002
+CHECK PASS [82] ack2 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [83] rec2 saved EIP got=0x00000a57
+CHECK PASS [84] rec2 external ACK pc_q=expected saved EIP got=0x00000a57
+CHECK PASS [85] rec2 saved CS got=0x00000040
+CHECK PASS [86] rec2 saved EFLAGS got=0x00000206
+CHECK PASS [87] rec2 pre-interrupt/saved ESP got=0x00037ff8
+CHECK PASS [88] rec2 saved SS got=0x00000010
+CHECK PASS [89] rec2 frame kind same/cross got=0x00000000
+CHECK PASS [90] rec2 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [91] rec2 handler live EFLAGS = saved flags with IF cleared got=0x00000006
+CHECK PASS [92] rec2 ring0 hardware entry ESP got=0x00037fec
+CHECK PASS [93] rec2 EBP after PUSHAD got=0x00037fcc
+CHECK PASS [94] rec2 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [95] rec2 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [96] rec2 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [97] rec2 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [98] rec2 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [99] rec2 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [100] rec2 old EOI count equals index got=0x00000002
+CHECK PASS [101] rec2 guest phase got=0x0000000c
+CHECK PASS [102] rec2 snapshot marker pointer got=0x00021134
+CHECK PASS [103] rec2 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [104] ack3 vector 0x20 got=0x00000020
+CHECK PASS [105] ack3 interrupted CPL got=0x00000000
+CHECK PASS [106] ack3 core EFLAGS at accept got=0x00000206
+CHECK PASS [107] ack3 pic_int high got=0x00000001
+CHECK PASS [108] ack3 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [109] ack3 PIT rise ordinal got=0x00000003
+CHECK PASS [110] ack3 IRR0 rise ordinal got=0x00000003
+CHECK PASS [111] ack3 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [112] rec3 saved EIP got=0x00000a91
+CHECK PASS [113] rec3 external ACK pc_q=expected saved EIP got=0x00000a91
+CHECK PASS [114] rec3 saved CS got=0x00000040
+CHECK PASS [115] rec3 saved EFLAGS got=0x00000202
+CHECK PASS [116] rec3 pre-interrupt/saved ESP got=0x00037ff8
+CHECK PASS [117] rec3 saved SS got=0x00000010
+CHECK PASS [118] rec3 frame kind same/cross got=0x00000000
+CHECK PASS [119] rec3 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [120] rec3 handler live EFLAGS = saved flags with IF cleared got=0x00000002
+CHECK PASS [121] rec3 ring0 hardware entry ESP got=0x00037fec
+CHECK PASS [122] rec3 EBP after PUSHAD got=0x00037fcc
+CHECK PASS [123] rec3 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [124] rec3 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [125] rec3 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [126] rec3 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [127] rec3 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [128] rec3 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [129] rec3 old EOI count equals index got=0x00000003
+CHECK PASS [130] rec3 guest phase got=0x0000000d
+CHECK PASS [131] rec3 snapshot marker pointer got=0x00021144
+CHECK PASS [132] rec3 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [133] ack4 vector 0x20 got=0x00000020
+CHECK PASS [134] ack4 interrupted CPL got=0x00000000
+CHECK PASS [135] ack4 core EFLAGS at accept got=0x00000202
+CHECK PASS [136] ack4 pic_int high got=0x00000001
+CHECK PASS [137] ack4 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [138] ack4 PIT rise ordinal got=0x00000004
+CHECK PASS [139] ack4 IRR0 rise ordinal got=0x00000004
+CHECK PASS [140] ack4 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [141] rec4 saved EIP got=0x0000042a
+CHECK PASS [142] rec4 external ACK pc_q=expected saved EIP got=0x0000042a
+CHECK PASS [143] rec4 saved CS got=0x00000008
+CHECK PASS [144] rec4 saved EFLAGS got=0x00000202
+CHECK PASS [145] rec4 pre-interrupt/saved ESP got=0x00038000
+CHECK PASS [146] rec4 saved SS got=0x00000010
+CHECK PASS [147] rec4 frame kind same/cross got=0x00000000
+CHECK PASS [148] rec4 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [149] rec4 handler live EFLAGS = saved flags with IF cleared got=0x00000002
+CHECK PASS [150] rec4 ring0 hardware entry ESP got=0x00037ff4
+CHECK PASS [151] rec4 EBP after PUSHAD got=0x00037fd4
+CHECK PASS [152] rec4 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [153] rec4 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [154] rec4 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [155] rec4 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [156] rec4 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [157] rec4 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [158] rec4 old EOI count equals index got=0x00000004
+CHECK PASS [159] rec4 guest phase got=0x0000000e
+CHECK PASS [160] rec4 snapshot marker pointer got=0x00021164
+CHECK PASS [161] rec4 cleanup marker already incremented at entry got=0x00000001
+CHECK PASS [162] ack5 vector 0x20 got=0x00000020
+CHECK PASS [163] ack5 interrupted CPL got=0x00000000
+CHECK PASS [164] ack5 core EFLAGS at accept got=0x00000202
+CHECK PASS [165] ack5 pic_int high got=0x00000001
+CHECK PASS [166] ack5 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [167] ack5 PIT rise ordinal got=0x00000005
+CHECK PASS [168] ack5 IRR0 rise ordinal got=0x00000005
+CHECK PASS [169] ack5 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [170] rec5 saved EIP got=0x00000952
+CHECK PASS [171] rec5 external ACK pc_q=expected saved EIP got=0x00000952
+CHECK PASS [172] rec5 saved CS got=0x0000001b
+CHECK PASS [173] rec5 saved EFLAGS got=0x00003202
+CHECK PASS [174] rec5 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [175] rec5 saved SS got=0x00000023
+CHECK PASS [176] rec5 frame kind same/cross got=0x00000001
+CHECK PASS [177] rec5 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [178] rec5 handler live EFLAGS = saved flags with IF cleared got=0x00003002
+CHECK PASS [179] rec5 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [180] rec5 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [181] rec5 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [182] rec5 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [183] rec5 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [184] rec5 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [185] rec5 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [186] rec5 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [187] rec5 old EOI count equals index got=0x00000005
+CHECK PASS [188] rec5 guest phase got=0x00000014
+CHECK PASS [189] rec5 snapshot marker pointer got=0x00021200
+CHECK PASS [190] rec5 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [191] ack6 vector 0x20 got=0x00000020
+CHECK PASS [192] ack6 interrupted CPL got=0x00000003
+CHECK PASS [193] ack6 core EFLAGS at accept got=0x00003202
+CHECK PASS [194] ack6 pic_int high got=0x00000001
+CHECK PASS [195] ack6 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [196] ack6 PIT rise ordinal got=0x00000006
+CHECK PASS [197] ack6 IRR0 rise ordinal got=0x00000006
+CHECK PASS [198] ack6 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [199] rec6 saved EIP got=0x00000970
+CHECK PASS [200] rec6 external ACK pc_q=expected saved EIP got=0x00000970
+CHECK PASS [201] rec6 saved CS got=0x0000001b
+CHECK PASS [202] rec6 saved EFLAGS got=0x00003246
+CHECK PASS [203] rec6 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [204] rec6 saved SS got=0x00000023
+CHECK PASS [205] rec6 frame kind same/cross got=0x00000001
+CHECK PASS [206] rec6 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [207] rec6 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [208] rec6 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [209] rec6 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [210] rec6 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [211] rec6 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [212] rec6 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [213] rec6 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [214] rec6 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [215] rec6 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [216] rec6 old EOI count equals index got=0x00000006
+CHECK PASS [217] rec6 guest phase got=0x00000015
+CHECK PASS [218] rec6 snapshot marker pointer got=0x00021218
+CHECK PASS [219] rec6 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [220] ack7 vector 0x20 got=0x00000020
+CHECK PASS [221] ack7 interrupted CPL got=0x00000003
+CHECK PASS [222] ack7 core EFLAGS at accept got=0x00003246
+CHECK PASS [223] ack7 pic_int high got=0x00000001
+CHECK PASS [224] ack7 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [225] ack7 PIT rise ordinal got=0x00000007
+CHECK PASS [226] ack7 IRR0 rise ordinal got=0x00000007
+CHECK PASS [227] ack7 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [228] rec7 saved EIP got=0x0000098e
+CHECK PASS [229] rec7 external ACK pc_q=expected saved EIP got=0x0000098e
+CHECK PASS [230] rec7 saved CS got=0x0000001b
+CHECK PASS [231] rec7 saved EFLAGS got=0x00003246
+CHECK PASS [232] rec7 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [233] rec7 saved SS got=0x00000023
+CHECK PASS [234] rec7 frame kind same/cross got=0x00000001
+CHECK PASS [235] rec7 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [236] rec7 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [237] rec7 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [238] rec7 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [239] rec7 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [240] rec7 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [241] rec7 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [242] rec7 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [243] rec7 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [244] rec7 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [245] rec7 old EOI count equals index got=0x00000007
+CHECK PASS [246] rec7 guest phase got=0x00000016
+CHECK PASS [247] rec7 snapshot marker pointer got=0x00021230
+CHECK PASS [248] rec7 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [249] ack8 vector 0x20 got=0x00000020
+CHECK PASS [250] ack8 interrupted CPL got=0x00000003
+CHECK PASS [251] ack8 core EFLAGS at accept got=0x00003246
+CHECK PASS [252] ack8 pic_int high got=0x00000001
+CHECK PASS [253] ack8 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [254] ack8 PIT rise ordinal got=0x00000008
+CHECK PASS [255] ack8 IRR0 rise ordinal got=0x00000008
+CHECK PASS [256] ack8 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [257] rec8 saved EIP got=0x000005c6
+CHECK PASS [258] rec8 external ACK pc_q=expected saved EIP got=0x000005c6
+CHECK PASS [259] rec8 saved CS got=0x0000001b
+CHECK PASS [260] rec8 saved EFLAGS got=0x00003246
+CHECK PASS [261] rec8 pre-interrupt/saved ESP got=0x00030004
+CHECK PASS [262] rec8 saved SS got=0x00000023
+CHECK PASS [263] rec8 frame kind same/cross got=0x00000001
+CHECK PASS [264] rec8 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [265] rec8 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [266] rec8 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [267] rec8 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [268] rec8 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [269] rec8 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [270] rec8 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [271] rec8 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [272] rec8 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [273] rec8 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [274] rec8 old EOI count equals index got=0x00000008
+CHECK PASS [275] rec8 guest phase got=0x00000017
+CHECK PASS [276] rec8 snapshot marker pointer got=0x00021248
+CHECK PASS [277] rec8 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [278] ack9 vector 0x20 got=0x00000020
+CHECK PASS [279] ack9 interrupted CPL got=0x00000003
+CHECK PASS [280] ack9 core EFLAGS at accept got=0x00003246
+CHECK PASS [281] ack9 pic_int high got=0x00000001
+CHECK PASS [282] ack9 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [283] ack9 PIT rise ordinal got=0x00000009
+CHECK PASS [284] ack9 IRR0 rise ordinal got=0x00000009
+CHECK PASS [285] ack9 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [286] rec9 saved EIP got=0x00000665
+CHECK PASS [287] rec9 external ACK pc_q=expected saved EIP got=0x00000665
+CHECK PASS [288] rec9 saved CS got=0x0000001b
+CHECK PASS [289] rec9 saved EFLAGS got=0x00003246
+CHECK PASS [290] rec9 pre-interrupt/saved ESP got=0x00030014
+CHECK PASS [291] rec9 saved SS got=0x00000023
+CHECK PASS [292] rec9 frame kind same/cross got=0x00000001
+CHECK PASS [293] rec9 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [294] rec9 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [295] rec9 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [296] rec9 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [297] rec9 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [298] rec9 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [299] rec9 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [300] rec9 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [301] rec9 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [302] rec9 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [303] rec9 old EOI count equals index got=0x00000009
+CHECK PASS [304] rec9 guest phase got=0x00000018
+CHECK PASS [305] rec9 snapshot marker pointer got=0x00021258
+CHECK PASS [306] rec9 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [307] ack10 vector 0x20 got=0x00000020
+CHECK PASS [308] ack10 interrupted CPL got=0x00000003
+CHECK PASS [309] ack10 core EFLAGS at accept got=0x00003246
+CHECK PASS [310] ack10 pic_int high got=0x00000001
+CHECK PASS [311] ack10 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [312] ack10 PIT rise ordinal got=0x0000000a
+CHECK PASS [313] ack10 IRR0 rise ordinal got=0x0000000a
+CHECK PASS [314] ack10 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [315] rec10 saved EIP got=0x0000070e
+CHECK PASS [316] rec10 external ACK pc_q=expected saved EIP got=0x0000070e
+CHECK PASS [317] rec10 saved CS got=0x0000001b
+CHECK PASS [318] rec10 saved EFLAGS got=0x00003246
+CHECK PASS [319] rec10 pre-interrupt/saved ESP got=0x00030104
+CHECK PASS [320] rec10 saved SS got=0x00000023
+CHECK PASS [321] rec10 frame kind same/cross got=0x00000001
+CHECK PASS [322] rec10 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [323] rec10 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [324] rec10 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [325] rec10 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [326] rec10 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [327] rec10 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [328] rec10 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [329] rec10 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [330] rec10 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [331] rec10 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [332] rec10 old EOI count equals index got=0x0000000a
+CHECK PASS [333] rec10 guest phase got=0x00000019
+CHECK PASS [334] rec10 snapshot marker pointer got=0x00021270
+CHECK PASS [335] rec10 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [336] ack11 vector 0x20 got=0x00000020
+CHECK PASS [337] ack11 interrupted CPL got=0x00000003
+CHECK PASS [338] ack11 core EFLAGS at accept got=0x00003246
+CHECK PASS [339] ack11 pic_int high got=0x00000001
+CHECK PASS [340] ack11 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [341] ack11 PIT rise ordinal got=0x0000000b
+CHECK PASS [342] ack11 IRR0 rise ordinal got=0x0000000b
+CHECK PASS [343] ack11 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [344] rec11 saved EIP got=0x000007a6
+CHECK PASS [345] rec11 external ACK pc_q=expected saved EIP got=0x000007a6
+CHECK PASS [346] rec11 saved CS got=0x0000001b
+CHECK PASS [347] rec11 saved EFLAGS got=0x00003246
+CHECK PASS [348] rec11 pre-interrupt/saved ESP got=0x00030000
+CHECK PASS [349] rec11 saved SS got=0x00000023
+CHECK PASS [350] rec11 frame kind same/cross got=0x00000001
+CHECK PASS [351] rec11 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [352] rec11 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [353] rec11 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [354] rec11 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [355] rec11 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [356] rec11 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [357] rec11 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [358] rec11 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [359] rec11 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [360] rec11 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [361] rec11 old EOI count equals index got=0x0000000b
+CHECK PASS [362] rec11 guest phase got=0x0000001a
+CHECK PASS [363] rec11 snapshot marker pointer got=0x00021288
+CHECK PASS [364] rec11 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [365] ack12 vector 0x20 got=0x00000020
+CHECK PASS [366] ack12 interrupted CPL got=0x00000003
+CHECK PASS [367] ack12 core EFLAGS at accept got=0x00003246
+CHECK PASS [368] ack12 pic_int high got=0x00000001
+CHECK PASS [369] ack12 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [370] ack12 PIT rise ordinal got=0x0000000c
+CHECK PASS [371] ack12 IRR0 rise ordinal got=0x0000000c
+CHECK PASS [372] ack12 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [373] rec12 saved EIP got=0x00000820
+CHECK PASS [374] rec12 external ACK pc_q=expected saved EIP got=0x00000820
+CHECK PASS [375] rec12 saved CS got=0x0000001b
+CHECK PASS [376] rec12 saved EFLAGS got=0x00003246
+CHECK PASS [377] rec12 pre-interrupt/saved ESP got=0x00030000
+CHECK PASS [378] rec12 saved SS got=0x00000023
+CHECK PASS [379] rec12 frame kind same/cross got=0x00000001
+CHECK PASS [380] rec12 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [381] rec12 handler live EFLAGS = saved flags with IF cleared got=0x00003046
+CHECK PASS [382] rec12 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [383] rec12 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [384] rec12 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [385] rec12 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [386] rec12 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [387] rec12 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [388] rec12 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [389] rec12 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [390] rec12 old EOI count equals index got=0x0000000c
+CHECK PASS [391] rec12 guest phase got=0x0000001b
+CHECK PASS [392] rec12 snapshot marker pointer got=0x000212a0
+CHECK PASS [393] rec12 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [394] ack13 vector 0x20 got=0x00000020
+CHECK PASS [395] ack13 interrupted CPL got=0x00000003
+CHECK PASS [396] ack13 core EFLAGS at accept got=0x00003246
+CHECK PASS [397] ack13 pic_int high got=0x00000001
+CHECK PASS [398] ack13 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [399] ack13 PIT rise ordinal got=0x0000000d
+CHECK PASS [400] ack13 IRR0 rise ordinal got=0x0000000d
+CHECK PASS [401] ack13 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [402] rec13 saved EIP got=0x0000092b
+CHECK PASS [403] rec13 external ACK pc_q=expected saved EIP got=0x0000092b
+CHECK PASS [404] rec13 saved CS got=0x0000001b
+CHECK PASS [405] rec13 saved EFLAGS got=0x00003202
+CHECK PASS [406] rec13 pre-interrupt/saved ESP got=0x0002f000
+CHECK PASS [407] rec13 saved SS got=0x00000023
+CHECK PASS [408] rec13 frame kind same/cross got=0x00000001
+CHECK PASS [409] rec13 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [410] rec13 handler live EFLAGS = saved flags with IF cleared got=0x00003002
+CHECK PASS [411] rec13 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [412] rec13 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [413] rec13 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [414] rec13 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [415] rec13 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [416] rec13 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [417] rec13 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [418] rec13 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [419] rec13 old EOI count equals index got=0x0000000d
+CHECK PASS [420] rec13 guest phase got=0x0000001e
+CHECK PASS [421] rec13 snapshot marker pointer got=0x000212c0
+CHECK PASS [422] rec13 cleanup marker already incremented at entry got=0x00000001
+CHECK PASS [423] ack14 vector 0x20 got=0x00000020
+CHECK PASS [424] ack14 interrupted CPL got=0x00000003
+CHECK PASS [425] ack14 core EFLAGS at accept got=0x00003202
+CHECK PASS [426] ack14 pic_int high got=0x00000001
+CHECK PASS [427] ack14 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [428] ack14 PIT rise ordinal got=0x0000000e
+CHECK PASS [429] ack14 IRR0 rise ordinal got=0x0000000e
+CHECK PASS [430] ack14 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [431] rec0 has watch mapping
+CHECK PASS [432] rec0 target started exactly once got=0x00000001
+CHECK PASS [433] rec0 target retired exactly once got=0x00000001
+CHECK PASS [434] rec0 target already started when IRQ accepted
+CHECK PASS [435] rec0 target already retired when IRQ accepted
+CHECK PASS [436] rec0 STRICT: target_start(@39528) < PIT_OUT_rise(@39552)
+CHECK PASS [437] rec0 STRICT: PIT_OUT_rise(@39552) < target_retire(@39560)
+CHECK PASS [438] rec0 STRICT: PIC_IRR0_rise(@39553) < target_retire(@39560)
+CHECK PASS [439] rec0 ACK(@39562) strictly after target retire(@39560)
+CHECK PASS [440] rec0 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [441] rec0 last retirement is the target CALL/RET itself got=0x0000023f
+CHECK PASS [442] rec1 has watch mapping
+CHECK PASS [443] rec1 target started exactly once got=0x00000001
+CHECK PASS [444] rec1 target retired exactly once got=0x00000001
+CHECK PASS [445] rec1 target already started when IRQ accepted
+CHECK PASS [446] rec1 target already retired when IRQ accepted
+CHECK PASS [447] rec1 STRICT: target_start(@63582) < PIT_OUT_rise(@63584)
+CHECK PASS [448] rec1 STRICT: PIT_OUT_rise(@63584) < target_retire(@63616)
+CHECK PASS [449] rec1 STRICT: PIC_IRR0_rise(@63585) < target_retire(@63616)
+CHECK PASS [450] rec1 ACK(@63618) strictly after target retire(@63616)
+CHECK PASS [451] rec1 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [452] rec1 last retirement is the target CALL/RET itself got=0x00000a2d
+CHECK PASS [453] rec2 has watch mapping
+CHECK PASS [454] rec2 target started exactly once got=0x00000001
+CHECK PASS [455] rec2 target retired exactly once got=0x00000001
+CHECK PASS [456] rec2 target already started when IRQ accepted
+CHECK PASS [457] rec2 target already retired when IRQ accepted
+CHECK PASS [458] rec2 STRICT: target_start(@87554) < PIT_OUT_rise(@87556)
+CHECK PASS [459] rec2 STRICT: PIT_OUT_rise(@87556) < target_retire(@87588)
+CHECK PASS [460] rec2 STRICT: PIC_IRR0_rise(@87557) < target_retire(@87588)
+CHECK PASS [461] rec2 ACK(@87590) strictly after target retire(@87588)
+CHECK PASS [462] rec2 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [463] rec2 last retirement is the target CALL/RET itself got=0x00000a64
+CHECK PASS [464] rec3 has watch mapping
+CHECK PASS [465] rec3 target started exactly once got=0x00000001
+CHECK PASS [466] rec3 target retired exactly once got=0x00000001
+CHECK PASS [467] rec3 target already started when IRQ accepted
+CHECK PASS [468] rec3 target already retired when IRQ accepted
+CHECK PASS [469] rec3 STRICT: target_start(@112228) < PIT_OUT_rise(@112236)
+CHECK PASS [470] rec3 STRICT: PIT_OUT_rise(@112236) < target_retire(@112262)
+CHECK PASS [471] rec3 STRICT: PIC_IRR0_rise(@112237) < target_retire(@112262)
+CHECK PASS [472] rec3 ACK(@112264) strictly after target retire(@112262)
+CHECK PASS [473] rec3 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [474] rec3 last retirement is the target CALL/RET itself got=0x00000a9e
+CHECK PASS [475] rec5 has watch mapping
+CHECK PASS [476] rec5 target started exactly once got=0x00000001
+CHECK PASS [477] rec5 target retired exactly once got=0x00000001
+CHECK PASS [478] rec5 target already started when IRQ accepted
+CHECK PASS [479] rec5 target already retired when IRQ accepted
+CHECK PASS [480] rec5 STRICT: target_start(@161451) < PIT_OUT_rise(@161456)
+CHECK PASS [481] rec5 STRICT: PIT_OUT_rise(@161456) < target_retire(@161461)
+CHECK PASS [482] rec5 STRICT: PIC_IRR0_rise(@161457) < target_retire(@161461)
+CHECK PASS [483] rec5 ACK(@161463) strictly after target retire(@161461)
+CHECK PASS [484] rec5 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [485] rec5 last retirement is the target CALL/RET itself got=0x0000048e
+CHECK PASS [486] rec6 has watch mapping
+CHECK PASS [487] rec6 target started exactly once got=0x00000001
+CHECK PASS [488] rec6 target retired exactly once got=0x00000001
+CHECK PASS [489] rec6 target already started when IRQ accepted
+CHECK PASS [490] rec6 target already retired when IRQ accepted
+CHECK PASS [491] rec6 STRICT: target_start(@185325) < PIT_OUT_rise(@185328)
+CHECK PASS [492] rec6 STRICT: PIT_OUT_rise(@185328) < target_retire(@185335)
+CHECK PASS [493] rec6 STRICT: PIC_IRR0_rise(@185329) < target_retire(@185335)
+CHECK PASS [494] rec6 ACK(@185337) strictly after target retire(@185335)
+CHECK PASS [495] rec6 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [496] rec6 last retirement is the target CALL/RET itself got=0x000004f3
+CHECK PASS [497] rec7 has watch mapping
+CHECK PASS [498] rec7 target started exactly once got=0x00000001
+CHECK PASS [499] rec7 target retired exactly once got=0x00000001
+CHECK PASS [500] rec7 target already started when IRQ accepted
+CHECK PASS [501] rec7 target already retired when IRQ accepted
+CHECK PASS [502] rec7 STRICT: target_start(@210226) < PIT_OUT_rise(@210232)
+CHECK PASS [503] rec7 STRICT: PIT_OUT_rise(@210232) < target_retire(@210244)
+CHECK PASS [504] rec7 STRICT: PIC_IRR0_rise(@210233) < target_retire(@210244)
+CHECK PASS [505] rec7 ACK(@210246) strictly after target retire(@210244)
+CHECK PASS [506] rec7 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [507] rec7 last retirement is the target CALL/RET itself got=0x0000055a
+CHECK PASS [508] rec8 has watch mapping
+CHECK PASS [509] rec8 target started exactly once got=0x00000001
+CHECK PASS [510] rec8 target retired exactly once got=0x00000001
+CHECK PASS [511] rec8 target already started when IRQ accepted
+CHECK PASS [512] rec8 target already retired when IRQ accepted
+CHECK PASS [513] rec8 STRICT: target_start(@235158) < PIT_OUT_rise(@235160)
+CHECK PASS [514] rec8 STRICT: PIT_OUT_rise(@235160) < target_retire(@235168)
+CHECK PASS [515] rec8 STRICT: PIC_IRR0_rise(@235161) < target_retire(@235168)
+CHECK PASS [516] rec8 ACK(@235170) strictly after target retire(@235168)
+CHECK PASS [517] rec8 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [518] rec8 last retirement is the target CALL/RET itself got=0x000005c5
+CHECK PASS [519] rec9 has watch mapping
+CHECK PASS [520] rec9 target started exactly once got=0x00000001
+CHECK PASS [521] rec9 target retired exactly once got=0x00000001
+CHECK PASS [522] rec9 target already started when IRQ accepted
+CHECK PASS [523] rec9 target already retired when IRQ accepted
+CHECK PASS [524] rec9 STRICT: target_start(@259100) < PIT_OUT_rise(@259104)
+CHECK PASS [525] rec9 STRICT: PIT_OUT_rise(@259104) < target_retire(@259110)
+CHECK PASS [526] rec9 STRICT: PIC_IRR0_rise(@259105) < target_retire(@259110)
+CHECK PASS [527] rec9 ACK(@259112) strictly after target retire(@259110)
+CHECK PASS [528] rec9 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [529] rec9 last retirement is the target CALL/RET itself got=0x00000662
+CHECK PASS [530] rec10 has watch mapping
+CHECK PASS [531] rec10 target started exactly once got=0x00000001
+CHECK PASS [532] rec10 target retired exactly once got=0x00000001
+CHECK PASS [533] rec10 target already started when IRQ accepted
+CHECK PASS [534] rec10 target already retired when IRQ accepted
+CHECK PASS [535] rec10 STRICT: target_start(@283791) < PIT_OUT_rise(@283796)
+CHECK PASS [536] rec10 STRICT: PIT_OUT_rise(@283796) < target_retire(@283801)
+CHECK PASS [537] rec10 STRICT: PIC_IRR0_rise(@283797) < target_retire(@283801)
+CHECK PASS [538] rec10 ACK(@283803) strictly after target retire(@283801)
+CHECK PASS [539] rec10 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [540] rec10 last retirement is the target CALL/RET itself got=0x0000070b
+CHECK PASS [541] pre-boundary rec11 preceding MOV executed once
+CHECK PASS [542] pre-boundary rec11 STRICT: MOV_start(@309090) < PIT_rise(@309096) < IRR0_rise(@309097) < MOV_retire(@309101)
+CHECK PASS [543] pre-boundary rec11 target NOT started at ACK
+CHECK PASS [544] pre-boundary rec11 target NOT retired at ACK
+CHECK PASS [545] pre-boundary rec11 last committed instruction before ACK is preceding MOV got=0x000007a0
+CHECK PASS [546] pre-boundary rec11 ACK after MOV retired
+CHECK PASS [547] pre-boundary rec11 ACK after IRR rise
+CHECK PASS [548] pre-boundary rec11 CALL/RET executed exactly once after handler return got=0x00000001
+CHECK PASS [549] pre-boundary rec11 CALL/RET retired exactly once got=0x00000001
+CHECK PASS [550] pre-boundary rec11 target starts only after handler return
+CHECK PASS [551] pre-boundary rec12 preceding MOV executed once
+CHECK PASS [552] pre-boundary rec12 STRICT: MOV_start(@333717) < PIT_rise(@333724) < IRR0_rise(@333725) < MOV_retire(@333728)
+CHECK PASS [553] pre-boundary rec12 target NOT started at ACK
+CHECK PASS [554] pre-boundary rec12 target NOT retired at ACK
+CHECK PASS [555] pre-boundary rec12 last committed instruction before ACK is preceding MOV got=0x0000081a
+CHECK PASS [556] pre-boundary rec12 ACK after MOV retired
+CHECK PASS [557] pre-boundary rec12 ACK after IRR rise
+CHECK PASS [558] pre-boundary rec12 CALL/RET executed exactly once after handler return got=0x00000001
+CHECK PASS [559] pre-boundary rec12 CALL/RET retired exactly once got=0x00000001
+CHECK PASS [560] pre-boundary rec12 target starts only after handler return
+CHECK PASS [561] pre-boundary CALL:E8 callee executed once after return got=0x00000001
+CHECK PASS [562] pre-boundary CALL:E8 caller-after executed once got=0x00000001
+CHECK PASS [563] pre-boundary CALL:E8 callee marker incremented got=0x00000001
+CHECK PASS [564] pre-boundary CALL:E8 after-call marker incremented got=0x00000001
+CHECK PASS [565] pre-boundary CALL:E8 callee observed ESP=old-4 got=0x0002fffc
+CHECK PASS [566] pre-boundary CALL:E8 [esp]=return address got=0x000007ab
+CHECK PASS [567] pre-boundary CALL:E8 [esp+4]=OLD_TOP sentinel got=0x11223344
+CHECK PASS [568] pre-boundary CALL:E8 ESP restored after RET got=0x00030000
+CHECK PASS [569] pre-boundary RET:C3 target executed once after return got=0x00000001
+CHECK PASS [570] far CALL 9A: callee first marker exactly once got=0x00000001
+CHECK PASS [571] far CALL 9A: caller-after marker exactly once got=0x00000001
+CHECK PASS [572] far CALL 9A: callee ESP=old-8 got=0x00037ff8
+CHECK PASS [573] far CALL 9A: [esp]=zero-extended offset32 got=0x00000246
+CHECK PASS [574] far CALL 9A: [esp+4]=zero-extended pushed old CS selector 0x08 got=0x00000008
+CHECK PASS [575] far CALL 9A: [esp+8]=OLD_TOP original got=0x11223344
+CHECK PASS [576] far CALL 9A: CS cache loaded with 0x40 got=0x00000040
+CHECK PASS [577] far RETF: ESP restored to old after CB got=0x00038000
+CHECK PASS [578] far RETF CB: inner caller-after once got=0x00000001
+CHECK PASS [579] far RETF CB: inner after RETF ESP=old_stuff-4 got=0x00037ff8
+CHECK PASS [580] far RETF CB: outer caller-after once got=0x00000001
+CHECK PASS [581] far RETF CB: outer ESP=old_top got=0x00038000
+CHECK PASS [582] far RETF CA 10: inner caller-after once got=0x00000001
+CHECK PASS [583] far RETF CA 10: inner ESP=old_stuff-4 before imm16 got=0x00037ff8
+CHECK PASS [584] far RETF CA 10: outer caller-after once got=0x00000001
+CHECK PASS [585] far RETF CA 10: imm16 added 0x10 to ESP got=0x00038000
+CHECK PASS [586] far RETF CA 100: inner caller-after once got=0x00000001
+CHECK PASS [587] far RETF CA 100: inner ESP=old_stuff-4 before imm16 got=0x00037ff8
+CHECK PASS [588] far RETF CA 100: outer caller-after once got=0x00000001
+CHECK PASS [589] far RETF CA 100: imm16 zero-extended add 0x100 to ESP got=0x00038000
+CHECK PASS [590] GDT selector 0x08: base0 G=1 D=1 present DPL0 code nonconforming got=0x00cf9a00
+CHECK PASS [591] GDT selector 0x10: base0 G=1 D=1 present DPL0 writable data got=0x00cf9200
+CHECK PASS [592] GDT selector 0x40: base0 limit FFFF, present DPL0 D=1 code nonconforming got=0x0000ffff
+CHECK PASS [593] GDT selector 0x40: granularity/DB/present/DPL/type bits as flat 32-bit ring0 code got=0x00cf9a00
+CHECK PASS [594] near CALL E8: callee marker once got=0x00000001
+CHECK PASS [595] near CALL E8: caller-after marker once got=0x00000001
+CHECK PASS [596] near CALL E8: callee ESP=old-4 got=0x0002fffc
+CHECK PASS [597] near CALL E8: [esp]=return EIP got=0x00000493
+CHECK PASS [598] near CALL E8: [esp+4]=OLD_TOP preserved got=0x11223344
+CHECK PASS [599] near RET E8: ESP restored got=0x00030000
+CHECK PASS [600] near FF /2 reg: callee marker once got=0x00000001
+CHECK PASS [601] near FF /2 reg: caller-after marker once got=0x00000001
+CHECK PASS [602] near FF /2 reg: callee ESP=old-4 got=0x0002fffc
+CHECK PASS [603] near FF /2 reg: [esp]=return EIP got=0x000004f5
+CHECK PASS [604] near FF /2 reg: [esp+4]=OLD_TOP preserved got=0x11223344
+CHECK PASS [605] near FF /2 reg RET: ESP restored got=0x00030000
+CHECK PASS [606] near FF /2 mem: callee marker once got=0x00000001
+CHECK PASS [607] near FF /2 mem: caller-after marker once got=0x00000001
+CHECK PASS [608] near FF /2 mem: callee ESP=old-4 got=0x0002fffc
+CHECK PASS [609] near FF /2 mem: [esp]=return EIP got=0x00000560
+CHECK PASS [610] near FF /2 mem: [esp+4]=OLD_TOP preserved got=0x11223344
+CHECK PASS [611] near FF /2 mem RET: ESP restored got=0x00030000
+CHECK PASS [612] near RET C3: target executed once got=0x00000001
+CHECK PASS [613] near RET C3: ESP=old+4 got=0x00030004
+CHECK PASS [614] near RET C3: popped return EIP was target got=0x000005c6
+CHECK PASS [615] near RET C3: [old+4] sentinel untouched got=0xa5a5c3c3
+CHECK PASS [616] near RET C2 0010: target executed once got=0x00000001
+CHECK PASS [617] near RET C2 0010: ESP=old+4+0x10 got=0x00030014
+CHECK PASS [618] near RET C2 0010: skipped dword [old+4] untouched got=0x10101010
+CHECK PASS [619] near RET C2 0010: skipped dword [old+8] untouched got=0x20202020
+CHECK PASS [620] near RET C2 0010: skipped dword [old+16] untouched got=0x40404040
+CHECK PASS [621] near RET C2 0010: return slot held target EIP got=0x00000665
+CHECK PASS [622] near RET C2 0100: target executed once got=0x00000001
+CHECK PASS [623] near RET C2 0100: ESP=old+4+0x100 got=0x00030104
+CHECK PASS [624] near RET C2 0100: skipped dword [old+4] untouched got=0x11111111
+CHECK PASS [625] near RET C2 0100: skipped dword [old+0x84] untouched got=0x84848484
+CHECK PASS [626] near RET C2 0100: dword [old+0x100] untouched got=0xcafebabe
+CHECK PASS [627] near RET C2 0100: return slot held target EIP got=0x0000070e
+CHECK PASS [628] pre-boundary RET C3: target ESP=old+4 got=0x00030004
+CHECK PASS [629] pre-boundary RET C3: [old ESP] still held return target got=0x00000821
+CHECK PASS [630] pre-boundary RET C3: [old+4] sentinel untouched got=0xa5a5c3c4
+CHECK PASS [631] NEG0: guest IRQ count still 4 with IRR pending and IF0 got=0x00000004
+CHECK PASS [632] NEG0: guest EOI count still 4 before far CALL/RETF got=0x00000004
+CHECK PASS [633] NEG0: guest reads master IRR0 still set after far CALL/RETF got=0x00000001
+CHECK PASS [634] NEG0: guest reads master ISR0 clear before in-service got=0x00000000
+CHECK PASS [635] NEG0: no IRQ delivered through far CALL/RETF retirement got=0x00000004
+CHECK PASS [636] NEG0: no EOI issued through far CALL/RETF retirement got=0x00000004
+CHECK PASS [637] NEG0: far callee completed once under pending IF0 got=0x00000001
+CHECK PASS [638] NEG0: far callee ESP=old-8 got=0x00037ff8
+CHECK PASS [639] NEG0: far callee saw return EIP slot got=0x000003e7
+CHECK PASS [640] NEG0: far callee saw zero-extended CS=0x08 got=0x00000008
+CHECK PASS [641] NEG0: after-RETF marker completed once got=0x00000001
+CHECK PASS [642] NEG0: ESP restored after far RETF got=0x00038000
+CHECK PASS [643] NEG3: guest IRQ count still 13 with IRR pending and IF0 got=0x0000000d
+CHECK PASS [644] NEG3: guest EOI count still 13 before near CALL/RET got=0x0000000d
+CHECK PASS [645] NEG3: guest reads master IRR0 still set after CALL E8 and RET C2 got=0x00000001
+CHECK PASS [646] NEG3: guest reads master ISR0 clear before in-service got=0x00000000
+CHECK PASS [647] NEG3: no IRQ delivered through near CALL/RET retirement got=0x0000000d
+CHECK PASS [648] NEG3: no EOI issued through near CALL/RET retirement got=0x0000000d
+CHECK PASS [649] NEG3: near callee completed once under pending IF0 got=0x00000001
+CHECK PASS [650] NEG3: near callee ESP=old-4 got=0x0002fffc
+CHECK PASS [651] NEG3: near callee saw return EIP slot got=0x000008ad
+CHECK PASS [652] NEG3: near callee saw OLD_TOP sentinel got=0x11223344
+CHECK PASS [653] NEG3: near CALL return target completed once under pending IF0 got=0x00000001
+CHECK PASS [654] NEG3: manual near RET C2 target completed once under pending IF0 got=0x00000001
+CHECK PASS [655] NEG3: manual RET C2 ESP=old+4+0x10 got=0x00030014
+CHECK PASS [656] NEG3: manual RET C2 skipped dword untouched got=0x13572468
+CHECK PASS [657] NEG3: deferred STI cleanup returned and resumed once got=0x00000001
+CHECK PASS [658] NEG0: real IRR0 was pending while IF0 before first cleanup ACK5
+CHECK PASS [659] NEG3: a separate real pending period occurred before cleanup ACK14
+CHECK PASS [660] host: over a thousand cycles with IRR0 pending and IF=0
+CHECK PASS [661] host: ordinary instructions retired while IRR0 pending and IF=0
+CHECK PASS [662] NEG0: pending counter frozen once handler cleared IRR0 got=0x0000036f
+CHECK PASS [663] NEG0: no further IF0 pending cycles through cleanup ACK13 got=0x0000036f
+CHECK PASS [664] NEG0: 36 normal instructions retired after edge before deferred STI accept got=0x00000024
+CHECK PASS [665] NEG3: 50 normal instructions retired after edge before deferred STI accept got=0x00000032
+CHECK PASS [666] UART TX pin: zero framing errors over whole run got=0 lim=0
+CHECK PASS [667] UART tx: IF1/no-PIT control completed
+CHECK PASS [668] UART tx: far CALL 9A success line
+CHECK PASS [669] UART tx: far RETF CB success line
+CHECK PASS [670] UART tx: far RETF CA 0010 success line
+CHECK PASS [671] UART tx: far RETF CA 0100 success line
+CHECK PASS [672] UART tx: ring0 IF0 pending negative completed
+CHECK PASS [673] UART tx: near CALL E8 success line
+CHECK PASS [674] UART tx: near CALL FF /2 reg success line
+CHECK PASS [675] UART tx: near CALL FF /2 mem success line
+CHECK PASS [676] UART tx: near RET C3 success line
+CHECK PASS [677] UART tx: near RET C2 0010 success line
+CHECK PASS [678] UART tx: near RET C2 0100 success line
+CHECK PASS [679] UART tx: pre-instruction CALL E8 boundary success line
+CHECK PASS [680] UART tx: pre-instruction RET C3 boundary success line
+CHECK PASS [681] UART tx: ring3 IF0 pending negative completed
+CHECK PASS [682] UART tx: final guest IRQ and EOI counts both 14
+CHECK PASS [683] UART tx: no unexpected #GP line
+CHECK PASS [684] UART tx: external IRQ report line 0 matches saved EIP/CS/EFLAGS
+CHECK PASS [685] UART tx: external IRQ report line 1 matches saved EIP/CS/EFLAGS
+CHECK PASS [686] UART tx: external IRQ report line 2 matches saved EIP/CS/EFLAGS
+CHECK PASS [687] UART tx: external IRQ report line 3 matches saved EIP/CS/EFLAGS
+CHECK PASS [688] UART tx: external IRQ report line 4 matches saved EIP/CS/EFLAGS
+CHECK PASS [689] UART tx: external IRQ report line 5 matches saved EIP/CS/EFLAGS
+CHECK PASS [690] UART tx: external IRQ report line 6 matches saved EIP/CS/EFLAGS
+CHECK PASS [691] UART tx: external IRQ report line 7 matches saved EIP/CS/EFLAGS
+CHECK PASS [692] UART tx: external IRQ report line 8 matches saved EIP/CS/EFLAGS
+CHECK PASS [693] UART tx: external IRQ report line 9 matches saved EIP/CS/EFLAGS
+CHECK PASS [694] UART tx: external IRQ report line 10 matches saved EIP/CS/EFLAGS
+CHECK PASS [695] UART tx: external IRQ report line 11 matches saved EIP/CS/EFLAGS
+CHECK PASS [696] UART tx: external IRQ report line 12 matches saved EIP/CS/EFLAGS
+CHECK PASS [697] UART tx: external IRQ report line 13 matches saved EIP/CS/EFLAGS
+PHASE1_BASE_CHECKS_DONE pass=697 fail=0
+S4A5_CHECKS_DONE pass=697 fail=0 rx_bytes=845
+RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:1072: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 4ms; walltime 0.714 s; speed 5.571 ms/s
+- Verilator: cpu 0.641 s on 1 threads; allocated 6 MB

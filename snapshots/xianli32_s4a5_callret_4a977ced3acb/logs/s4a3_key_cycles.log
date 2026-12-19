@@ -1,0 +1,79 @@
+PIT_RISE #0 @0 cpl=0 efl=0x00000002 pc=0x0000fff0 pic_irr=0x00
+PIT_RISE #1 @2370 cpl=0 efl=0x00000046 pc=0x00000197 pic_irr=0x00
+PIT_RISE #2 @2421 cpl=0 efl=0x00000046 pc=0x0000019e pic_irr=0x00
+PIT_RISE #3 @2454 cpl=0 efl=0x00000046 pc=0x000001a1 pic_irr=0x00
+CPL3_ENTER #1 @3089 state=13 pc=0x000001e3 efl=0x00000202
+PIT_RISE #4 @27028 cpl=3 efl=0x00000a96 pc=0x00000240 pic_irr=0x00
+PIC_ACK #1 @27034 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00000a96 pc=0x00000240 pit_out=0
+CPL3_LEAVE #1 @27119 state=13 pc=0x00000299 efl=0x00000896
+CPL3_ENTER #2 @45399 state=13 pc=0x00000240 efl=0x00000a96
+PIT_RISE #5 @51604 cpl=3 efl=0x00000a96 pc=0x00000239 pic_irr=0x00
+PIC_ACK #2 @51610 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00000a96 pc=0x00000239 pit_out=0
+CPL3_LEAVE #2 @51695 state=13 pc=0x00000299 efl=0x00000896
+CPL3_ENTER #3 @69702 state=13 pc=0x00000239 efl=0x00000a96
+PIT_RISE #6 @76180 cpl=3 efl=0x00000a96 pc=0x00000240 pic_irr=0x00
+PIC_ACK #3 @76187 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00000a96 pc=0x00000240 pit_out=0
+CPL3_LEAVE #3 @76272 state=13 pc=0x00000299 efl=0x00000896
+CPL3_ENTER #4 @94577 state=13 pc=0x00000240 efl=0x00000a96
+PIT_RISE #7 @100756 cpl=3 efl=0x00000a96 pc=0x00000233 pic_irr=0x00
+PIC_ACK #4 @100760 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00000a96 pc=0x00000233 pit_out=0
+CPL3_LEAVE #4 @100845 state=13 pc=0x00000299 efl=0x00000896
+CPL3_ENTER #5 @118687 state=13 pc=0x00000233 efl=0x00000a96
+PIT_RISE #8 @125332 cpl=3 efl=0x00000a96 pc=0x00000245 pic_irr=0x00
+PIC_ACK #5 @125347 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00000a96 pc=0x00000233 pit_out=0
+CPL3_LEAVE #5 @125432 state=13 pc=0x00000299 efl=0x00000896
+CPL3_ENTER #6 @143409 state=13 pc=0x00000233 efl=0x00000a96
+CPL3_LEAVE #6 @143964 state=13 pc=0x0000070a efl=0x00000896
+PIT_RISE #9 @149908 cpl=0 efl=0x00000002 pc=0x000006bd pic_irr=0x00
+S4A3_STATE cycles=153563 traces=7486 user_traces=2397 user_if1_traces=2397 exc=0 EAX=0x53344133 fail_code=0x00000000 done_flag=1
+S4A3_TICKS tick_count=5 eoi_count=5 int80_count=1 complete=1 final_sig=0x53344133 uart_done=1 final_irq_mask=0xff
+S4A3_TICKRAW slot=0 eip=0x00000240 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=226 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 chk_pre=0x8cab4933 eip_idx=3 delta=226
+S4A3_TICKRAW slot=1 eip=0x00000239 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=285 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 chk_pre=0x753b4930 eip_idx=1 delta=59
+S4A3_TICKRAW slot=2 eip=0x00000240 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=348 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 chk_pre=0xf0ab4930 eip_idx=3 delta=63
+S4A3_TICKRAW slot=3 eip=0x00000233 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=407 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 chk_pre=0x619b4931 eip_idx=0 delta=59
+S4A3_TICKRAW slot=4 eip=0x00000233 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=471 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 chk_pre=0xe19b4931 eip_idx=0 delta=64
+S4A3_TICKRAW slot=5 eip=0x00000000 cs=0x0000 efl=0x00000000 uesp=0x00000000 uss=0x0000 eax=0 ecx=0 edx=0x00000000 ebx=0x00000000 ebp=0x00000000 esi=0x00000000 edi=0x00000000 pushad_esp=0x00000000 entry_esp=0x00000000 live_efl=0x00000000 isr_pre=0x00 irr_pre=0x00 chk_pre=0x00000000 eip_idx=0 delta=0
+S4A3_USER_FINAL eax=471 [V_PROGRESS]=471 progress_final=471 efl=0x00000a96 esp=0x00030000 ecx=1 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666
+S4A3_INT80 count=1 eax=0x00000080 entry_esp=0x0003efec frame_eip=0x00000294 expect=0x00000294 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023
+S4A3_BOUND_TABLE [0]=0x00000233 [1]=0x00000239 [2]=0x0000023d [3]=0x00000240 [4]=0x00000245
+S4A3_ACK #1 cyc=27034 vec=0x20 pic_int=1 cpl=3 efl=0x00000a96 pc=0x00000240 pit_out=0
+S4A3_ACK #2 cyc=51610 vec=0x20 pic_int=1 cpl=3 efl=0x00000a96 pc=0x00000239 pit_out=0
+S4A3_ACK #3 cyc=76187 vec=0x20 pic_int=1 cpl=3 efl=0x00000a96 pc=0x00000240 pit_out=0
+S4A3_ACK #4 cyc=100760 vec=0x20 pic_int=1 cpl=3 efl=0x00000a96 pc=0x00000233 pit_out=0
+S4A3_ACK #5 cyc=125347 vec=0x20 pic_int=1 cpl=3 efl=0x00000a96 pc=0x00000233 pit_out=0
+S4A3_PIT_RISE_COUNT total=10 during_user_if1=5
+S4A3_TICK_TIMING #1 ack_cyc=27034 last_pit_rise=27028 latency=6
+S4A3_TICK_TIMING #2 ack_cyc=51610 last_pit_rise=51604 latency=6
+S4A3_TICK_INTERVAL #1->#2 clocks=24576 period=24576
+S4A3_TICK_TIMING #3 ack_cyc=76187 last_pit_rise=76180 latency=7
+S4A3_TICK_INTERVAL #2->#3 clocks=24577 period=24576
+S4A3_TICK_TIMING #4 ack_cyc=100760 last_pit_rise=100756 latency=4
+S4A3_TICK_INTERVAL #3->#4 clocks=24573 period=24576
+S4A3_TICK_TIMING #5 ack_cyc=125347 last_pit_rise=125332 latency=15
+S4A3_TICK_INTERVAL #4->#5 clocks=24587 period=24576
+S4A3_USER_WINDOW after_tick=1 committed_user_traces=299
+S4A3_USER_WINDOW after_tick=2 committed_user_traces=313
+S4A3_USER_WINDOW after_tick=3 committed_user_traces=298
+S4A3_USER_WINDOW after_tick=4 committed_user_traces=321
+S4A3_USER_WINDOW after_tick=5 committed_user_traces=18
+S4A3_FRAME #1 eip=0x00000240 boundary_idx=3 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=226 prog_mem=225
+S4A3_FRAME_GPR #1 eax=226 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec
+S4A3_FRAME_CTX #1 live_cs=0x0008 live_ss=0x0010 live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00 chk_pre=0x8cab4933 chk_post=0x8cab4933 delta=226
+S4A3_FRAME #2 eip=0x00000239 boundary_idx=1 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=285 prog_mem=285
+S4A3_FRAME_GPR #2 eax=285 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec
+S4A3_FRAME_CTX #2 live_cs=0x0008 live_ss=0x0010 live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00 chk_pre=0x753b4930 chk_post=0x753b4930 delta=59
+S4A3_FRAME #3 eip=0x00000240 boundary_idx=3 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=348 prog_mem=347
+S4A3_FRAME_GPR #3 eax=348 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec
+S4A3_FRAME_CTX #3 live_cs=0x0008 live_ss=0x0010 live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00 chk_pre=0xf0ab4930 chk_post=0xf0ab4930 delta=63
+S4A3_FRAME #4 eip=0x00000233 boundary_idx=0 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=407 prog_mem=407
+S4A3_FRAME_GPR #4 eax=407 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec
+S4A3_FRAME_CTX #4 live_cs=0x0008 live_ss=0x0010 live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00 chk_pre=0x619b4931 chk_post=0x619b4931 delta=59
+S4A3_FRAME #5 eip=0x00000233 boundary_idx=0 cs=0x001b efl=0x00000a96 uesp=0x00030000 uss=0x0023 eax=471 prog_mem=471
+S4A3_FRAME_GPR #5 eax=471 ecx=0 edx=0x44444444 ebx=0x22222222 ebp=0x77777777 esi=0x55555555 edi=0x66666666 pushad_esp=0x0003efec entry_esp=0x0003efec
+S4A3_FRAME_CTX #5 live_cs=0x0008 live_ss=0x0010 live_efl=0x00000896 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00 chk_pre=0xe19b4931 chk_post=0xe19b4931 delta=64
+S4A3_PROGRESS tick_eax=[226,285,348,407,471] final_user_eax=471
+S4A3_UART_RX total_bytes=169 frame_err=0
+S4A3_UART_TEXT T1 EIP=00000240 EAX=000000E2\nT2 EIP=00000239 EAX=0000011D\nT3 EIP=00000240 EAX=0000015C\nT4 EIP=00000233 EAX=00000197\nT5 EIP=00000233 EAX=000001D7\nS4A3 RING3 PREEMPT PASS\n
+S4A3_SUMMARY checks_passed=292 checks_failed=0 ack_total=5 tick_count=5 eoi_count=5 rx_bytes=169 frame_err=0
+S4A3_HASH_EVIDENCE asm_bin_bytes=54290 boundary_table=[0x00000233,0x00000239,0x0000023d,0x00000240,0x00000245]
+RESULT PASS: s4a3 ring3 PIT preemption (292 checks, 5 deliveries, 169 UART bytes)

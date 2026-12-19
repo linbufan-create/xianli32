@@ -1,0 +1,770 @@
+== assembling s4a4_if0_enable.asm ==
+program binary: 54290 bytes
+image words: 13573 (0x0d414 bytes)
+SYM start            = 0x00000000
+SYM pm_entry         = 0x00000028
+SYM e_wait           = 0x000000ED
+SYM e_spin           = 0x00000104
+SYM e_resume         = 0x0000010F
+SYM b1_next          = 0x00000138
+SYM b1_resume        = 0x0000013E
+SYM c1_midspin       = 0x00000179
+SYM c1_resume        = 0x0000017E
+SYM c2_midspin       = 0x000001B8
+SYM c2_resume        = 0x000001BD
+SYM d1_resume        = 0x000001EE
+SYM d1_next          = 0x000001F4
+SYM user_priv_neg    = 0x00000224
+SYM user_priv_neg_sti = 0x00000230
+SYM user_priv_after_sti = 0x00000231
+SYM user_start       = 0x00000240
+SYM g1_spin          = 0x0000027B
+SYM g1_next          = 0x0000027F
+SYM g1_resume        = 0x00000285
+SYM g2_spin          = 0x000002AA
+SYM g2_next          = 0x000002B3
+SYM g2_resume        = 0x000002B4
+SYM g4_after_movss   = 0x000002E6
+SYM g4_after_ss      = 0x000002E8
+SYM g4_next          = 0x000002E9
+SYM g4_resume        = 0x000002EF
+SYM g3_open_if       = 0x0000032A
+SYM g3_movax         = 0x0000032B
+SYM g3_movss         = 0x0000032F
+SYM g3_after_ss      = 0x00000331
+SYM g3_sti_if1       = 0x00000331
+SYM g3_next          = 0x00000332
+SYM g3_next2         = 0x00000338
+SYM g3_resume        = 0x00000339
+SYM user_after_int80 = 0x0000035F
+SYM gp_handler       = 0x00000364
+SYM wait_pending     = 0x000003B1
+SYM timer_isr        = 0x000003C4
+SYM int80_handler    = 0x0000051A
+SYM uart_putc        = 0x00000569
+SYM uart_puts        = 0x00000580
+SYM uart_puthex32    = 0x00000593
+SYM idt_base         = 0x0000D000
+SYM idt_end          = 0x0000D408
+== building S4a4 IF0/IF-enable test ==
+== running S4a4 IF0/IF-enable test ==
+PIT_RISE #1 @0 cpl=0 efl=0x00000002 pc=0x0000fff0 tr=0 irr0_before=0 tr_pending_if0=0
+SHADOW_RISE @47 after_sti_eip=0x00000000 pc=0x0000fff5 efl=0x00000046 cpl=0 prev_commit_if=0
+SHADOW_RISE @178 after_sti_eip=0x00000000 pc=0x00000009 efl=0x00000046 cpl=0 prev_commit_if=0
+SHADOW_RISE @533 after_sti_eip=0x00000000 pc=0x00000036 efl=0x00000006 cpl=0 prev_commit_if=0
+PIT_RISE #2 @9251 cpl=0 efl=0x00000046 pc=0x000000ab tr=725 irr0_before=0 tr_pending_if0=0
+PIT_RISE #3 @9308 cpl=0 efl=0x00000046 pc=0x000000b2 tr=728 irr0_before=0 tr_pending_if0=0
+PIT_RISE #4 @9341 cpl=0 efl=0x00000046 pc=0x000000b5 tr=730 irr0_before=0 tr_pending_if0=0
+PIT_RISE #5 @58492 cpl=0 efl=0x00000006 pc=0x000000f8 tr=3173 irr0_before=0 tr_pending_if0=0
+PIC_IRR0_RISE #1 @58493 cpl=0 efl=0x00000006 pc=0x000000f9 tr=3173
+FIRST_PENDING @58493 tr=3173 cpl=0 efl=0x00000006 pc=0x000000f9 isr=0x00 irr=0x01
+PIT_RISE #6 @107644 cpl=0 efl=0x00000006 pc=0x0000010a tr=5408 irr0_before=1 tr_pending_if0=3173
+TRACE_STI @137803 eip=0x0000010d efl_after=0x00000246 cpl=0 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @137804 after_sti_eip=0x0000010d pc=0x0000010e efl=0x00000246 cpl=0 prev_commit_if=1
+STATE @137820 0->10 pc=0x0000010f efl=0x00000246 cpl=0 shadow=0 irq=1 vec=0x20
+PIC_ACK #1 @137820 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x0000010f pit_out=0 tr=6781 tr_since_ack=6781 user_tr_since_ack=0 delta_from_first_pending=3608 pending_if0_cycles=79308 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=1
+TRACE_HIST ack=1 age=11 @137590 eip=0x0000010b efl=0x00000006 cpl=0 insn=0x75
+TRACE_HIST ack=1 age=10 @137625 eip=0x00000104 efl=0x00000002 cpl=0 insn=0xff
+TRACE_HIST ack=1 age=9 @137640 eip=0x0000010a efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=1 age=8 @137656 eip=0x0000010b efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=1 age=7 @137691 eip=0x00000104 efl=0x00000006 cpl=0 insn=0xff
+TRACE_HIST ack=1 age=6 @137706 eip=0x0000010a efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=1 age=5 @137722 eip=0x0000010b efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=1 age=4 @137757 eip=0x00000104 efl=0x00000012 cpl=0 insn=0xff
+TRACE_HIST ack=1 age=3 @137772 eip=0x0000010a efl=0x00000046 cpl=0 insn=0x49
+TRACE_HIST ack=1 age=2 @137788 eip=0x0000010b efl=0x00000046 cpl=0 insn=0x75
+TRACE_HIST ack=1 age=1 @137803 eip=0x0000010d efl=0x00000246 cpl=0 insn=0xfb
+TRACE_HIST ack=1 age=0 @137818 eip=0x0000010e efl=0x00000246 cpl=0 insn=0x90
+TRACE_HIST_END ack=1
+STATE @137866 10->13 pc=0x000003c4 efl=0x00000046 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @151741 1->12 pc=0x00000509 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @151756 12->13 pc=0x0000010f efl=0x00000246 cpl=0 shadow=0 irq=0 vec=0x27
+SHADOW_RISE @151759 after_sti_eip=0x0000010d pc=0x0000010f efl=0x00000246 cpl=0 prev_commit_if=1
+WATCH_COMMIT @151799 idx=0 name=E_RESUME eip=0x0000010f efl=0x00000202 cpl=0 insn=0xff
+PIT_RISE #7 @156796 cpl=0 efl=0x00000006 pc=0x000003bd tr=7715 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #2 @156797 cpl=0 efl=0x00000006 pc=0x000003bd tr=7715
+SHADOW_RISE @156990 after_sti_eip=0x0000010d pc=0x00000138 efl=0x00000202 cpl=0 prev_commit_if=1
+WATCH_COMMIT @157024 idx=1 name=B1_NEXT_INC eip=0x00000138 efl=0x00000202 cpl=0 insn=0xff
+STATE @157026 0->10 pc=0x0000013e efl=0x00000202 cpl=0 shadow=0 irq=1 vec=0x20
+PIC_ACK #2 @157026 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x0000013e pit_out=0 tr=7726 tr_since_ack=945 user_tr_since_ack=0 delta_from_first_pending=4553 pending_if0_cycles=79498 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=2
+TRACE_HIST ack=2 age=11 @156788 eip=0x000003bb efl=0x00000006 cpl=0 insn=0xb0
+TRACE_HIST ack=2 age=10 @156805 eip=0x000003bd efl=0x00000006 cpl=0 insn=0xee
+TRACE_HIST ack=2 age=9 @156822 eip=0x000003be efl=0x00000006 cpl=0 insn=0xec
+TRACE_HIST ack=2 age=8 @156844 eip=0x000003bf efl=0x00000002 cpl=0 insn=0xa8
+TRACE_HIST ack=2 age=7 @156860 eip=0x000003c1 efl=0x00000002 cpl=0 insn=0x74
+TRACE_HIST ack=2 age=6 @156882 eip=0x000003c3 efl=0x00000002 cpl=0 insn=0xc3
+TRACE_HIST ack=2 age=5 @156904 eip=0x0000012f efl=0x00000002 cpl=0 insn=0x9c
+TRACE_HIST ack=2 age=4 @156926 eip=0x00000130 efl=0x00000002 cpl=0 insn=0x58
+TRACE_HIST ack=2 age=3 @156945 eip=0x00000131 efl=0x00000002 cpl=0 insn=0x0d
+TRACE_HIST ack=2 age=2 @156967 eip=0x00000136 efl=0x00000002 cpl=0 insn=0x50
+TRACE_HIST ack=2 age=1 @156989 eip=0x00000137 efl=0x00000202 cpl=0 insn=0x9d
+TRACE_HIST ack=2 age=0 @157024 eip=0x00000138 efl=0x00000202 cpl=0 insn=0xff
+TRACE_HIST_END ack=2
+STATE @157072 10->13 pc=0x000003c4 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @170947 1->12 pc=0x00000509 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @170962 12->13 pc=0x0000013e efl=0x00000202 cpl=0 shadow=0 irq=0 vec=0x27
+SHADOW_RISE @170965 after_sti_eip=0x0000010d pc=0x0000013e efl=0x00000202 cpl=0 prev_commit_if=1
+WATCH_COMMIT @171001 idx=2 name=B1_RESUME eip=0x0000013e efl=0x00000202 cpl=0 insn=0xc7
+PIT_RISE #8 @205948 cpl=0 efl=0x00000046 pc=0x000003c1 tr=10146 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #3 @205949 cpl=0 efl=0x00000046 pc=0x000003c1 tr=10146
+TRACE_STI @206162 eip=0x00000166 efl_after=0x00000202 cpl=0 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @206163 after_sti_eip=0x00000166 pc=0x00000167 efl=0x00000202 cpl=0 prev_commit_if=1
+SHADOW_RISE @206194 after_sti_eip=0x00000166 pc=0x00000169 efl=0x00000202 cpl=0 prev_commit_if=1
+TRACE_STI @218679 eip=0x0000017c efl_after=0x00000246 cpl=0 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @218680 after_sti_eip=0x0000017c pc=0x0000017d efl=0x00000246 cpl=0 prev_commit_if=1
+STATE @218696 0->10 pc=0x0000017e efl=0x00000246 cpl=0 shadow=0 irq=1 vec=0x20
+PIC_ACK #3 @218696 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x0000017e pit_out=0 tr=10964 tr_since_ack=3238 user_tr_since_ack=0 delta_from_first_pending=7791 pending_if0_cycles=92180 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=3
+TRACE_HIST ack=3 age=11 @218524 eip=0x00000179 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=3 age=10 @218540 eip=0x0000017a efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=3 age=9 @218555 eip=0x00000179 efl=0x00000006 cpl=0 insn=0x49
+TRACE_HIST ack=3 age=8 @218571 eip=0x0000017a efl=0x00000006 cpl=0 insn=0x75
+TRACE_HIST ack=3 age=7 @218586 eip=0x00000179 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=3 age=6 @218602 eip=0x0000017a efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=3 age=5 @218617 eip=0x00000179 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=3 age=4 @218633 eip=0x0000017a efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=3 age=3 @218648 eip=0x00000179 efl=0x00000046 cpl=0 insn=0x49
+TRACE_HIST ack=3 age=2 @218664 eip=0x0000017a efl=0x00000046 cpl=0 insn=0x75
+TRACE_HIST ack=3 age=1 @218679 eip=0x0000017c efl=0x00000246 cpl=0 insn=0xfb
+TRACE_HIST ack=3 age=0 @218694 eip=0x0000017d efl=0x00000246 cpl=0 insn=0x90
+TRACE_HIST_END ack=3
+STATE @218742 10->13 pc=0x000003c4 efl=0x00000046 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @232617 1->12 pc=0x00000509 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @232632 12->13 pc=0x0000017e efl=0x00000246 cpl=0 shadow=0 irq=0 vec=0x27
+SHADOW_RISE @232635 after_sti_eip=0x0000017c pc=0x0000017e efl=0x00000246 cpl=0 prev_commit_if=1
+WATCH_COMMIT @232671 idx=3 name=C1_RESUME eip=0x0000017e efl=0x00000246 cpl=0 insn=0xc7
+PIT_RISE #9 @255100 cpl=0 efl=0x00000006 pc=0x000003c1 tr=12763 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #4 @255101 cpl=0 efl=0x00000006 pc=0x000003c1 tr=12763
+TRACE_STI @255298 eip=0x000001a6 efl_after=0x00000202 cpl=0 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @255299 after_sti_eip=0x000001a6 pc=0x000001a7 efl=0x00000202 cpl=0 prev_commit_if=1
+SHADOW_RISE @255336 after_sti_eip=0x000001a6 pc=0x000001a8 efl=0x00000202 cpl=0 prev_commit_if=1
+TRACE_STI @267821 eip=0x000001bb efl_after=0x00000246 cpl=0 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @267822 after_sti_eip=0x000001bb pc=0x000001bc efl=0x00000246 cpl=0 prev_commit_if=1
+STATE @267838 0->10 pc=0x000001bd efl=0x00000246 cpl=0 shadow=0 irq=1 vec=0x20
+PIC_ACK #4 @267838 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x000001bd pit_out=0 tr=13580 tr_since_ack=2616 user_tr_since_ack=0 delta_from_first_pending=10407 pending_if0_cycles=104846 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=4
+TRACE_HIST ack=4 age=11 @267666 eip=0x000001b8 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=4 age=10 @267682 eip=0x000001b9 efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=4 age=9 @267697 eip=0x000001b8 efl=0x00000006 cpl=0 insn=0x49
+TRACE_HIST ack=4 age=8 @267713 eip=0x000001b9 efl=0x00000006 cpl=0 insn=0x75
+TRACE_HIST ack=4 age=7 @267728 eip=0x000001b8 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=4 age=6 @267744 eip=0x000001b9 efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=4 age=5 @267759 eip=0x000001b8 efl=0x00000002 cpl=0 insn=0x49
+TRACE_HIST ack=4 age=4 @267775 eip=0x000001b9 efl=0x00000002 cpl=0 insn=0x75
+TRACE_HIST ack=4 age=3 @267790 eip=0x000001b8 efl=0x00000046 cpl=0 insn=0x49
+TRACE_HIST ack=4 age=2 @267806 eip=0x000001b9 efl=0x00000046 cpl=0 insn=0x75
+TRACE_HIST ack=4 age=1 @267821 eip=0x000001bb efl=0x00000246 cpl=0 insn=0xfb
+TRACE_HIST ack=4 age=0 @267836 eip=0x000001bc efl=0x00000246 cpl=0 insn=0x90
+TRACE_HIST_END ack=4
+STATE @267884 10->13 pc=0x000003c4 efl=0x00000046 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @281775 1->12 pc=0x00000509 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @281790 12->13 pc=0x000001bd efl=0x00000246 cpl=0 shadow=0 irq=0 vec=0x27
+SHADOW_RISE @281793 after_sti_eip=0x000001bb pc=0x000001bd efl=0x00000246 cpl=0 prev_commit_if=1
+WATCH_COMMIT @281829 idx=4 name=C2_RESUME eip=0x000001bd efl=0x00000246 cpl=0 insn=0xc7
+PIT_RISE #10 @304252 cpl=0 efl=0x00000006 pc=0x000003bd tr=15379 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #5 @304253 cpl=0 efl=0x00000006 pc=0x000003bd tr=15379
+STATE @304379 1->12 pc=0x000001ee efl=0x00000002 cpl=0 shadow=0 irq=1 vec=0x20
+STATE @304394 12->13 pc=0x000001ee efl=0x00000202 cpl=0 shadow=0 irq=1 vec=0x20
+SHADOW_RISE @304397 after_sti_eip=0x000001bb pc=0x000001ee efl=0x00000202 cpl=0 prev_commit_if=1
+WATCH_COMMIT @304437 idx=5 name=D1_RESUME_INC eip=0x000001ee efl=0x00000202 cpl=0 insn=0xff
+STATE @304439 0->10 pc=0x000001f4 efl=0x00000202 cpl=0 shadow=0 irq=1 vec=0x20
+PIC_ACK #5 @304439 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x000001f4 pit_out=0 tr=15386 tr_since_ack=1806 user_tr_since_ack=0 delta_from_first_pending=12213 pending_if0_cycles=104987 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=5
+TRACE_HIST ack=5 age=11 @304163 eip=0x000003bf efl=0x00000046 cpl=0 insn=0xa8
+TRACE_HIST ack=5 age=10 @304179 eip=0x000003c1 efl=0x00000046 cpl=0 insn=0x74
+TRACE_HIST ack=5 age=9 @304214 eip=0x000003b1 efl=0x00000006 cpl=0 insn=0xff
+TRACE_HIST ack=5 age=8 @304232 eip=0x000003b7 efl=0x00000006 cpl=0 insn=0x66
+TRACE_HIST ack=5 age=7 @304248 eip=0x000003bb efl=0x00000006 cpl=0 insn=0xb0
+TRACE_HIST ack=5 age=6 @304265 eip=0x000003bd efl=0x00000006 cpl=0 insn=0xee
+TRACE_HIST ack=5 age=5 @304282 eip=0x000003be efl=0x00000006 cpl=0 insn=0xec
+TRACE_HIST ack=5 age=4 @304304 eip=0x000003bf efl=0x00000002 cpl=0 insn=0xa8
+TRACE_HIST ack=5 age=3 @304320 eip=0x000003c1 efl=0x00000002 cpl=0 insn=0x74
+TRACE_HIST ack=5 age=2 @304342 eip=0x000003c3 efl=0x00000002 cpl=0 insn=0xc3
+TRACE_HIST ack=5 age=1 @304396 eip=0x000001ed efl=0x00000202 cpl=0 insn=0xcf
+TRACE_HIST ack=5 age=0 @304437 eip=0x000001ee efl=0x00000202 cpl=0 insn=0xff
+TRACE_HIST_END ack=5
+STATE @304485 10->13 pc=0x000003c4 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @318360 1->12 pc=0x00000509 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @318375 12->13 pc=0x000001f4 efl=0x00000202 cpl=0 shadow=0 irq=0 vec=0x27
+SHADOW_RISE @318378 after_sti_eip=0x000001bb pc=0x000001f4 efl=0x00000202 cpl=0 prev_commit_if=1
+WATCH_COMMIT @318408 idx=6 name=D1_NEXT eip=0x000001f4 efl=0x00000202 cpl=0 insn=0xc7
+STATE @323212 1->12 pc=0x00000224 efl=0x00000046 cpl=0 shadow=0 irq=0 vec=0x27
+NEG_WIN_START @323241 cpl=3 pc=0x00000224 efl=0x00000002 ack_total=5
+STATE @323241 12->13 pc=0x00000224 efl=0x00000002 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #1 @323241 state=13 pc=0x00000224 efl=0x00000002
+CPU_EXC_TRACE @323398 vec=0x0d err=0x00000000 has_err=1 saved_eip=0x00000230
+STATE @323398 1->6 pc=0x00000231 efl=0x00000002 cpl=3 shadow=0 irq=0 vec=0x27
+STATE @323399 6->10 pc=0x00000231 efl=0x00000002 cpl=3 shadow=0 irq=0 vec=0x27
+STATE @323489 10->13 pc=0x00000364 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #1 @323489 to_cpl=0 state=13 pc=0x00000364 efl=0x00000002
+STATE @323991 1->12 pc=0x000003b1 efl=0x00000002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @324020 12->13 pc=0x00000240 efl=0x00003002 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #2 @324020 state=13 pc=0x00000240 efl=0x00003002
+NEG_WIN_END @324044 start=323241 ack_start=5 ack_end=5 shadow_high_cycles=0 shadow_rises=0
+PIT_RISE #11 @353404 cpl=3 efl=0x00003046 pc=0x000003c1 tr=17783 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #6 @353405 cpl=3 efl=0x00003046 pc=0x000003c1 tr=17783
+TRACE_STI @378415 eip=0x0000027e efl_after=0x00003246 cpl=3 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @378416 after_sti_eip=0x0000027e pc=0x0000027f efl=0x00003246 cpl=3 prev_commit_if=1
+WATCH_COMMIT @378456 idx=7 name=G1_NEXT_INC eip=0x0000027f efl=0x00003202 cpl=3 insn=0xff
+STATE @378458 0->10 pc=0x00000285 efl=0x00003202 cpl=3 shadow=0 irq=1 vec=0x20
+PIC_ACK #6 @378458 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x00000285 pit_out=0 tr=19395 tr_since_ack=4009 user_tr_since_ack=3072 delta_from_first_pending=16222 pending_if0_cycles=129995 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=6
+TRACE_HIST ack=6 age=11 @378260 eip=0x0000027b efl=0x00003002 cpl=3 insn=0x49
+TRACE_HIST ack=6 age=10 @378276 eip=0x0000027c efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=6 age=9 @378291 eip=0x0000027b efl=0x00003006 cpl=3 insn=0x49
+TRACE_HIST ack=6 age=8 @378307 eip=0x0000027c efl=0x00003006 cpl=3 insn=0x75
+TRACE_HIST ack=6 age=7 @378322 eip=0x0000027b efl=0x00003002 cpl=3 insn=0x49
+TRACE_HIST ack=6 age=6 @378338 eip=0x0000027c efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=6 age=5 @378353 eip=0x0000027b efl=0x00003002 cpl=3 insn=0x49
+TRACE_HIST ack=6 age=4 @378369 eip=0x0000027c efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=6 age=3 @378384 eip=0x0000027b efl=0x00003046 cpl=3 insn=0x49
+TRACE_HIST ack=6 age=2 @378400 eip=0x0000027c efl=0x00003046 cpl=3 insn=0x75
+TRACE_HIST ack=6 age=1 @378415 eip=0x0000027e efl=0x00003246 cpl=3 insn=0xfb
+TRACE_HIST ack=6 age=0 @378456 eip=0x0000027f efl=0x00003202 cpl=3 insn=0xff
+TRACE_HIST_END ack=6
+STATE @378543 10->13 pc=0x000003c4 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #2 @378543 to_cpl=0 state=13 pc=0x000003c4 efl=0x00003002
+STATE @392422 1->12 pc=0x00000509 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @392451 12->13 pc=0x00000285 efl=0x00003202 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #3 @392451 state=13 pc=0x00000285 efl=0x00003202
+SHADOW_RISE @392454 after_sti_eip=0x0000027e pc=0x00000285 efl=0x00003202 cpl=3 prev_commit_if=1
+WATCH_COMMIT @392488 idx=8 name=G1_RESUME eip=0x00000285 efl=0x00003202 cpl=3 insn=0xff
+PIT_RISE #12 @402556 cpl=3 efl=0x00003006 pc=0x000003bf tr=20580 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #7 @402557 cpl=3 efl=0x00003006 pc=0x000003bf tr=20580
+TRACE_STI @427618 eip=0x000002b2 efl_after=0x00003246 cpl=3 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @427619 after_sti_eip=0x000002b2 pc=0x000002b3 efl=0x00003246 cpl=3 prev_commit_if=1
+WATCH_COMMIT @427633 idx=9 name=G2_NEXT_NOP eip=0x000002b3 efl=0x00003246 cpl=3 insn=0x90
+STATE @427635 0->10 pc=0x000002b4 efl=0x00003246 cpl=3 shadow=0 irq=1 vec=0x20
+PIC_ACK #7 @427635 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x000002b4 pit_out=0 tr=22195 tr_since_ack=2800 user_tr_since_ack=2120 delta_from_first_pending=19022 pending_if0_cycles=155054 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=7
+TRACE_HIST ack=7 age=11 @427454 eip=0x000002ab efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=7 age=10 @427469 eip=0x000002aa efl=0x00003006 cpl=3 insn=0x49
+TRACE_HIST ack=7 age=9 @427485 eip=0x000002ab efl=0x00003006 cpl=3 insn=0x75
+TRACE_HIST ack=7 age=8 @427500 eip=0x000002aa efl=0x00003002 cpl=3 insn=0x49
+TRACE_HIST ack=7 age=7 @427516 eip=0x000002ab efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=7 age=6 @427531 eip=0x000002aa efl=0x00003002 cpl=3 insn=0x49
+TRACE_HIST ack=7 age=5 @427547 eip=0x000002ab efl=0x00003002 cpl=3 insn=0x75
+TRACE_HIST ack=7 age=4 @427562 eip=0x000002aa efl=0x00003046 cpl=3 insn=0x49
+TRACE_HIST ack=7 age=3 @427578 eip=0x000002ab efl=0x00003046 cpl=3 insn=0x75
+TRACE_HIST ack=7 age=2 @427603 eip=0x000002ad efl=0x00003046 cpl=3 insn=0xb8
+TRACE_HIST ack=7 age=1 @427618 eip=0x000002b2 efl=0x00003246 cpl=3 insn=0xfb
+TRACE_HIST ack=7 age=0 @427633 eip=0x000002b3 efl=0x00003246 cpl=3 insn=0x90
+TRACE_HIST_END ack=7
+STATE @427720 10->13 pc=0x000003c4 efl=0x00003046 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #3 @427720 to_cpl=0 state=13 pc=0x000003c4 efl=0x00003046
+STATE @441615 1->12 pc=0x00000509 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @441644 12->13 pc=0x000002b4 efl=0x00003246 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #4 @441644 state=13 pc=0x000002b4 efl=0x00003246
+SHADOW_RISE @441647 after_sti_eip=0x000002b2 pc=0x000002b4 efl=0x00003246 cpl=3 prev_commit_if=1
+WATCH_COMMIT @441665 idx=10 name=G2_RESUME eip=0x000002b4 efl=0x00003246 cpl=3 insn=0xb8
+PIT_RISE #13 @451708 cpl=3 efl=0x00003046 pc=0x000003b1 tr=23379 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #8 @451709 cpl=3 efl=0x00003046 pc=0x000003b1 tr=23379
+SHADOW_RISE @451915 after_sti_eip=0x000002b2 pc=0x000002e8 efl=0x00003002 cpl=3 prev_commit_if=0
+TRACE_STI @451929 eip=0x000002e8 efl_after=0x00003202 cpl=3 shadow_q_before=0 prev_commit_if=0
+G4_STI_COMMIT @451929 eip=0x000002e8 efl_after=0x00003202 cpl=3 shadow_q_before=0 prev_commit_if=0
+SHADOW_RISE @451930 after_sti_eip=0x000002e8 pc=0x000002e9 efl=0x00003202 cpl=3 prev_commit_if=1
+G4_INC_COMMIT @451964 eip=0x000002e9 efl_after=0x00003202 cpl=3 shadow_q_before=0
+WATCH_COMMIT @451964 idx=11 name=G4_NEXT_INC eip=0x000002e9 efl=0x00003202 cpl=3 insn=0xff
+STATE @451966 0->10 pc=0x000002ef efl=0x00003202 cpl=3 shadow=0 irq=1 vec=0x20
+PIC_ACK #8 @451966 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x000002ef pit_out=0 tr=23391 tr_since_ack=1196 user_tr_since_ack=515 delta_from_first_pending=20218 pending_if0_cycles=155272 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=8
+TRACE_HIST ack=8 age=11 @451737 eip=0x000003b1 efl=0x00003002 cpl=3 insn=0xff
+TRACE_HIST ack=8 age=10 @451755 eip=0x000003b7 efl=0x00003002 cpl=3 insn=0x66
+TRACE_HIST ack=8 age=9 @451771 eip=0x000003bb efl=0x00003002 cpl=3 insn=0xb0
+TRACE_HIST ack=8 age=8 @451788 eip=0x000003bd efl=0x00003002 cpl=3 insn=0xee
+TRACE_HIST ack=8 age=7 @451805 eip=0x000003be efl=0x00003002 cpl=3 insn=0xec
+TRACE_HIST ack=8 age=6 @451827 eip=0x000003bf efl=0x00003002 cpl=3 insn=0xa8
+TRACE_HIST ack=8 age=5 @451843 eip=0x000003c1 efl=0x00003002 cpl=3 insn=0x74
+TRACE_HIST ack=8 age=4 @451865 eip=0x000003c3 efl=0x00003002 cpl=3 insn=0xc3
+TRACE_HIST ack=8 age=3 @451883 eip=0x000002e2 efl=0x00003002 cpl=3 insn=0x66
+TRACE_HIST ack=8 age=2 @451914 eip=0x000002e6 efl=0x00003002 cpl=3 insn=0x8e
+TRACE_HIST ack=8 age=1 @451929 eip=0x000002e8 efl=0x00003202 cpl=3 insn=0xfb
+TRACE_HIST ack=8 age=0 @451964 eip=0x000002e9 efl=0x00003202 cpl=3 insn=0xff
+TRACE_HIST_END ack=8
+STATE @452051 10->13 pc=0x000003c4 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #4 @452051 to_cpl=0 state=13 pc=0x000003c4 efl=0x00003002
+STATE @465962 1->12 pc=0x00000509 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @465991 12->13 pc=0x000002ef efl=0x00003202 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #5 @465991 state=13 pc=0x000002ef efl=0x00003202
+SHADOW_RISE @465994 after_sti_eip=0x000002e8 pc=0x000002ef efl=0x00003202 cpl=3 prev_commit_if=1
+WATCH_COMMIT @466030 idx=12 name=G4_RESUME eip=0x000002ef efl=0x00003202 cpl=3 insn=0xc7
+TRACE_STI @474870 eip=0x0000032a efl_after=0x00003246 cpl=3 shadow_q_before=0 prev_commit_if=0
+G3_OPEN_IF_COMMIT @474870 eip=0x0000032a efl_after=0x00003246 cpl=3
+SHADOW_RISE @474871 after_sti_eip=0x0000032a pc=0x0000032b efl=0x00003246 cpl=3 prev_commit_if=1
+G3_MOVAX_COMMIT @474888 eip=0x0000032b efl_after=0x00003246 cpl=3 shadow_q_before=0
+G3_MOVSS_COMMIT @474925 eip=0x0000032f efl_after=0x00003246 cpl=3 insn=0x8e
+SHADOW_RISE @474926 after_sti_eip=0x0000032a pc=0x00000331 efl=0x00003246 cpl=3 prev_commit_if=1
+PIT_RISE #14 @474932 cpl=3 efl=0x00003246 pc=0x00000331 tr=24525 irr0_before=0 tr_pending_if0=3173
+PIC_IRR0_RISE #9 @474933 cpl=3 efl=0x00003246 pc=0x00000331 tr=24525
+TRACE_STI @474940 eip=0x00000331 efl_after=0x00003246 cpl=3 shadow_q_before=0 prev_commit_if=1
+G3_STI_IF1_COMMIT @474940 eip=0x00000331 efl_after=0x00003246 cpl=3 prev_commit_if=1 shadow_q_before=0
+STATE @474942 0->10 pc=0x00000332 efl=0x00003246 cpl=3 shadow=0 irq=1 vec=0x20
+PIC_ACK #9 @474942 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x00000332 pit_out=1 tr=24526 tr_since_ack=1135 user_tr_since_ack=453 delta_from_first_pending=21353 pending_if0_cycles=155272 shadow=0 irq=1
+TRACE_HIST_BEGIN ack=9
+TRACE_HIST ack=9 age=11 @474738 eip=0x00000319 efl=0x00003046 cpl=3 insn=0x66
+TRACE_HIST ack=9 age=10 @474754 eip=0x0000031d efl=0x00003046 cpl=3 insn=0xb0
+TRACE_HIST ack=9 age=9 @474771 eip=0x0000031f efl=0x00003046 cpl=3 insn=0xee
+TRACE_HIST ack=9 age=8 @474789 eip=0x00000320 efl=0x00003046 cpl=3 insn=0x66
+TRACE_HIST ack=9 age=7 @474805 eip=0x00000324 efl=0x00003046 cpl=3 insn=0xb0
+TRACE_HIST ack=9 age=6 @474822 eip=0x00000326 efl=0x00003046 cpl=3 insn=0xee
+TRACE_HIST ack=9 age=5 @474838 eip=0x00000327 efl=0x00003046 cpl=3 insn=0xb0
+TRACE_HIST ack=9 age=4 @474855 eip=0x00000329 efl=0x00003046 cpl=3 insn=0xee
+TRACE_HIST ack=9 age=3 @474870 eip=0x0000032a efl=0x00003246 cpl=3 insn=0xfb
+TRACE_HIST ack=9 age=2 @474888 eip=0x0000032b efl=0x00003246 cpl=3 insn=0x66
+TRACE_HIST ack=9 age=1 @474925 eip=0x0000032f efl=0x00003246 cpl=3 insn=0x8e
+TRACE_HIST ack=9 age=0 @474940 eip=0x00000331 efl=0x00003246 cpl=3 insn=0xfb
+TRACE_HIST_END ack=9
+STATE @475027 10->13 pc=0x000003c4 efl=0x00003046 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #5 @475027 to_cpl=0 state=13 pc=0x000003c4 efl=0x00003046
+STATE @488906 1->12 pc=0x00000509 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+STATE @488935 12->13 pc=0x00000332 efl=0x00003246 cpl=3 shadow=0 irq=0 vec=0x27
+CPL3_ENTER #6 @488935 state=13 pc=0x00000332 efl=0x00003246
+SHADOW_RISE @488938 after_sti_eip=0x00000331 pc=0x00000332 efl=0x00003246 cpl=3 prev_commit_if=1
+WATCH_COMMIT @488972 idx=13 name=G3_NEXT_INC eip=0x00000332 efl=0x00003202 cpl=3 insn=0xff
+WATCH_COMMIT @488987 idx=14 name=G3_NEXT2_NOP eip=0x00000338 efl=0x00003202 cpl=3 insn=0x90
+WATCH_COMMIT @489024 idx=15 name=G3_RESUME eip=0x00000339 efl=0x00003202 cpl=3 insn=0xc7
+STATE @496690 1->10 pc=0x0000035f efl=0x00003046 cpl=3 shadow=0 irq=0 vec=0x27
+STATE @496775 10->13 pc=0x0000051a efl=0x00003046 cpl=0 shadow=0 irq=0 vec=0x27
+CPL3_LEAVE #6 @496775 to_cpl=0 state=13 pc=0x0000051a efl=0x00003046
+TRACE_HLT @503368 eip=0x00000563 efl=0x00003002 cpl=0 complete=1
+STATE @503369 4->5 pc=0x00000564 efl=0x00003002 cpl=0 shadow=0 irq=0 vec=0x27
+S4A4_STATE cycles=503368 traces=25929 user_traces=6551 user_if1_traces=21 ring3_if0_commits=6530 ring0_sti=5 ring3_sti=5 hlt_commits=1 hlt_before_complete=0 exc=1 EAX=0x53344134
+S4A4_POWER sleep_cycles=0 halt_cycles=39 halt_before_complete_cycles=0 exc_state_cycles=1 intr_state_cycles=745 wakeable_bad=0 pending_if0_cycles=155272 pit_rise_if0_pending=1 pit_rise_if1=1 pit_rise_cpl3_if0=3
+S4A4_RAM irq_count=9 eoi_count=9 fail=0x00000000 phase=11 complete=1 final_sig=0x53344134 wait_iters=748 spin_iters=1200 e_poll_iters=346 final_irq_mask=0xff int80=1 uart_done=1 live_efl=0x00003046
+S4A4_MARKERS E_POST=1 B1=1 POST_B1=0x11111111 M1=1 M1_POST=1 M2=0x1234abcd MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x44444444
+CHECK PASS [1] top-level halted_o asserted at end
+CHECK PASS [2] top-level dbg EAX final signature S4A4 got=0x53344134
+CHECK PASS [3] V_COMPLETE=1 got=0x00000001
+CHECK PASS [4] V_FINAL_SIG=SIG_OK got=0x53344134
+CHECK PASS [5] exactly one INT 0x80 got=0x00000001
+CHECK PASS [6] V_FAIL_CODE=0 got=0x00000000
+CHECK PASS [7] final PIC mask=0xFF got=0x000000ff
+CHECK PASS [8] V_UART_DONE=1 got=0x00000001
+CHECK PASS [9] final V_PHASE=11 (completed ring3 G4 and G3 golden) got=0x0000000b
+CHECK PASS [10] exactly one CPU exception trace (intentional CPL3/IOPL0 STI #GP) got=0x00000001
+CHECK PASS [11] #GP vector 0x0D got=0x0000000d
+CHECK PASS [12] #GP error code 0 got=0x00000000
+CHECK PASS [13] #GP trace has_error=1 got=0x00000001
+CHECK PASS [14] #GP saved EIP=faulting STI got=0x00000230
+CHECK PASS [15] ST_EXC entered for intentional #GP (1 cycles)
+CHECK PASS [16] sleeping_o never asserted (no ST_SLEEP cycles)
+CHECK PASS [17] wakeable_hlt_o stayed high got=0x00000000
+CHECK PASS [18] halted_o never asserted before V_COMPLETE got=0x00000000
+CHECK PASS [19] no HLT commit before completion (all wait loops non-HLT)
+CHECK PASS [20] exactly one HLT commit, the intentional final park got=0x00000001
+CHECK PASS [21] IRR0 pending while IF=0 for 155272 cycles (> one PIT period 49152)
+CHECK PASS [22] at least one PIT rising edge arrived while IRQ0 was already pending and IF=0 (count=1)
+CHECK PASS [23] real PIT produced 13 periodic rising edges plus one G3 mode-4 one-shot edge got=0x0000000e
+CHECK PASS [24] large non-HLT instruction trace total (25929 commits)
+CHECK PASS [25] ring3 executed many committed instructions with IF=0 (6530)
+CHECK PASS [26] exactly five architectural STI commits in ring3 (G1, G2, G4, G3 open IF0->1, G3 IF-already-1); faulting STI not committed got=0x00000005
+CHECK PASS [27] ring0 STI commits present (5)
+CHECK PASS [28] ring3 committed instructions with IF=1 after returns (21)
+CHECK PASS [29] E-phase IF=0 spin loop completed all 1200 iterations got=0x000004b0
+CHECK PASS [30] IRR poll helper iterations recorded
+CHECK PASS [31] E-phase poll iterations recorded
+CHECK PASS [32] E resume marker executed exactly once after return got=0x00000001
+CHECK PASS [33] B1 INC executed exactly once
+CHECK PASS [34] B POPFD resume executed after return got=0x11111111
+CHECK PASS [35] G1 INC executed exactly once
+CHECK PASS [36] G1 resume executed exactly once after return
+CHECK PASS [37] G2 resume MOV executed after return got=0x1234abcd
+CHECK PASS [38] MOV SS phase marker persisted got=0xc0de0003
+CHECK PASS [39] C1 resume executed after return got=0x22222222
+CHECK PASS [40] POP SS phase marker persisted got=0xc0de0004
+CHECK PASS [41] C2 resume executed after return got=0x33333333
+CHECK PASS [42] D1 resume INC executed exactly once
+CHECK PASS [43] D1 next executed after return got=0x44444444
+S4A4_NEG err=0x00000000 frame_eip=0x00000230 frame_cs=0x001b frame_efl=0x00000002 entry_esp=0x0003efe8 after_efl=0x00003002 done=0x13572468 gp_hit=1 irq_pre=5
+S4A4_NEG_SHADOW start=323241 end=324044 ack_start=5 ack_end=5 shadow_high_cycles=0 shadow_rises=0 done=1
+S4A4_G4_MARKERS inc=1 post=0x55555555 sti_commit_cyc=451929 inc_commit_cyc=451964
+S4A4_G3_MARKERS next_inc=1 post=0x66666666
+CHECK PASS [44] privilege negative window completed (first user_start retirement seen)
+CHECK PASS [45] #GP handler entered exactly once got=0x00000001
+CHECK PASS [46] negative control: #GP error code 0 (STI IOPL privilege) got=0x00000000
+CHECK PASS [47] negative control: saved EIP is the faulting STI got=0x00000230
+CHECK PASS [48] negative control: saved CS=0x1B (CPL3) got=0x0000001b
+CHECK PASS [49] negative control: #GP frame EFLAGS=0x0002 (live IOPL0, IF=0) got=0x00000002
+CHECK PASS [50] negative control: #GP entry ESP=0x3EFE8 with error frame got=0x0003efe8
+CHECK PASS [51] negative control: five prior timer completions, none during fault got=0x00000005
+CHECK PASS [52] negative control: handler resumes CPL3 with IOPL3, IF still 0 got=0x00003002
+CHECK PASS [53] negative control: resumed user_start ran its live-EFLAGS probe got=0x13572468
+CHECK PASS [54] negative control: ACK total entering CPL3 was 5 got=0x00000005
+CHECK PASS [55] negative control: zero ACK during fault/return-to-user window got=0x00000005
+CHECK PASS [56] negative control: shadow_q never high during fault window got=0x00000000
+CHECK PASS [57] negative control: no shadow_q rising edge during fault window got=0x00000000
+CHECK PASS [58] G4 composition: INC executed exactly once in total got=0x00000001
+CHECK PASS [59] G4 resume marker executed after return got=0x55555555
+CHECK PASS [60] G3 golden: g3_next INC executed exactly once in total (after return) got=0x00000001
+CHECK PASS [61] G3 resume marker executed after return got=0x66666666
+CHECK PASS [62] top-level cpu_int_ack pulse count got=0x00000009
+CHECK PASS [63] all acknowledged vectors 0x20 got=0x00000009
+CHECK PASS [64] no unexpected PIC vector acknowledged got=0x00000000
+CHECK PASS [65] every ack had pic_int asserted got=0x00000000
+CHECK PASS [66] cpu_int_ack never high more than one cycle got=0x00000000
+CHECK PASS [67] max cpu_int_ack high run one cycle got=0x00000001
+CHECK PASS [68] no ack ever accepted with EFLAGS.IF=0 got=0x00000000
+CHECK PASS [69] four deliveries accepted from CPL3 (G1, G2, G4 composition, G3 golden) got=0x00000004
+CHECK PASS [70] handler IRQ count equals acks got=0x00000009
+CHECK PASS [71] handler EOI count equals acks got=0x00000009
+CHECK PASS [72] handler completion marker set
+S4A4_ACK #1 cyc=137820 vec=0x20 pic_int=1 cpl=0 efl=0x00000246 pc=0x0000010f pit_out=0 tr=6781 user_tr_since_ack=0 pending_if0_cycles_at_ack=79308 tr_delta_from_first_pending=3608
+CHECK PASS [73] ack #1 pic_int high got=0x00000001
+CHECK PASS [74] ack #1 vector 0x20 got=0x00000020
+CHECK PASS [75] ack #1 sampled EFLAGS IF=1 got=0x00000246 mask=0x00000200 exp=0x00000200
+S4A4_ACK #2 cyc=157026 vec=0x20 pic_int=1 cpl=0 efl=0x00000202 pc=0x0000013e pit_out=0 tr=7726 user_tr_since_ack=0 pending_if0_cycles_at_ack=79498 tr_delta_from_first_pending=4553
+CHECK PASS [76] ack #2 pic_int high got=0x00000001
+CHECK PASS [77] ack #2 vector 0x20 got=0x00000020
+CHECK PASS [78] ack #2 sampled EFLAGS IF=1 got=0x00000202 mask=0x00000200 exp=0x00000200
+S4A4_ACK #3 cyc=218696 vec=0x20 pic_int=1 cpl=0 efl=0x00000246 pc=0x0000017e pit_out=0 tr=10964 user_tr_since_ack=0 pending_if0_cycles_at_ack=92180 tr_delta_from_first_pending=7791
+CHECK PASS [79] ack #3 pic_int high got=0x00000001
+CHECK PASS [80] ack #3 vector 0x20 got=0x00000020
+CHECK PASS [81] ack #3 sampled EFLAGS IF=1 got=0x00000246 mask=0x00000200 exp=0x00000200
+S4A4_ACK #4 cyc=267838 vec=0x20 pic_int=1 cpl=0 efl=0x00000246 pc=0x000001bd pit_out=0 tr=13580 user_tr_since_ack=0 pending_if0_cycles_at_ack=104846 tr_delta_from_first_pending=10407
+CHECK PASS [82] ack #4 pic_int high got=0x00000001
+CHECK PASS [83] ack #4 vector 0x20 got=0x00000020
+CHECK PASS [84] ack #4 sampled EFLAGS IF=1 got=0x00000246 mask=0x00000200 exp=0x00000200
+S4A4_ACK #5 cyc=304439 vec=0x20 pic_int=1 cpl=0 efl=0x00000202 pc=0x000001f4 pit_out=0 tr=15386 user_tr_since_ack=0 pending_if0_cycles_at_ack=104987 tr_delta_from_first_pending=12213
+CHECK PASS [85] ack #5 pic_int high got=0x00000001
+CHECK PASS [86] ack #5 vector 0x20 got=0x00000020
+CHECK PASS [87] ack #5 sampled EFLAGS IF=1 got=0x00000202 mask=0x00000200 exp=0x00000200
+S4A4_ACK #6 cyc=378458 vec=0x20 pic_int=1 cpl=3 efl=0x00003202 pc=0x00000285 pit_out=0 tr=19395 user_tr_since_ack=3072 pending_if0_cycles_at_ack=129995 tr_delta_from_first_pending=16222
+CHECK PASS [88] ack #6 pic_int high got=0x00000001
+CHECK PASS [89] ack #6 vector 0x20 got=0x00000020
+CHECK PASS [90] ack #6 sampled EFLAGS IF=1 got=0x00003202 mask=0x00000200 exp=0x00000200
+S4A4_ACK #7 cyc=427635 vec=0x20 pic_int=1 cpl=3 efl=0x00003246 pc=0x000002b4 pit_out=0 tr=22195 user_tr_since_ack=2120 pending_if0_cycles_at_ack=155054 tr_delta_from_first_pending=19022
+CHECK PASS [91] ack #7 pic_int high got=0x00000001
+CHECK PASS [92] ack #7 vector 0x20 got=0x00000020
+CHECK PASS [93] ack #7 sampled EFLAGS IF=1 got=0x00003246 mask=0x00000200 exp=0x00000200
+S4A4_ACK #8 cyc=451966 vec=0x20 pic_int=1 cpl=3 efl=0x00003202 pc=0x000002ef pit_out=0 tr=23391 user_tr_since_ack=515 pending_if0_cycles_at_ack=155272 tr_delta_from_first_pending=20218
+CHECK PASS [94] ack #8 pic_int high got=0x00000001
+CHECK PASS [95] ack #8 vector 0x20 got=0x00000020
+CHECK PASS [96] ack #8 sampled EFLAGS IF=1 got=0x00003202 mask=0x00000200 exp=0x00000200
+S4A4_ACK #9 cyc=474942 vec=0x20 pic_int=1 cpl=3 efl=0x00003246 pc=0x00000332 pit_out=1 tr=24526 user_tr_since_ack=453 pending_if0_cycles_at_ack=155272 tr_delta_from_first_pending=21353
+CHECK PASS [97] ack #9 pic_int high got=0x00000001
+CHECK PASS [98] ack #9 vector 0x20 got=0x00000020
+CHECK PASS [99] ack #9 sampled EFLAGS IF=1 got=0x00003246 mask=0x00000200 exp=0x00000200
+S4A4_TICK_TIMING #1 ack_cyc=137820 last_pit_rise=107644 latency=30176
+CHECK PASS [100] ack #1 had a preceding PIT rising edge
+CHECK PASS [101] ack #1 maps to a distinct later PIT rising edge
+CHECK PASS [102] ack #1 latency after its PIT edge shorter than one period (got 30176)
+S4A4_TICK_TIMING #2 ack_cyc=157026 last_pit_rise=156796 latency=230
+CHECK PASS [103] ack #2 had a preceding PIT rising edge
+CHECK PASS [104] ack #2 maps to a distinct later PIT rising edge
+CHECK PASS [105] ack #2 latency after its PIT edge shorter than one period (got 230)
+S4A4_TICK_TIMING #3 ack_cyc=218696 last_pit_rise=205948 latency=12748
+CHECK PASS [106] ack #3 had a preceding PIT rising edge
+CHECK PASS [107] ack #3 maps to a distinct later PIT rising edge
+CHECK PASS [108] ack #3 latency after its PIT edge shorter than one period (got 12748)
+S4A4_TICK_TIMING #4 ack_cyc=267838 last_pit_rise=255100 latency=12738
+CHECK PASS [109] ack #4 had a preceding PIT rising edge
+CHECK PASS [110] ack #4 maps to a distinct later PIT rising edge
+CHECK PASS [111] ack #4 latency after its PIT edge shorter than one period (got 12738)
+S4A4_TICK_TIMING #5 ack_cyc=304439 last_pit_rise=304252 latency=187
+CHECK PASS [112] ack #5 had a preceding PIT rising edge
+CHECK PASS [113] ack #5 maps to a distinct later PIT rising edge
+CHECK PASS [114] ack #5 latency after its PIT edge shorter than one period (got 187)
+S4A4_TICK_TIMING #6 ack_cyc=378458 last_pit_rise=353404 latency=25054
+CHECK PASS [115] ack #6 had a preceding PIT rising edge
+CHECK PASS [116] ack #6 maps to a distinct later PIT rising edge
+CHECK PASS [117] ack #6 latency after its PIT edge shorter than one period (got 25054)
+S4A4_TICK_TIMING #7 ack_cyc=427635 last_pit_rise=402556 latency=25079
+CHECK PASS [118] ack #7 had a preceding PIT rising edge
+CHECK PASS [119] ack #7 maps to a distinct later PIT rising edge
+CHECK PASS [120] ack #7 latency after its PIT edge shorter than one period (got 25079)
+S4A4_TICK_TIMING #8 ack_cyc=451966 last_pit_rise=451708 latency=258
+CHECK PASS [121] ack #8 had a preceding PIT rising edge
+CHECK PASS [122] ack #8 maps to a distinct later PIT rising edge
+CHECK PASS [123] ack #8 latency after its PIT edge shorter than one period (got 258)
+S4A4_TICK_TIMING #9 ack_cyc=474942 last_pit_rise=474932 latency=10
+CHECK PASS [124] ack #9 had a preceding PIT rising edge
+CHECK PASS [125] ack #9 maps to a distinct later PIT rising edge
+CHECK PASS [126] ack #9 latency after its PIT edge shorter than one period (got 10)
+S4A4_PIT_INTERVAL #5->#6 clocks=49152 period=49152
+CHECK PASS [127] steady-state PIT edge 5->6 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #6->#7 clocks=49152 period=49152
+CHECK PASS [128] steady-state PIT edge 6->7 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #7->#8 clocks=49152 period=49152
+CHECK PASS [129] steady-state PIT edge 7->8 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #8->#9 clocks=49152 period=49152
+CHECK PASS [130] steady-state PIT edge 8->9 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #9->#10 clocks=49152 period=49152
+CHECK PASS [131] steady-state PIT edge 9->10 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #10->#11 clocks=49152 period=49152
+CHECK PASS [132] steady-state PIT edge 10->11 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #11->#12 clocks=49152 period=49152
+CHECK PASS [133] steady-state PIT edge 11->12 interval within one period +/-64 (got 49152)
+S4A4_PIT_INTERVAL #12->#13 clocks=49152 period=49152
+CHECK PASS [134] steady-state PIT edge 12->13 interval within one period +/-64 (got 49152)
+S4A4_PIT_EDGE #1 cyc=0 tr=0 pc=0x0000fff0
+S4A4_PIT_EDGE #2 cyc=9251 tr=725 pc=0x000000ab
+S4A4_PIT_EDGE #3 cyc=9308 tr=728 pc=0x000000b2
+S4A4_PIT_EDGE #4 cyc=9341 tr=730 pc=0x000000b5
+S4A4_PIT_EDGE #5 cyc=58492 tr=3173 pc=0x000000f8
+S4A4_PIT_EDGE #6 cyc=107644 tr=5408 pc=0x0000010a
+S4A4_PIT_EDGE #7 cyc=156796 tr=7715 pc=0x000003bd
+S4A4_PIT_EDGE #8 cyc=205948 tr=10146 pc=0x000003c1
+S4A4_PIT_EDGE #9 cyc=255100 tr=12763 pc=0x000003c1
+S4A4_PIT_EDGE #10 cyc=304252 tr=15379 pc=0x000003bd
+S4A4_PIT_EDGE #11 cyc=353404 tr=17783 pc=0x000003c1
+S4A4_PIT_EDGE #12 cyc=402556 tr=20580 pc=0x000003bf
+S4A4_PIT_EDGE #13 cyc=451708 tr=23379 pc=0x000003b1
+S4A4_PIT_EDGE #14 cyc=474932 tr=24525 pc=0x00000331
+S4A4_PENDING first_pending_cyc=58493 first_pending_tr=3173 ack1_cyc=137820 commits_between_pending_and_ack1=3608
+CHECK PASS [135] E negative control: >3000 instructions committed between first pending and STI delivery (got 3608)
+CHECK PASS [136] E negative control: IRQ0 pending with IF=0 across more than one full PIT period (79308 cycles)
+CHECK PASS [137] E negative control: first delivery occurred a full period after pending appeared
+CHECK PASS [138] G1 ring3 STI: >1500 ring3 instruction commits between previous ack and this delivery (got 3072)
+CHECK PASS [139] G2 ring3 STI: >1500 ring3 instruction commits between previous ack and this delivery (got 2120)
+S4A4_REC #1 eip=0x0000010f cs=0x0008 efl=0x00000246 uesp=0x00000000 uss=0x0000 eax=0x00000001 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x00000000 edi=0x00004a00
+S4A4_REC_CTX #1 hcs=0x0008 hss=0x0010 live_efl=0x00000046 entry_esp=0x0003eff4 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #1 E_POST=0 B1=0 POST_B1=0x00000000 M1=0 M1_POST=0 M2=0x00000000 MOVSS_DONE=0x00000000 C1=0x00000000 POPSS_DONE=0x00000000 C2=0x00000000 M4=0 D1=0x00000000
+S4A4_REC #2 eip=0x0000013e cs=0x0008 efl=0x00000202 uesp=0x00000000 uss=0x0000 eax=0x00000202 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x000005c0 edi=0x00004a00
+S4A4_REC_CTX #2 hcs=0x0008 hss=0x0010 live_efl=0x00000002 entry_esp=0x0003eff4 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #2 E_POST=1 B1=1 POST_B1=0x00000000 M1=0 M1_POST=0 M2=0x00000000 MOVSS_DONE=0x00000000 C1=0x00000000 POPSS_DONE=0x00000000 C2=0x00000000 M4=0 D1=0x00000000
+S4A4_REC #3 eip=0x0000017e cs=0x0008 efl=0x00000246 uesp=0x00000000 uss=0x0000 eax=0x00000010 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x000005ce edi=0x00004a00
+S4A4_REC_CTX #3 hcs=0x0008 hss=0x0010 live_efl=0x00000046 entry_esp=0x0003eff4 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #3 E_POST=1 B1=1 POST_B1=0x11111111 M1=0 M1_POST=0 M2=0x00000000 MOVSS_DONE=0xc0de0003 C1=0x00000000 POPSS_DONE=0x00000000 C2=0x00000000 M4=0 D1=0x00000000
+S4A4_REC #4 eip=0x000001bd cs=0x0008 efl=0x00000246 uesp=0x00000000 uss=0x0000 eax=0x00000001 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x000005dc edi=0x00004a00
+S4A4_REC_CTX #4 hcs=0x0008 hss=0x0010 live_efl=0x00000046 entry_esp=0x0003eff4 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #4 E_POST=1 B1=1 POST_B1=0x11111111 M1=0 M1_POST=0 M2=0x00000000 MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x00000000 M4=0 D1=0x00000000
+S4A4_REC #5 eip=0x000001f4 cs=0x0008 efl=0x00000202 uesp=0x00000000 uss=0x0000 eax=0x00000001 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x000005ea edi=0x00004a00
+S4A4_REC_CTX #5 hcs=0x0008 hss=0x0010 live_efl=0x00000002 entry_esp=0x0003eff4 isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #5 E_POST=1 B1=1 POST_B1=0x11111111 M1=0 M1_POST=0 M2=0x00000000 MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x00000000
+S4A4_REC #6 eip=0x00000285 cs=0x001b efl=0x00003202 uesp=0x00030000 uss=0x0023 eax=0x00000001 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x000005f8 edi=0x00004a00
+S4A4_REC_CTX #6 hcs=0x0008 hss=0x0010 live_efl=0x00003002 entry_esp=0x0003efec isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #6 E_POST=1 B1=1 POST_B1=0x11111111 M1=1 M1_POST=0 M2=0x00000000 MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x44444444
+S4A4_REC #7 eip=0x000002b4 cs=0x001b efl=0x00003246 uesp=0x00030000 uss=0x0023 eax=0xaaaa5555 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x00000606 edi=0x00004a00
+S4A4_REC_CTX #7 hcs=0x0008 hss=0x0010 live_efl=0x00003046 entry_esp=0x0003efec isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #7 E_POST=1 B1=1 POST_B1=0x11111111 M1=1 M1_POST=1 M2=0x00000000 MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x44444444
+S4A4_REC #8 eip=0x000002ef cs=0x001b efl=0x00003202 uesp=0x00030000 uss=0x0023 eax=0x12340023 ecx=0x00000000 edx=0x00000020 ebx=0x00000000 ebp=0x00000000 esi=0x00000616 edi=0x00004a00
+S4A4_REC_CTX #8 hcs=0x0008 hss=0x0010 live_efl=0x00003002 entry_esp=0x0003efec isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #8 E_POST=1 B1=1 POST_B1=0x11111111 M1=1 M1_POST=1 M2=0x1234abcd MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x44444444
+S4A4_REC #9 eip=0x00000332 cs=0x001b efl=0x00003246 uesp=0x00030000 uss=0x0023 eax=0x12340023 ecx=0x00000000 edx=0x00000040 ebx=0x00000000 ebp=0x00000000 esi=0x00000626 edi=0x00004a00
+S4A4_REC_CTX #9 hcs=0x0008 hss=0x0010 live_efl=0x00003046 entry_esp=0x0003efec isr_pre=0x01 irr_pre=0x00 isr_post=0x00 irr_post=0x00
+S4A4_REC_SNAP #9 E_POST=1 B1=1 POST_B1=0x11111111 M1=1 M1_POST=1 M2=0x1234abcd MOVSS_DONE=0xc0de0003 C1=0x22222222 POPSS_DONE=0xc0de0004 C2=0x33333333 M4=1 D1=0x44444444
+CHECK PASS [140] rec 1 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [141] rec 1 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [142] rec 1 handler live EFLAGS IF=0 got=0x00000046 mask=0x00000200 exp=0x00000000
+CHECK PASS [143] rec 1 handler live EFLAGS IOPL=0 got=0x00000046 mask=0x00003000 exp=0x00000000
+CHECK PASS [144] rec 1 handler live EFLAGS bit1=1 got=0x00000046 mask=0x00000002 exp=0x00000002
+CHECK PASS [145] rec 1 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [146] rec 1 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [147] rec 1 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [148] rec 1 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [149] rec 2 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [150] rec 2 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [151] rec 2 handler live EFLAGS IF=0 got=0x00000002 mask=0x00000200 exp=0x00000000
+CHECK PASS [152] rec 2 handler live EFLAGS IOPL=0 got=0x00000002 mask=0x00003000 exp=0x00000000
+CHECK PASS [153] rec 2 handler live EFLAGS bit1=1 got=0x00000002 mask=0x00000002 exp=0x00000002
+CHECK PASS [154] rec 2 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [155] rec 2 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [156] rec 2 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [157] rec 2 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [158] rec 3 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [159] rec 3 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [160] rec 3 handler live EFLAGS IF=0 got=0x00000046 mask=0x00000200 exp=0x00000000
+CHECK PASS [161] rec 3 handler live EFLAGS IOPL=0 got=0x00000046 mask=0x00003000 exp=0x00000000
+CHECK PASS [162] rec 3 handler live EFLAGS bit1=1 got=0x00000046 mask=0x00000002 exp=0x00000002
+CHECK PASS [163] rec 3 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [164] rec 3 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [165] rec 3 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [166] rec 3 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [167] rec 4 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [168] rec 4 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [169] rec 4 handler live EFLAGS IF=0 got=0x00000046 mask=0x00000200 exp=0x00000000
+CHECK PASS [170] rec 4 handler live EFLAGS IOPL=0 got=0x00000046 mask=0x00003000 exp=0x00000000
+CHECK PASS [171] rec 4 handler live EFLAGS bit1=1 got=0x00000046 mask=0x00000002 exp=0x00000002
+CHECK PASS [172] rec 4 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [173] rec 4 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [174] rec 4 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [175] rec 4 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [176] rec 5 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [177] rec 5 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [178] rec 5 handler live EFLAGS IF=0 got=0x00000002 mask=0x00000200 exp=0x00000000
+CHECK PASS [179] rec 5 handler live EFLAGS IOPL=0 got=0x00000002 mask=0x00003000 exp=0x00000000
+CHECK PASS [180] rec 5 handler live EFLAGS bit1=1 got=0x00000002 mask=0x00000002 exp=0x00000002
+CHECK PASS [181] rec 5 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [182] rec 5 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [183] rec 5 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [184] rec 5 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [185] rec 6 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [186] rec 6 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [187] rec 6 handler live EFLAGS IF=0 got=0x00003002 mask=0x00000200 exp=0x00000000
+CHECK PASS [188] rec 6 handler live EFLAGS IOPL=3 got=0x00003002 mask=0x00003000 exp=0x00003000
+CHECK PASS [189] rec 6 handler live EFLAGS bit1=1 got=0x00003002 mask=0x00000002 exp=0x00000002
+CHECK PASS [190] rec 6 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [191] rec 6 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [192] rec 6 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [193] rec 6 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [194] rec 7 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [195] rec 7 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [196] rec 7 handler live EFLAGS IF=0 got=0x00003046 mask=0x00000200 exp=0x00000000
+CHECK PASS [197] rec 7 handler live EFLAGS IOPL=3 got=0x00003046 mask=0x00003000 exp=0x00003000
+CHECK PASS [198] rec 7 handler live EFLAGS bit1=1 got=0x00003046 mask=0x00000002 exp=0x00000002
+CHECK PASS [199] rec 7 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [200] rec 7 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [201] rec 7 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [202] rec 7 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [203] rec 8 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [204] rec 8 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [205] rec 8 handler live EFLAGS IF=0 got=0x00003002 mask=0x00000200 exp=0x00000000
+CHECK PASS [206] rec 8 handler live EFLAGS IOPL=3 got=0x00003002 mask=0x00003000 exp=0x00003000
+CHECK PASS [207] rec 8 handler live EFLAGS bit1=1 got=0x00003002 mask=0x00000002 exp=0x00000002
+CHECK PASS [208] rec 8 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [209] rec 8 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [210] rec 8 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [211] rec 8 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [212] rec 9 handler CS=0x08 ring0 got=0x00000008
+CHECK PASS [213] rec 9 handler SS=0x10 ring0 got=0x00000010
+CHECK PASS [214] rec 9 handler live EFLAGS IF=0 got=0x00003046 mask=0x00000200 exp=0x00000000
+CHECK PASS [215] rec 9 handler live EFLAGS IOPL=3 got=0x00003046 mask=0x00003000 exp=0x00003000
+CHECK PASS [216] rec 9 handler live EFLAGS bit1=1 got=0x00003046 mask=0x00000002 exp=0x00000002
+CHECK PASS [217] rec 9 PIC ISR pre-EOI = IRQ0 only got=0x00000001
+CHECK PASS [218] rec 9 PIC IRR pre-EOI = 0 (no stacked tick) got=0x00000000
+CHECK PASS [219] rec 9 PIC ISR post-EOI = 0 got=0x00000000
+CHECK PASS [220] rec 9 PIC IRR post-EOI = 0 got=0x00000000
+CHECK PASS [221] E: saved EIP = instruction after STI;NOP (e_resume) got=0x0000010f
+CHECK PASS [222] E: saved CS=0x08 got=0x00000008
+CHECK PASS [223] E: saved EFLAGS IF=1 IOPL=0 got=0x00000246 mask=0x00003200 exp=0x00000200
+CHECK PASS [224] E: ring0 same-level entry ESP=0x3EFF4 got=0x0003eff4
+CHECK PASS [225] E: V_E_POST still 0 in handler (resume not executed yet) got=0x00000000
+CHECK PASS [226] E: V_B1 still 0 got=0x00000000
+CHECK PASS [227] B POPFD: saved EIP = instruction after next INC (b1_resume) got=0x0000013e
+CHECK PASS [228] B POPFD: saved CS=0x08 got=0x00000008
+CHECK PASS [229] B POPFD: saved EFLAGS IF=1 IOPL=0 got=0x00000202 mask=0x00003200 exp=0x00000200
+CHECK PASS [230] B POPFD: V_B1=1 in handler (INC after POPFD executed exactly once) got=0x00000001
+CHECK PASS [231] B POPFD: V_POST_B1=0 in handler (resume not yet executed) got=0x00000000
+CHECK PASS [232] B1_NEXT INC committed exactly once in full run got=0x00000001
+CHECK PASS [233] B1_NEXT INC committed with trace EFLAGS IF=1 got=0x00000202 mask=0x00000200 exp=0x00000200
+CHECK PASS [234] C1 MOV SS: saved EIP = c1_resume after CLI+marker+spin+STI;NOP got=0x0000017e
+CHECK PASS [235] C1 MOV SS: saved CS=0x08 got=0x00000008
+CHECK PASS [236] C1 MOV SS: saved EFLAGS IF=1 IOPL=0 got=0x00000246 mask=0x00003200 exp=0x00000200
+CHECK PASS [237] C1 MOV SS: marker after immediate CLI executed before delivery got=0xc0de0003
+CHECK PASS [238] C1 MOV SS: V_C1 still 0 in handler got=0x00000000
+CHECK PASS [239] C1 MOV SS: no delivery between MOV SS and its CLI got=0x0000017e
+CHECK PASS [240] C2 POP SS: saved EIP = c2_resume after CLI+marker+spin+STI;NOP got=0x000001bd
+CHECK PASS [241] C2 POP SS: saved EFLAGS IF=1 IOPL=0 got=0x00000246 mask=0x00003200 exp=0x00000200
+CHECK PASS [242] C2 POP SS: marker after immediate CLI executed before delivery got=0xc0de0004
+CHECK PASS [243] C2 POP SS: V_C2 still 0 in handler got=0x00000000
+CHECK PASS [244] D IRETD: saved EIP = instruction after next INC (d1_next) got=0x000001f4
+CHECK PASS [245] D IRETD: saved CS=0x08 got=0x00000008
+CHECK PASS [246] D IRETD: saved EFLAGS IF=1 IOPL=0 got=0x00000202 mask=0x00003200 exp=0x00000200
+CHECK PASS [247] D IRETD: V_M4=1 in handler (INC after IRETD executed once) got=0x00000001
+CHECK PASS [248] D IRETD: V_D1=0 in handler (resume not yet executed) got=0x00000000
+CHECK PASS [249] D1_RESUME INC committed exactly once got=0x00000001
+CHECK PASS [250] D1_RESUME INC committed with trace EFLAGS IF=1 got=0x00000202 mask=0x00000200 exp=0x00000200
+CHECK PASS [251] G1 ring3 STI: saved EIP = g1_resume (after STI's next INC) got=0x00000285
+CHECK PASS [252] G1 ring3 STI: saved CS=0x1B (CPL3) got=0x0000001b
+CHECK PASS [253] G1 ring3 STI: saved EFLAGS IF=1 and IOPL=3 got=0x00003202 mask=0x00003200 exp=0x00003200
+CHECK PASS [254] G1 ring3 STI: saved old SS=0x23 got=0x00000023
+CHECK PASS [255] G1 ring3 STI: saved old ESP=0x30000 got=0x00030000
+CHECK PASS [256] G1 ring3 STI: TSS ring-switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [257] G1 ring3 STI: V_M1=1 in handler (INC after STI executed exactly once) got=0x00000001
+CHECK PASS [258] G1 ring3 STI: V_M1_POST=0 in handler (resume not yet executed) got=0x00000000
+CHECK PASS [259] G1_NEXT INC committed exactly once got=0x00000001
+CHECK PASS [260] G1_NEXT INC committed with trace EFLAGS IF=1 got=0x00003202 mask=0x00000200 exp=0x00000200
+CHECK PASS [261] G1_NEXT INC committed at CPL3 got=0x00000003
+CHECK PASS [262] ack #6 accepted while CPL=3 got=0x00000003
+CHECK PASS [263] G2 ring3 STI: saved EIP = g2_resume (NOP is at g2_next=g2_resume-1) got=0x000002b4
+CHECK PASS [264] G2: g2_resume = g2_next + 1 (single-byte NOP) got=0x000002b4
+CHECK PASS [265] G2 ring3 STI: saved CS=0x1B (CPL3) got=0x0000001b
+CHECK PASS [266] G2 ring3 STI: saved EFLAGS IF=1 and IOPL=3 got=0x00003246 mask=0x00003200 exp=0x00003200
+CHECK PASS [267] G2 ring3 STI: saved old SS=0x23 got=0x00000023
+CHECK PASS [268] G2 ring3 STI: saved old ESP=0x30000 got=0x00030000
+CHECK PASS [269] G2 ring3 STI: TSS ring-switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [270] G2 ring3 STI: handler saved EAX=0xAAAA5555 marker (resume MOV not executed) got=0xaaaa5555
+CHECK PASS [271] G2 ring3 STI: V_M2=0 in handler got=0x00000000
+CHECK PASS [272] G2_NEXT NOP committed exactly once got=0x00000001
+CHECK PASS [273] G2_NEXT NOP committed with trace EFLAGS IF=1 got=0x00003246 mask=0x00000200 exp=0x00000200
+CHECK PASS [274] G2_NEXT NOP committed at CPL3 got=0x00000003
+CHECK PASS [275] ack #7 accepted while CPL=3 got=0x00000003
+CHECK PASS [276] G4 compose: saved EIP=g4_resume (INC was the single protected next instruction) got=0x000002ef
+CHECK PASS [277] G4 compose: saved CS=0x1B (CPL3) got=0x0000001b
+CHECK PASS [278] G4 compose: saved EFLAGS IF=1 and IOPL=3 got=0x00003202 mask=0x00003200 exp=0x00003200
+CHECK PASS [279] G4 compose: saved old SS=0x23 got=0x00000023
+CHECK PASS [280] G4 compose: saved old ESP=0x30000 got=0x00030000
+CHECK PASS [281] G4 compose: TSS ring-switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [282] G4 compose: at ACK8 V_G4_INC=1 (INC executed once before delivery, observed externally in RAM) got=0x00000001
+CHECK PASS [283] G4 compose: at ACK8 V_G4_POST=0 (resume not yet executed) got=0x00000000
+CHECK PASS [284] G4 compose: STI at g4_after_ss committed exactly once got=0x00000001
+CHECK PASS [285] G4 compose: g4_next INC committed exactly once before delivery got=0x00000001
+CHECK PASS [286] G4 compose: STI trace EFLAGS IF=1 got=0x00003202 mask=0x00000200 exp=0x00000200
+CHECK PASS [287] G4 compose: INC trace EFLAGS IF=1 got=0x00003202 mask=0x00000200 exp=0x00000200
+CHECK PASS [288] G4 compose cycle order STI(451929) < INC(451964) < ACK8(451966)
+CHECK PASS [289] ack #8 accepted while CPL=3 (G4 composition) got=0x00000003
+CHECK PASS [290] G3 golden: first STI (g3_open_if) committed once got=0x00000001
+CHECK PASS [291] G3 golden: first STI raised IF to 1 got=0x00003246 mask=0x00000200 exp=0x00000200
+CHECK PASS [292] G3 golden: MOV SS committed exactly once got=0x00000001
+CHECK PASS [293] G3 golden: IF already 1 after MOV SS commit got=0x00003246 mask=0x00000200 exp=0x00000200
+CHECK PASS [294] G3 golden: STI at g3_sti_if1 committed exactly once got=0x00000001
+CHECK PASS [295] G3 golden: architecturally committed IF was already 1 before the second STI got=0x00000001
+CHECK PASS [296] G3 golden: read-only probe saw MOV SS arm shadow_q once (in its commit-to-next-fetch window) got=0x00000001
+CHECK PASS [297] G3 golden: read-only probe saw shadow_q high for 1 clocks while STI was the next instruction
+CHECK PASS [298] G3 STANDARD GOLDEN: saved EIP=g3_next (immediate delivery after IF-already-1 STI; no new shadow) got=0x00000332
+CHECK PASS [299] G3 golden: saved CS=0x1B (CPL3) got=0x0000001b
+CHECK PASS [300] G3 golden: saved EFLAGS IF=1 and IOPL=3 got=0x00003246 mask=0x00003200 exp=0x00003200
+CHECK PASS [301] G3 golden: saved old SS=0x23 got=0x00000023
+CHECK PASS [302] G3 golden: saved old ESP=0x30000 got=0x00030000
+CHECK PASS [303] G3 golden: TSS ring-switch entry ESP=0x3EFEC got=0x0003efec
+CHECK PASS [304] G3 golden: at ACK9 V_G3_NEXT_INC=0 (g3_next not executed before delivery, observed externally in RAM) got=0x00000000
+CHECK PASS [305] G3 golden: at ACK9 V_G3_POST=0 got=0x00000000
+CHECK PASS [306] G3 golden: at ACK9 G4's marker remains exactly 1 got=0x00000001
+CHECK PASS [307] G3 golden: read-only probe confirms shadow_q did NOT rise after IF-already-1 STI got=0x00000000
+CHECK PASS [308] ack #9 accepted while CPL=3 (G3 golden) got=0x00000003
+CHECK PASS [309] G3 golden: no ACK before IF-already-1 STI commits (STI 474940, ACK9 474942)
+CHECK PASS [310] G3 golden: ACK9 (474942) follows STI commit (474940) immediately (2 clocks)
+CHECK PASS [311] G3 golden: real one-shot PIT rising edge @474932 lies inside MOV SS commit @474925 .. IF-already-1 STI commit @474940
+CHECK PASS [312] G3 golden: PIC IRR0 became pending @474933 inside MOV SS commit @474925 .. IF-already-1 STI commit @474940, yet no ACK before STI retired
+CHECK PASS [313] G3 golden: read-only shadow_q rise monitor observed activity
+CHECK PASS [314] exactly 9 timer ACKs total including pending-aligned G4 and G3 got=0x00000009
+CHECK PASS [315] E_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [316] B1_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [317] C1_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [318] C2_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [319] D1_NEXT committed exactly once (after return) got=0x00000001
+CHECK PASS [320] G1_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [321] G2_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [322] G4_NEXT_INC committed exactly once got=0x00000001
+CHECK PASS [323] G4_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [324] G3_NEXT_INC committed exactly once (after return; untouched before delivery) got=0x00000001
+CHECK PASS [325] G3_NEXT2_NOP committed exactly once after return (fall-through from g3_next) got=0x00000001
+CHECK PASS [326] G3_RESUME committed exactly once (after return) got=0x00000001
+CHECK PASS [327] G4_NEXT_INC committed at CPL3 got=0x00000003
+CHECK PASS [328] G3_NEXT_INC committed at CPL3 after return got=0x00000003
+CHECK PASS [329] CPL3 entered 6 times: initial negative control + GP return + four timer returns got=0x00000006
+CHECK PASS [330] CPL3 entry/leave ordering: each of ACK6..ACK9 lies inside a CPL3 stay and returns before the next
+S4A4_UART_RX total_bytes=421 frame_err=0 overrun=0
+S4A4_UART_TEXT I1 EIP=0000010F EFL=00000246\nEIF0_HOLD_OK\nI2 EIP=0000013E EFL=00000202\nEIF_POPFD_OK\nI3 EIP=0000017E EFL=00000246\nEIF_MOVSS_OK\nI4 EIP=000001BD EFL=00000246\nEIF_POPSS_OK\nI5 EIP=000001F4 EFL=00000202\nEIF_IRETD_OK\nI6 EIP=00000285 EFL=00003202\nEIF_STI_INC_OK\nI7 EIP=000002B4 EFL=00003246\nEIF_STI_NOP_OK\nI8 EIP=000002EF EFL=00003202\nEIF_MOVSS_STI_COMPOSE_OK\nI9 EIP=00000332 EFL=00003246\nEIF_STI_IF1_GOLDEN_OK\nS4A4 STI FIX PASS\n
+CHECK PASS [331] UART decoder saw zero framing errors got=0x00000000
+CHECK PASS [332] UART RX buffer had zero overruns got=0x00000000
+CHECK PASS [333] UART line I1 matches record
+CHECK PASS [334] UART line EIF0_HOLD_OK
+CHECK PASS [335] UART line I2 matches record
+CHECK PASS [336] UART line EIF_POPFD_OK
+CHECK PASS [337] UART line I3 matches record
+CHECK PASS [338] UART line EIF_MOVSS_OK
+CHECK PASS [339] UART line I4 matches record
+CHECK PASS [340] UART line EIF_POPSS_OK
+CHECK PASS [341] UART line I5 matches record
+CHECK PASS [342] UART line EIF_IRETD_OK
+CHECK PASS [343] UART line I6 matches record
+CHECK PASS [344] UART line EIF_STI_INC_OK
+CHECK PASS [345] UART line I7 matches record
+CHECK PASS [346] UART line EIF_STI_NOP_OK
+CHECK PASS [347] UART line I8 (G4 composition) matches record
+CHECK PASS [348] UART line EIF_MOVSS_STI_COMPOSE_OK
+CHECK PASS [349] UART line I9 (G3 IF-already-1 STI golden) matches record
+CHECK PASS [350] UART line EIF_STI_IF1_GOLDEN_OK
+CHECK PASS [351] UART final success line S4A4 STI FIX PASS
+CHECK PASS [352] all received UART bytes accounted for by expected lines got=0x000001a5
+S4A4_G3_GOLDEN g3_open_seen=1 open_cyc=474870 open_efl=0x00003246 movss_seen=1 movss_cyc=474925 movss_efl=0x00003246 sti_if1_cyc=474940 sti_prev_if=1 movss_shadow_arm_seen=1 movss_shadow_cycles=1 shadow_rises_after_if1_sti=0 total_shadow_rises=27 pit_edge_cyc=474932 pic_irr_rise_cyc=474933 ack9_cyc=474942 ack9_latency=2
+S4A4_SUMMARY checks_passed=352 checks_failed=0 ack_total=9 irq_count=9 eoi_count=9 rx_bytes=421 frame_err=0 traces=25929 ring3_if0_commits=6530
+RESULT PASS: s4a4 sti_if_rise-fix real-SoC (352 checks, 9 deliveries, 421 UART bytes)
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a4_sti_fix\proj\sim\tb_xianli32_s4a4_if0_enable.sv:1407: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 5ms; walltime 1.370 s; speed 3.773 ms/s
+- Verilator: cpu 1.297 s on 1 threads; allocated 7 MB
+S4A4 IF0 ENABLE TEST PASS

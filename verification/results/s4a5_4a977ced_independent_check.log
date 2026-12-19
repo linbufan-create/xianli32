@@ -1,0 +1,607 @@
+PASS metadata exists and readable                            
+PASS metadata schema                                         s4a5-independent-cases-v1
+PASS metadata candidate                                      
+PASS metadata has exactly 14 cases                           14
+PASS metadata TB digest matches probe source                 
+PASS metadata guest digest matches probe source              
+PASS metadata runner digest matches probe source             
+PASS metadata RTL digest set matches isolated copy           
+PASS case names and order match expected matrix              
+INFO raw_evidence_dir=C:\Tools\x86_cpu_from_scratch\verification\results
+PASS E8_INTERNAL_CPL3 raw evidence exists                    
+PASS E8_INTERNAL_CPL3 metadata matches matrix                
+PASS E8_INTERNAL_CPL3 raw SHA256 matches metadata            329f73664ce03e1d
+PASS E8_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS E8_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS E8_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71926, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3819, 'tr3': 15, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS E8_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS E8_INTERNAL_CPL3 trace counters self-consistent         tb_traces=3819 parsed=3819 tr3=15 trk=3804
+PASS E8_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18609, 0, 1)]
+PASS E8_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count   expected=18609 actual=[(9, 1, 0), (18609, 0, 1)]
+PASS E8_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18624, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS E8_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS E8_INTERNAL_CPL3 handler frame count/order              count=1
+PASS E8_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS E8_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS E8_INTERNAL_CPL3 saved EIP/CS/EFLAGS                    actual eip=00000350 cs=1b efl=00003202
+PASS E8_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=0002fffc rawSS=23
+PASS E8_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=00000129,5a000000,5a000001
+PASS E8_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS E8_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS E8_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,00030000
+PASS E8_INTERNAL_CPL3 user guard region remains patterned    actual=5a000000,5a000001,5a000040,5a000041
+PASS E8_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 00000129/5b000000
+PASS E8_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS E8_INTERNAL_CPL3 exactly one in-service IACK observed   [{'cyc': 18623, 'pc': 848, 'next_pc': 292, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS E8_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48bf', 'pc': '0x350', 'next_pc': '0x124', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS E8_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18610 IACK=18623
+PASS E8_INTERNAL_CPL3 PIC moves IRR->ISR after INTA          [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18624, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS E8_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18797, '0x170', '0x3efcc'), (51356, '0x2a0', '0x3efcc')]
+PASS E8_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18797 efl=3002 cs=8 ss=10 esp=3efcc
+PASS E8_INTERNAL_CPL3 exactly one handler IRETD retirement   [(51031, '0x296')]
+PASS E8_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18797, '0x170'), (51356, '0x2a0')]
+PASS E8_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(18985, '0xb', '0x20'), (19086, '0xa', '0x20'), (19187, '0x20', '0x20'), (19273, '0xb', '0x20'), (19368, '0xa', '0x20')]
+PASS E8_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19187, '0xa0a00020', '0xd0d00020')]
+PASS E8_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19187 eip=1a1 efl=3002
+PASS E8_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18623 ENTRY=18797 EOI=19187 IRETD=51031
+PASS E8_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=2fffc efl=3202
+PASS E8_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19187 TX_F0=19788
+PASS E8_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=50775 IRETD=51031
+PASS E8_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=51031 TX_Z0=51828
+PASS E8_INTERNAL_CPL3 target instruction retired exactly once [(18621, 'TR3', '0x124', '0x227e8', 5)]
+PASS E8_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18621 IACK=18623 esp=2fffc cs=1b
+PASS E8_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(51142, '0x129', '0x83405ff')]
+PASS E8_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=ca11ca11,esi=51515151 esp=00030000
+PASS E8_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD       cs=1b ss=23 efl=3202
+PASS E8_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=51142 Z_first_byte=51828
+PASS FF2_REG_INTERNAL_CPL3 raw evidence exists               
+PASS FF2_REG_INTERNAL_CPL3 metadata matches matrix           
+PASS FF2_REG_INTERNAL_CPL3 raw SHA256 matches metadata       8fe0c0f26c1e031f
+PASS FF2_REG_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS FF2_REG_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS FF2_REG_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 72139, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3819, 'tr3': 15, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS FF2_REG_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS FF2_REG_INTERNAL_CPL3 trace counters self-consistent    tb_traces=3819 parsed=3819 tr3=15 trk=3804
+PASS FF2_REG_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18609, 0, 1)]
+PASS FF2_REG_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count expected=18609 actual=[(9, 1, 0), (18609, 0, 1)]
+PASS FF2_REG_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18621, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_REG_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS FF2_REG_INTERNAL_CPL3 handler frame count/order         count=1
+PASS FF2_REG_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,00000340,a0a0a0a0
+PASS FF2_REG_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS FF2_REG_INTERNAL_CPL3 saved EIP/CS/EFLAGS               actual eip=00000340 cs=1b efl=00003202
+PASS FF2_REG_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=0002fffc rawSS=23
+PASS FF2_REG_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=00000126,5a000000,5a000001
+PASS FF2_REG_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS FF2_REG_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS FF2_REG_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,00030000
+PASS FF2_REG_INTERNAL_CPL3 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS FF2_REG_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 00000126/5b000000
+PASS FF2_REG_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS FF2_REG_INTERNAL_CPL3 exactly one in-service IACK observed [{'cyc': 18620, 'pc': 832, 'next_pc': 292, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS FF2_REG_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48bc', 'pc': '0x340', 'next_pc': '0x124', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS FF2_REG_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18610 IACK=18620
+PASS FF2_REG_INTERNAL_CPL3 PIC moves IRR->ISR after INTA     [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18621, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_REG_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18794, '0x160', '0x3efcc'), (51485, '0x290', '0x3efcc')]
+PASS FF2_REG_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18794 efl=3002 cs=8 ss=10 esp=3efcc
+PASS FF2_REG_INTERNAL_CPL3 exactly one handler IRETD retirement [(51160, '0x286')]
+PASS FF2_REG_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18794, '0x160'), (51485, '0x290')]
+PASS FF2_REG_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(18982, '0xb', '0x20'), (19083, '0xa', '0x20'), (19184, '0x20', '0x20'), (19270, '0xb', '0x20'), (19365, '0xa', '0x20')]
+PASS FF2_REG_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19184, '0xa0a00020', '0xd0d00020')]
+PASS FF2_REG_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19184 eip=191 efl=3002
+PASS FF2_REG_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18620 ENTRY=18794 EOI=19184 IRETD=51160
+PASS FF2_REG_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=2fffc efl=3202
+PASS FF2_REG_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19184 TX_F0=19785
+PASS FF2_REG_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=50904 IRETD=51160
+PASS FF2_REG_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=51160 TX_Z0=51957
+PASS FF2_REG_INTERNAL_CPL3 target instruction retired exactly once [(18618, 'TR3', '0x124', '0xd1ff', 2)]
+PASS FF2_REG_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18618 IACK=18620 esp=2fffc cs=1b
+PASS FF2_REG_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(51271, '0x126', '0x82405ff')]
+PASS FF2_REG_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=00000340,edi=ca11ca11,esi=51515151 esp=00030000
+PASS FF2_REG_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD  cs=1b ss=23 efl=3202
+PASS FF2_REG_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=51271 Z_first_byte=51957
+PASS FF2_MEM32_INTERNAL_CPL3 raw evidence exists             
+PASS FF2_MEM32_INTERNAL_CPL3 metadata matches matrix         
+PASS FF2_MEM32_INTERNAL_CPL3 raw SHA256 matches metadata     1d77b4ab52d97a58
+PASS FF2_MEM32_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS FF2_MEM32_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS FF2_MEM32_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 73675, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3819, 'tr3': 15, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS FF2_MEM32_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS FF2_MEM32_INTERNAL_CPL3 trace counters self-consistent  tb_traces=3819 parsed=3819 tr3=15 trk=3804
+PASS FF2_MEM32_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18609, 0, 1)]
+PASS FF2_MEM32_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count expected=18609 actual=[(9, 1, 0), (18609, 0, 1)]
+PASS FF2_MEM32_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18633, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_MEM32_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS FF2_MEM32_INTERNAL_CPL3 handler frame count/order       count=1
+PASS FF2_MEM32_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS FF2_MEM32_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS FF2_MEM32_INTERNAL_CPL3 saved EIP/CS/EFLAGS             actual eip=00000350 cs=1b efl=00003202
+PASS FF2_MEM32_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=0002fffc rawSS=23
+PASS FF2_MEM32_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=0000012a,5a000000,5a000001
+PASS FF2_MEM32_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS FF2_MEM32_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS FF2_MEM32_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,00030000
+PASS FF2_MEM32_INTERNAL_CPL3 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS FF2_MEM32_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 0000012a/5b000000
+PASS FF2_MEM32_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS FF2_MEM32_INTERNAL_CPL3 exactly one in-service IACK observed [{'cyc': 18632, 'pc': 848, 'next_pc': 292, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS FF2_MEM32_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48c8', 'pc': '0x350', 'next_pc': '0x124', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS FF2_MEM32_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18610 IACK=18632
+PASS FF2_MEM32_INTERNAL_CPL3 PIC moves IRR->ISR after INTA   [{'cyc': 18610, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18633, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_MEM32_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18806, '0x170', '0x3efcc'), (52421, '0x2a0', '0x3efcc')]
+PASS FF2_MEM32_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18806 efl=3002 cs=8 ss=10 esp=3efcc
+PASS FF2_MEM32_INTERNAL_CPL3 exactly one handler IRETD retirement [(52102, '0x296')]
+PASS FF2_MEM32_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18806, '0x170'), (52421, '0x2a0')]
+PASS FF2_MEM32_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(18994, '0xb', '0x20'), (19095, '0xa', '0x20'), (19196, '0x20', '0x20'), (19282, '0xb', '0x20'), (19377, '0xa', '0x20')]
+PASS FF2_MEM32_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19196, '0xa0a00020', '0xd0d00020')]
+PASS FF2_MEM32_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19196 eip=1a1 efl=3002
+PASS FF2_MEM32_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18632 ENTRY=18806 EOI=19196 IRETD=52102
+PASS FF2_MEM32_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=2fffc efl=3202
+PASS FF2_MEM32_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19196 TX_F0=19803
+PASS FF2_MEM32_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=51840 IRETD=52102
+PASS FF2_MEM32_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=52102 TX_Z0=52899
+PASS FF2_MEM32_INTERNAL_CPL3 target instruction retired exactly once [(18630, 'TR3', '0x124', '0x82415ff', 6)]
+PASS FF2_MEM32_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18630 IACK=18632 esp=2fffc cs=1b
+PASS FF2_MEM32_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(52213, '0x12a', '0x83405ff')]
+PASS FF2_MEM32_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=ca11ca11,esi=51515151 esp=00030000
+PASS FF2_MEM32_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD cs=1b ss=23 efl=3202
+PASS FF2_MEM32_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=52213 Z_first_byte=52899
+PASS FF2_MEM32_BOUNDARY_CPL3 raw evidence exists             
+PASS FF2_MEM32_BOUNDARY_CPL3 metadata matches matrix         
+PASS FF2_MEM32_BOUNDARY_CPL3 raw SHA256 matches metadata     89683aa4d88f3de4
+PASS FF2_MEM32_BOUNDARY_CPL3 runner exited zero and saw expected byte count 
+PASS FF2_MEM32_BOUNDARY_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS FF2_MEM32_BOUNDARY_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 73675, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3819, 'tr3': 15, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS FF2_MEM32_BOUNDARY_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS FF2_MEM32_BOUNDARY_CPL3 trace counters self-consistent  tb_traces=3819 parsed=3819 tr3=15 trk=3804
+PASS FF2_MEM32_BOUNDARY_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18577, 0, 1)]
+PASS FF2_MEM32_BOUNDARY_CPL3 PIT ch0 rising edge at 18081+4*count expected=18577 actual=[(9, 1, 0), (18577, 0, 1)]
+PASS FF2_MEM32_BOUNDARY_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18578, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18598, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_MEM32_BOUNDARY_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS FF2_MEM32_BOUNDARY_CPL3 handler frame count/order       count=1
+PASS FF2_MEM32_BOUNDARY_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS FF2_MEM32_BOUNDARY_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS FF2_MEM32_BOUNDARY_CPL3 saved EIP/CS/EFLAGS             actual eip=00000124 cs=1b efl=00003202
+PASS FF2_MEM32_BOUNDARY_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=00030000 rawSS=23
+PASS FF2_MEM32_BOUNDARY_CPL3 interrupted memory triple at saved ESP actual=5a000000,5a000001,5a000002
+PASS FF2_MEM32_BOUNDARY_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS FF2_MEM32_BOUNDARY_CPL3 saved GPR values in frame match guest sentinels 
+PASS FF2_MEM32_BOUNDARY_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,00030000
+PASS FF2_MEM32_BOUNDARY_CPL3 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS FF2_MEM32_BOUNDARY_CPL3 near-call return slot and kernel-top guard preserved 0000012a/5b000000
+PASS FF2_MEM32_BOUNDARY_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS FF2_MEM32_BOUNDARY_CPL3 exactly one in-service IACK observed [{'cyc': 18597, 'pc': 292, 'next_pc': 286, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS FF2_MEM32_BOUNDARY_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48a5', 'pc': '0x124', 'next_pc': '0x11e', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS FF2_MEM32_BOUNDARY_CPL3 IACK after PICINT assertion and before delivery PICINT=18578 IACK=18597
+PASS FF2_MEM32_BOUNDARY_CPL3 PIC moves IRR->ISR after INTA   [{'cyc': 18578, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18598, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS FF2_MEM32_BOUNDARY_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18771, '0x170', '0x3efcc'), (52421, '0x2a0', '0x3efcc')]
+PASS FF2_MEM32_BOUNDARY_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18771 efl=3002 cs=8 ss=10 esp=3efcc
+PASS FF2_MEM32_BOUNDARY_CPL3 exactly one handler IRETD retirement [(52067, '0x296')]
+PASS FF2_MEM32_BOUNDARY_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18771, '0x170'), (52421, '0x2a0')]
+PASS FF2_MEM32_BOUNDARY_CPL3 real port20 writes in ISR: read pre, EOI, read post [(18959, '0xb', '0x20'), (19060, '0xa', '0x20'), (19161, '0x20', '0x20'), (19247, '0xb', '0x20'), (19342, '0xa', '0x20')]
+PASS FF2_MEM32_BOUNDARY_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19161, '0xa0a00020', '0xd0d00020')]
+PASS FF2_MEM32_BOUNDARY_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19161 eip=1a1 efl=3002
+PASS FF2_MEM32_BOUNDARY_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18597 ENTRY=18771 EOI=19161 IRETD=52067
+PASS FF2_MEM32_BOUNDARY_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=30000 efl=3202
+PASS FF2_MEM32_BOUNDARY_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19161 TX_F0=19768
+PASS FF2_MEM32_BOUNDARY_CPL3 IRQ frame fully arrived before returning to user last_F_byte=51805 IRETD=52067
+PASS FF2_MEM32_BOUNDARY_CPL3 IRETD follows completed frame, before final Z TX IRETD=52067 TX_Z0=52899
+PASS FF2_MEM32_BOUNDARY_CPL3 target instruction retired exactly once [(52102, 'TR3', '0x124', '0x82415ff', 6)]
+PASS FF2_MEM32_BOUNDARY_CPL3 BOUNDARY hit: target retires only after handler IRETD IRETD=52067 target_retire=52102 cs=1b
+PASS FF2_MEM32_BOUNDARY_CPL3 boundary saved EIP equals not-yet-executed target 124
+PASS FF2_MEM32_BOUNDARY_CPL3 one real INC [user_progress] retirement after IRETD [(52213, '0x12a', '0x83405ff')]
+PASS FF2_MEM32_BOUNDARY_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=ca11ca11,esi=51515151 esp=00030000
+PASS FF2_MEM32_BOUNDARY_CPL3 resumed CPL/stack/IF after IRETD cs=1b ss=23 efl=3202
+PASS FF2_MEM32_BOUNDARY_CPL3 final user INT80 completed after progress retirement progress_retire=52213 Z_first_byte=52899
+PASS 9A_INTERNAL_CPL0 raw evidence exists                    
+PASS 9A_INTERNAL_CPL0 metadata matches matrix                
+PASS 9A_INTERNAL_CPL0 raw SHA256 matches metadata            e541806eb63204c6
+PASS 9A_INTERNAL_CPL0 runner exited zero and saw expected byte count 
+PASS 9A_INTERNAL_CPL0 raw RX indices sequential and cycles increasing rx=147
+PASS 9A_INTERNAL_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71281, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3802, 'tr3': 0, 'trk': 3802, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS 9A_INTERNAL_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS 9A_INTERNAL_CPL0 trace counters self-consistent         tb_traces=3802 parsed=3802 tr3=0 trk=3802
+PASS 9A_INTERNAL_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18273, 0, 1)]
+PASS 9A_INTERNAL_CPL0 PIT ch0 rising edge at 18081+4*count   expected=18273 actual=[(9, 1, 0), (18273, 0, 1)]
+PASS 9A_INTERNAL_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18274, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18313, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS 9A_INTERNAL_CPL0 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS 9A_INTERNAL_CPL0 handler frame count/order              count=1
+PASS 9A_INTERNAL_CPL0 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS 9A_INTERNAL_CPL0 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS 9A_INTERNAL_CPL0 saved EIP/CS/EFLAGS                    actual eip=00000340 cs=30 efl=00000246
+PASS 9A_INTERNAL_CPL0 CPL0 same-level frame: no old ESP/SS stack switch rawESP=ffffffff rawSS=ffffffff
+PASS 9A_INTERNAL_CPL0 interrupted memory triple at saved ESP actual=00000109,00000008,5b000000
+PASS 9A_INTERNAL_CPL0 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS 9A_INTERNAL_CPL0 saved GPR values in frame match guest sentinels 
+PASS 9A_INTERNAL_CPL0 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,0003f000
+PASS 9A_INTERNAL_CPL0 user guard region remains patterned    actual=5a000000,5a000001,5a000040,5a000041
+PASS 9A_INTERNAL_CPL0 kernel-top guard at saved stack top preserved 5b000000
+PASS 9A_INTERNAL_CPL0 TB committed expected IRETD count and HLT iret=1
+PASS 9A_INTERNAL_CPL0 exactly one in-service IACK observed   [{'cyc': 18312, 'pc': 832, 'next_pc': 258, 'state': 16, 'shadow': 0, 'efl': 582, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS 9A_INTERNAL_CPL0 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x4788', 'pc': '0x340', 'next_pc': '0x102', 'state': '0x10', 'shadow': '0x0', 'efl': '0x246', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS 9A_INTERNAL_CPL0 IACK after PICINT assertion and before delivery PICINT=18274 IACK=18312
+PASS 9A_INTERNAL_CPL0 PIC moves IRR->ISR after INTA          [{'cyc': 18274, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18313, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS 9A_INTERNAL_CPL0 actual CPL0 PUSHAD retirement at verifier ISR entry [(18443, '0x150', '0x3efcc')]
+PASS 9A_INTERNAL_CPL0 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18443 efl=46 cs=8 ss=10 esp=3efcc
+PASS 9A_INTERNAL_CPL0 exactly one handler IRETD retirement   [(50486, '0x26d')]
+PASS 9A_INTERNAL_CPL0 only one IRQ-entry PUSHAD precedes handler IRETD [(18443, '0x150')]
+PASS 9A_INTERNAL_CPL0 real port20 writes in ISR: read pre, EOI, read post [(18545, '0xb', '0x20'), (18640, '0xa', '0x20'), (18741, '0x20', '0x20'), (18827, '0xb', '0x20'), (18928, '0xa', '0x20')]
+PASS 9A_INTERNAL_CPL0 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(18741, '0xa0a0a020', '0xd0d00020')]
+PASS 9A_INTERNAL_CPL0 EOI instruction runs at CPL0 with IF masked cyc=18741 eip=179 efl=2
+PASS 9A_INTERNAL_CPL0 strict chain IACK < ISR entry <= EOI < IRETD IACK=18312 ENTRY=18443 EOI=18741 IRETD=50486
+PASS 9A_INTERNAL_CPL0 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TRK cs=30 ss=10 esp=3eff8 efl=246
+PASS 9A_INTERNAL_CPL0 real EOI retired before first TXD IRQ-frame byte EOI=18741 TX_F0=19348
+PASS 9A_INTERNAL_CPL0 IRQ frame fully arrived before returning to user last_F_byte=50346 IRETD=50486
+PASS 9A_INTERNAL_CPL0 IRETD follows completed frame, before final Z TX IRETD=50486 TX_Z0=51178
+PASS 9A_INTERNAL_CPL0 target instruction retired exactly once [(18310, 'TRK', '0x102', '0x30000003409a', 7)]
+PASS 9A_INTERNAL_CPL0 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18310 IACK=18312 esp=3eff8 cs=30
+PASS 9A_INTERNAL_CPL0 one real INC [user_progress] retirement after IRETD [(50621, '0x109', '0x82405ff')]
+PASS 9A_INTERNAL_CPL0 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=fa1cfa1c esp=0003f000
+PASS 9A_INTERNAL_CPL0 resumed CPL/stack/IF after IRETD       cs=8 ss=10 efl=202
+PASS 9A_INTERNAL_CPL0 final user INT80 completed after progress retirement progress_retire=50621 Z_first_byte=51178
+PASS 9A_BOUNDARY_CPL0 raw evidence exists                    
+PASS 9A_BOUNDARY_CPL0 metadata matches matrix                
+PASS 9A_BOUNDARY_CPL0 raw SHA256 matches metadata            840d4a241a53e1fa
+PASS 9A_BOUNDARY_CPL0 runner exited zero and saw expected byte count 
+PASS 9A_BOUNDARY_CPL0 raw RX indices sequential and cycles increasing rx=147
+PASS 9A_BOUNDARY_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71281, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3802, 'tr3': 0, 'trk': 3802, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS 9A_BOUNDARY_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS 9A_BOUNDARY_CPL0 trace counters self-consistent         tb_traces=3802 parsed=3802 tr3=0 trk=3802
+PASS 9A_BOUNDARY_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18209, 0, 1)]
+PASS 9A_BOUNDARY_CPL0 PIT ch0 rising edge at 18081+4*count   expected=18209 actual=[(9, 1, 0), (18209, 0, 1)]
+PASS 9A_BOUNDARY_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18210, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18263, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS 9A_BOUNDARY_CPL0 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS 9A_BOUNDARY_CPL0 handler frame count/order              count=1
+PASS 9A_BOUNDARY_CPL0 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003eff4,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS 9A_BOUNDARY_CPL0 entry ESP snapshot equals original pushad ESP entry=0003eff4 v4=0003eff4 v14=0003eff4
+PASS 9A_BOUNDARY_CPL0 saved EIP/CS/EFLAGS                    actual eip=00000102 cs=8 efl=00000246
+PASS 9A_BOUNDARY_CPL0 CPL0 same-level frame: no old ESP/SS stack switch rawESP=ffffffff rawSS=ffffffff
+PASS 9A_BOUNDARY_CPL0 interrupted memory triple at saved ESP actual=5b000000,5b000001,5b000002
+PASS 9A_BOUNDARY_CPL0 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS 9A_BOUNDARY_CPL0 saved GPR values in frame match guest sentinels 
+PASS 9A_BOUNDARY_CPL0 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000001,00000001,0003f000
+PASS 9A_BOUNDARY_CPL0 user guard region remains patterned    actual=5a000000,5a000001,5a000040,5a000041
+PASS 9A_BOUNDARY_CPL0 kernel-top guard at saved stack top preserved 5b000000
+PASS 9A_BOUNDARY_CPL0 TB committed expected IRETD count and HLT iret=1
+PASS 9A_BOUNDARY_CPL0 exactly one in-service IACK observed   [{'cyc': 18262, 'pc': 258, 'next_pc': 252, 'state': 16, 'shadow': 0, 'efl': 582, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS 9A_BOUNDARY_CPL0 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x4756', 'pc': '0x102', 'next_pc': '0xfc', 'state': '0x10', 'shadow': '0x0', 'efl': '0x246', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS 9A_BOUNDARY_CPL0 IACK after PICINT assertion and before delivery PICINT=18210 IACK=18262
+PASS 9A_BOUNDARY_CPL0 PIC moves IRR->ISR after INTA          [{'cyc': 18210, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18263, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS 9A_BOUNDARY_CPL0 actual CPL0 PUSHAD retirement at verifier ISR entry [(18393, '0x150', '0x3efd4'), (50792, '0x270', '0x3efd4')]
+PASS 9A_BOUNDARY_CPL0 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18393 efl=46 cs=8 ss=10 esp=3efd4
+PASS 9A_BOUNDARY_CPL0 exactly one handler IRETD retirement   [(50436, '0x26d')]
+PASS 9A_BOUNDARY_CPL0 only one IRQ-entry PUSHAD precedes handler IRETD [(18393, '0x150'), (50792, '0x270')]
+PASS 9A_BOUNDARY_CPL0 real port20 writes in ISR: read pre, EOI, read post [(18495, '0xb', '0x20'), (18590, '0xa', '0x20'), (18691, '0x20', '0x20'), (18777, '0xb', '0x20'), (18878, '0xa', '0x20')]
+PASS 9A_BOUNDARY_CPL0 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(18691, '0xa0a0a020', '0xd0d00020')]
+PASS 9A_BOUNDARY_CPL0 EOI instruction runs at CPL0 with IF masked cyc=18691 eip=179 efl=2
+PASS 9A_BOUNDARY_CPL0 strict chain IACK < ISR entry <= EOI < IRETD IACK=18262 ENTRY=18393 EOI=18691 IRETD=50436
+PASS 9A_BOUNDARY_CPL0 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TRK cs=8 ss=10 esp=3f000 efl=246
+PASS 9A_BOUNDARY_CPL0 real EOI retired before first TXD IRQ-frame byte EOI=18691 TX_F0=19298
+PASS 9A_BOUNDARY_CPL0 IRQ frame fully arrived before returning to user last_F_byte=50296 IRETD=50436
+PASS 9A_BOUNDARY_CPL0 IRETD follows completed frame, before final Z TX IRETD=50436 TX_Z0=51178
+PASS 9A_BOUNDARY_CPL0 target instruction retired exactly once [(50486, 'TRK', '0x102', '0x30000003409a', 7)]
+PASS 9A_BOUNDARY_CPL0 BOUNDARY hit: target retires only after handler IRETD IRETD=50436 target_retire=50486 cs=30
+PASS 9A_BOUNDARY_CPL0 boundary saved EIP equals not-yet-executed target 102
+PASS 9A_BOUNDARY_CPL0 one real INC [user_progress] retirement after IRETD [(50621, '0x109', '0x82405ff')]
+PASS 9A_BOUNDARY_CPL0 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=fa1cfa1c esp=0003f000
+PASS 9A_BOUNDARY_CPL0 resumed CPL/stack/IF after IRETD       cs=8 ss=10 efl=202
+PASS 9A_BOUNDARY_CPL0 final user INT80 completed after progress retirement progress_retire=50621 Z_first_byte=51178
+PASS C3_INTERNAL_CPL3 raw evidence exists                    
+PASS C3_INTERNAL_CPL3 metadata matches matrix                
+PASS C3_INTERNAL_CPL3 raw SHA256 matches metadata            696ab15b5d3fb41c
+PASS C3_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS C3_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS C3_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71872, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3817, 'tr3': 13, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS C3_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS C3_INTERNAL_CPL3 trace counters self-consistent         tb_traces=3817 parsed=3817 tr3=13 trk=3804
+PASS C3_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18625, 0, 1)]
+PASS C3_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count   expected=18625 actual=[(9, 1, 0), (18625, 0, 1)]
+PASS C3_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18646, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C3_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS C3_INTERNAL_CPL3 handler frame count/order              count=1
+PASS C3_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS C3_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS C3_INTERNAL_CPL3 saved EIP/CS/EFLAGS                    actual eip=00000129 cs=1b efl=00003202
+PASS C3_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=00030000 rawSS=23
+PASS C3_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=5a000000,5a000001,5a000002
+PASS C3_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS C3_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS C3_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,00030000
+PASS C3_INTERNAL_CPL3 user guard region remains patterned    actual=5a000000,5a000001,5a000040,5a000041
+PASS C3_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 00000129/5b000000
+PASS C3_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS C3_INTERNAL_CPL3 exactly one in-service IACK observed   [{'cyc': 18645, 'pc': 297, 'next_pc': 864, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS C3_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48d5', 'pc': '0x129', 'next_pc': '0x360', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS C3_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18626 IACK=18645
+PASS C3_INTERNAL_CPL3 PIC moves IRR->ISR after INTA          [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18646, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C3_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18819, '0x170', '0x3efcc'), (51302, '0x2a0', '0x3efcc')]
+PASS C3_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18819 efl=3002 cs=8 ss=10 esp=3efcc
+PASS C3_INTERNAL_CPL3 exactly one handler IRETD retirement   [(51053, '0x296')]
+PASS C3_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18819, '0x170'), (51302, '0x2a0')]
+PASS C3_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(19007, '0xb', '0x20'), (19108, '0xa', '0x20'), (19209, '0x20', '0x20'), (19295, '0xb', '0x20'), (19390, '0xa', '0x20')]
+PASS C3_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19209, '0xa0a00020', '0xd0d00020')]
+PASS C3_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19209 eip=1a1 efl=3002
+PASS C3_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18645 ENTRY=18819 EOI=19209 IRETD=51053
+PASS C3_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=30000 efl=3202
+PASS C3_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19209 TX_F0=19810
+PASS C3_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=50797 IRETD=51053
+PASS C3_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=51053 TX_Z0=51774
+PASS C3_INTERNAL_CPL3 target instruction retired exactly once [(18643, 'TR3', '0x360', '0xc3', 1)]
+PASS C3_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18643 IACK=18645 esp=30000 cs=1b
+PASS C3_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(51088, '0x129', '0x83405ff')]
+PASS C3_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=00030000
+PASS C3_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD       cs=1b ss=23 efl=3202
+PASS C3_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=51088 Z_first_byte=51774
+PASS C2_SMALL_INTERNAL_CPL3 raw evidence exists              
+PASS C2_SMALL_INTERNAL_CPL3 metadata matches matrix          
+PASS C2_SMALL_INTERNAL_CPL3 raw SHA256 matches metadata      088df86c567995b5
+PASS C2_SMALL_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS C2_SMALL_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS C2_SMALL_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71874, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3817, 'tr3': 13, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS C2_SMALL_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS C2_SMALL_INTERNAL_CPL3 trace counters self-consistent   tb_traces=3817 parsed=3817 tr3=13 trk=3804
+PASS C2_SMALL_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18625, 0, 1)]
+PASS C2_SMALL_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count expected=18625 actual=[(9, 1, 0), (18625, 0, 1)]
+PASS C2_SMALL_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18648, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C2_SMALL_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS C2_SMALL_INTERNAL_CPL3 handler frame count/order        count=1
+PASS C2_SMALL_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS C2_SMALL_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS C2_SMALL_INTERNAL_CPL3 saved EIP/CS/EFLAGS              actual eip=00000129 cs=1b efl=00003202
+PASS C2_SMALL_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=00030010 rawSS=23
+PASS C2_SMALL_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=5a000004,5a000005,5a000006
+PASS C2_SMALL_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS C2_SMALL_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS C2_SMALL_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,00030010
+PASS C2_SMALL_INTERNAL_CPL3 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS C2_SMALL_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 00000129/5b000000
+PASS C2_SMALL_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS C2_SMALL_INTERNAL_CPL3 exactly one in-service IACK observed [{'cyc': 18647, 'pc': 297, 'next_pc': 864, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS C2_SMALL_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48d7', 'pc': '0x129', 'next_pc': '0x360', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS C2_SMALL_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18626 IACK=18647
+PASS C2_SMALL_INTERNAL_CPL3 PIC moves IRR->ISR after INTA    [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18648, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C2_SMALL_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18821, '0x170', '0x3efcc'), (51304, '0x2a0', '0x3efcc')]
+PASS C2_SMALL_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18821 efl=3002 cs=8 ss=10 esp=3efcc
+PASS C2_SMALL_INTERNAL_CPL3 exactly one handler IRETD retirement [(51055, '0x296')]
+PASS C2_SMALL_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18821, '0x170'), (51304, '0x2a0')]
+PASS C2_SMALL_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(19009, '0xb', '0x20'), (19110, '0xa', '0x20'), (19211, '0x20', '0x20'), (19297, '0xb', '0x20'), (19392, '0xa', '0x20')]
+PASS C2_SMALL_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19211, '0xa0a00020', '0xd0d00020')]
+PASS C2_SMALL_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19211 eip=1a1 efl=3002
+PASS C2_SMALL_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18647 ENTRY=18821 EOI=19211 IRETD=51055
+PASS C2_SMALL_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=30010 efl=3202
+PASS C2_SMALL_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19211 TX_F0=19812
+PASS C2_SMALL_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=50799 IRETD=51055
+PASS C2_SMALL_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=51055 TX_Z0=51776
+PASS C2_SMALL_INTERNAL_CPL3 target instruction retired exactly once [(18645, 'TR3', '0x360', '0x10c2', 3)]
+PASS C2_SMALL_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18645 IACK=18647 esp=30010 cs=1b
+PASS C2_SMALL_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(51090, '0x129', '0x83405ff')]
+PASS C2_SMALL_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=00030010
+PASS C2_SMALL_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD cs=1b ss=23 efl=3202
+PASS C2_SMALL_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=51090 Z_first_byte=51776
+PASS C2_LARGE_INTERNAL_CPL3 raw evidence exists              
+PASS C2_LARGE_INTERNAL_CPL3 metadata matches matrix          
+PASS C2_LARGE_INTERNAL_CPL3 raw SHA256 matches metadata      e02eb6596da1c99f
+PASS C2_LARGE_INTERNAL_CPL3 runner exited zero and saw expected byte count 
+PASS C2_LARGE_INTERNAL_CPL3 raw RX indices sequential and cycles increasing rx=147
+PASS C2_LARGE_INTERNAL_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71874, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3817, 'tr3': 13, 'trk': 3804, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1}
+PASS C2_LARGE_INTERNAL_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS C2_LARGE_INTERNAL_CPL3 trace counters self-consistent   tb_traces=3817 parsed=3817 tr3=13 trk=3804
+PASS C2_LARGE_INTERNAL_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18625, 0, 1)]
+PASS C2_LARGE_INTERNAL_CPL3 PIT ch0 rising edge at 18081+4*count expected=18625 actual=[(9, 1, 0), (18625, 0, 1)]
+PASS C2_LARGE_INTERNAL_CPL3 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18648, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C2_LARGE_INTERNAL_CPL3 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS C2_LARGE_INTERNAL_CPL3 handler frame count/order        count=1
+PASS C2_LARGE_INTERNAL_CPL3 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003efec,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS C2_LARGE_INTERNAL_CPL3 entry ESP snapshot equals original pushad ESP entry=0003efec v4=0003efec v14=0003efec
+PASS C2_LARGE_INTERNAL_CPL3 saved EIP/CS/EFLAGS              actual eip=00000129 cs=1b efl=00003202
+PASS C2_LARGE_INTERNAL_CPL3 CPL3 interrupt frame: saved user ESP/SS rawESP=00030100 rawSS=23
+PASS C2_LARGE_INTERNAL_CPL3 interrupted memory triple at saved ESP actual=5a000040,5a000041,5a000042
+PASS C2_LARGE_INTERNAL_CPL3 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS C2_LARGE_INTERNAL_CPL3 saved GPR values in frame match guest sentinels 
+PASS C2_LARGE_INTERNAL_CPL3 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,00030100
+PASS C2_LARGE_INTERNAL_CPL3 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS C2_LARGE_INTERNAL_CPL3 near-call return slot and kernel-top guard preserved 00000129/5b000000
+PASS C2_LARGE_INTERNAL_CPL3 TB committed expected IRETD count and HLT iret=2
+PASS C2_LARGE_INTERNAL_CPL3 exactly one in-service IACK observed [{'cyc': 18647, 'pc': 297, 'next_pc': 864, 'state': 16, 'shadow': 0, 'efl': 12802, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS C2_LARGE_INTERNAL_CPL3 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x48d7', 'pc': '0x129', 'next_pc': '0x360', 'state': '0x10', 'shadow': '0x0', 'efl': '0x3202', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS C2_LARGE_INTERNAL_CPL3 IACK after PICINT assertion and before delivery PICINT=18626 IACK=18647
+PASS C2_LARGE_INTERNAL_CPL3 PIC moves IRR->ISR after INTA    [{'cyc': 18626, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18648, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS C2_LARGE_INTERNAL_CPL3 actual CPL0 PUSHAD retirement at verifier ISR entry [(18821, '0x170', '0x3efcc'), (51304, '0x2a0', '0x3efcc')]
+PASS C2_LARGE_INTERNAL_CPL3 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18821 efl=3002 cs=8 ss=10 esp=3efcc
+PASS C2_LARGE_INTERNAL_CPL3 exactly one handler IRETD retirement [(51055, '0x296')]
+PASS C2_LARGE_INTERNAL_CPL3 only one IRQ-entry PUSHAD precedes handler IRETD [(18821, '0x170'), (51304, '0x2a0')]
+PASS C2_LARGE_INTERNAL_CPL3 real port20 writes in ISR: read pre, EOI, read post [(19009, '0xb', '0x20'), (19110, '0xa', '0x20'), (19211, '0x20', '0x20'), (19297, '0xb', '0x20'), (19392, '0xa', '0x20')]
+PASS C2_LARGE_INTERNAL_CPL3 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(19211, '0xa0a00020', '0xd0d00020')]
+PASS C2_LARGE_INTERNAL_CPL3 EOI instruction runs at CPL0 with IF masked cyc=19211 eip=1a1 efl=3002
+PASS C2_LARGE_INTERNAL_CPL3 strict chain IACK < ISR entry <= EOI < IRETD IACK=18647 ENTRY=18821 EOI=19211 IRETD=51055
+PASS C2_LARGE_INTERNAL_CPL3 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TR3 cs=1b ss=23 esp=30100 efl=3202
+PASS C2_LARGE_INTERNAL_CPL3 real EOI retired before first TXD IRQ-frame byte EOI=19211 TX_F0=19812
+PASS C2_LARGE_INTERNAL_CPL3 IRQ frame fully arrived before returning to user last_F_byte=50799 IRETD=51055
+PASS C2_LARGE_INTERNAL_CPL3 IRETD follows completed frame, before final Z TX IRETD=51055 TX_Z0=51776
+PASS C2_LARGE_INTERNAL_CPL3 target instruction retired exactly once [(18645, 'TR3', '0x360', '0x100c2', 3)]
+PASS C2_LARGE_INTERNAL_CPL3 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18645 IACK=18647 esp=30100 cs=1b
+PASS C2_LARGE_INTERNAL_CPL3 one real INC [user_progress] retirement after IRETD [(51090, '0x129', '0x83405ff')]
+PASS C2_LARGE_INTERNAL_CPL3 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=00030100
+PASS C2_LARGE_INTERNAL_CPL3 resumed CPL/stack/IF after IRETD cs=1b ss=23 efl=3202
+PASS C2_LARGE_INTERNAL_CPL3 final user INT80 completed after progress retirement progress_retire=51090 Z_first_byte=51776
+PASS CB_INTERNAL_CPL0 raw evidence exists                    
+PASS CB_INTERNAL_CPL0 metadata matches matrix                
+PASS CB_INTERNAL_CPL0 raw SHA256 matches metadata            5381aebf4be79ba3
+PASS CB_INTERNAL_CPL0 runner exited zero and saw expected byte count 
+PASS CB_INTERNAL_CPL0 raw RX indices sequential and cycles increasing rx=147
+PASS CB_INTERNAL_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71227, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3800, 'tr3': 0, 'trk': 3800, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS CB_INTERNAL_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS CB_INTERNAL_CPL0 trace counters self-consistent         tb_traces=3800 parsed=3800 tr3=0 trk=3800
+PASS CB_INTERNAL_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18337, 0, 1)]
+PASS CB_INTERNAL_CPL0 PIT ch0 rising edge at 18081+4*count   expected=18337 actual=[(9, 1, 0), (18337, 0, 1)]
+PASS CB_INTERNAL_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18359, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CB_INTERNAL_CPL0 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS CB_INTERNAL_CPL0 handler frame count/order              count=1
+PASS CB_INTERNAL_CPL0 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003eff4,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS CB_INTERNAL_CPL0 entry ESP snapshot equals original pushad ESP entry=0003eff4 v4=0003eff4 v14=0003eff4
+PASS CB_INTERNAL_CPL0 saved EIP/CS/EFLAGS                    actual eip=00000109 cs=8 efl=00000246
+PASS CB_INTERNAL_CPL0 CPL0 same-level frame: no old ESP/SS stack switch rawESP=ffffffff rawSS=ffffffff
+PASS CB_INTERNAL_CPL0 interrupted memory triple at saved ESP actual=5b000000,5b000001,5b000002
+PASS CB_INTERNAL_CPL0 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS CB_INTERNAL_CPL0 saved GPR values in frame match guest sentinels 
+PASS CB_INTERNAL_CPL0 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,0003f000
+PASS CB_INTERNAL_CPL0 user guard region remains patterned    actual=5a000000,5a000001,5a000040,5a000041
+PASS CB_INTERNAL_CPL0 kernel-top guard at saved stack top preserved 5b000000
+PASS CB_INTERNAL_CPL0 TB committed expected IRETD count and HLT iret=1
+PASS CB_INTERNAL_CPL0 exactly one in-service IACK observed   [{'cyc': 18358, 'pc': 265, 'next_pc': 848, 'state': 16, 'shadow': 0, 'efl': 582, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS CB_INTERNAL_CPL0 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x47b6', 'pc': '0x109', 'next_pc': '0x350', 'state': '0x10', 'shadow': '0x0', 'efl': '0x246', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS CB_INTERNAL_CPL0 IACK after PICINT assertion and before delivery PICINT=18338 IACK=18358
+PASS CB_INTERNAL_CPL0 PIC moves IRR->ISR after INTA          [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18359, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CB_INTERNAL_CPL0 actual CPL0 PUSHAD retirement at verifier ISR entry [(18489, '0x150', '0x3efd4'), (50738, '0x270', '0x3efd4')]
+PASS CB_INTERNAL_CPL0 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18489 efl=46 cs=8 ss=10 esp=3efd4
+PASS CB_INTERNAL_CPL0 exactly one handler IRETD retirement   [(50532, '0x26d')]
+PASS CB_INTERNAL_CPL0 only one IRQ-entry PUSHAD precedes handler IRETD [(18489, '0x150'), (50738, '0x270')]
+PASS CB_INTERNAL_CPL0 real port20 writes in ISR: read pre, EOI, read post [(18591, '0xb', '0x20'), (18686, '0xa', '0x20'), (18787, '0x20', '0x20'), (18873, '0xb', '0x20'), (18974, '0xa', '0x20')]
+PASS CB_INTERNAL_CPL0 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(18787, '0xa0a0a020', '0xd0d00020')]
+PASS CB_INTERNAL_CPL0 EOI instruction runs at CPL0 with IF masked cyc=18787 eip=179 efl=2
+PASS CB_INTERNAL_CPL0 strict chain IACK < ISR entry <= EOI < IRETD IACK=18358 ENTRY=18489 EOI=18787 IRETD=50532
+PASS CB_INTERNAL_CPL0 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TRK cs=8 ss=10 esp=3f000 efl=246
+PASS CB_INTERNAL_CPL0 real EOI retired before first TXD IRQ-frame byte EOI=18787 TX_F0=19394
+PASS CB_INTERNAL_CPL0 IRQ frame fully arrived before returning to user last_F_byte=50392 IRETD=50532
+PASS CB_INTERNAL_CPL0 IRETD follows completed frame, before final Z TX IRETD=50532 TX_Z0=51124
+PASS CB_INTERNAL_CPL0 target instruction retired exactly once [(18356, 'TRK', '0x350', '0xcb', 1)]
+PASS CB_INTERNAL_CPL0 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18356 IACK=18358 esp=3f000 cs=8
+PASS CB_INTERNAL_CPL0 one real INC [user_progress] retirement after IRETD [(50567, '0x109', '0x82405ff')]
+PASS CB_INTERNAL_CPL0 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=0003f000
+PASS CB_INTERNAL_CPL0 resumed CPL/stack/IF after IRETD       cs=8 ss=10 efl=202
+PASS CB_INTERNAL_CPL0 final user INT80 completed after progress retirement progress_retire=50567 Z_first_byte=51124
+PASS CA_SMALL_INTERNAL_CPL0 raw evidence exists              
+PASS CA_SMALL_INTERNAL_CPL0 metadata matches matrix          
+PASS CA_SMALL_INTERNAL_CPL0 raw SHA256 matches metadata      0a9d9340548a8f1f
+PASS CA_SMALL_INTERNAL_CPL0 runner exited zero and saw expected byte count 
+PASS CA_SMALL_INTERNAL_CPL0 raw RX indices sequential and cycles increasing rx=147
+PASS CA_SMALL_INTERNAL_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71229, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3800, 'tr3': 0, 'trk': 3800, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS CA_SMALL_INTERNAL_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS CA_SMALL_INTERNAL_CPL0 trace counters self-consistent   tb_traces=3800 parsed=3800 tr3=0 trk=3800
+PASS CA_SMALL_INTERNAL_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18337, 0, 1)]
+PASS CA_SMALL_INTERNAL_CPL0 PIT ch0 rising edge at 18081+4*count expected=18337 actual=[(9, 1, 0), (18337, 0, 1)]
+PASS CA_SMALL_INTERNAL_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18361, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CA_SMALL_INTERNAL_CPL0 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS CA_SMALL_INTERNAL_CPL0 handler frame count/order        count=1
+PASS CA_SMALL_INTERNAL_CPL0 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003f004,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS CA_SMALL_INTERNAL_CPL0 entry ESP snapshot equals original pushad ESP entry=0003f004 v4=0003f004 v14=0003f004
+PASS CA_SMALL_INTERNAL_CPL0 saved EIP/CS/EFLAGS              actual eip=00000109 cs=8 efl=00000246
+PASS CA_SMALL_INTERNAL_CPL0 CPL0 same-level frame: no old ESP/SS stack switch rawESP=ffffffff rawSS=ffffffff
+PASS CA_SMALL_INTERNAL_CPL0 interrupted memory triple at saved ESP actual=5b000004,5b000005,5b000006
+PASS CA_SMALL_INTERNAL_CPL0 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS CA_SMALL_INTERNAL_CPL0 saved GPR values in frame match guest sentinels 
+PASS CA_SMALL_INTERNAL_CPL0 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,0003f010
+PASS CA_SMALL_INTERNAL_CPL0 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS CA_SMALL_INTERNAL_CPL0 same-ring INT80 at 3F010 overlaps guard 3F000 53343501
+PASS CA_SMALL_INTERNAL_CPL0 TB committed expected IRETD count and HLT iret=1
+PASS CA_SMALL_INTERNAL_CPL0 exactly one in-service IACK observed [{'cyc': 18360, 'pc': 265, 'next_pc': 848, 'state': 16, 'shadow': 0, 'efl': 582, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS CA_SMALL_INTERNAL_CPL0 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x47b8', 'pc': '0x109', 'next_pc': '0x350', 'state': '0x10', 'shadow': '0x0', 'efl': '0x246', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS CA_SMALL_INTERNAL_CPL0 IACK after PICINT assertion and before delivery PICINT=18338 IACK=18360
+PASS CA_SMALL_INTERNAL_CPL0 PIC moves IRR->ISR after INTA    [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18361, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CA_SMALL_INTERNAL_CPL0 actual CPL0 PUSHAD retirement at verifier ISR entry [(18491, '0x150', '0x3efe4'), (50740, '0x270', '0x3efe4')]
+PASS CA_SMALL_INTERNAL_CPL0 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18491 efl=46 cs=8 ss=10 esp=3efe4
+PASS CA_SMALL_INTERNAL_CPL0 exactly one handler IRETD retirement [(50534, '0x26d')]
+PASS CA_SMALL_INTERNAL_CPL0 only one IRQ-entry PUSHAD precedes handler IRETD [(18491, '0x150'), (50740, '0x270')]
+PASS CA_SMALL_INTERNAL_CPL0 real port20 writes in ISR: read pre, EOI, read post [(18593, '0xb', '0x20'), (18688, '0xa', '0x20'), (18789, '0x20', '0x20'), (18875, '0xb', '0x20'), (18976, '0xa', '0x20')]
+PASS CA_SMALL_INTERNAL_CPL0 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(18789, '0xa0a0a020', '0xd0d00020')]
+PASS CA_SMALL_INTERNAL_CPL0 EOI instruction runs at CPL0 with IF masked cyc=18789 eip=179 efl=2
+PASS CA_SMALL_INTERNAL_CPL0 strict chain IACK < ISR entry <= EOI < IRETD IACK=18360 ENTRY=18491 EOI=18789 IRETD=50534
+PASS CA_SMALL_INTERNAL_CPL0 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TRK cs=8 ss=10 esp=3f010 efl=246
+PASS CA_SMALL_INTERNAL_CPL0 real EOI retired before first TXD IRQ-frame byte EOI=18789 TX_F0=19396
+PASS CA_SMALL_INTERNAL_CPL0 IRQ frame fully arrived before returning to user last_F_byte=50394 IRETD=50534
+PASS CA_SMALL_INTERNAL_CPL0 IRETD follows completed frame, before final Z TX IRETD=50534 TX_Z0=51126
+PASS CA_SMALL_INTERNAL_CPL0 target instruction retired exactly once [(18358, 'TRK', '0x350', '0x10ca', 3)]
+PASS CA_SMALL_INTERNAL_CPL0 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18358 IACK=18360 esp=3f010 cs=8
+PASS CA_SMALL_INTERNAL_CPL0 one real INC [user_progress] retirement after IRETD [(50569, '0x109', '0x82405ff')]
+PASS CA_SMALL_INTERNAL_CPL0 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=0003f010
+PASS CA_SMALL_INTERNAL_CPL0 resumed CPL/stack/IF after IRETD cs=8 ss=10 efl=202
+PASS CA_SMALL_INTERNAL_CPL0 final user INT80 completed after progress retirement progress_retire=50569 Z_first_byte=51126
+PASS CA_LARGE_INTERNAL_CPL0 raw evidence exists              
+PASS CA_LARGE_INTERNAL_CPL0 metadata matches matrix          
+PASS CA_LARGE_INTERNAL_CPL0 raw SHA256 matches metadata      71096b8ebb1acbb1
+PASS CA_LARGE_INTERNAL_CPL0 runner exited zero and saw expected byte count 
+PASS CA_LARGE_INTERNAL_CPL0 raw RX indices sequential and cycles increasing rx=147
+PASS CA_LARGE_INTERNAL_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 71229, 'rx_count': 147, 'expected': 147, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3800, 'tr3': 0, 'trk': 3800, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS CA_LARGE_INTERNAL_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS CA_LARGE_INTERNAL_CPL0 trace counters self-consistent   tb_traces=3800 parsed=3800 tr3=0 trk=3800
+PASS CA_LARGE_INTERNAL_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18337, 0, 1)]
+PASS CA_LARGE_INTERNAL_CPL0 PIT ch0 rising edge at 18081+4*count expected=18337 actual=[(9, 1, 0), (18337, 0, 1)]
+PASS CA_LARGE_INTERNAL_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18361, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CA_LARGE_INTERNAL_CPL0 positive RX is exactly F(89 bytes)+Z(58 bytes) 
+PASS CA_LARGE_INTERNAL_CPL0 handler frame count/order        count=1
+PASS CA_LARGE_INTERNAL_CPL0 pushad saved GPR snapshot and original ESP actual=61616161,51515151,71717171,0003f0f4,13572468,d0d0d0d0,33333333,a0a0a0a0
+PASS CA_LARGE_INTERNAL_CPL0 entry ESP snapshot equals original pushad ESP entry=0003f0f4 v4=0003f0f4 v14=0003f0f4
+PASS CA_LARGE_INTERNAL_CPL0 saved EIP/CS/EFLAGS              actual eip=00000109 cs=8 efl=00000246
+PASS CA_LARGE_INTERNAL_CPL0 CPL0 same-level frame: no old ESP/SS stack switch rawESP=ffffffff rawSS=ffffffff
+PASS CA_LARGE_INTERNAL_CPL0 interrupted memory triple at saved ESP actual=5b000040,5b000041,5b000042
+PASS CA_LARGE_INTERNAL_CPL0 PIC snapshots pre ISR/IRR=01/00 post=00/00 01/00 -> 00/00
+PASS CA_LARGE_INTERNAL_CPL0 saved GPR values in frame match guest sentinels 
+PASS CA_LARGE_INTERNAL_CPL0 final Z magic/counters/callee/progress/logical ESP actual=53343501,00000001,00000001,00000000,00000001,0003f100
+PASS CA_LARGE_INTERNAL_CPL0 user guard region remains patterned actual=5a000000,5a000001,5a000040,5a000041
+PASS CA_LARGE_INTERNAL_CPL0 kernel-top guard at saved stack top preserved 5b000000
+PASS CA_LARGE_INTERNAL_CPL0 TB committed expected IRETD count and HLT iret=1
+PASS CA_LARGE_INTERNAL_CPL0 exactly one in-service IACK observed [{'cyc': 18360, 'pc': 265, 'next_pc': 848, 'state': 16, 'shadow': 0, 'efl': 582, 'isr': 0, 'irr': 1, 'pic_int': 1}]
+PASS CA_LARGE_INTERNAL_CPL0 IACK fields: PIC ISR=0 IRR=1 INT=1, PC=saved EIP {'cyc': '0x47b8', 'pc': '0x109', 'next_pc': '0x350', 'state': '0x10', 'shadow': '0x0', 'efl': '0x246', 'isr': '0x0', 'irr': '0x1', 'pic_int': '0x1'}
+PASS CA_LARGE_INTERNAL_CPL0 IACK after PICINT assertion and before delivery PICINT=18338 IACK=18360
+PASS CA_LARGE_INTERNAL_CPL0 PIC moves IRR->ISR after INTA    [{'cyc': 18338, 'pic_int': 1, 'isr': 0, 'irr': 1}, {'cyc': 18361, 'pic_int': 0, 'isr': 1, 'irr': 0}]
+PASS CA_LARGE_INTERNAL_CPL0 actual CPL0 PUSHAD retirement at verifier ISR entry [(18491, '0x150', '0x3f0d4'), (50740, '0x270', '0x3f0d4')]
+PASS CA_LARGE_INTERNAL_CPL0 ISR entered with IF=0, CS=8, SS=10, ESP=entry-32 cyc=18491 efl=46 cs=8 ss=10 esp=3f0d4
+PASS CA_LARGE_INTERNAL_CPL0 exactly one handler IRETD retirement [(50534, '0x26d')]
+PASS CA_LARGE_INTERNAL_CPL0 only one IRQ-entry PUSHAD precedes handler IRETD [(18491, '0x150'), (50740, '0x270')]
+PASS CA_LARGE_INTERNAL_CPL0 real port20 writes in ISR: read pre, EOI, read post [(18593, '0xb', '0x20'), (18688, '0xa', '0x20'), (18789, '0x20', '0x20'), (18875, '0xb', '0x20'), (18976, '0xa', '0x20')]
+PASS CA_LARGE_INTERNAL_CPL0 exactly one retired nonspecific EOI (OUT 20h,AL=20h) [(18789, '0xa0a0a020', '0xd0d00020')]
+PASS CA_LARGE_INTERNAL_CPL0 EOI instruction runs at CPL0 with IF masked cyc=18789 eip=179 efl=2
+PASS CA_LARGE_INTERNAL_CPL0 strict chain IACK < ISR entry <= EOI < IRETD IACK=18360 ENTRY=18491 EOI=18789 IRETD=50534
+PASS CA_LARGE_INTERNAL_CPL0 retired IRETD restored CS/SS/ESP/EFLAGS and GPRs tag=TRK cs=8 ss=10 esp=3f100 efl=246
+PASS CA_LARGE_INTERNAL_CPL0 real EOI retired before first TXD IRQ-frame byte EOI=18789 TX_F0=19396
+PASS CA_LARGE_INTERNAL_CPL0 IRQ frame fully arrived before returning to user last_F_byte=50394 IRETD=50534
+PASS CA_LARGE_INTERNAL_CPL0 IRETD follows completed frame, before final Z TX IRETD=50534 TX_Z0=51126
+PASS CA_LARGE_INTERNAL_CPL0 target instruction retired exactly once [(18358, 'TRK', '0x350', '0x100ca', 3)]
+PASS CA_LARGE_INTERNAL_CPL0 INTERNAL hit: target retired before IACK with new ESP/CS target_retire=18358 IACK=18360 esp=3f100 cs=8
+PASS CA_LARGE_INTERNAL_CPL0 one real INC [user_progress] retirement after IRETD [(50569, '0x109', '0x82405ff')]
+PASS CA_LARGE_INTERNAL_CPL0 user GPRs/stack restored, then real callee side effects actual=eax=a0a0a0a0,ebx=13572468,edx=d0d0d0d0,ebp=71717171,ecx=33333333,edi=61616161,esi=51515151 esp=0003f100
+PASS CA_LARGE_INTERNAL_CPL0 resumed CPL/stack/IF after IRETD cs=8 ss=10 efl=202
+PASS CA_LARGE_INTERNAL_CPL0 final user INT80 completed after progress retirement progress_retire=50569 Z_first_byte=51126
+PASS NEG_PENDING_IF0_CPL0 raw evidence exists                
+PASS NEG_PENDING_IF0_CPL0 metadata matches matrix            
+PASS NEG_PENDING_IF0_CPL0 raw SHA256 matches metadata        d4c26b84d7c50a1e
+PASS NEG_PENDING_IF0_CPL0 runner exited zero and saw expected byte count 
+PASS NEG_PENDING_IF0_CPL0 raw RX indices sequential and cycles increasing rx=58
+PASS NEG_PENDING_IF0_CPL0 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 39120, 'rx_count': 58, 'expected': 58, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 2125, 'tr3': 0, 'trk': 2125, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 0, 'hlt': 1}
+PASS NEG_PENDING_IF0_CPL0 TB final one_hlt and wakeable_hlt observation 
+PASS NEG_PENDING_IF0_CPL0 trace counters self-consistent     tb_traces=2125 parsed=2125 tr3=0 trk=2125
+PASS NEG_PENDING_IF0_CPL0 PIT reset edge then expected one-shot cycle [(9, 1, 0), (18273, 0, 1)]
+PASS NEG_PENDING_IF0_CPL0 PIT ch0 rising edge at 18081+4*count expected=18273 actual=[(9, 1, 0), (18273, 0, 1)]
+PASS NEG_PENDING_IF0_CPL0 PIC INT rising one cycle after PIT edge with IRR0=1 [{'cyc': 18274, 'pic_int': 1, 'isr': 0, 'irr': 1}]
+PASS NEG_PENDING_IF0_CPL0 no IACK in negative control        []
+PASS NEG_PENDING_IF0_CPL0 no software-visible IRQ record on TXD 
+PASS NEG_PENDING_IF0_CPL0 TB committed no IRQ-handler IRETD  iret=0
+PASS NEG_PENDING_IF0_CPL0 no post-expiry retired EOI write to master PIC 
+PASS NEG_PENDING_IF0_CPL0 Z record magic/counters/logic ESP  ['0x53343501', '0x0', '0x0', '0x0', '0x1', '0x3f000']
+PASS NEG_PENDING_IF0_CPL0 untouched user guard sentinels     ['0x5a000000', '0x5a000001', '0x5a000040', '0x5a000041']
+PASS NEG_PENDING_IF0_CPL0 kernel sentinel at TSS stack top survives 0x5b000000
+PASS NEG_PENDING_IF0_CPL0 one real INC [user_progress] retirement [{'tag': 'TRK', 'cyc': 18376, 'eip': 264, 'instr': 136578559, 'length': 6, 'cs': 8, 'ss': 16, 'efl': 2, 'eax': 2694881440, 'ebx': 324478056, 'ecx': 858993459, 'edx': 3503345872, 'esp': 258048, 'ebp': 1903260017, 'esi': 1364283729, 'edi': 1633771873}]
+PASS NEG_PENDING_IF0_CPL0 progress from committed user INC, GPRs/CS/SS/ESP intact {'eax': '0xa0a0a0a0', 'ebx': '0x13572468', 'ecx': '0x33333333', 'edx': '0xd0d0d0d0', 'ebp': '0x71717171', 'edi': '0x61616161', 'esi': '0x51515151'} esp=3f000 cs=8 cyc=18376
+PASS NEG_PENDING_IF0_CPL0 timer pending while IF=0 throughout retired trace ['0x12', '0x16', '0x2', '0x3', '0x46', '0x6', '0x7']
+PASS NEG_NO_PIT_CPL3 raw evidence exists                     
+PASS NEG_NO_PIT_CPL3 metadata matches matrix                 
+PASS NEG_NO_PIT_CPL3 raw SHA256 matches metadata             7691425a47ac2cad
+PASS NEG_NO_PIT_CPL3 runner exited zero and saw expected byte count 
+PASS NEG_NO_PIT_CPL3 raw RX indices sequential and cycles increasing rx=58
+PASS NEG_NO_PIT_CPL3 TB complete, exact RX length, zero framing error {'complete': 1, 'cyc': 39381, 'rx_count': 58, 'expected': 58, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 2132, 'tr3': 14, 'trk': 2118, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1}
+PASS NEG_NO_PIT_CPL3 TB final one_hlt and wakeable_hlt observation 
+PASS NEG_NO_PIT_CPL3 trace counters self-consistent          tb_traces=2132 parsed=2132 tr3=14 trk=2118
+PASS NEG_NO_PIT_CPL3 PIT reset edge then expected one-shot cycle [(9, 1, 0)]
+PASS NEG_NO_PIT_CPL3 no PIT counting edge when timer never programmed [(9, 1, 0)]
+PASS NEG_NO_PIT_CPL3 no PIC INT assertion without a timer edge []
+PASS NEG_NO_PIT_CPL3 no IACK in negative control             []
+PASS NEG_NO_PIT_CPL3 no software-visible IRQ record on TXD   
+PASS NEG_NO_PIT_CPL3 TB committed no IRQ-handler IRETD       iret=1
+PASS NEG_NO_PIT_CPL3 no post-expiry retired EOI write to master PIC 
+PASS NEG_NO_PIT_CPL3 Z record magic/counters/logic ESP       ['0x53343501', '0x0', '0x0', '0x1', '0x1', '0x30000']
+PASS NEG_NO_PIT_CPL3 untouched user guard sentinels          ['0x5a000000', '0x5a000001', '0x5a000040', '0x5a000041']
+PASS NEG_NO_PIT_CPL3 kernel sentinel at TSS stack top survives 0x5b000000
+PASS NEG_NO_PIT_CPL3 one real INC [user_progress] retirement [{'tag': 'TR3', 'cyc': 18597, 'eip': 281, 'instr': 136578559, 'length': 6, 'cs': 27, 'ss': 35, 'efl': 12802, 'eax': 2694881440, 'ebx': 324478056, 'ecx': 858993459, 'edx': 3503345872, 'esp': 196608, 'ebp': 1903260017, 'esi': 1364283729, 'edi': 3390163473}]
+PASS NEG_NO_PIT_CPL3 progress from committed user INC, GPRs/CS/SS/ESP intact {'eax': '0xa0a0a0a0', 'ebx': '0x13572468', 'ecx': '0x33333333', 'edx': '0xd0d0d0d0', 'ebp': '0x71717171', 'edi': '0xca11ca11', 'esi': '0x51515151'} esp=30000 cs=1b cyc=18597
+PASS NEG_NO_PIT_CPL3 user ran at CPL3 with IF=1 before final INT80 CLI 
+SUMMARY s4a5_independent pass=605 fail=0

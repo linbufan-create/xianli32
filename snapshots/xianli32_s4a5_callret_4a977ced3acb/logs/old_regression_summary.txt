@@ -1,0 +1,48 @@
+== S4a5 old regression summary (from raw old_regression_console.log) ==
+Run in this task isolated proj: accepted S4a4-fix RTL 4a977ced3acb, unchanged. Inherited test harness scripts were isolated: run_s4a3 root made portable; all run_*.ps1 --build-jobs values capped to 2. No RTL/harness logic changed.
+Scripts executed by run_regression.ps1: lint.ps1 + all run_*.ps1 except run_regression.ps1 itself (includes new run_s4a5_callret.ps1).
+PASS  rc=0   lint.ps1
+PASS  rc=0   run_batch1_regression.ps1
+PASS  rc=0   run_batch1_selftest.ps1
+PASS  rc=0   run_batch2_lint.ps1
+PASS  rc=0   run_batch2_neg.ps1
+PASS  rc=0   run_batch2_selftest.ps1
+PASS  rc=0   run_batch3_selftest.ps1
+PASS  rc=0   run_batch4a_neg_selftest.ps1
+PASS  rc=0   run_batch4a_selftest.ps1
+PASS  rc=0   run_batch4b_s1_selftest.ps1
+FAIL  rc=1   run_batch4b_s2_selftest.ps1
+PASS  rc=0   run_bringup_ram_atomic_test.ps1
+PASS  rc=0   run_cmp8_atomic_test.ps1
+PASS  rc=0   run_core_smoke.ps1
+PASS  rc=0   run_ext_irq_test.ps1
+PASS  rc=0   run_far_flags_test.ps1
+PASS  rc=0   run_hotfix1_test.ps1
+PASS  rc=0   run_m2_selftest.ps1
+PASS  rc=0   run_moffs_selftest.ps1
+PASS  rc=0   run_muldiv_test.ps1
+PASS  rc=0   run_pic8259_test.ps1
+PASS  rc=0   run_pit8254_test.ps1
+PASS  rc=0   run_protected_smoke.ps1
+FAIL  rc=1   run_s2v2_cpu_directed.ps1
+PASS  rc=0   run_s2v2_mmu_directed.ps1
+PASS  rc=0   run_s3a1_cpu_directed.ps1
+PASS  rc=0   run_s3a1_mmu_directed.ps1
+PASS  rc=0   run_s3a1_s2_tlb_adapt.ps1
+PASS  rc=0   run_s3a1_s2v2_cpu_compat.ps1
+PASS  rc=0   run_s3a1_tlb_unit.ps1
+PASS  rc=0   run_s4a_selftest.ps1
+PASS  rc=0   run_s4a3_ring3_preempt.ps1
+PASS  rc=0   run_s4a4_if0_enable.ps1
+PASS  rc=0   run_s4a5_callret.ps1
+PASS  rc=0   run_smoke.ps1
+PASS  rc=0   run_soc_irq_test.ps1
+PASS  rc=0   run_soc_smoke.ps1
+PASS  rc=0   run_soc_uart_bootrom_test.ps1
+PASS  rc=0   run_soc_uart_test.ps1
+PASS  rc=0   run_uart_test.ps1
+TOTAL=40 PASS=38 FAIL=2
+Known baseline reds present: run_batch4b_s2_selftest.ps1, run_s2v2_cpu_directed.ps1
+Unexpected failures: 0
+=== REGRESSION SUMMARY === present: True
+OLD REGRESSION AS EXPECTED: 40 scripts = 38 PASS (lint + 37 run scripts incl new S4a5) + 2 known baseline reds

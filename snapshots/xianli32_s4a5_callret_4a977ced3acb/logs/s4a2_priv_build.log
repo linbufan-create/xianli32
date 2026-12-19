@@ -1,0 +1,12 @@
+
+== assembling B1: C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tests\s4a2_priv.asm ==
+program binary: C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\build\s4a2_priv_b1.bin -> 50194 bytes (image starts at 0x1000)
+== assembling B2: C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\sim\tests\s4a2_priv.asm -DB2_MODE ==
+program binary: C:\Tools\x86_cpu_from_scratch\build\c190_s4a2\proj\build\s4a2_priv_b2.bin -> 50194 bytes (image starts at 0x1000)
+== building S4a2-B ring3 HLT testbench ==
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a2/proj/build/obj_s4a2_priv'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a2/proj/build/obj_s4a2_priv'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.171 s (elab=0.000, cvt=0.000, bld=0.169); cpu 0.000 s on 16 threads; allocated 7.711 MB

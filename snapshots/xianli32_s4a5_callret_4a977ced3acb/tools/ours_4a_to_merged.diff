@@ -1,0 +1,159 @@
+diff --git "a/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_merged_4a_cmp8\\tools\\core_4a_snapshot.sv" "b/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_merged_4a_cmp8\\tools\\core_merge_work.sv"
+index 4f1a62f..399c41a 100644
+--- "a/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_merged_4a_cmp8\\tools\\core_4a_snapshot.sv"
++++ "b/C:\\Tools\\x86_cpu_from_scratch\\build\\c190_merged_4a_cmp8\\tools\\core_merge_work.sv"
+@@ -197,6 +197,7 @@ module xianli32_core
+   xianli32_width_e mem_width_req_q;
+   logic [31:0]  mem_addr_req_q;
+   logic [31:0]  mem_wdata_req_q;
++  logic [31:0]  mem_wdata_hi_req_q;
+   logic         mem_done;
+   logic         mem_err;
+   logic [31:0]  mem_rdata;
+@@ -430,6 +431,20 @@ module xianli32_core
+     end
+   endfunction
+ 
++  // 8-byte range variant for CMPXCHG8B m64: off+7 may not wrap and the
++  // whole qword must lie inside the cached effective segment limit.
++  function automatic logic seg_xlate_ok8_f(input logic [2:0] seg, input logic [31:0] off, input logic wr);
++    logic [32:0] last;
++    begin
++      last = {1'b0, off} + 33'd7;
++      seg_xlate_ok8_f = 1'b0;
++      if (seg_valid_q[seg] && (last[32] == 1'b0) && (last[31:0] <= seg_limit_q[seg])) begin
++        if (seg_acc_q[seg][3]) seg_xlate_ok8_f = (!wr) && seg_acc_q[seg][1];
++        else                   seg_xlate_ok8_f = (!wr) || seg_acc_q[seg][1];
++      end
++    end
++  endfunction
++
+   always_comb begin
+     seg_idx_c = (dec.alu_sel[2:0] > 3'd5) ? 3'd0 : dec.alu_sel[2:0];
+   end
+@@ -762,6 +777,7 @@ module xianli32_core
+     .width_i          (mem_width_req_q),
+     .addr_i           (mem_addr_req_q),
+     .wdata_i          (mem_wdata_req_q),
++    .wdata_hi_i       (mem_wdata_hi_req_q),
+     .dmem_req_o       (dmem_req_o),
+     .dmem_req_ready_i (dmem_req_ready_i),
+     .dmem_rsp_i       (dmem_rsp_i),
+@@ -1043,10 +1059,38 @@ module xianli32_core
+       mem_width_req_q <= w;
+       mem_addr_req_q <= addr;
+       mem_wdata_req_q <= data;
++      mem_wdata_hi_req_q <= 32'd0;
+       state_q <= is_wr ? S_MEM_WR : S_MEM_RD;
+     end
+   endtask
+ 
++  // Single-transaction 8-byte atomic write (CMPXCHG8B equal path). The
++  // linear address must be 8-byte aligned and must not wrap past 4 GiB; the
++  // full 8-byte range is re-checked against the segment limit and write
++  // permission before the one size=2'b11 write is launched. No byte is sent
++  // on the bus when either check fails, and this core has no paging/TLB yet
++  // (a future MMU must validate both 4 KiB pages' rights before this point).
++  task automatic mem_atomic64_write_f(input logic [31:0] off, input logic [31:0] lo, input logic [31:0] hi);
++    logic [31:0] lin;
++    begin
++      lin = seg_base_q[dec.seg] + off;
++      if ((lin[2:0] != 3'b000) || (lin[31:3] == 29'h1FFF_FFFF)) begin
++        raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
++      end else if (cr0_q[0] && !seg_xlate_ok8_f(dec.seg, off, 1'b1)) begin
++        if (dec.seg == 3'd2) raise_exc_f(EXC_SS, 32'd0, 1'b1, insn_start_q);
++        else                 raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
++      end else begin
++        mem_start_q <= 1'b1;
++        mem_write_req_q <= 1'b1;
++        mem_width_req_q <= WIDTH_64;
++        mem_addr_req_q <= lin;
++        mem_wdata_req_q <= lo;
++        mem_wdata_hi_req_q <= hi;
++        state_q <= S_MEM_WR;
++      end
++    end
++  endtask
++
+   // Segment-aware operand access. In real mode this is the old base+offset
+   // add; in protected mode it validates the hidden cache and limit first and
+   // raises #SS(0) for stack-segment violations or #GP(0) otherwise.
+@@ -1120,6 +1164,7 @@ module xianli32_core
+       mem_width_req_q <= w;
+       mem_addr_req_q <= addr;
+       mem_wdata_req_q <= 32'd0;
++      mem_wdata_hi_req_q <= 32'd0;
+     end
+   endtask
+ 
+@@ -1130,6 +1175,7 @@ module xianli32_core
+       mem_width_req_q <= WIDTH_32;
+       mem_addr_req_q <= addr;
+       mem_wdata_req_q <= data;
++      mem_wdata_hi_req_q <= 32'd0;
+     end
+   endtask
+ 
+@@ -1330,6 +1376,7 @@ module xianli32_core
+       mem_width_req_q <= WIDTH_8;
+       mem_addr_req_q <= 32'd0;
+       mem_wdata_req_q <= 32'd0;
++      mem_wdata_hi_req_q <= 32'd0;
+       trace_eip_q <= 32'd0;
+       trace_halt_q <= 1'b0;
+       trace_rep_q <= 1'b0;
+@@ -1680,19 +1727,27 @@ module xianli32_core
+               end
+             end
+ 
+-            // CMPXCHG8B m64 (0F C7 /1): two 32-bit reads, then either two
+-            // 32-bit writes of ECX:EBX (equal, ZF=1) or EDX:EAX = m64
+-            // (not equal, ZF=0). Only ZF is modified. The low write is
+-            // committed before the high write; a fault on the high write
+-            // leaves the low dword written and ZF unchanged.
++            // CMPXCHG8B m64 (0F C7 /1): two 32-bit reads, then either one
++            // single-transaction atomic 64-bit write of ECX:EBX (equal) or
++            // EDX:EAX = m64 (not equal, ZF=0). Only ZF is modified. The m64
++            // must have an 8-byte-aligned linear address that does not wrap
++            // past 4 GiB; otherwise #GP(0) is raised before any bus access.
++            // On equal, ZF is set only after the atomic write succeeds; a
++            // bus error raises #MC with both dwords, ZF and all GPRs unchanged.
+             OP_CMPXCHG8B: begin
++              logic [31:0] cmp8_lin;
++              cmp8_lin = seg_base_q[dec.seg] + ea_off_c;
+               if (step_q == 3'd0) begin
+-                mem_ea_f(1'b0, WIDTH_32, ea_off_c, 32'd0, 1'b0);
++                if ((cmp8_lin[2:0] != 3'b000) || (cmp8_lin[31:3] == 29'h1FFF_FFFF)) begin
++                  raise_exc_f(EXC_GP, 32'd0, 1'b1, insn_start_q);
++                end else begin
++                  mem_ea_f(1'b0, WIDTH_32, ea_off_c, 32'd0, 1'b0);
++                end
+               end else if (step_q == 3'd1) begin
+                 cmpx_lo_q <= mem_data_q;
+                 mem_ea_f(1'b0, WIDTH_32, addr_inc_f(ea_off_c, 32'd4, dec.addr32), 32'd0, 1'b0);
+               end else if ((gpr_q[0] == cmpx_lo_q) && (gpr_q[2] == mem_data_q)) begin
+-                mem_ea_f(1'b1, WIDTH_32, ea_off_c, gpr_q[3], 1'b1);
++                mem_atomic64_write_f(ea_off_c, gpr_q[3], gpr_q[1]);
+               end else begin
+                 eflags_q[FLAG_ZF_BIT] <= 1'b0;
+                 write_gpr_f(REG_EAX, cmpx_lo_q, WIDTH_32);
+@@ -2842,14 +2897,14 @@ module xianli32_core
+                 default: raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
+               endcase
+             end else if (dec.op == OP_CMPXCHG8B) begin
+-              // Second dword write (ECX) after the low dword (EBX). ZF is
+-              // set only once both writes have completed.
++              // The single atomic 64-bit write of ECX:EBX (low=EBX,
++              // high=ECX) has completed. Commit ZF only now; ZF stays
++              // unchanged on any earlier fault.
+               if (step_q == 3'd2) begin
+-                mem_ea_f(1'b1, WIDTH_32, addr_inc_f(ea_off_c, 32'd4, dec.addr32), gpr_q[1], 1'b1);
+-                step_q <= 3'd3;
+-              end else begin
+                 eflags_q[FLAG_ZF_BIT] <= 1'b1;
+                 finish_insn_f();
++              end else begin
++                raise_exc_f(EXC_UD, 32'd0, 1'b0, insn_start_q);
+               end
+             end else begin
+               if (pend_sp_q) begin

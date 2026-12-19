@@ -1,0 +1,500 @@
+{
+  "name": "xianli32_s4a5_callret_4a977ced3acb",
+  "title": "xianli32 S4a5 CALL/RET short-contract slice on real SoC (no RTL change)",
+  "status": "implementer self-test delivered; pending lead review and official independent verification; NOT full S4a/S4b/M4 or Linux sign-off. Prepared for freeze; not frozen by implementer.",
+  "generated_local": "2026-12-19T12:53:24+08:00",
+  "baseline": {
+    "snapshot": "C:\\Tools\\x86_cpu_from_scratch\\snapshots\\xianli32_s4a4_sti_4a977ced3acb",
+    "rtl_files": 16,
+    "changed_rtl_files": [],
+    "unchanged_rtl_files": 16,
+    "rtl_aggregate": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c"
+  },
+  "aggregate_sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+  "aggregate_definition": "SHA256 of bytes of rtl/SHA256SUMS.txt (16 sorted lines: lowercase sha256, two spaces, basename, LF)",
+  "new_files_aggregate_sha256": "4ac73aaae57c7d650aaf2fde98e038b05e9091f57d2bb4185369ef13879d52c2",
+  "new_files_aggregate_definition": "SHA256 of bytes of S4A5_NEW_FILES_SHA256.txt (lowercase sha256, two spaces, snapshot-relative path, LF), including isolated test scripts build-job cap edits",
+  "new_files": [
+    {
+      "path": "logs/hash_console.log",
+      "sha256": "ba8fb62446f38ce8aeab560c3a16010187e96e5ea778c172f0a799a56786f69d",
+      "size": 7838
+    },
+    {
+      "path": "logs/lint_isolated_s4a5.log",
+      "sha256": "829e1a5ec5fe456eb408240f74217f729ef7f4fd00b5c42aa0e9d16ad523c8a8",
+      "size": 3365
+    },
+    {
+      "path": "logs/old_regression_console.log",
+      "sha256": "ab6a0abdb933f4e98cbae11b0f9ec175add7766a86d922d370b3e150368d345c",
+      "size": 23894
+    },
+    {
+      "path": "logs/old_regression_summary.txt",
+      "sha256": "a2083abbf08e413358afaf998c431eaf3745b1381457cb9c4a0f804e47c2b14e",
+      "size": 2212
+    },
+    {
+      "path": "logs/rtl_hash_evidence.txt",
+      "sha256": "44f14285a2eb31df4e74adaf8f0c8d9cbe258f52167473bb64ba176a7740e616",
+      "size": 4749
+    },
+    {
+      "path": "logs/rtl_hashes_after.txt",
+      "sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+      "size": 1355
+    },
+    {
+      "path": "logs/rtl_hashes_before.txt",
+      "sha256": "4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c",
+      "size": 1355
+    },
+    {
+      "path": "logs/s4a3_ring3_run.log",
+      "sha256": "d970da0dd5aca7344bc79e02c8c862dab0830daf8a8ad2aaa512fd971cbeb680",
+      "size": 84725
+    },
+    {
+      "path": "logs/s4a4_if0_directed.log",
+      "sha256": "ff39c91dfaaac0b2ac3eeccf1a968ddb371100322f04413ca0f176af0033ba44",
+      "size": 124062
+    },
+    {
+      "path": "logs/s4a5_callret_directed.log",
+      "sha256": "c543e7ed2105b8f6b5fd436e6530237f247f3bb3a19a342414e586cc6f6bdcaa",
+      "size": 137078
+    },
+    {
+      "path": "logs/s4a5_callret_tuning.log",
+      "sha256": "82f3230cf9009416d521b663e0a40933be954e26863eeec0aa2ba9ca345187a8",
+      "size": 154033
+    },
+    {
+      "path": "S4A5_CALLRET_REPORT.md",
+      "sha256": "d7d0392295fc985aecef86ca1d410759b9b39b88c22572d7f7c9d8645c089991",
+      "size": 21656
+    },
+    {
+      "path": "scripts/run_batch1_selftest.ps1",
+      "sha256": "328a3cafe23ebdbe40d6a668289a37e54568a151812e943e0bf118b443a42de9",
+      "size": 2324
+    },
+    {
+      "path": "scripts/run_batch2_neg.ps1",
+      "sha256": "d4c3ca73bdf0d9911df057affdbd5955d95ca231b48abdf4b4c3f8210c0eb59b",
+      "size": 2648
+    },
+    {
+      "path": "scripts/run_batch2_selftest.ps1",
+      "sha256": "f2f7b26d7488ec5937626db853c243fa3d9d5256e406db63941913cc7d738b9e",
+      "size": 2617
+    },
+    {
+      "path": "scripts/run_batch3_selftest.ps1",
+      "sha256": "671d680014356127796d4d0397a49b4325407419aa23f6170d15b8c4f849903a",
+      "size": 3231
+    },
+    {
+      "path": "scripts/run_batch4a_neg_selftest.ps1",
+      "sha256": "c6fa5000482184253c70975d63bf9c465f57f046c2ebfa4ed18e7406290dff08",
+      "size": 4688
+    },
+    {
+      "path": "scripts/run_batch4a_selftest.ps1",
+      "sha256": "d61c20b51375718b2fc28dac2a43f549b15d50db764e85c00ac5c6acad26c154",
+      "size": 3513
+    },
+    {
+      "path": "scripts/run_batch4b_s1_selftest.ps1",
+      "sha256": "acaa4113515b4d9340ca301ed4fc88af305d2605acd767633969877e52f03a6e",
+      "size": 3980
+    },
+    {
+      "path": "scripts/run_batch4b_s2_selftest.ps1",
+      "sha256": "d4cc1817a87a38f8ef6cde64c74f3b0a452e9736a89f06539a6443ed3c3beb18",
+      "size": 3553
+    },
+    {
+      "path": "scripts/run_bringup_ram_atomic_test.ps1",
+      "sha256": "64c52f29a8a7bc8e77a0b920c5d7600a37fb066f0ab02fa4ded03efc65d1b904",
+      "size": 1390
+    },
+    {
+      "path": "scripts/run_cmp8_atomic_test.ps1",
+      "sha256": "1cae9c01f2ae4c8e2dd116391cd4207d144ae79c5e578ac8996007fa5672857f",
+      "size": 2717
+    },
+    {
+      "path": "scripts/run_core_smoke.ps1",
+      "sha256": "706313eddc33f9bcbad4f4e7c8e40003ba1317da785b2b9da42eaf5830b1032b",
+      "size": 1582
+    },
+    {
+      "path": "scripts/run_ext_irq_test.ps1",
+      "sha256": "c00e11843d6cb7b3ba161201eb3a0f576a81389d800bfe18a52ffddf44144844",
+      "size": 2694
+    },
+    {
+      "path": "scripts/run_far_flags_test.ps1",
+      "sha256": "5a60b4a45c2ec651a62ea132535eeaf90f0ff2f93f7ba444122f54b14192da0e",
+      "size": 2714
+    },
+    {
+      "path": "scripts/run_hotfix1_test.ps1",
+      "sha256": "7626ad99119d5db71321c7e7a69ff1fe9efbf9483d0ec82b4ed596a8c42dab14",
+      "size": 2570
+    },
+    {
+      "path": "scripts/run_m2_selftest.ps1",
+      "sha256": "73104ed4ed32eaaf4fae7fe65ca9dfb60219aabf46a8a398ee233151fb10ac6c",
+      "size": 2280
+    },
+    {
+      "path": "scripts/run_moffs_selftest.ps1",
+      "sha256": "ecfea7b6a5e96d35c8422c38cbb21ae610f562309ad67b791514a8e3eecdd856",
+      "size": 2611
+    },
+    {
+      "path": "scripts/run_muldiv_test.ps1",
+      "sha256": "8431f6fb4f837d4310a09cfa4b325219ed2b2fc69f0f3008c1222a638754c019",
+      "size": 2221
+    },
+    {
+      "path": "scripts/run_pic8259_test.ps1",
+      "sha256": "3e762137436e2dcf4806586899a1bf00537320de237e7c34e95c69621d47c7dc",
+      "size": 3213
+    },
+    {
+      "path": "scripts/run_pit8254_test.ps1",
+      "sha256": "e4c2cba4b3f379de52a8a64a5039ccd2cc2f051ddab8ca68fcee2a9477b69710",
+      "size": 3305
+    },
+    {
+      "path": "scripts/run_protected_smoke.ps1",
+      "sha256": "bd7d461e26752f99a549b642e90716788522b281eb62f7cb9aac87b95344311b",
+      "size": 2420
+    },
+    {
+      "path": "scripts/run_s2v2_cpu_directed.ps1",
+      "sha256": "5706361e01a57a4787a2dbd8bca0f62c51db66a14fe8222c1f0b84cdeedd9b72",
+      "size": 2961
+    },
+    {
+      "path": "scripts/run_s3a1_cpu_directed.ps1",
+      "sha256": "af1dd91fc9de995caf5e222756f3965da3ea4814fbc05541ee42a9d19c52c57f",
+      "size": 2946
+    },
+    {
+      "path": "scripts/run_s3a1_mmu_directed.ps1",
+      "sha256": "d8836ad14bad1d4ab45b7419b92a1f8cf54831958364c65619bb64b272c7e68c",
+      "size": 1395
+    },
+    {
+      "path": "scripts/run_s3a1_s2_tlb_adapt.ps1",
+      "sha256": "fdf675e075d38485e6c0925345c67ea0e9936f28a3eeba0a7e0a5e29ed7d47dc",
+      "size": 4374
+    },
+    {
+      "path": "scripts/run_s3a1_s2v2_cpu_compat.ps1",
+      "sha256": "3b5936662ad21db7095566ecfd6836e11f1a8b7aee3d7f551f3d10a8ab4d221a",
+      "size": 3373
+    },
+    {
+      "path": "scripts/run_s3a1_tlb_unit.ps1",
+      "sha256": "11053bc789800ec2eeed20a5643e32ce67d28a2c716ef2993aaef243378c74e9",
+      "size": 1176
+    },
+    {
+      "path": "scripts/run_s4a_selftest.ps1",
+      "sha256": "e51faa7106357ed27299677d515946ea380b907a02ed4d21e0155caaf48212bb",
+      "size": 2717
+    },
+    {
+      "path": "scripts/run_s4a3_ring3_preempt.ps1",
+      "sha256": "7ec629c3da81690c03ad29ca8c7fae4d4db077105f470234fbda7194bd88a741",
+      "size": 5043
+    },
+    {
+      "path": "scripts/run_s4a4_if0_enable.ps1",
+      "sha256": "391bde420a76bd33eb22867d3d2cae95f4b1abcbf2f6c08442a4e616ec83b75a",
+      "size": 3604
+    },
+    {
+      "path": "scripts/run_s4a5_callret.ps1",
+      "sha256": "7f510e7bd5ef29627dfd93c88131155f2c00c9624e463cca8e73cc11c3fba9e1",
+      "size": 4119
+    },
+    {
+      "path": "scripts/run_soc_irq_test.ps1",
+      "sha256": "d548ddd9d32fd529aee6e394760dc234b767324c9602aeb9bcbf787cfb24fb19",
+      "size": 4551
+    },
+    {
+      "path": "scripts/run_soc_smoke.ps1",
+      "sha256": "bf3029f1e05d35c6b9c3137bcdfe2fd954c422d75b88ca1d753bc886ff269014",
+      "size": 1787
+    },
+    {
+      "path": "scripts/run_soc_uart_bootrom_test.ps1",
+      "sha256": "7fa198be90b32d9943bf303a03929b25a4f5523ed17286e8948daddd1fe02910",
+      "size": 5578
+    },
+    {
+      "path": "scripts/run_soc_uart_test.ps1",
+      "sha256": "26e6d9a84da76a668e94abb574c9d0b9f8fe79ab30bbc5b09c8be1f745698322",
+      "size": 4319
+    },
+    {
+      "path": "scripts/run_uart_test.ps1",
+      "sha256": "3c2729c41fee90308be276a3bfb7516fd0c4e98168fc2f90e29da29a9e51f24d",
+      "size": 1172
+    },
+    {
+      "path": "sim/s4a5_symbols.svh",
+      "sha256": "3e036f5d2d84498e3082bc39499141dd7f84a2efc4e00ec0c5f60b8c45d19f84",
+      "size": 3176
+    },
+    {
+      "path": "sim/tb_xianli32_s4a5_callret.sv",
+      "sha256": "e1bdbb3f5154194af9b3a7808a72e411476dda70d35d770fa65e2cf9ec402d01",
+      "size": 62382
+    },
+    {
+      "path": "sim/tests/s4a5_callret.asm",
+      "sha256": "bb92cf5053ff50808cce3d69fc76d44f6836ca6f03f8b51deeaf4c7c321504ff",
+      "size": 26979
+    },
+    {
+      "path": "tools_s4a5/build_image.py",
+      "sha256": "2199a0467dc5781221abb099ae5e31faafcbae594471de398f86e406bcc87658",
+      "size": 3518
+    }
+  ],
+  "rtl": {
+    "xianli32_alu.sv": {
+      "sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "size": 5617,
+      "baseline_sha256": "77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_boot_rom.sv": {
+      "sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "size": 6188,
+      "baseline_sha256": "59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_bringup_ram.sv": {
+      "sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "size": 6951,
+      "baseline_sha256": "02d2c8dcbc7a38410ccf4d76238f81ac8663ab4f15b6415024e59c08358d4112",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_core.sv": {
+      "sha256": "f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501",
+      "size": 205653,
+      "baseline_sha256": "f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_dec_pkg.sv": {
+      "sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "size": 3952,
+      "baseline_sha256": "bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_decoder.sv": {
+      "sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "size": 45015,
+      "baseline_sha256": "847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_mem.sv": {
+      "sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "size": 6808,
+      "baseline_sha256": "406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_mmu.sv": {
+      "sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "size": 29662,
+      "baseline_sha256": "4fb3704ddb534c0ba95d203e7d77fe3e5428d6aaff7979e8b513662d8d07ef56",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_muldiv.sv": {
+      "sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "size": 8214,
+      "baseline_sha256": "99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_pic8259.sv": {
+      "sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "size": 18122,
+      "baseline_sha256": "408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_pit8254.sv": {
+      "sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "size": 17929,
+      "baseline_sha256": "173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_pkg.sv": {
+      "sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "size": 16632,
+      "baseline_sha256": "1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_regfile.sv": {
+      "sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "size": 1732,
+      "baseline_sha256": "22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_soc.sv": {
+      "sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "size": 15577,
+      "baseline_sha256": "6241383d227444f89e0f02a0d1c5f09141d5efc323d142d8e7588b520b0511ec",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_tlb.sv": {
+      "sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "size": 5373,
+      "baseline_sha256": "31c175769ba27f5cef584d434243533ac1cee27730e22b22d2678c6a09c632c5",
+      "changed_vs_s4a4": false
+    },
+    "xianli32_uart16550.sv": {
+      "sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "size": 16702,
+      "baseline_sha256": "09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1",
+      "changed_vs_s4a4": false
+    }
+  },
+  "rtl_change_summary": "No RTL change. All 16 rtl/*.sv files are byte-identical to accepted S4a4 snapshot xianli32_s4a4_sti_4a977ced3acb. Only isolated test harness scripts and evidence were added or adjusted.",
+  "harness_changes": {
+    "new_files_in_proj": [
+      "sim/tb_xianli32_s4a5_callret.sv",
+      "sim/tests/s4a5_callret.asm",
+      "sim/s4a5_symbols.svh",
+      "scripts/run_s4a5_callret.ps1",
+      "tools_s4a5/build_image.py"
+    ],
+    "inherited_scripts_modified_in_isolated_proj": [
+      "run_batch1_selftest.ps1",
+      "run_batch2_neg.ps1",
+      "run_batch2_selftest.ps1",
+      "run_batch3_selftest.ps1",
+      "run_batch4a_neg_selftest.ps1",
+      "run_batch4a_selftest.ps1",
+      "run_batch4b_s1_selftest.ps1",
+      "run_batch4b_s2_selftest.ps1",
+      "run_bringup_ram_atomic_test.ps1",
+      "run_cmp8_atomic_test.ps1",
+      "run_core_smoke.ps1",
+      "run_ext_irq_test.ps1",
+      "run_far_flags_test.ps1",
+      "run_hotfix1_test.ps1",
+      "run_m2_selftest.ps1",
+      "run_moffs_selftest.ps1",
+      "run_muldiv_test.ps1",
+      "run_pic8259_test.ps1",
+      "run_pit8254_test.ps1",
+      "run_protected_smoke.ps1",
+      "run_s2v2_cpu_directed.ps1",
+      "run_s3a1_cpu_directed.ps1",
+      "run_s3a1_mmu_directed.ps1",
+      "run_s3a1_s2_tlb_adapt.ps1",
+      "run_s3a1_s2v2_cpu_compat.ps1",
+      "run_s3a1_tlb_unit.ps1",
+      "run_s4a_selftest.ps1",
+      "run_s4a3_ring3_preempt.ps1",
+      "run_s4a4_if0_enable.ps1",
+      "run_soc_irq_test.ps1",
+      "run_soc_smoke.ps1",
+      "run_soc_uart_bootrom_test.ps1",
+      "run_soc_uart_test.ps1",
+      "run_uart_test.ps1"
+    ],
+    "inherited_script_edit_reason": "run_s4a3_ring3_preempt.ps1 root/outroot made relative via PSScriptRoot for isolation; all isolated scripts/run_*.ps1 Verilator --build-jobs capped to 2 (30 were 0, five were 8; new S4a5 script also 2). No guest/TB logic or RTL change."
+  },
+  "directed_selftest": {
+    "result": "PASS: real xianli32_soc WAKEABLE_HLT(1), S4a5 CALL/RET short contract",
+    "checks_passed": 697,
+    "checks_failed": 0,
+    "cycles": 396999,
+    "traces": 19966,
+    "user_traces": 2745,
+    "hlt_commits": 1,
+    "hlt_before_done": 0,
+    "exceptions": 0,
+    "ack_total": 14,
+    "vec20": 14,
+    "other_irq": 0,
+    "noint": 0,
+    "badpulse": 0,
+    "max_run": 1,
+    "ack_if0": 0,
+    "irq_count": 14,
+    "eoi_count": 14,
+    "got_gp": 0,
+    "done": 1,
+    "uart_bytes": 845,
+    "uart_frame_errors": 0,
+    "uart_overrun": 0,
+    "logs": [
+      "logs/s4a5_callret_directed.log"
+    ]
+  },
+  "regression": {
+    "scripts_total": 40,
+    "passed": 38,
+    "failed": 2,
+    "unexpected_fail": 0,
+    "known_baseline_red": [
+      "run_batch4b_s2_selftest.ps1",
+      "run_s2v2_cpu_directed.ps1"
+    ],
+    "new_script_passed": true,
+    "includes": "lint.ps1 + all 39 run_*.ps1 incl new run_s4a5_callret.ps1",
+    "host_parallelism": "Every isolated proj/scripts/run_*.ps1 Verilator invocation uses --build-jobs 2; run_regression.ps1 executes scripts serially.",
+    "lint": "PASS (inherited lint.ps1; baseline warnings not expected as zero-warning claim)",
+    "log": "logs/old_regression_console.log",
+    "summary": "logs/old_regression_summary.txt"
+  },
+  "outer_scripts": [
+    {
+      "path": "prep_proj.ps1",
+      "sha256": "48ef9ad091d1dff3362f8fa3de37a4b03cf7c491793abd94a2185db976b5e616",
+      "size": 973
+    },
+    {
+      "path": "make_hashes.ps1",
+      "sha256": "ae81fed878c45cea098947950379255144e4bc388ae235d68a076c78f58bb052",
+      "size": 4410
+    },
+    {
+      "path": "run_s4a5_callret.ps1",
+      "sha256": "8e38232c28ec1ef146496a03a118392aaabd9828b0d1db69a43b89e53c789142",
+      "size": 5286
+    },
+    {
+      "path": "make_manifest.ps1",
+      "sha256": "ac1a3da12e1e0f48f62c8d2637c952bc3e61f6c66c1d123625476451b9ee3f6f",
+      "size": 12449
+    }
+  ],
+  "reproduction": {
+    "outer": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a5_callret\\run_s4a5_callret.ps1",
+    "directed": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a5_callret\\proj\\scripts\\run_s4a5_callret.ps1",
+    "hashes": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a5_callret\\make_hashes.ps1",
+    "regression": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a5_callret\\proj\\scripts\\run_regression.ps1",
+    "manifest": "pwsh -NoProfile -File C:\\Tools\\x86_cpu_from_scratch\\build\\c190_s4a5_callret\\make_manifest.ps1"
+  },
+  "limitations": [
+    "TB instantiates real xianli32_soc #(.WAKEABLE_HLT(1)); top-level ports only clock/reset/RAM preload/UART RX/debug read, no force/internal drive; primary evidence UART TX pin decode plus retire/architectural observations",
+    "Only 32-bit protected-mode flat D=1 base=0 present ring0/ring3 baseline slices; no privileged far CALL/RETF, task gates, 16-bit variants, VM86, non-flat segments, paging nested IRQ/exception-stack faults, Linux ABI or full IA-32",
+    "Legacy IRETD/POPF interrupt-shadow approximations are not golden here and preserve S4a4 disclosure",
+    "No FPGA synthesis/timing/area and no C/RTOS/Linux boot claim",
+    "Implementer self-test only; lead review/freeze and official independent verification pending"
+  ],
+  "notes": "Prepared for lead freeze. Layering over accepted S4a4 baseline: 16 RTL files unchanged; new S4a5 harness/evidence in S4A5_NEW_FILES_SHA256.txt; inherited scripts modified only in this isolated copy for path portability and host CPU courtesy (build-jobs 2). Snapshot and main tree untouched by implementer."
+}

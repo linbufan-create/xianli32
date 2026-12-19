@@ -1,0 +1,1679 @@
+
+== assembling s4a5_callret.asm ==
+program binary: 3647 bytes
+image words: 912 (0x00e40 bytes)
+SYM start                    = 0x00000000
+SYM pm_entry                 = 0x00000098
+SYM user_start               = 0x00000452
+SYM timer_isr                = 0x00000AEC
+SYM int80_handler            = 0x00000C57
+SYM r0_call9a_instr          = 0x0000023F
+SYM r0_9a_callee             = 0x000009E8
+SYM r0_9a_after_call         = 0x00000246
+SYM r0_cb_retf_instr         = 0x00000A2D
+SYM r0_cb_callee             = 0x00000A2D
+SYM r0_cb_inner_return       = 0x00000A20
+SYM r0_cb_outer_after        = 0x000002AA
+SYM r0_ca10_retf_instr       = 0x00000A64
+SYM r0_ca10_callee           = 0x00000A64
+SYM r0_ca10_inner_return     = 0x00000A57
+SYM r0_ca10_outer_after      = 0x0000030E
+SYM r0_ca100_retf_instr      = 0x00000A9E
+SYM r0_ca100_callee          = 0x00000A9E
+SYM r0_ca100_inner_return    = 0x00000A91
+SYM r0_ca100_outer_after     = 0x00000372
+SYM r0_neg_call_instr        = 0x000003E0
+SYM r0_neg_callee            = 0x00000AA1
+SYM r0_neg_after_call        = 0x000003E7
+SYM r0_neg_resume            = 0x0000042A
+SYM r3_e8_call_instr         = 0x0000048E
+SYM r3_e8_callee             = 0x00000952
+SYM r3_e8_after_call         = 0x00000493
+SYM r3_ffreg_call_instr      = 0x000004F3
+SYM r3_ffreg_callee          = 0x00000970
+SYM r3_ffreg_after_call      = 0x000004F5
+SYM r3_ffmem_call_instr      = 0x0000055A
+SYM r3_ffmem_callee          = 0x0000098E
+SYM r3_ffmem_after_call      = 0x00000560
+SYM r3_c3_ret_instr          = 0x000005C5
+SYM r3_c3_target             = 0x000005C6
+SYM r3_c210_ret_instr        = 0x00000662
+SYM r3_c210_target           = 0x00000665
+SYM r3_c2100_ret_instr       = 0x0000070B
+SYM r3_c2100_target          = 0x0000070E
+SYM pre_e8_call_instr        = 0x000007A6
+SYM pre_e8_callee            = 0x000009AC
+SYM pre_e8_after_call        = 0x000007AB
+SYM pre_c3_ret_instr         = 0x00000820
+SYM pre_c3_target            = 0x00000821
+SYM r3_neg_e8_call_instr     = 0x000008A8
+SYM r3_neg_callee            = 0x000009CA
+SYM r3_neg_after_call        = 0x000008AD
+SYM r3_neg_c2_ret_instr      = 0x000008D6
+SYM r3_neg_c2_target         = 0x000008D9
+SYM r3_neg_resume            = 0x0000092B
+== building S4a5 CALL/RET test ==
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | package xianli32_dec_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module xianli32_alu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_decoder
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_mem.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_mem
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   23 | module xianli32_muldiv (
+      |        ^~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_core
+      |        ^~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_bringup_ram.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_bringup_ram
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_uart16550.sv:48:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   48 | module xianli32_uart16550 #(
+      |        ^~~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_boot_rom.sv:26:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   26 | module xianli32_boot_rom (
+      |        ^~~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pic8259.sv:101:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+  101 | module xianli32_pic8259 (
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_pit8254.sv:112:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+  112 | module xianli32_pit8254 (
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\rtl\xianli32_soc.sv:59:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   59 | module xianli32_soc
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_s4a5_callret;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:358:20: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  358 |       prev_pit_out <= dut.u_pit.out_o[0];
+      |                    ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:359:17: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  359 |       prev_irr0 <= dut.u_pic.m_irr_q[0];
+      |                 ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:363:72: Operator EQCASE expects 32 bits on the RHS, but RHS's CONST '1'h0' generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  363 |       if (monitor_armed && dut.u_pit.out_o[0] === 1'b1 && prev_pit_out === 1'b0) begin
+      |                                                                        ^~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:405:21: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  405 |         last_tr_cpl <= dut.u_core.cpl_q;
+      |                     ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:411:29: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  411 |         hist_instr[hist_wr] <= trace.instr[7:0];
+      |                             ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:413:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  413 |         hist_cpl[hist_wr] <= dut.u_core.cpl_q;
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:423:31: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  423 |           w_retire_instr[m_w] <= trace.instr[7:0];
+      |                               ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:448:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'pic_int_vec' generates 8 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  448 |           ack_vec[m_h] <= dut.pic_int_vec;
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:449:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'cpl_q' generates 2 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  449 |           ack_cpl[m_h] <= dut.u_core.cpl_q;
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:462:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's VARXREF 'pic_int' generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  462 |           ack_picint[m_h] <= dut.pic_int;
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:463:27: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  463 |           ack_pitout[m_h] <= dut.u_pit.out_o[0];
+      |                           ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:464:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  464 |           ack_irr[m_h] <= dut.u_pic.m_irr_q[0];
+      |                        ^~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:465:24: Operator ASSIGNDLY expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 1 bits.
+                                                                                                                       : ... note: In instance 'tb_xianli32_s4a5_callret'
+  465 |           ack_isr[m_h] <= dut.u_pic.m_isr_q[0];
+      |                        ^~
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a5_callret/proj/build/obj_s4a5_callret'
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_dpi.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_s4a5_callret__pch.h -o Vtb_xianli32_s4a5_callret__pch.h.fast.gch
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_s4a5_callret__pch.h -o Vtb_xianli32_s4a5_callret__pch.h.slow.gch
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_s4a5_callret__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:32:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_s4a5_callret__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:60:13: warning: 'const char* svDpiVersion()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   60 | const char* svDpiVersion() { return "1800-2005"; }
+      |             ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:65:7: warning: 'svBit svGetBitselBit(const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   65 | svBit svGetBitselBit(const svBitVecVal* sp, int bit) { return VL_BITRSHIFT_W(sp, bit) & 1; }
+      |       ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:66:9: warning: 'svLogic svGetBitselLogic(const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   66 | svLogic svGetBitselLogic(const svLogicVecVal* sp, int bit) {
+      |         ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:73:6: warning: 'void svPutBitselBit(svBitVecVal*, int, svBit)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   73 | void svPutBitselBit(svBitVecVal* dp, int bit, svBit s) {
+      |      ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:76:6: warning: 'void svPutBitselLogic(svLogicVecVal*, int, svLogic)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   76 | void svPutBitselLogic(svLogicVecVal* dp, int bit, svLogic s) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:84:6: warning: 'void svGetPartselBit(svBitVecVal*, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   84 | void svGetPartselBit(svBitVecVal* dp, const svBitVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:108:6: warning: 'void svGetPartselLogic(svLogicVecVal*, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  108 | void svGetPartselLogic(svLogicVecVal* dp, const svLogicVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:134:6: warning: 'void svPutPartselBit(svBitVecVal*, svBitVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  134 | void svPutPartselBit(svBitVecVal* dp, const svBitVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:158:6: warning: 'void svPutPartselLogic(svLogicVecVal*, svLogicVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  158 | void svPutPartselLogic(svLogicVecVal* dp, const svLogicVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:204:5: warning: 'int svLeft(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  204 | int svLeft(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->left(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:205:5: warning: 'int svRight(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  205 | int svRight(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->right(d); }
+      |     ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:206:5: warning: 'int svLow(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  206 | int svLow(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->low(d); }
+      |     ^~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:207:5: warning: 'int svHigh(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  207 | int svHigh(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->high(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:208:5: warning: 'int svIncrement(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  208 | int svIncrement(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->increment(d); }
+      |     ^~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:209:5: warning: 'int svSize(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  209 | int svSize(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->elements(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:210:5: warning: 'int svDimensions(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  210 | int svDimensions(const svOpenArrayHandle h) { return _vl_openhandle_varp(h)->udims(); }
+      |     ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:213:7: warning: 'void* svGetArrayPtr(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  213 | void* svGetArrayPtr(const svOpenArrayHandle h) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:219:5: warning: 'int svSizeOfArray(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  219 | int svSizeOfArray(const svOpenArrayHandle h) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:428:7: warning: 'void* svGetArrElemPtr(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  428 | void* svGetArrElemPtr(const svOpenArrayHandle h, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:452:7: warning: 'void* svGetArrElemPtr1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  452 | void* svGetArrElemPtr1(const svOpenArrayHandle h, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:455:7: warning: 'void* svGetArrElemPtr2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  455 | void* svGetArrElemPtr2(const svOpenArrayHandle h, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:458:7: warning: 'void* svGetArrElemPtr3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  458 | void* svGetArrElemPtr3(const svOpenArrayHandle h, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:462:6: warning: 'void svPutBitArrElemVecVal(svOpenArrayHandle, const svBitVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  462 | void svPutBitArrElemVecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:483:6: warning: 'void svPutBitArrElem1VecVal(svOpenArrayHandle, const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  483 | void svPutBitArrElem1VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:486:6: warning: 'void svPutBitArrElem2VecVal(svOpenArrayHandle, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  486 | void svPutBitArrElem2VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:490:6: warning: 'void svPutBitArrElem3VecVal(svOpenArrayHandle, const svBitVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  490 | void svPutBitArrElem3VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:494:6: warning: 'void svPutLogicArrElemVecVal(svOpenArrayHandle, const svLogicVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  494 | void svPutLogicArrElemVecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:515:6: warning: 'void svPutLogicArrElem1VecVal(svOpenArrayHandle, const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  515 | void svPutLogicArrElem1VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:518:6: warning: 'void svPutLogicArrElem2VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  518 | void svPutLogicArrElem2VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:522:6: warning: 'void svPutLogicArrElem3VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  522 | void svPutLogicArrElem3VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:530:6: warning: 'void svGetBitArrElemVecVal(svBitVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  530 | void svGetBitArrElemVecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:551:6: warning: 'void svGetBitArrElem1VecVal(svBitVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  551 | void svGetBitArrElem1VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:554:6: warning: 'void svGetBitArrElem2VecVal(svBitVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  554 | void svGetBitArrElem2VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:557:6: warning: 'void svGetBitArrElem3VecVal(svBitVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  557 | void svGetBitArrElem3VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:561:6: warning: 'void svGetLogicArrElemVecVal(svLogicVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  561 | void svGetLogicArrElemVecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:582:6: warning: 'void svGetLogicArrElem1VecVal(svLogicVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  582 | void svGetLogicArrElem1VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:585:6: warning: 'void svGetLogicArrElem2VecVal(svLogicVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  585 | void svGetLogicArrElem2VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:588:6: warning: 'void svGetLogicArrElem3VecVal(svLogicVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  588 | void svGetLogicArrElem3VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:593:7: warning: 'svBit svGetBitArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  593 | svBit svGetBitArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:616:7: warning: 'svBit svGetBitArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  616 | svBit svGetBitArrElem1(const svOpenArrayHandle s, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:619:7: warning: 'svBit svGetBitArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  619 | svBit svGetBitArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:622:7: warning: 'svBit svGetBitArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  622 | svBit svGetBitArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:625:9: warning: 'svLogic svGetLogicArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  625 | svLogic svGetLogicArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |         ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:649:9: warning: 'svLogic svGetLogicArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  649 | svLogic svGetLogicArrElem1(const svOpenArrayHandle s, int indx1) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:653:9: warning: 'svLogic svGetLogicArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  653 | svLogic svGetLogicArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:657:9: warning: 'svLogic svGetLogicArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  657 | svLogic svGetLogicArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:662:6: warning: 'void svPutBitArrElem(svOpenArrayHandle, svBit, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  662 | void svPutBitArrElem(const svOpenArrayHandle d, svBit value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:683:6: warning: 'void svPutBitArrElem1(svOpenArrayHandle, svBit, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  683 | void svPutBitArrElem1(const svOpenArrayHandle d, svBit value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:686:6: warning: 'void svPutBitArrElem2(svOpenArrayHandle, svBit, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  686 | void svPutBitArrElem2(const svOpenArrayHandle d, svBit value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:689:6: warning: 'void svPutBitArrElem3(svOpenArrayHandle, svBit, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  689 | void svPutBitArrElem3(const svOpenArrayHandle d, svBit value, int indx1, int indx2, int indx3) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:692:6: warning: 'void svPutLogicArrElem(svOpenArrayHandle, svLogic, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  692 | void svPutLogicArrElem(const svOpenArrayHandle d, svLogic value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:714:6: warning: 'void svPutLogicArrElem1(svOpenArrayHandle, svLogic, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  714 | void svPutLogicArrElem1(const svOpenArrayHandle d, svLogic value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:718:6: warning: 'void svPutLogicArrElem2(svOpenArrayHandle, svLogic, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  718 | void svPutLogicArrElem2(const svOpenArrayHandle d, svLogic value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:722:6: warning: 'void svPutLogicArrElem3(svOpenArrayHandle, svLogic, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  722 | void svPutLogicArrElem3(const svOpenArrayHandle d, svLogic value, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:731:9: warning: 'void* svGetScope()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  731 | svScope svGetScope() {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:740:9: warning: 'void* svSetScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  740 | svScope svSetScope(const svScope scope) {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:748:13: warning: 'const char* svGetNameFromScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  748 | const char* svGetNameFromScope(const svScope scope) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:753:9: warning: 'void* svGetScopeFromName(const char*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  753 | svScope svGetScopeFromName(const char* scopeName) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:758:5: warning: 'int svPutUserData(svScope, void*, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  758 | int svPutUserData(const svScope scope, void* userKey, void* userData) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:763:7: warning: 'void* svGetUserData(svScope, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  763 | void* svGetUserData(const svScope scope, void* userKey) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:767:5: warning: 'int svGetCallerInfo(const char**, int*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  767 | int svGetCallerInfo(const char** fileNamepp, int* lineNumberp) {
+      |     ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:780:5: warning: 'int svGetTime(svScope, svTimeVal*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  780 | int svGetTime(const svScope /*scope*/, svTimeVal* time) {
+      |     ^~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret__ConstPool__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret___024root__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret___024root__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.slow -c Vtb_xianli32_s4a5_callret__Syms__Slow.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret___024root__3.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_s4a5_callret.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_xianli32_s4a5_callret__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_s4a5_callret__pch.h.fast -c Vtb_xianli32_s4a5_callret__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_xianli32_s4a5_callret__ALL.a    -pthread -lpthread -latomic   -o xianli32_s4a5_callret.exe
+rm Vtb_xianli32_s4a5_callret__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/build/c190_s4a5_callret/proj/build/obj_s4a5_callret'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 3.313 MB sources in 18 modules, into 9.573 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 10.871 s (elab=0.041, cvt=1.083, bld=9.587); cpu 0.000 s on 16 threads; allocated 93.848 MB
+== running S4a5 CALL/RET test ==
+TUNE_USED[0]=32 ticks (128 clocks)
+TUNE_USED[1]=32 ticks (128 clocks)
+TUNE_USED[2]=32 ticks (128 clocks)
+TUNE_USED[3]=32 ticks (128 clocks)
+TUNE_USED[4]=32 ticks (128 clocks)
+TUNE_USED[5]=32 ticks (128 clocks)
+TUNE_USED[6]=32 ticks (128 clocks)
+TUNE_USED[7]=32 ticks (128 clocks)
+TUNE_USED[8]=32 ticks (128 clocks)
+TUNE_USED[9]=32 ticks (128 clocks)
+TUNE_USED[10]=32 ticks (128 clocks)
+TUNE_USED[11]=32 ticks (128 clocks)
+WATCH_START w=0 R0_FAR_CALL_9A addr=0x0000023f @39528 cpl=0 efl=0x00000246 shadow=0
+WATCH_RETIRE w=0 R0_FAR_CALL_9A addr=0x0000023f @39560 eip=0x0000023f efl=0x00000246 cpl=0 instr=0x9a
+PIT_OUT_RISE #1 @39568 state=0 pc=0x000009e8 efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #1 @39569 state=0 pc=0x000009e8 efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #1 @39597 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x000009ee pit_out=1 tr=2197 commits_since_irr=1 pending_if0_cycles=0 pit_rise=39568 irr_rise=39569 shadow=0
+ TR_HIST ack=1 age=11 @39341 eip=0x0000022c instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=10 @39365 eip=0x0000022d instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=9 @39394 eip=0x00000231 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=8 @39411 eip=0x00000237 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=7 @39427 eip=0x00000238 instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=6 @39444 eip=0x0000023a instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=1 age=5 @39459 eip=0x0000023b instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=4 @39474 eip=0x0000023c instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=3 @39489 eip=0x0000023d instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=2 @39504 eip=0x0000023e instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=1 @39560 eip=0x0000023f instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=1 age=0 @39595 eip=0x000009e8 instr=0xff efl=0x00000202 cpl=0
+PIT_OUT_RISE #2 @61956 state=0 pc=0x00000a1d efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #2 @61957 state=0 pc=0x00000a1e efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #2 @61994 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000246 pc=0x00000a2d pit_out=1 tr=3307 commits_since_irr=1 pending_if0_cycles=0 pit_rise=61956 irr_rise=61957 shadow=0
+ TR_HIST ack=2 age=11 @61735 eip=0x00000290 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=10 @61753 eip=0x00000291 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=9 @61782 eip=0x00000295 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=8 @61799 eip=0x0000029b instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=7 @61815 eip=0x0000029c instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=6 @61832 eip=0x0000029e instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=2 age=5 @61847 eip=0x0000029f instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=4 @61862 eip=0x000002a0 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=3 @61877 eip=0x000002a1 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=2 @61892 eip=0x000002a2 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=1 @61942 eip=0x000002a3 instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=2 age=0 @61992 eip=0x00000a19 instr=0x9a efl=0x00000246 cpl=0
+WATCH_START w=1 R0_RETF_CB addr=0x00000a2d @78637 cpl=0 efl=0x00000246 shadow=0
+WATCH_RETIRE w=1 R0_RETF_CB addr=0x00000a2d @78671 eip=0x00000a2d efl=0x00000246 cpl=0 instr=0xcb
+PIT_OUT_RISE #3 @84208 state=0 pc=0x00000a30 efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #3 @84209 state=0 pc=0x00000a30 efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #3 @84221 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000206 pc=0x00000a31 pit_out=1 tr=4410 commits_since_irr=1 pending_if0_cycles=0 pit_rise=84208 irr_rise=84209 shadow=0
+ TR_HIST ack=3 age=11 @83989 eip=0x000002f4 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=10 @84007 eip=0x000002f5 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=9 @84036 eip=0x000002f9 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=8 @84053 eip=0x000002ff instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=7 @84069 eip=0x00000300 instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=6 @84086 eip=0x00000302 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=3 age=5 @84101 eip=0x00000303 instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=4 @84116 eip=0x00000304 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=3 @84131 eip=0x00000305 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=2 @84146 eip=0x00000306 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=1 @84196 eip=0x00000307 instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=3 age=0 @84219 eip=0x00000a2e instr=0x83 efl=0x00000206 cpl=0
+WATCH_START w=2 R0_RETF_CA10 addr=0x00000a64 @101009 cpl=0 efl=0x00000206 shadow=0
+WATCH_RETIRE w=2 R0_RETF_CA10 addr=0x00000a64 @101043 eip=0x00000a64 efl=0x00000206 cpl=0 instr=0xca
+PIT_OUT_RISE #4 @107280 state=0 pc=0x00000a67 efl=0x00000246 cpl=0 shadow=0
+PIC_IRR0_RISE #4 @107281 state=0 pc=0x00000a67 efl=0x00000246 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #4 @107294 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x00000a6d pit_out=1 tr=5551 commits_since_irr=1 pending_if0_cycles=0 pit_rise=107280 irr_rise=107281 shadow=0
+ TR_HIST ack=4 age=11 @107053 eip=0x00000358 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=10 @107071 eip=0x00000359 instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=9 @107106 eip=0x0000035d instr=0x66 efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=8 @107123 eip=0x00000363 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=7 @107139 eip=0x00000364 instr=0x88 efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=6 @107156 eip=0x00000366 instr=0xee efl=0x00000046 cpl=0
+ TR_HIST ack=4 age=5 @107171 eip=0x00000367 instr=0xfb efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=4 @107186 eip=0x00000368 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=3 @107201 eip=0x00000369 instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=2 @107216 eip=0x0000036a instr=0x90 efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=1 @107272 eip=0x0000036b instr=0x9a efl=0x00000246 cpl=0
+ TR_HIST ack=4 age=0 @107292 eip=0x00000a67 instr=0x81 efl=0x00000202 cpl=0
+WATCH_START w=3 R0_RETF_CA100 addr=0x00000a9e @124105 cpl=0 efl=0x00000202 shadow=0
+WATCH_RETIRE w=3 R0_RETF_CA100 addr=0x00000a9e @124139 eip=0x00000a9e efl=0x00000202 cpl=0 instr=0xca
+PIT_OUT_RISE #5 @130816 state=0 pc=0x00000ac6 efl=0x00000046 cpl=0 shadow=0
+PIC_IRR0_RISE #5 @130817 state=0 pc=0x00000ac6 efl=0x00000046 cpl=0 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #5 @131713 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=0 efl=0x00000202 pc=0x0000042a pit_out=1 tr=6753 commits_since_irr=36 pending_if0_cycles=877 pit_rise=130816 irr_rise=130817 shadow=0
+ TR_HIST ack=5 age=11 @131454 eip=0x00000402 instr=0xb0 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=10 @131471 eip=0x00000404 instr=0xee efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=9 @131488 eip=0x00000405 instr=0xec efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=8 @131505 eip=0x00000406 instr=0x0f efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=7 @131532 eip=0x00000409 instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=6 @131565 eip=0x0000040e instr=0x89 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=5 @131593 eip=0x00000414 instr=0xa1 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=4 @131620 eip=0x00000419 instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=3 @131654 eip=0x0000041e instr=0xa1 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=2 @131681 eip=0x00000423 instr=0xa3 efl=0x00000002 cpl=0
+ TR_HIST ack=5 age=1 @131696 eip=0x00000428 instr=0xfb efl=0x00000202 cpl=0
+ TR_HIST ack=5 age=0 @131711 eip=0x00000429 instr=0x90 efl=0x00000202 cpl=0
+WATCH_START w=4 R3_CALL_E8 addr=0x0000048e @153517 cpl=3 efl=0x00003202 shadow=0
+WATCH_RETIRE w=4 R3_CALL_E8 addr=0x0000048e @153527 eip=0x0000048e efl=0x00003202 cpl=3 instr=0xe8
+PIT_OUT_RISE #6 @153572 state=0 pc=0x00000959 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #6 @153573 state=0 pc=0x0000095a efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #6 @153591 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000095e pit_out=1 tr=7838 commits_since_irr=1 pending_if0_cycles=877 pit_rise=153572 irr_rise=153573 shadow=0
+ TR_HIST ack=6 age=11 @153347 eip=0x0000047c instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=10 @153371 eip=0x0000047d instr=0x66 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=9 @153400 eip=0x00000481 instr=0x66 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=8 @153417 eip=0x00000487 instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=7 @153433 eip=0x00000488 instr=0x88 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=6 @153450 eip=0x0000048a instr=0xee efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=5 @153465 eip=0x0000048b instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=4 @153480 eip=0x0000048c instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=3 @153495 eip=0x0000048d instr=0x90 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=2 @153527 eip=0x0000048e instr=0xe8 efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=1 @153562 eip=0x00000952 instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=6 age=0 @153589 eip=0x00000958 instr=0x89 efl=0x00003202 cpl=3
+WATCH_START w=5 R3_CALL_FF_REG addr=0x000004f3 @175797 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=5 R3_CALL_FF_REG addr=0x000004f3 @175807 eip=0x000004f3 efl=0x00003246 cpl=3 instr=0xff
+PIT_OUT_RISE #7 @175844 state=0 pc=0x00000976 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #7 @175845 state=0 pc=0x00000976 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #7 @175871 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000097c pit_out=1 tr=8941 commits_since_irr=1 pending_if0_cycles=877 pit_rise=175844 irr_rise=175845 shadow=0
+ TR_HIST ack=7 age=11 @175641 eip=0x000004dd instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=10 @175670 eip=0x000004e1 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=9 @175687 eip=0x000004e7 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=8 @175703 eip=0x000004e8 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=7 @175720 eip=0x000004ea instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=6 @175739 eip=0x000004eb instr=0xb8 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=5 @175754 eip=0x000004f0 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=4 @175769 eip=0x000004f1 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=3 @175784 eip=0x000004f2 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=2 @175807 eip=0x000004f3 instr=0xff efl=0x00003246 cpl=3
+ TR_HIST ack=7 age=1 @175842 eip=0x00000970 instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=7 age=0 @175869 eip=0x00000976 instr=0x89 efl=0x00003202 cpl=3
+WATCH_START w=6 R3_CALL_FF_MEM addr=0x0000055a @199104 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=6 R3_CALL_FF_MEM addr=0x0000055a @199122 eip=0x0000055a efl=0x00003246 cpl=3 instr=0xff
+PIT_OUT_RISE #8 @199164 state=0 pc=0x00000994 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #8 @199165 state=0 pc=0x00000994 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #8 @199192 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000099a pit_out=1 tr=10095 commits_since_irr=1 pending_if0_cycles=877 pit_rise=199164 irr_rise=199165 shadow=0
+ TR_HIST ack=8 age=11 @198939 eip=0x00000548 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=10 @198957 eip=0x00000549 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=9 @198992 eip=0x0000054d instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=8 @199009 eip=0x00000553 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=7 @199025 eip=0x00000554 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=6 @199042 eip=0x00000556 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=5 @199057 eip=0x00000557 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=4 @199072 eip=0x00000558 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=3 @199087 eip=0x00000559 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=2 @199122 eip=0x0000055a instr=0xff efl=0x00003246 cpl=3
+ TR_HIST ack=8 age=1 @199163 eip=0x0000098e instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=8 age=0 @199190 eip=0x00000994 instr=0x89 efl=0x00003202 cpl=3
+WATCH_START w=7 R3_RET_C3 addr=0x000005c5 @222420 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=7 R3_RET_C3 addr=0x000005c5 @222430 eip=0x000005c5 efl=0x00003246 cpl=3 instr=0xc3
+PIT_OUT_RISE #9 @222488 state=1 pc=0x000005d2 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #9 @222489 state=3 pc=0x000005d2 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #9 @222500 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x000005d2 pit_out=1 tr=11249 commits_since_irr=1 pending_if0_cycles=877 pit_rise=222488 irr_rise=222489 shadow=0
+ TR_HIST ack=9 age=11 @222260 eip=0x000005b3 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=10 @222278 eip=0x000005b4 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=9 @222307 eip=0x000005b8 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=8 @222324 eip=0x000005be instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=7 @222346 eip=0x000005bf instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=6 @222363 eip=0x000005c1 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=5 @222378 eip=0x000005c2 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=4 @222393 eip=0x000005c3 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=3 @222408 eip=0x000005c4 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=2 @222430 eip=0x000005c5 instr=0xc3 efl=0x00003246 cpl=3
+ TR_HIST ack=9 age=1 @222465 eip=0x000005c6 instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=9 age=0 @222498 eip=0x000005cc instr=0x89 efl=0x00003202 cpl=3
+PIT_OUT_RISE #10 @244632 state=2 pc=0x0000065b efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #10 @244633 state=2 pc=0x0000065b efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #10 @244639 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x0000065b pit_out=1 tr=12344 commits_since_irr=1 pending_if0_cycles=877 pit_rise=244632 irr_rise=244633 shadow=0
+ TR_HIST ack=10 age=11 @244353 eip=0x00000609 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=10 @244372 eip=0x00000613 instr=0xbc efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=9 @244409 eip=0x00000618 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=8 @244440 eip=0x00000622 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=7 @244477 eip=0x0000062c instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=6 @244508 eip=0x00000636 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=5 @244539 eip=0x00000640 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=4 @244557 eip=0x0000064a instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=3 @244573 eip=0x0000064e instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=2 @244590 eip=0x00000650 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=1 @244608 eip=0x00000651 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=10 age=0 @244637 eip=0x00000655 instr=0x66 efl=0x00003246 cpl=3
+WATCH_START w=8 R3_RET_C2_10 addr=0x00000662 @261440 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=8 R3_RET_C2_10 addr=0x00000662 @261450 eip=0x00000662 efl=0x00003246 cpl=3 instr=0xc2
+PIT_OUT_RISE #11 @261504 state=0 pc=0x00000670 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #11 @261505 state=0 pc=0x00000670 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #11 @261520 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x00000671 pit_out=1 tr=13181 commits_since_irr=1 pending_if0_cycles=877 pit_rise=261504 irr_rise=261505 shadow=0
+ TR_HIST ack=11 age=11 @261169 eip=0x00000cbd instr=0xc3 efl=0x00003002 cpl=0
+ TR_HIST ack=11 age=10 @261247 eip=0x00000c55 instr=0x61 efl=0x00003002 cpl=0
+ TR_HIST ack=11 age=9 @261331 eip=0x00000c56 instr=0xcf efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=8 @261348 eip=0x0000065b instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=7 @261364 eip=0x0000065c instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=6 @261381 eip=0x0000065e instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=5 @261396 eip=0x0000065f instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=4 @261411 eip=0x00000660 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=3 @261426 eip=0x00000661 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=2 @261450 eip=0x00000662 instr=0xc2 efl=0x00003246 cpl=3
+ TR_HIST ack=11 age=1 @261485 eip=0x00000665 instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=11 age=0 @261518 eip=0x0000066b instr=0x89 efl=0x00003202 cpl=3
+PIT_OUT_RISE #12 @284672 state=0 pc=0x000006fc efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #12 @284673 state=0 pc=0x000006fc efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #12 @284681 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x000006fe pit_out=1 tr=14326 commits_since_irr=1 pending_if0_cycles=877 pit_rise=284672 irr_rise=284673 shadow=0
+ TR_HIST ack=12 age=11 @284381 eip=0x00000cce instr=0xc3 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=10 @284412 eip=0x000006b2 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=9 @284449 eip=0x000006bc instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=8 @284468 eip=0x000006c6 instr=0xbc efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=7 @284505 eip=0x000006cb instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=6 @284536 eip=0x000006d5 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=5 @284573 eip=0x000006df instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=4 @284610 eip=0x000006e9 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=3 @284628 eip=0x000006f3 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=2 @284644 eip=0x000006f7 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=1 @284661 eip=0x000006f9 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=12 age=0 @284679 eip=0x000006fa instr=0x66 efl=0x00003246 cpl=3
+WATCH_START w=9 R3_RET_C2_100 addr=0x0000070b @301847 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=9 R3_RET_C2_100 addr=0x0000070b @301857 eip=0x0000070b efl=0x00003246 cpl=3 instr=0xc2
+PIT_OUT_RISE #13 @301912 state=0 pc=0x00000719 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #13 @301913 state=0 pc=0x0000071a efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #13 @301927 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000071a pit_out=1 tr=15180 commits_since_irr=1 pending_if0_cycles=877 pit_rise=301912 irr_rise=301913 shadow=0
+ TR_HIST ack=13 age=11 @301619 eip=0x00000c55 instr=0x61 efl=0x00003002 cpl=0
+ TR_HIST ack=13 age=10 @301703 eip=0x00000c56 instr=0xcf efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=9 @301738 eip=0x000006fe instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=8 @301755 eip=0x00000704 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=7 @301771 eip=0x00000705 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=6 @301788 eip=0x00000707 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=5 @301803 eip=0x00000708 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=4 @301818 eip=0x00000709 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=3 @301833 eip=0x0000070a instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=2 @301857 eip=0x0000070b instr=0xc2 efl=0x00003246 cpl=3
+ TR_HIST ack=13 age=1 @301898 eip=0x0000070e instr=0xff efl=0x00003202 cpl=3
+ TR_HIST ack=13 age=0 @301925 eip=0x00000714 instr=0x89 efl=0x00003202 cpl=3
+WATCH_START w=10 PRE_CALL_E8_BOUNDARY addr=0x000007a6 @325557 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=10 PRE_CALL_E8_BOUNDARY addr=0x000007a6 @325567 eip=0x000007a6 efl=0x00003246 cpl=3 instr=0xe8
+PIT_OUT_RISE #14 @325592 state=2 pc=0x000009b2 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #14 @325593 state=2 pc=0x000009b2 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #14 @325610 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x000009b2 pit_out=1 tr=16351 commits_since_irr=1 pending_if0_cycles=877 pit_rise=325592 irr_rise=325593 shadow=0
+ TR_HIST ack=14 age=11 @325365 eip=0x0000078e instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=10 @325389 eip=0x0000078f instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=9 @325418 eip=0x00000793 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=8 @325435 eip=0x00000799 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=7 @325451 eip=0x0000079a instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=6 @325468 eip=0x0000079c instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=5 @325483 eip=0x0000079d instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=4 @325498 eip=0x0000079e instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=3 @325513 eip=0x0000079f instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=2 @325541 eip=0x000007a0 instr=0x8b efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=1 @325567 eip=0x000007a6 instr=0xe8 efl=0x00003246 cpl=3
+ TR_HIST ack=14 age=0 @325608 eip=0x000009ac instr=0xff efl=0x00003202 cpl=3
+PIT_OUT_RISE #15 @348376 state=4 pc=0x00000809 efl=0x00003246 cpl=3 shadow=0
+PIC_IRR0_RISE #15 @348377 state=0 pc=0x00000809 efl=0x00003246 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #15 @348378 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003246 pc=0x00000809 pit_out=1 tr=17477 commits_since_irr=0 pending_if0_cycles=877 pit_rise=348376 irr_rise=348377 shadow=0
+ TR_HIST ack=15 age=11 @348083 eip=0x00000cc3 instr=0x74 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=10 @348105 eip=0x00000ccd instr=0x58 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=9 @348127 eip=0x00000cce instr=0xc3 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=8 @348164 eip=0x000007cb instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=7 @348195 eip=0x000007d5 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=6 @348220 eip=0x000007df instr=0xbc efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=5 @348251 eip=0x000007e4 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=4 @348288 eip=0x000007ee instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=3 @348325 eip=0x000007f8 instr=0xc7 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=2 @348343 eip=0x00000802 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=1 @348359 eip=0x00000806 instr=0xb0 efl=0x00003246 cpl=3
+ TR_HIST ack=15 age=0 @348376 eip=0x00000808 instr=0xee efl=0x00003246 cpl=3
+WATCH_START w=11 PRE_RET_C3_BOUNDARY addr=0x00000820 @365544 cpl=3 efl=0x00003246 shadow=0
+WATCH_RETIRE w=11 PRE_RET_C3_BOUNDARY addr=0x00000820 @365554 eip=0x00000820 efl=0x00003246 cpl=3 instr=0xc3
+PIT_OUT_RISE #16 @365584 state=3 pc=0x00000827 efl=0x00003202 cpl=3 shadow=0
+PIC_IRR0_RISE #16 @365585 state=13 pc=0x00000827 efl=0x00003202 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIC_ACK #16 @365591 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x00000827 pit_out=1 tr=18330 commits_since_irr=1 pending_if0_cycles=877 pit_rise=365584 irr_rise=365585 shadow=0
+ TR_HIST ack=16 age=11 @365356 eip=0x00000c56 instr=0xcf efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=10 @365374 eip=0x00000809 instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=9 @365409 eip=0x0000080d instr=0x66 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=8 @365426 eip=0x00000813 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=7 @365442 eip=0x00000814 instr=0x88 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=6 @365459 eip=0x00000816 instr=0xee efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=5 @365474 eip=0x00000817 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=4 @365489 eip=0x00000818 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=3 @365504 eip=0x00000819 instr=0x90 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=2 @365532 eip=0x0000081a instr=0x8b efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=1 @365554 eip=0x00000820 instr=0xc3 efl=0x00003246 cpl=3
+ TR_HIST ack=16 age=0 @365589 eip=0x00000821 instr=0xff efl=0x00003202 cpl=3
+PIT_OUT_RISE #17 @388240 state=4 pc=0x00000889 efl=0x00003046 cpl=3 shadow=0
+PIC_IRR0_RISE #17 @388241 state=0 pc=0x00000889 efl=0x00003046 cpl=3 shadow=0 isr=0x00 irr=0x01
+PIT_OUT_RISE #18 @388492 state=13 pc=0x00000899 efl=0x00003002 cpl=3 shadow=0
+PIC_ACK #17 @389524 vec=0x20 pic_int=1 isr=0x00 irr=0x01 cpl=3 efl=0x00003202 pc=0x0000092b pit_out=1 tr=19506 commits_since_irr=53 pending_if0_cycles=2141 pit_rise=388492 irr_rise=388241 shadow=0
+ TR_HIST ack=17 age=11 @389265 eip=0x00000903 instr=0xb0 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=10 @389282 eip=0x00000905 instr=0xee efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=9 @389299 eip=0x00000906 instr=0xec efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=8 @389316 eip=0x00000907 instr=0x0f efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=7 @389343 eip=0x0000090a instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=6 @389376 eip=0x0000090f instr=0x89 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=5 @389404 eip=0x00000915 instr=0xa1 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=4 @389431 eip=0x0000091a instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=3 @389465 eip=0x0000091f instr=0xa1 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=2 @389492 eip=0x00000924 instr=0xa3 efl=0x00003002 cpl=3
+ TR_HIST ack=17 age=1 @389507 eip=0x00000929 instr=0xfb efl=0x00003202 cpl=3
+ TR_HIST ack=17 age=0 @389522 eip=0x0000092a instr=0x90 efl=0x00003202 cpl=3
+S4A5_STATE cycles=425369 traces=21303 user_traces=2738 hlt_commits=1 hlt_before_done=0 exc=0 ack=17 vec20=17 other=0 noint=0 badpulse=0 maxrun=1 ack_if0=0
+S4A5_POWER sleep_cycles=0 halt_cycles=39 exc_state_cycles=0 intr_state_cycles=1335 pending_if0_cycles=2141 pending_if0_commits=85 pit_rises=18 irr_rises=17
+S4A5_RAM irq_count=17 eoi_count=17 got_gp=0 done=1 phase=40 if1_iters=300 if1_irq=0 if1_post=0
+S4A5_DBG IDT020=00080aec/00008e00 IDT00D=00080acc/00008e00 GDT08=0000ffff/00cf9a00 GDT10=0000ffff/00cf9200
+REC_SUM r=0 eip=0x000009ee cs=0x0040 efl=0x00000202 esp=0x00037ff8 ss=0x0010 live=0x00000002 entry=0x00037fec ebp=0x00037fcc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021104 mark_val=0x00000001 oldeoi=0 phase=10 snap=00000246/00000008/11223344/00000000
+REC_SUM r=1 eip=0x00000a2d cs=0x0040 efl=0x00000246 esp=0x00037ff0 ss=0x0010 live=0x00000046 entry=0x00037fe4 ebp=0x00037fc4 kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021124 mark_val=0x00000000 oldeoi=1 phase=11 snap=00000a20/00000040/000002aa/00000008
+REC_SUM r=2 eip=0x00000a31 cs=0x0040 efl=0x00000206 esp=0x00037fe8 ss=0x0010 live=0x00000006 entry=0x00037fdc ebp=0x00037fbc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021134 mark_val=0x00000000 oldeoi=2 phase=12 snap=00000040/0000000a/00000040/00000cca
+REC_SUM r=3 eip=0x00000a6d cs=0x0040 efl=0x00000202 esp=0x00037ef8 ss=0x0010 live=0x00000002 entry=0x00037eec ebp=0x00037ecc kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021144 mark_val=0x00000000 oldeoi=3 phase=13 snap=00000000/00000000/00000000/00000000
+REC_SUM r=4 eip=0x0000042a cs=0x0008 efl=0x00000202 esp=0x00038000 ss=0x0010 live=0x00000002 entry=0x00037ff4 ebp=0x00037fd4 kind=0 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021164 mark_val=0x00000001 oldeoi=4 phase=14 snap=11223344/00000000/00000000/00000000
+REC_SUM r=5 eip=0x0000095e cs=0x001b efl=0x00003202 esp=0x0002fffc ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021200 mark_val=0x00000001 oldeoi=5 phase=20 snap=00000493/11223344/00000000/00000000
+REC_SUM r=6 eip=0x0000097c cs=0x001b efl=0x00003202 esp=0x0002fffc ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021218 mark_val=0x00000001 oldeoi=6 phase=21 snap=000004f5/11223344/00000000/00000000
+REC_SUM r=7 eip=0x0000099a cs=0x001b efl=0x00003202 esp=0x0002fffc ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021230 mark_val=0x00000001 oldeoi=7 phase=22 snap=00000560/11223344/00000000/00000000
+REC_SUM r=8 eip=0x000005d2 cs=0x001b efl=0x00003202 esp=0x00030004 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021248 mark_val=0x00000001 oldeoi=8 phase=23 snap=a5a5c3c3/00000000/00000000/00000000
+REC_SUM r=9 eip=0x0000065b cs=0x001b efl=0x00003246 esp=0x00030000 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021258 mark_val=0x00000000 oldeoi=9 phase=24 snap=00000665/10101010/20202020/30303030
+REC_SUM r=10 eip=0x00000671 cs=0x001b efl=0x00003202 esp=0x00030014 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021258 mark_val=0x00000001 oldeoi=10 phase=24 snap=00000000/00000000/00000000/00000000
+REC_SUM r=11 eip=0x000006fe cs=0x001b efl=0x00003246 esp=0x00030000 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021270 mark_val=0x00000000 oldeoi=11 phase=25 snap=0000070e/11111111/20202020/30303030
+REC_SUM r=12 eip=0x0000071a cs=0x001b efl=0x00003202 esp=0x00030104 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021270 mark_val=0x00000001 oldeoi=12 phase=25 snap=00000000/00000000/00000000/00000000
+REC_SUM r=13 eip=0x000009b2 cs=0x001b efl=0x00003202 esp=0x0002fffc ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x00021288 mark_val=0x00000001 oldeoi=13 phase=26 snap=000007ab/11223344/11111111/20202020
+REC_SUM r=14 eip=0x00000809 cs=0x001b efl=0x00003246 esp=0x00030000 ss=0x0023 live=0x00003046 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x000212a0 mark_val=0x00000000 oldeoi=14 phase=27 snap=00000821/a5a5c3c4/20202020/30303030
+REC_SUM r=15 eip=0x00000827 cs=0x001b efl=0x00003202 esp=0x00030004 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x000212a0 mark_val=0x00000001 oldeoi=15 phase=27 snap=a5a5c3c4/20202020/30303030/40404040
+REC_SUM r=16 eip=0x0000092b cs=0x001b efl=0x00003202 esp=0x0002f000 ss=0x0023 live=0x00003002 entry=0x0003efec ebp=0x0003efcc kind=1 isrpre=0x01 irrpre=0x00 isrpost=0x00 irrpost=0x00 ds=0x0010 es=0x0010 mark_ptr=0x000212c0 mark_val=0x00000001 oldeoi=16 phase=30 snap=00000000/00000000/00000000/00000000
+ACK_SUM ack=1 @39597 vec=0x20 cpl=0 efl=0x00000202 pc=0x000009ee pit_rise=39568 irr_rise=39569 pit_cnt=1 irr_cnt=1 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x000009e8@39595 w_start=1 w_retire=1
+ACK_SUM ack=2 @61994 vec=0x20 cpl=0 efl=0x00000246 pc=0x00000a2d pit_rise=61956 irr_rise=61957 pit_cnt=2 irr_cnt=2 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a19@61992 w_start=0 w_retire=0
+ACK_SUM ack=3 @84221 vec=0x20 cpl=0 efl=0x00000206 pc=0x00000a31 pit_rise=84208 irr_rise=84209 pit_cnt=3 irr_cnt=3 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a2e@84219 w_start=0 w_retire=0
+ACK_SUM ack=4 @107294 vec=0x20 cpl=0 efl=0x00000202 pc=0x00000a6d pit_rise=107280 irr_rise=107281 pit_cnt=4 irr_cnt=4 commits_since_irr=1 pend_if0_cyc=0 last_tr=0x00000a67@107292 w_start=0 w_retire=0
+ACK_SUM ack=5 @131713 vec=0x20 cpl=0 efl=0x00000202 pc=0x0000042a pit_rise=130816 irr_rise=130817 pit_cnt=5 irr_cnt=5 commits_since_irr=36 pend_if0_cyc=877 last_tr=0x00000429@131711 w_start=-1 w_retire=-1
+ACK_SUM ack=6 @153591 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000095e pit_rise=153572 irr_rise=153573 pit_cnt=6 irr_cnt=6 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000958@153589 w_start=1 w_retire=1
+ACK_SUM ack=7 @175871 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000097c pit_rise=175844 irr_rise=175845 pit_cnt=7 irr_cnt=7 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000976@175869 w_start=1 w_retire=1
+ACK_SUM ack=8 @199192 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000099a pit_rise=199164 irr_rise=199165 pit_cnt=8 irr_cnt=8 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000994@199190 w_start=1 w_retire=1
+ACK_SUM ack=9 @222500 vec=0x20 cpl=3 efl=0x00003202 pc=0x000005d2 pit_rise=222488 irr_rise=222489 pit_cnt=9 irr_cnt=9 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x000005cc@222498 w_start=1 w_retire=1
+ACK_SUM ack=10 @244639 vec=0x20 cpl=3 efl=0x00003246 pc=0x0000065b pit_rise=244632 irr_rise=244633 pit_cnt=10 irr_cnt=10 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000655@244637 w_start=0 w_retire=0
+ACK_SUM ack=11 @261520 vec=0x20 cpl=3 efl=0x00003202 pc=0x00000671 pit_rise=261504 irr_rise=261505 pit_cnt=11 irr_cnt=11 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x0000066b@261518 w_start=0 w_retire=0
+ACK_SUM ack=12 @284681 vec=0x20 cpl=3 efl=0x00003246 pc=0x000006fe pit_rise=284672 irr_rise=284673 pit_cnt=12 irr_cnt=12 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x000006fa@284679 w_start=0 w_retire=0
+ACK_SUM ack=13 @301927 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000071a pit_rise=301912 irr_rise=301913 pit_cnt=13 irr_cnt=13 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000714@301925 w_start=0 w_retire=0
+ACK_SUM ack=14 @325610 vec=0x20 cpl=3 efl=0x00003202 pc=0x000009b2 pit_rise=325592 irr_rise=325593 pit_cnt=14 irr_cnt=14 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x000009ac@325608 w_start=-1 w_retire=-1
+ACK_SUM ack=15 @348378 vec=0x20 cpl=3 efl=0x00003246 pc=0x00000809 pit_rise=348376 irr_rise=348377 pit_cnt=15 irr_cnt=15 commits_since_irr=0 pend_if0_cyc=877 last_tr=0x00000808@348376 w_start=-1 w_retire=-1
+ACK_SUM ack=16 @365591 vec=0x20 cpl=3 efl=0x00003202 pc=0x00000827 pit_rise=365584 irr_rise=365585 pit_cnt=16 irr_cnt=16 commits_since_irr=1 pend_if0_cyc=877 last_tr=0x00000821@365589 w_start=-1 w_retire=-1
+ACK_SUM ack=17 @389524 vec=0x20 cpl=3 efl=0x00003202 pc=0x0000092b pit_rise=388492 irr_rise=388241 pit_cnt=18 irr_cnt=17 commits_since_irr=53 pend_if0_cyc=2141 last_tr=0x0000092a@389522 w_start=-1 w_retire=-1
+WATCH_SUM w=0 R0_FAR_CALL_9A start=@39528 retire=@39560 start_cnt=1 retire_cnt=1 instr=0x9a
+WATCH_SUM w=1 R0_RETF_CB start=@78637 retire=@78671 start_cnt=1 retire_cnt=1 instr=0xcb
+WATCH_SUM w=2 R0_RETF_CA10 start=@101009 retire=@101043 start_cnt=1 retire_cnt=1 instr=0xca
+WATCH_SUM w=3 R0_RETF_CA100 start=@124105 retire=@124139 start_cnt=1 retire_cnt=1 instr=0xca
+WATCH_SUM w=4 R3_CALL_E8 start=@153517 retire=@153527 start_cnt=1 retire_cnt=1 instr=0xe8
+WATCH_SUM w=5 R3_CALL_FF_REG start=@175797 retire=@175807 start_cnt=1 retire_cnt=1 instr=0xff
+WATCH_SUM w=6 R3_CALL_FF_MEM start=@199104 retire=@199122 start_cnt=1 retire_cnt=1 instr=0xff
+WATCH_SUM w=7 R3_RET_C3 start=@222420 retire=@222430 start_cnt=1 retire_cnt=1 instr=0xc3
+WATCH_SUM w=8 R3_RET_C2_10 start=@261440 retire=@261450 start_cnt=1 retire_cnt=1 instr=0xc2
+WATCH_SUM w=9 R3_RET_C2_100 start=@301847 retire=@301857 start_cnt=1 retire_cnt=1 instr=0xc2
+WATCH_SUM w=10 PRE_CALL_E8_BOUNDARY start=@325557 retire=@325567 start_cnt=1 retire_cnt=1 instr=0xe8
+WATCH_SUM w=11 PRE_RET_C3_BOUNDARY start=@365544 retire=@365554 start_cnt=1 retire_cnt=1 instr=0xc3
+WATCH_SUM w=12 PREV_MOV_EDX_FOR_PRE_E8 start=@-1 retire=@-1 start_cnt=0 retire_cnt=0 instr=0x00
+WATCH_SUM w=13 PREV_MOV_EDX_FOR_PRE_C3 start=@-1 retire=@-1 start_cnt=0 retire_cnt=0 instr=0x00
+GUEST_MARKERS IF1_ITERS=300 IF1_IRQ=0 IF1_POST=0
+GUEST_MARKERS A9A=1/1/229368/582/8/287454020/64/229376 CB=1/229368/1/229376 CA10=1/229368/1/229376 CA100=1/229368/1/229376
+GUEST_MARKERS E8=1/1/196604/1171/287454020/196608 FFR=1/1/196604/1269/287454020/196608 FFM=1/1/196604/1376/287454020/196608
+GUEST_MARKERS C3=1/196612/1478/2779104195 C210=1/196628/269488144/538976288/1077952576/1637 C2100=1/196868/286331153/2223277188/3405691582/1806
+GUEST_MARKERS PRE_E8=1/1/196604/1963/287454020/196608 PRE_C3=1/196612/2779104196/2081
+GUEST_NEG0 before_irq=4 before_eoi=4 irr_still=0 isr=0x00 post_irq=4 post_eoi=4 callee=1 callee_esp=0x00037ff8 slot0=0x000003e7 slot1=0x00000008 post=1 obs_esp=0x00038000
+GUEST_NEG3 before_irq=16 before_eoi=16 irr_still=0 isr=0x00 post_irq=16 post_eoi=16 callee=1 callee_esp=0x0002fffc slot0=0x000008ad slot1=0x11223344 call_ret=1 c2_ret=1 c2_obs_esp=0x00030014 c2_skip=0x13572468 resume=1
+UART_DECODED_BEGIN count=903 frame_err=0 overrun=0
+S4A5_IF1_NOPIT_OK
+I0 EIP=000009EE CS=0000 EFL=00000202
+S4A5_R0_9A_OK
+I1 EIP=00000A2D CS=0000 EFL=00000246
+S4A5_R0_CB_OK
+I2 EIP=00000A31 CS=0000 EFL=00000206
+S4A5_R0_CA10_OK
+I3 EIP=00000A6D CS=0000 EFL=00000202
+S4A5_R0_CA100_OK
+I4 EIP=0000042A CS=0000 EFL=00000202
+S4A5_NEG0_OK
+I5 EIP=0000095E CS=0000 EFL=00003202
+S4A5_R3_E8_OK
+I6 EIP=0000097C CS=0000 EFL=00003202
+S4A5_R3_FFREG_OK
+I7 EIP=0000099A CS=0000 EFL=00003202
+S4A5_R3_FFMEM_OK
+I8 EIP=000005D2 CS=0000 EFL=00003202
+S4A5_R3_C3_OK
+I9 EIP=0000065B CS=0000 EFL=00003246
+I10 EIP=00000671 CS=0000 EFL=00003202
+S4A5_R3_C210_OK
+I11 EIP=000006FE CS=0000 EFL=00003246
+I12 EIP=0000071A CS=0000 EFL=00003202
+S4A5_R3_C2100_OK
+I13 EIP=000009B2 CS=0000 EFL=00003202
+S4A5_PRE_E8_OK
+I14 EIP=00000809 CS=0000 EFL=00003246
+I15 EIP=00000827 CS=0000 EFL=00003202
+S4A5_PRE_C3_OK
+I16 EIP=0000092B CS=0000 EFL=00003202
+S4A5_NEG3_OK
+S4A5_FINAL_IRQ_EOI 00000011 00000011
+UART_DECODED_END
+DIAG_ONLY: no checks executed
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:774: Verilog $finish
+CHECK PASS [1] top-level halted_o asserted at final HLT
+CHECK PASS [2] V_DONE=1 set after UART TEMT got=0x00000001
+CHECK PASS [3] no unexpected #GP got=0x00000000
+CHECK PASS [4] final guest phase=40 got=0x00000028
+CHECK FAIL [1] guest normal handler entries=14 got=0x00000011 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [2] guest EOI count=14 got=0x00000011 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [5] IF1/no-PIT spin completed 300 increments got=0x0000012c
+CHECK PASS [6] IF1/no-PIT observed IRQ count=0 got=0x00000000
+CHECK PASS [7] IF1/no-PIT post IRQ count=0 got=0x00000000
+CHECK PASS [8] SLEEP state never entered got=0 lim=0
+CHECK PASS [9] exactly one HLT retirement (final shutdown) got=0x00000001
+CHECK PASS [10] no HLT retired before V_DONE got=0x00000000
+CHECK PASS [11] zero exception traces got=0x00000000
+CHECK FAIL [3] exactly 14 PIC/CPU accepts got=0x00000011 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [4] all accepts vector 0x20 got=0x00000011 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [12] no other vectors got=0x00000000
+CHECK PASS [13] every ACK preceded by pic_int got=0x00000000
+CHECK PASS [14] no multi-cycle ACK pulse got=0x00000000
+CHECK PASS [15] ACK high run never longer than one cycle got=1 lim=1
+CHECK PASS [16] no ACK while architectural IF=0 got=0x00000000
+CHECK FAIL [5] 14 real PIT mode-4 one-shot rising edges got=0x00000012 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [6] 14 real master PIC IRR0 rising edges got=0x00000011 exp=0x0000000e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [17] UART external RX frame errors = 0 got=0 lim=0
+CHECK PASS [18] UART RX buffer no overflow got=0 lim=0
+CHECK FAIL [7] rec0 saved EIP got=0x000009ee exp=0x000009e8
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [8] rec0 external ACK pc_q=expected saved EIP got=0x000009ee exp=0x000009e8
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [19] rec0 saved CS got=0x00000040
+CHECK PASS [20] rec0 saved EFLAGS got=0x00000202
+CHECK PASS [21] rec0 pre-interrupt/saved ESP got=0x00037ff8
+CHECK PASS [22] rec0 saved SS got=0x00000010
+CHECK PASS [23] rec0 frame kind same/cross got=0x00000000
+CHECK PASS [24] rec0 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [25] rec0 ring0 handler live EFLAGS got=0x00000002
+CHECK PASS [26] rec0 ring0 hardware entry ESP got=0x00037fec
+CHECK PASS [27] rec0 EBP after PUSHAD got=0x00037fcc
+CHECK PASS [28] rec0 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [29] rec0 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [30] rec0 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [31] rec0 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [32] rec0 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [33] rec0 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [34] rec0 old EOI count equals index got=0x00000000
+CHECK PASS [35] rec0 guest phase got=0x0000000a
+CHECK FAIL [9] rec0 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [36] ack1 vector 0x20 got=0x00000020
+CHECK PASS [37] ack1 interrupted CPL got=0x00000000
+CHECK PASS [38] ack1 core EFLAGS at accept got=0x00000202
+CHECK PASS [39] ack1 pic_int high got=0x00000001
+CHECK PASS [40] ack1 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [41] ack1 PIT rise ordinal got=0x00000001
+CHECK PASS [42] ack1 IRR0 rise ordinal got=0x00000001
+CHECK PASS [43] ack1 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [10] rec1 saved EIP got=0x00000a2d exp=0x00000a20
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [11] rec1 external ACK pc_q=expected saved EIP got=0x00000a2d exp=0x00000a20
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [44] rec1 saved CS got=0x00000040
+CHECK FAIL [12] rec1 saved EFLAGS got=0x00000246 exp=0x00000202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [13] rec1 pre-interrupt/saved ESP got=0x00037ff0 exp=0x00037ff8
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [45] rec1 saved SS got=0x00000010
+CHECK PASS [46] rec1 frame kind same/cross got=0x00000000
+CHECK PASS [47] rec1 handler live EFLAGS.IF=0 got=0x00000000
+CHECK FAIL [14] rec1 ring0 handler live EFLAGS got=0x00000046 exp=0x00000002
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [15] rec1 ring0 hardware entry ESP got=0x00037fe4 exp=0x00037fec
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [48] rec1 EBP after PUSHAD got=0x00037fc4
+CHECK PASS [49] rec1 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [50] rec1 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [51] rec1 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [52] rec1 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [53] rec1 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [54] rec1 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [55] rec1 old EOI count equals index got=0x00000001
+CHECK PASS [56] rec1 guest phase got=0x0000000b
+CHECK PASS [57] rec1 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [58] ack2 vector 0x20 got=0x00000020
+CHECK PASS [59] ack2 interrupted CPL got=0x00000000
+CHECK FAIL [16] ack2 core EFLAGS at accept got=0x00000246 exp=0x00000202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [60] ack2 pic_int high got=0x00000001
+CHECK PASS [61] ack2 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [62] ack2 PIT rise ordinal got=0x00000002
+CHECK PASS [63] ack2 IRR0 rise ordinal got=0x00000002
+CHECK PASS [64] ack2 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [17] rec2 saved EIP got=0x00000a31 exp=0x00000a57
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [18] rec2 external ACK pc_q=expected saved EIP got=0x00000a31 exp=0x00000a57
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [65] rec2 saved CS got=0x00000040
+CHECK FAIL [19] rec2 saved EFLAGS got=0x00000206 exp=0x00000202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [20] rec2 pre-interrupt/saved ESP got=0x00037fe8 exp=0x00037ff8
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [66] rec2 saved SS got=0x00000010
+CHECK PASS [67] rec2 frame kind same/cross got=0x00000000
+CHECK PASS [68] rec2 handler live EFLAGS.IF=0 got=0x00000000
+CHECK FAIL [21] rec2 ring0 handler live EFLAGS got=0x00000006 exp=0x00000002
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [22] rec2 ring0 hardware entry ESP got=0x00037fdc exp=0x00037fec
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [69] rec2 EBP after PUSHAD got=0x00037fbc
+CHECK PASS [70] rec2 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [71] rec2 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [72] rec2 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [73] rec2 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [74] rec2 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [75] rec2 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [76] rec2 old EOI count equals index got=0x00000002
+CHECK PASS [77] rec2 guest phase got=0x0000000c
+CHECK PASS [78] rec2 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [79] ack3 vector 0x20 got=0x00000020
+CHECK PASS [80] ack3 interrupted CPL got=0x00000000
+CHECK FAIL [23] ack3 core EFLAGS at accept got=0x00000206 exp=0x00000202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [81] ack3 pic_int high got=0x00000001
+CHECK PASS [82] ack3 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [83] ack3 PIT rise ordinal got=0x00000003
+CHECK PASS [84] ack3 IRR0 rise ordinal got=0x00000003
+CHECK PASS [85] ack3 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [24] rec3 saved EIP got=0x00000a6d exp=0x00000a91
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [25] rec3 external ACK pc_q=expected saved EIP got=0x00000a6d exp=0x00000a91
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [86] rec3 saved CS got=0x00000040
+CHECK PASS [87] rec3 saved EFLAGS got=0x00000202
+CHECK FAIL [26] rec3 pre-interrupt/saved ESP got=0x00037ef8 exp=0x00037ff8
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [88] rec3 saved SS got=0x00000010
+CHECK PASS [89] rec3 frame kind same/cross got=0x00000000
+CHECK PASS [90] rec3 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [91] rec3 ring0 handler live EFLAGS got=0x00000002
+CHECK FAIL [27] rec3 ring0 hardware entry ESP got=0x00037eec exp=0x00037fec
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [92] rec3 EBP after PUSHAD got=0x00037ecc
+CHECK PASS [93] rec3 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [94] rec3 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [95] rec3 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [96] rec3 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [97] rec3 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [98] rec3 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [99] rec3 old EOI count equals index got=0x00000003
+CHECK PASS [100] rec3 guest phase got=0x0000000d
+CHECK PASS [101] rec3 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [102] ack4 vector 0x20 got=0x00000020
+CHECK PASS [103] ack4 interrupted CPL got=0x00000000
+CHECK PASS [104] ack4 core EFLAGS at accept got=0x00000202
+CHECK PASS [105] ack4 pic_int high got=0x00000001
+CHECK PASS [106] ack4 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [107] ack4 PIT rise ordinal got=0x00000004
+CHECK PASS [108] ack4 IRR0 rise ordinal got=0x00000004
+CHECK PASS [109] ack4 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK PASS [110] rec4 saved EIP got=0x0000042a
+CHECK PASS [111] rec4 external ACK pc_q=expected saved EIP got=0x0000042a
+CHECK PASS [112] rec4 saved CS got=0x00000008
+CHECK PASS [113] rec4 saved EFLAGS got=0x00000202
+CHECK PASS [114] rec4 pre-interrupt/saved ESP got=0x00038000
+CHECK PASS [115] rec4 saved SS got=0x00000010
+CHECK PASS [116] rec4 frame kind same/cross got=0x00000000
+CHECK PASS [117] rec4 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [118] rec4 ring0 handler live EFLAGS got=0x00000002
+CHECK PASS [119] rec4 ring0 hardware entry ESP got=0x00037ff4
+CHECK PASS [120] rec4 EBP after PUSHAD got=0x00037fd4
+CHECK PASS [121] rec4 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [122] rec4 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [123] rec4 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [124] rec4 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [125] rec4 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [126] rec4 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [127] rec4 old EOI count equals index got=0x00000004
+CHECK PASS [128] rec4 guest phase got=0x0000000e
+CHECK PASS [129] rec4 cleanup marker already incremented at entry got=0x00000001
+CHECK PASS [130] ack5 vector 0x20 got=0x00000020
+CHECK PASS [131] ack5 interrupted CPL got=0x00000000
+CHECK PASS [132] ack5 core EFLAGS at accept got=0x00000202
+CHECK PASS [133] ack5 pic_int high got=0x00000001
+CHECK PASS [134] ack5 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [135] ack5 PIT rise ordinal got=0x00000005
+CHECK PASS [136] ack5 IRR0 rise ordinal got=0x00000005
+CHECK PASS [137] ack5 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [28] rec5 saved EIP got=0x0000095e exp=0x00000952
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [29] rec5 external ACK pc_q=expected saved EIP got=0x0000095e exp=0x00000952
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [138] rec5 saved CS got=0x0000001b
+CHECK PASS [139] rec5 saved EFLAGS got=0x00003202
+CHECK PASS [140] rec5 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [141] rec5 saved SS got=0x00000023
+CHECK PASS [142] rec5 frame kind same/cross got=0x00000001
+CHECK PASS [143] rec5 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [144] rec5 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [145] rec5 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [146] rec5 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [147] rec5 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [148] rec5 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [149] rec5 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [150] rec5 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [151] rec5 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [152] rec5 old EOI count equals index got=0x00000005
+CHECK PASS [153] rec5 guest phase got=0x00000014
+CHECK FAIL [30] rec5 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [154] ack6 vector 0x20 got=0x00000020
+CHECK PASS [155] ack6 interrupted CPL got=0x00000003
+CHECK PASS [156] ack6 core EFLAGS at accept got=0x00003202
+CHECK PASS [157] ack6 pic_int high got=0x00000001
+CHECK PASS [158] ack6 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [159] ack6 PIT rise ordinal got=0x00000006
+CHECK PASS [160] ack6 IRR0 rise ordinal got=0x00000006
+CHECK PASS [161] ack6 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [31] rec6 saved EIP got=0x0000097c exp=0x00000970
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [32] rec6 external ACK pc_q=expected saved EIP got=0x0000097c exp=0x00000970
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [162] rec6 saved CS got=0x0000001b
+CHECK PASS [163] rec6 saved EFLAGS got=0x00003202
+CHECK PASS [164] rec6 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [165] rec6 saved SS got=0x00000023
+CHECK PASS [166] rec6 frame kind same/cross got=0x00000001
+CHECK PASS [167] rec6 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [168] rec6 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [169] rec6 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [170] rec6 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [171] rec6 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [172] rec6 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [173] rec6 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [174] rec6 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [175] rec6 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [176] rec6 old EOI count equals index got=0x00000006
+CHECK PASS [177] rec6 guest phase got=0x00000015
+CHECK FAIL [33] rec6 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [178] ack7 vector 0x20 got=0x00000020
+CHECK PASS [179] ack7 interrupted CPL got=0x00000003
+CHECK PASS [180] ack7 core EFLAGS at accept got=0x00003202
+CHECK PASS [181] ack7 pic_int high got=0x00000001
+CHECK PASS [182] ack7 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [183] ack7 PIT rise ordinal got=0x00000007
+CHECK PASS [184] ack7 IRR0 rise ordinal got=0x00000007
+CHECK PASS [185] ack7 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [34] rec7 saved EIP got=0x0000099a exp=0x0000098e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [35] rec7 external ACK pc_q=expected saved EIP got=0x0000099a exp=0x0000098e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [186] rec7 saved CS got=0x0000001b
+CHECK PASS [187] rec7 saved EFLAGS got=0x00003202
+CHECK PASS [188] rec7 pre-interrupt/saved ESP got=0x0002fffc
+CHECK PASS [189] rec7 saved SS got=0x00000023
+CHECK PASS [190] rec7 frame kind same/cross got=0x00000001
+CHECK PASS [191] rec7 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [192] rec7 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [193] rec7 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [194] rec7 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [195] rec7 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [196] rec7 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [197] rec7 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [198] rec7 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [199] rec7 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [200] rec7 old EOI count equals index got=0x00000007
+CHECK PASS [201] rec7 guest phase got=0x00000016
+CHECK FAIL [36] rec7 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [202] ack8 vector 0x20 got=0x00000020
+CHECK PASS [203] ack8 interrupted CPL got=0x00000003
+CHECK PASS [204] ack8 core EFLAGS at accept got=0x00003202
+CHECK PASS [205] ack8 pic_int high got=0x00000001
+CHECK PASS [206] ack8 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [207] ack8 PIT rise ordinal got=0x00000008
+CHECK PASS [208] ack8 IRR0 rise ordinal got=0x00000008
+CHECK PASS [209] ack8 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [37] rec8 saved EIP got=0x000005d2 exp=0x000005c6
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [38] rec8 external ACK pc_q=expected saved EIP got=0x000005d2 exp=0x000005c6
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [210] rec8 saved CS got=0x0000001b
+CHECK PASS [211] rec8 saved EFLAGS got=0x00003202
+CHECK PASS [212] rec8 pre-interrupt/saved ESP got=0x00030004
+CHECK PASS [213] rec8 saved SS got=0x00000023
+CHECK PASS [214] rec8 frame kind same/cross got=0x00000001
+CHECK PASS [215] rec8 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [216] rec8 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [217] rec8 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [218] rec8 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [219] rec8 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [220] rec8 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [221] rec8 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [222] rec8 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [223] rec8 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [224] rec8 old EOI count equals index got=0x00000008
+CHECK PASS [225] rec8 guest phase got=0x00000017
+CHECK FAIL [39] rec8 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [226] ack9 vector 0x20 got=0x00000020
+CHECK PASS [227] ack9 interrupted CPL got=0x00000003
+CHECK PASS [228] ack9 core EFLAGS at accept got=0x00003202
+CHECK PASS [229] ack9 pic_int high got=0x00000001
+CHECK PASS [230] ack9 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [231] ack9 PIT rise ordinal got=0x00000009
+CHECK PASS [232] ack9 IRR0 rise ordinal got=0x00000009
+CHECK PASS [233] ack9 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [40] rec9 saved EIP got=0x0000065b exp=0x00000665
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [41] rec9 external ACK pc_q=expected saved EIP got=0x0000065b exp=0x00000665
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [234] rec9 saved CS got=0x0000001b
+CHECK FAIL [42] rec9 saved EFLAGS got=0x00003246 exp=0x00003202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [43] rec9 pre-interrupt/saved ESP got=0x00030000 exp=0x00030014
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [235] rec9 saved SS got=0x00000023
+CHECK PASS [236] rec9 frame kind same/cross got=0x00000001
+CHECK PASS [237] rec9 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [238] rec9 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [239] rec9 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [240] rec9 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [241] rec9 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [242] rec9 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [243] rec9 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [244] rec9 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [245] rec9 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [246] rec9 old EOI count equals index got=0x00000009
+CHECK PASS [247] rec9 guest phase got=0x00000018
+CHECK PASS [248] rec9 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [249] ack10 vector 0x20 got=0x00000020
+CHECK PASS [250] ack10 interrupted CPL got=0x00000003
+CHECK FAIL [44] ack10 core EFLAGS at accept got=0x00003246 exp=0x00003202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [251] ack10 pic_int high got=0x00000001
+CHECK PASS [252] ack10 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [253] ack10 PIT rise ordinal got=0x0000000a
+CHECK PASS [254] ack10 IRR0 rise ordinal got=0x0000000a
+CHECK PASS [255] ack10 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [45] rec10 saved EIP got=0x00000671 exp=0x0000070e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [46] rec10 external ACK pc_q=expected saved EIP got=0x00000671 exp=0x0000070e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [256] rec10 saved CS got=0x0000001b
+CHECK PASS [257] rec10 saved EFLAGS got=0x00003202
+CHECK FAIL [47] rec10 pre-interrupt/saved ESP got=0x00030014 exp=0x00030104
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [258] rec10 saved SS got=0x00000023
+CHECK PASS [259] rec10 frame kind same/cross got=0x00000001
+CHECK PASS [260] rec10 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [261] rec10 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [262] rec10 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [263] rec10 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [264] rec10 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [265] rec10 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [266] rec10 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [267] rec10 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [268] rec10 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [269] rec10 old EOI count equals index got=0x0000000a
+CHECK FAIL [48] rec10 guest phase got=0x00000018 exp=0x00000019
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [49] rec10 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [270] ack11 vector 0x20 got=0x00000020
+CHECK PASS [271] ack11 interrupted CPL got=0x00000003
+CHECK PASS [272] ack11 core EFLAGS at accept got=0x00003202
+CHECK PASS [273] ack11 pic_int high got=0x00000001
+CHECK PASS [274] ack11 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [275] ack11 PIT rise ordinal got=0x0000000b
+CHECK PASS [276] ack11 IRR0 rise ordinal got=0x0000000b
+CHECK PASS [277] ack11 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [50] rec11 saved EIP got=0x000006fe exp=0x000007a6
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [51] rec11 external ACK pc_q=expected saved EIP got=0x000006fe exp=0x000007a6
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [278] rec11 saved CS got=0x0000001b
+CHECK FAIL [52] rec11 saved EFLAGS got=0x00003246 exp=0x00003202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [279] rec11 pre-interrupt/saved ESP got=0x00030000
+CHECK PASS [280] rec11 saved SS got=0x00000023
+CHECK PASS [281] rec11 frame kind same/cross got=0x00000001
+CHECK PASS [282] rec11 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [283] rec11 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [284] rec11 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [285] rec11 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [286] rec11 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [287] rec11 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [288] rec11 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [289] rec11 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [290] rec11 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [291] rec11 old EOI count equals index got=0x0000000b
+CHECK FAIL [53] rec11 guest phase got=0x00000019 exp=0x0000001a
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [292] rec11 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [293] ack12 vector 0x20 got=0x00000020
+CHECK PASS [294] ack12 interrupted CPL got=0x00000003
+CHECK FAIL [54] ack12 core EFLAGS at accept got=0x00003246 exp=0x00003202
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [295] ack12 pic_int high got=0x00000001
+CHECK PASS [296] ack12 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [297] ack12 PIT rise ordinal got=0x0000000c
+CHECK PASS [298] ack12 IRR0 rise ordinal got=0x0000000c
+CHECK PASS [299] ack12 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [55] rec12 saved EIP got=0x0000071a exp=0x00000820
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [56] rec12 external ACK pc_q=expected saved EIP got=0x0000071a exp=0x00000820
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [300] rec12 saved CS got=0x0000001b
+CHECK PASS [301] rec12 saved EFLAGS got=0x00003202
+CHECK FAIL [57] rec12 pre-interrupt/saved ESP got=0x00030104 exp=0x00030000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [302] rec12 saved SS got=0x00000023
+CHECK PASS [303] rec12 frame kind same/cross got=0x00000001
+CHECK PASS [304] rec12 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [305] rec12 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [306] rec12 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [307] rec12 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [308] rec12 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [309] rec12 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [310] rec12 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [311] rec12 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [312] rec12 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [313] rec12 old EOI count equals index got=0x0000000c
+CHECK FAIL [58] rec12 guest phase got=0x00000019 exp=0x0000001b
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [59] rec12 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [314] ack13 vector 0x20 got=0x00000020
+CHECK PASS [315] ack13 interrupted CPL got=0x00000003
+CHECK PASS [316] ack13 core EFLAGS at accept got=0x00003202
+CHECK PASS [317] ack13 pic_int high got=0x00000001
+CHECK PASS [318] ack13 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [319] ack13 PIT rise ordinal got=0x0000000d
+CHECK PASS [320] ack13 IRR0 rise ordinal got=0x0000000d
+CHECK PASS [321] ack13 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [60] rec13 saved EIP got=0x000009b2 exp=0x0000092b
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [61] rec13 external ACK pc_q=expected saved EIP got=0x000009b2 exp=0x0000092b
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [322] rec13 saved CS got=0x0000001b
+CHECK PASS [323] rec13 saved EFLAGS got=0x00003202
+CHECK FAIL [62] rec13 pre-interrupt/saved ESP got=0x0002fffc exp=0x0002f000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [324] rec13 saved SS got=0x00000023
+CHECK PASS [325] rec13 frame kind same/cross got=0x00000001
+CHECK PASS [326] rec13 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [327] rec13 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [328] rec13 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [329] rec13 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [330] rec13 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [331] rec13 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [332] rec13 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [333] rec13 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [334] rec13 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [335] rec13 old EOI count equals index got=0x0000000d
+CHECK FAIL [63] rec13 guest phase got=0x0000001a exp=0x0000001e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [336] rec13 cleanup marker already incremented at entry got=0x00000001
+CHECK PASS [337] ack14 vector 0x20 got=0x00000020
+CHECK PASS [338] ack14 interrupted CPL got=0x00000003
+CHECK PASS [339] ack14 core EFLAGS at accept got=0x00003202
+CHECK PASS [340] ack14 pic_int high got=0x00000001
+CHECK PASS [341] ack14 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [342] ack14 PIT rise ordinal got=0x0000000e
+CHECK PASS [343] ack14 IRR0 rise ordinal got=0x0000000e
+CHECK PASS [344] ack14 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [64] rec14 saved EIP got=0x00000809 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [65] rec14 external ACK pc_q=expected saved EIP got=0x00000809 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [345] rec14 saved CS got=0x0000001b
+CHECK FAIL [66] rec14 saved EFLAGS got=0x00003246 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [67] rec14 pre-interrupt/saved ESP got=0x00030000 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [346] rec14 saved SS got=0x00000023
+CHECK PASS [347] rec14 frame kind same/cross got=0x00000001
+CHECK PASS [348] rec14 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [349] rec14 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [350] rec14 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [351] rec14 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [352] rec14 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [353] rec14 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [354] rec14 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [355] rec14 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [356] rec14 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [357] rec14 old EOI count equals index got=0x0000000e
+CHECK FAIL [68] rec14 guest phase got=0x0000001b exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [358] rec14 target/callee first marker still 0 at handler entry got=0x00000000
+CHECK PASS [359] ack15 vector 0x20 got=0x00000020
+CHECK FAIL [69] ack15 interrupted CPL got=0x00000003 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [70] ack15 core EFLAGS at accept got=0x00003246 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [360] ack15 pic_int high got=0x00000001
+CHECK PASS [361] ack15 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [362] ack15 PIT rise ordinal got=0x0000000f
+CHECK PASS [363] ack15 IRR0 rise ordinal got=0x0000000f
+CHECK PASS [364] ack15 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [71] rec15 saved EIP got=0x00000827 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [72] rec15 external ACK pc_q=expected saved EIP got=0x00000827 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [365] rec15 saved CS got=0x0000001b
+CHECK FAIL [73] rec15 saved EFLAGS got=0x00003202 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [74] rec15 pre-interrupt/saved ESP got=0x00030004 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [366] rec15 saved SS got=0x00000023
+CHECK PASS [367] rec15 frame kind same/cross got=0x00000001
+CHECK PASS [368] rec15 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [369] rec15 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [370] rec15 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [371] rec15 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [372] rec15 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [373] rec15 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [374] rec15 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [375] rec15 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [376] rec15 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [377] rec15 old EOI count equals index got=0x0000000f
+CHECK FAIL [75] rec15 guest phase got=0x0000001b exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [76] rec15 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [378] ack16 vector 0x20 got=0x00000020
+CHECK FAIL [77] ack16 interrupted CPL got=0x00000003 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [78] ack16 core EFLAGS at accept got=0x00003202 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [379] ack16 pic_int high got=0x00000001
+CHECK PASS [380] ack16 master ISR bit0 clear before accept got=0x00000000
+CHECK PASS [381] ack16 PIT rise ordinal got=0x00000010
+CHECK PASS [382] ack16 IRR0 rise ordinal got=0x00000010
+CHECK PASS [383] ack16 PIT OUT rise strictly precedes PIC IRR0 rise
+CHECK FAIL [79] rec16 saved EIP got=0x0000092b exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [80] rec16 external ACK pc_q=expected saved EIP got=0x0000092b exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [384] rec16 saved CS got=0x0000001b
+CHECK FAIL [81] rec16 saved EFLAGS got=0x00003202 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [82] rec16 pre-interrupt/saved ESP got=0x0002f000 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [385] rec16 saved SS got=0x00000023
+CHECK PASS [386] rec16 frame kind same/cross got=0x00000001
+CHECK PASS [387] rec16 handler live EFLAGS.IF=0 got=0x00000000
+CHECK PASS [388] rec16 ring3 TSS kernel entry ESP got=0x0003efec
+CHECK PASS [389] rec16 EBP after PUSHAD got=0x0003efcc
+CHECK PASS [390] rec16 PIC ISR pre-EOI only IRQ0 got=0x00000001
+CHECK PASS [391] rec16 PIC IRR pre-EOI clear got=0x00000000
+CHECK PASS [392] rec16 PIC ISR post-EOI clear got=0x00000000
+CHECK PASS [393] rec16 PIC IRR post-EOI clear got=0x00000000
+CHECK PASS [394] rec16 handler DS preserved kernel flat got=0x00000010
+CHECK PASS [395] rec16 handler ES preserved kernel flat got=0x00000010
+CHECK PASS [396] rec16 old EOI count equals index got=0x00000010
+CHECK FAIL [83] rec16 guest phase got=0x0000001e exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [84] rec16 target/callee first marker still 0 at handler entry got=0x00000001 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [397] ack17 vector 0x20 got=0x00000020
+CHECK FAIL [85] ack17 interrupted CPL got=0x00000003 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [86] ack17 core EFLAGS at accept got=0x00003202 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [398] ack17 pic_int high got=0x00000001
+CHECK PASS [399] ack17 master ISR bit0 clear before accept got=0x00000000
+CHECK FAIL [87] ack17 PIT rise ordinal got=0x00000012 exp=0x00000011
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [400] ack17 IRR0 rise ordinal got=0x00000011
+CHECK FAIL [88] ack17 PIT OUT rise strictly precedes PIC IRR0 rise
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [401] rec0 has watch mapping
+CHECK PASS [402] rec0 target started exactly once got=0x00000001
+CHECK PASS [403] rec0 target retired exactly once got=0x00000001
+CHECK PASS [404] rec0 target already started when IRQ accepted
+CHECK PASS [405] rec0 target already retired when IRQ accepted
+CHECK PASS [406] rec0 STRICT: target_start(@39528) < PIT_OUT_rise(@39568)
+CHECK FAIL [89] rec0 STRICT: PIT_OUT_rise(@39568) < target_retire(@39560)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [90] rec0 STRICT: PIC_IRR0_rise(@39569) < target_retire(@39560)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [407] rec0 ACK(@39597) strictly after target retire(@39560)
+CHECK PASS [408] rec0 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK PASS [409] rec0 last retirement before ACK is the atomic target boundary got=0x000009e8
+CHECK PASS [410] rec1 has watch mapping
+CHECK PASS [411] rec1 target started exactly once got=0x00000001
+CHECK PASS [412] rec1 target retired exactly once got=0x00000001
+CHECK FAIL [91] rec1 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [92] rec1 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [93] rec1 STRICT: target_start(@78637) < PIT_OUT_rise(@61956)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [413] rec1 STRICT: PIT_OUT_rise(@61956) < target_retire(@78671)
+CHECK PASS [414] rec1 STRICT: PIC_IRR0_rise(@61957) < target_retire(@78671)
+CHECK FAIL [94] rec1 ACK(@61994) strictly after target retire(@78671)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [415] rec1 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [95] rec1 last retirement before ACK is the atomic target boundary got=0x00000a19 exp=0x00000a20
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [416] rec2 has watch mapping
+CHECK PASS [417] rec2 target started exactly once got=0x00000001
+CHECK PASS [418] rec2 target retired exactly once got=0x00000001
+CHECK FAIL [96] rec2 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [97] rec2 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [98] rec2 STRICT: target_start(@101009) < PIT_OUT_rise(@84208)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [419] rec2 STRICT: PIT_OUT_rise(@84208) < target_retire(@101043)
+CHECK PASS [420] rec2 STRICT: PIC_IRR0_rise(@84209) < target_retire(@101043)
+CHECK FAIL [99] rec2 ACK(@84221) strictly after target retire(@101043)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [421] rec2 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [100] rec2 last retirement before ACK is the atomic target boundary got=0x00000a2e exp=0x00000a57
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [422] rec3 has watch mapping
+CHECK PASS [423] rec3 target started exactly once got=0x00000001
+CHECK PASS [424] rec3 target retired exactly once got=0x00000001
+CHECK FAIL [101] rec3 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [102] rec3 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [103] rec3 STRICT: target_start(@124105) < PIT_OUT_rise(@107280)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [425] rec3 STRICT: PIT_OUT_rise(@107280) < target_retire(@124139)
+CHECK PASS [426] rec3 STRICT: PIC_IRR0_rise(@107281) < target_retire(@124139)
+CHECK FAIL [104] rec3 ACK(@107294) strictly after target retire(@124139)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [427] rec3 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [105] rec3 last retirement before ACK is the atomic target boundary got=0x00000a67 exp=0x00000a91
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [428] rec5 has watch mapping
+CHECK PASS [429] rec5 target started exactly once got=0x00000001
+CHECK PASS [430] rec5 target retired exactly once got=0x00000001
+CHECK PASS [431] rec5 target already started when IRQ accepted
+CHECK PASS [432] rec5 target already retired when IRQ accepted
+CHECK PASS [433] rec5 STRICT: target_start(@153517) < PIT_OUT_rise(@153572)
+CHECK FAIL [106] rec5 STRICT: PIT_OUT_rise(@153572) < target_retire(@153527)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [107] rec5 STRICT: PIC_IRR0_rise(@153573) < target_retire(@153527)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [434] rec5 ACK(@153591) strictly after target retire(@153527)
+CHECK PASS [435] rec5 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [108] rec5 last retirement before ACK is the atomic target boundary got=0x00000958 exp=0x00000952
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [436] rec6 has watch mapping
+CHECK PASS [437] rec6 target started exactly once got=0x00000001
+CHECK PASS [438] rec6 target retired exactly once got=0x00000001
+CHECK PASS [439] rec6 target already started when IRQ accepted
+CHECK PASS [440] rec6 target already retired when IRQ accepted
+CHECK PASS [441] rec6 STRICT: target_start(@175797) < PIT_OUT_rise(@175844)
+CHECK FAIL [109] rec6 STRICT: PIT_OUT_rise(@175844) < target_retire(@175807)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [110] rec6 STRICT: PIC_IRR0_rise(@175845) < target_retire(@175807)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [442] rec6 ACK(@175871) strictly after target retire(@175807)
+CHECK PASS [443] rec6 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [111] rec6 last retirement before ACK is the atomic target boundary got=0x00000976 exp=0x00000970
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [444] rec7 has watch mapping
+CHECK PASS [445] rec7 target started exactly once got=0x00000001
+CHECK PASS [446] rec7 target retired exactly once got=0x00000001
+CHECK PASS [447] rec7 target already started when IRQ accepted
+CHECK PASS [448] rec7 target already retired when IRQ accepted
+CHECK PASS [449] rec7 STRICT: target_start(@199104) < PIT_OUT_rise(@199164)
+CHECK FAIL [112] rec7 STRICT: PIT_OUT_rise(@199164) < target_retire(@199122)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [113] rec7 STRICT: PIC_IRR0_rise(@199165) < target_retire(@199122)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [450] rec7 ACK(@199192) strictly after target retire(@199122)
+CHECK PASS [451] rec7 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [114] rec7 last retirement before ACK is the atomic target boundary got=0x00000994 exp=0x0000098e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [452] rec8 has watch mapping
+CHECK PASS [453] rec8 target started exactly once got=0x00000001
+CHECK PASS [454] rec8 target retired exactly once got=0x00000001
+CHECK PASS [455] rec8 target already started when IRQ accepted
+CHECK PASS [456] rec8 target already retired when IRQ accepted
+CHECK PASS [457] rec8 STRICT: target_start(@222420) < PIT_OUT_rise(@222488)
+CHECK FAIL [115] rec8 STRICT: PIT_OUT_rise(@222488) < target_retire(@222430)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [116] rec8 STRICT: PIC_IRR0_rise(@222489) < target_retire(@222430)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [458] rec8 ACK(@222500) strictly after target retire(@222430)
+CHECK PASS [459] rec8 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [117] rec8 last retirement before ACK is the atomic target boundary got=0x000005cc exp=0x000005c6
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [460] rec9 has watch mapping
+CHECK PASS [461] rec9 target started exactly once got=0x00000001
+CHECK PASS [462] rec9 target retired exactly once got=0x00000001
+CHECK FAIL [118] rec9 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [119] rec9 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [120] rec9 STRICT: target_start(@261440) < PIT_OUT_rise(@244632)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [463] rec9 STRICT: PIT_OUT_rise(@244632) < target_retire(@261450)
+CHECK PASS [464] rec9 STRICT: PIC_IRR0_rise(@244633) < target_retire(@261450)
+CHECK FAIL [121] rec9 ACK(@244639) strictly after target retire(@261450)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [465] rec9 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [122] rec9 last retirement before ACK is the atomic target boundary got=0x00000655 exp=0x00000665
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [466] rec10 has watch mapping
+CHECK PASS [467] rec10 target started exactly once got=0x00000001
+CHECK PASS [468] rec10 target retired exactly once got=0x00000001
+CHECK FAIL [123] rec10 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [124] rec10 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [125] rec10 STRICT: target_start(@301847) < PIT_OUT_rise(@261504)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [469] rec10 STRICT: PIT_OUT_rise(@261504) < target_retire(@301857)
+CHECK PASS [470] rec10 STRICT: PIC_IRR0_rise(@261505) < target_retire(@301857)
+CHECK FAIL [126] rec10 ACK(@261520) strictly after target retire(@301857)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [471] rec10 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [127] rec10 last retirement before ACK is the atomic target boundary got=0x0000066b exp=0x0000070e
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [128] rec14 has watch mapping
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [129] rec14 target started exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [130] rec14 target retired exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [131] rec14 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [132] rec14 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [472] rec14 STRICT: target_start(@0) < PIT_OUT_rise(@348376)
+CHECK FAIL [133] rec14 STRICT: PIT_OUT_rise(@348376) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [134] rec14 STRICT: PIC_IRR0_rise(@348377) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [473] rec14 ACK(@348378) strictly after target retire(@0)
+CHECK FAIL [135] rec14 only the target itself retires after IRR rise before ACK got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [136] rec14 last retirement before ACK is the atomic target boundary got=0x00000808 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [137] rec15 has watch mapping
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [138] rec15 target started exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [139] rec15 target retired exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [140] rec15 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [141] rec15 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [474] rec15 STRICT: target_start(@0) < PIT_OUT_rise(@365584)
+CHECK FAIL [142] rec15 STRICT: PIT_OUT_rise(@365584) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [143] rec15 STRICT: PIC_IRR0_rise(@365585) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [475] rec15 ACK(@365591) strictly after target retire(@0)
+CHECK PASS [476] rec15 only the target itself retires after IRR rise before ACK got=0x00000001
+CHECK FAIL [144] rec15 last retirement before ACK is the atomic target boundary got=0x00000821 exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [145] rec16 has watch mapping
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [146] rec16 target started exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [147] rec16 target retired exactly once got=0x00000000 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [148] rec16 target already started when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [149] rec16 target already retired when IRQ accepted
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [477] rec16 STRICT: target_start(@0) < PIT_OUT_rise(@388492)
+CHECK FAIL [150] rec16 STRICT: PIT_OUT_rise(@388492) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [151] rec16 STRICT: PIC_IRR0_rise(@388241) < target_retire(@0)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [478] rec16 ACK(@389524) strictly after target retire(@0)
+CHECK FAIL [152] rec16 only the target itself retires after IRR rise before ACK got=0x00000035 exp=0x00000001
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [153] rec16 last retirement before ACK is the atomic target boundary got=0x0000092a exp=0x00000000
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK FAIL [154] pre-boundary rec11 preceding MOV executed once
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [155] pre-boundary rec11 STRICT: MOV_start(@-1) < PIT_rise(@284672) < IRR0_rise(@284673) < MOV_retire(@-1)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [479] pre-boundary rec11 target NOT started at ACK
+CHECK PASS [480] pre-boundary rec11 target NOT retired at ACK
+CHECK FAIL [156] pre-boundary rec11 last committed instruction before ACK is preceding MOV got=0x000006fa exp=0x00000787
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [481] pre-boundary rec11 ACK after MOV retired
+CHECK PASS [482] pre-boundary rec11 ACK after IRR rise
+CHECK PASS [483] pre-boundary rec11 CALL/RET executed exactly once after handler return got=0x00000001
+CHECK PASS [484] pre-boundary rec11 CALL/RET retired exactly once got=0x00000001
+CHECK PASS [485] pre-boundary rec11 target starts only after handler return
+CHECK FAIL [157] pre-boundary rec12 preceding MOV executed once
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK FAIL [158] pre-boundary rec12 STRICT: MOV_start(@-1) < PIT_rise(@301912) < IRR0_rise(@301913) < MOV_retire(@-1)
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:569: Assertion failed in tb_xianli32_s4a5_callret.check
+CHECK PASS [486] pre-boundary rec12 target NOT started at ACK
+CHECK PASS [487] pre-boundary rec12 target NOT retired at ACK
+CHECK FAIL [159] pre-boundary rec12 last committed instruction before ACK is preceding MOV got=0x00000714 exp=0x00000801
+[4263377000] %Fatal: tb_xianli32_s4a5_callret.sv:582: Assertion failed in tb_xianli32_s4a5_callret.expect_eq
+CHECK PASS [488] pre-boundary rec12 ACK after MOV retired
+CHECK PASS [489] pre-boundary rec12 ACK after IRR rise
+CHECK PASS [490] pre-boundary rec12 CALL/RET executed exactly once after handler return got=0x00000001
+CHECK PASS [491] pre-boundary rec12 CALL/RET retired exactly once got=0x00000001
+CHECK PASS [492] pre-boundary rec12 target starts only after handler return
+CHECK PASS [493] pre-boundary CALL:E8 callee executed once after return got=0x00000001
+CHECK PASS [494] pre-boundary CALL:E8 caller-after executed once got=0x00000001
+CHECK PASS [495] pre-boundary CALL:E8 callee marker incremented got=0x00000001
+CHECK PASS [496] pre-boundary CALL:E8 after-call marker incremented got=0x00000001
+CHECK PASS [497] pre-boundary CALL:E8 callee observed ESP=old-4 got=0x0002fffc
+CHECK PASS [498] pre-boundary CALL:E8 [esp]=return address got=0x000007ab
+CHECK PASS [499] pre-boundary CALL:E8 [esp+4]=OLD_TOP sentinel got=0x11223344
+CHECK PASS [500] pre-boundary CALL:E8 ESP restored after RET got=0x00030000
+CHECK PASS [501] pre-boundary RET:C3 target executed once after return got=0x00000001
+PHASE1_BASE_CHECKS_DONE pass=501 fail=159
+- C:\Tools\x86_cpu_from_scratch\build\c190_s4a5_callret\proj\sim\tb_xianli32_s4a5_callret.sv:903: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 4ms; walltime 0.838 s; speed 5.085 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
