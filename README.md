@@ -1,9 +1,16 @@
 # 星璃核 Xianli-32
 
-从零设计的仿真优先、可综合 SystemVerilog 32 位 IA-32 软核。核心顶层 `rtl/xianli32_core.sv`,SoC 顶层 `rtl/xianli32_soc.sv`,RTL 统一 `xianli32_` 前缀。最终目标是在自研 SoC 上启动真实 32 位 Linux 到 BusyBox shell;当前只完成功能基线的一部分,尚未运行 Linux,也未做 Vivado 综合或上板。
+**星璃核 Xianli-32** 是从零设计的仿真优先、可综合 SystemVerilog 32 位 IA-32 软核与配套 SoC。核心顶层 `rtl/xianli32_core.sv`,SoC 顶层 `rtl/xianli32_soc.sv`,RTL 统一 `xianli32_` 前缀。最终目标是在自研 SoC 上启动真实 32 位 Linux 到 BusyBox shell;当前尚未运行 Linux,也未做 Vivado 综合或上板。
+
+- **公开仓库**: [linbufan-create/xianli32](https://github.com/linbufan-create/xianli32) (`main` 分支)。GitHub 上的 `rtl/` 是主树封版基线;后续独立阶段验收在开发机只读快照中逐片完成,尚未并入主树。
+- **许可证**: [CERN-OHL-S-2.0](LICENSE) 强互惠硬件许可,版权与分发义务见文末。
+- **当前进度 (2026-12-19)**: 星璃核 v1 串行多周期原型已打通 M0-M3 的基础纵切片,但各里程碑尚未整体关闭。最新获 root 阶段接受的是 **S4a4** 修复增量 `xianli32_s4a4_sti_4a977ced3acb`;它只证明该小片的独立验收范围,不等于完整 S4a/S4b、M4、真实 C/RTOS 或 Linux 启动。下一片 S4a5(CALL/RET 边界原子提交)仅处于隔离实现与调试,尚未冻结或验收。
+- **仓库范围**: 公开仓库收录源码、测试脚本、文档与精选基线结果;`build/`、`snapshots/`、`verification/build/`、`verification/prep/` 是开发机产物,不随仓库分发。文档与下文出现的这些路径是开发时证据索引,克隆后需自行生成对应产物。
+- **阅读提示**: 下文按时间倒序保留各阶段详细记录。已验收条目标题注明"已获独立验证和 root 阶段验收";标为"设计侧候选/草案/待验证"的旧段落仅代表当时状态,最终裁定以最新验收段和 [verification.md](docs/verification.md) 为准。
 
 ## 已获独立验证和 root 阶段验收: S4a4 IF=0 挂起后开 IF 交付 + STI 影子条件修正 (2026-12-19; 仅接受本增量, 非完整 S4a/S4b/M4/Linux; 主树 RTL 未并入, 冻结包保持只读)
 
+- 说明: 下方除第 1 条验收结论外,其余条目保留候选冻结时的设计与主代理复跑记录,其中"待官方独立验证"是当时口径;该候选随后已完成官方独立验证并获 root 阶段接受,见本节第 1 条。
 - **独立验证与 root 裁定 (2026-12-19 11:35 收到 lead 通知)**: 官方验证完成, checker 254/0、完整性 15/0; 用同一 guest/TB 对新旧核做差分: 新核 G3 `MOVSS` 后 IF 已为 1 的 `STI` 不再新建影子, 挂起的中断在 `IRETD` 前交付, saved EIP=`0x217` 即 `g3_next`, 返回后 `g3_next` 恰执行一次; 旧核负控 saved EIP=`0x21d` 即 `g3_resume`, 说明 `g3_next` 在交付前已先执行; G1 的 `STI` 0->1 旧标准影子、G4 影子叠加保留, 越权 #GP 负控、NO_IF/NO_PIT 负控均成立。root 正式接受只读 `xianli32_s4a4_sti_4a977ced3acb` 为 **S4a4 本增量阶段验收**, 只限独立已证范围; 不等同完整 S4a/S4b/M4 或 Linux。以下候选哈希、边界与已知旧红保持原记录, 冻结包未再改。
 
 - **只读候选**: `snapshots/xianli32_s4a4_sti_4a977ced3acb` (235 文件全部只读, 0 可写), `S4A4_MANIFEST.json` SHA256 `ca0b8a492d78444f29b72c871e7d7d796be39845287b1d81e830c52a51bf9ce0`; 权威报告 `S4A4_STI_FIX_REPORT.md`, `S4A4_IF0_STAGE1_REPORT.md` 仅为旧 RTL 第一阶段历史记录。主树 RTL、旧冻结快照、`verification/` 未动。
@@ -131,11 +138,11 @@ Verilator 5.054(MSYS2 UCRT64,`C:\msys64\ucrt64\bin`,脚本设 `VERILATOR_ROOT=C:
 
 ## 下一步(按依赖顺序)
 
-1. 先消费独立验证侧对最终快照 `251c67c5` 的复跑结果;修补有证据的缺陷,把 CMPXCHG8B 成功路径高双字写故障改为不产生半提交(或明确记录未覆盖的边界并以定向先复现),并收口仍需的旧 i386 基线指令(如 DAA/DAS/AAA/AAS/AAM/AAD 等,按真实编译器产物排序)。
-2. M3 第一纵切片:ring3 用户代码/数据段、CPL 状态、TSS 最小 ESP0 切栈、INT 0x80 跨特权级与 IRETD 回用户态;同步补 CLI/STI/IN/OUT/POPF 等的 CPL/IOPL 与门 DPL/RPL 检查及定向,并让 PIC/PIT/外部 IRQ 对用户态定时抢占可通过。
-3. 分页与异常完整性:非 PAE 两级页表、TLB/硬件页表遍历、CR0.PG/WP、CR2 页错误、真实 CR3 切换与 INVLPG 失效、#PF 精确错误码与重试、跨页访存、自修改代码一致性;硬件调试断点或明确不宣称。
-4. 向 M5/M6 推进:可唤醒 HLT、编译器产物驱动的 ISA 补齐、C/RTOS 自检;只读核验并复用 z86 现有非 PAE 内核/BusyBox/initramfs 材料后再进入真实 Linux 启动调试。M6 材料核验与选择仍由主代理/用户拍板。
-5. FPGA 综合/上板需先最终选板,当前无综合、时序或资源实测数据,不能把功能仿真通过写成可上板。
+1. **收口 S4a 系列**: 当前在全新隔离目录推进 S4a5(CALL/RET 边界原子提交),范围以 [S4a5 候选短契约](docs/s4a5_callret_contract.md) 为准。该片尚在实现与调试,需经过设计自测、主代理复跑和官方独立验证后再由 root 裁定;未通过的增量不提前写入已验收列表。
+2. **主树合入**: 主树 `rtl/` 目前仍是封版基线 `251c67c5`,S4a 阶段验收产物保持只读快照。何时把经独立验收的增量合入主树、切换生产顶层默认并重跑合并回归,由 root 根据完整证据统一决定,不在 README 预先宣称。
+3. **分页与边界续做**: 在已验收的分页/异常/中断小片基础上继续补齐剩余缺口,包括 TLB 与页保护的后续行为、CALL/RET/REP 等节拍边界、已知近似与设备偏离的收口;始终区分早期分页原型与完整 i386 行为。
+4. **向真实软件推进**: 先完成真实 C/RTOS 自检并核验可复用的非 PAE 内核/BusyBox/initramfs 材料,再进入真实 Linux 启动调试;材料与最终内存控制器选择由主代理和用户拍板。
+5. **FPGA 综合与上板**: 需先冻结选板与资源估算,目前无综合、时序或资源实测数据,不能把功能仿真通过写成可上板。
 
 ## 许可证
 
