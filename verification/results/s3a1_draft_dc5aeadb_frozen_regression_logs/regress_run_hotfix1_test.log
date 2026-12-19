@@ -1,0 +1,724 @@
+assembled hotfix_width_selftest.bin: 1804 bytes at 0x1000
+== building xianli32_core hotfix1 directed test ==
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:24:45: Instance has missing pin: 'tlb_valid_o'
+   24 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:45:32: ... Location of port declaration
+   45 |   output logic [15:0]          tlb_valid_o,
+      |                                ^~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.054
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:24:45: Instance has missing pin: 'tlb_pend_valid_o'
+   24 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:46:32: ... Location of port declaration
+   46 |   output logic                 tlb_pend_valid_o
+      |                                ^~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | package xianli32_dec_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module xianli32_alu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_decoder
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mem.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_mem
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   23 | module xianli32_muldiv (
+      |        ^~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_core
+      |        ^~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:5:8: ... Location of module with timescale
+    5 | module tb_xianli32_hotfix;
+      |        ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_hotfix__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:32:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_hotfix__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:60:13: warning: 'const char* svDpiVersion()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   60 | const char* svDpiVersion() { return "1800-2005"; }
+      |             ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:65:7: warning: 'svBit svGetBitselBit(const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   65 | svBit svGetBitselBit(const svBitVecVal* sp, int bit) { return VL_BITRSHIFT_W(sp, bit) & 1; }
+      |       ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:66:9: warning: 'svLogic svGetBitselLogic(const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   66 | svLogic svGetBitselLogic(const svLogicVecVal* sp, int bit) {
+      |         ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:73:6: warning: 'void svPutBitselBit(svBitVecVal*, int, svBit)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   73 | void svPutBitselBit(svBitVecVal* dp, int bit, svBit s) {
+      |      ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:76:6: warning: 'void svPutBitselLogic(svLogicVecVal*, int, svLogic)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   76 | void svPutBitselLogic(svLogicVecVal* dp, int bit, svLogic s) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:84:6: warning: 'void svGetPartselBit(svBitVecVal*, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   84 | void svGetPartselBit(svBitVecVal* dp, const svBitVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:108:6: warning: 'void svGetPartselLogic(svLogicVecVal*, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  108 | void svGetPartselLogic(svLogicVecVal* dp, const svLogicVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:134:6: warning: 'void svPutPartselBit(svBitVecVal*, svBitVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  134 | void svPutPartselBit(svBitVecVal* dp, const svBitVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:158:6: warning: 'void svPutPartselLogic(svLogicVecVal*, svLogicVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  158 | void svPutPartselLogic(svLogicVecVal* dp, const svLogicVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:204:5: warning: 'int svLeft(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  204 | int svLeft(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->left(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:205:5: warning: 'int svRight(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  205 | int svRight(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->right(d); }
+      |     ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:206:5: warning: 'int svLow(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  206 | int svLow(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->low(d); }
+      |     ^~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:207:5: warning: 'int svHigh(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  207 | int svHigh(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->high(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:208:5: warning: 'int svIncrement(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  208 | int svIncrement(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->increment(d); }
+      |     ^~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:209:5: warning: 'int svSize(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  209 | int svSize(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->elements(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:210:5: warning: 'int svDimensions(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  210 | int svDimensions(const svOpenArrayHandle h) { return _vl_openhandle_varp(h)->udims(); }
+      |     ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:213:7: warning: 'void* svGetArrayPtr(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  213 | void* svGetArrayPtr(const svOpenArrayHandle h) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:219:5: warning: 'int svSizeOfArray(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  219 | int svSizeOfArray(const svOpenArrayHandle h) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:428:7: warning: 'void* svGetArrElemPtr(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  428 | void* svGetArrElemPtr(const svOpenArrayHandle h, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:452:7: warning: 'void* svGetArrElemPtr1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  452 | void* svGetArrElemPtr1(const svOpenArrayHandle h, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:455:7: warning: 'void* svGetArrElemPtr2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  455 | void* svGetArrElemPtr2(const svOpenArrayHandle h, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:458:7: warning: 'void* svGetArrElemPtr3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  458 | void* svGetArrElemPtr3(const svOpenArrayHandle h, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:462:6: warning: 'void svPutBitArrElemVecVal(svOpenArrayHandle, const svBitVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  462 | void svPutBitArrElemVecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:483:6: warning: 'void svPutBitArrElem1VecVal(svOpenArrayHandle, const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  483 | void svPutBitArrElem1VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:486:6: warning: 'void svPutBitArrElem2VecVal(svOpenArrayHandle, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  486 | void svPutBitArrElem2VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:490:6: warning: 'void svPutBitArrElem3VecVal(svOpenArrayHandle, const svBitVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  490 | void svPutBitArrElem3VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:494:6: warning: 'void svPutLogicArrElemVecVal(svOpenArrayHandle, const svLogicVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  494 | void svPutLogicArrElemVecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:515:6: warning: 'void svPutLogicArrElem1VecVal(svOpenArrayHandle, const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  515 | void svPutLogicArrElem1VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:518:6: warning: 'void svPutLogicArrElem2VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  518 | void svPutLogicArrElem2VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:522:6: warning: 'void svPutLogicArrElem3VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  522 | void svPutLogicArrElem3VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:530:6: warning: 'void svGetBitArrElemVecVal(svBitVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  530 | void svGetBitArrElemVecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:551:6: warning: 'void svGetBitArrElem1VecVal(svBitVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  551 | void svGetBitArrElem1VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:554:6: warning: 'void svGetBitArrElem2VecVal(svBitVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  554 | void svGetBitArrElem2VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:557:6: warning: 'void svGetBitArrElem3VecVal(svBitVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  557 | void svGetBitArrElem3VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:561:6: warning: 'void svGetLogicArrElemVecVal(svLogicVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  561 | void svGetLogicArrElemVecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:582:6: warning: 'void svGetLogicArrElem1VecVal(svLogicVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  582 | void svGetLogicArrElem1VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:585:6: warning: 'void svGetLogicArrElem2VecVal(svLogicVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  585 | void svGetLogicArrElem2VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:588:6: warning: 'void svGetLogicArrElem3VecVal(svLogicVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  588 | void svGetLogicArrElem3VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:593:7: warning: 'svBit svGetBitArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  593 | svBit svGetBitArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:616:7: warning: 'svBit svGetBitArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  616 | svBit svGetBitArrElem1(const svOpenArrayHandle s, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:619:7: warning: 'svBit svGetBitArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  619 | svBit svGetBitArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:622:7: warning: 'svBit svGetBitArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  622 | svBit svGetBitArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:625:9: warning: 'svLogic svGetLogicArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  625 | svLogic svGetLogicArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |         ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:649:9: warning: 'svLogic svGetLogicArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  649 | svLogic svGetLogicArrElem1(const svOpenArrayHandle s, int indx1) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:653:9: warning: 'svLogic svGetLogicArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  653 | svLogic svGetLogicArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:657:9: warning: 'svLogic svGetLogicArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  657 | svLogic svGetLogicArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:662:6: warning: 'void svPutBitArrElem(svOpenArrayHandle, svBit, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  662 | void svPutBitArrElem(const svOpenArrayHandle d, svBit value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:683:6: warning: 'void svPutBitArrElem1(svOpenArrayHandle, svBit, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  683 | void svPutBitArrElem1(const svOpenArrayHandle d, svBit value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:686:6: warning: 'void svPutBitArrElem2(svOpenArrayHandle, svBit, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  686 | void svPutBitArrElem2(const svOpenArrayHandle d, svBit value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:689:6: warning: 'void svPutBitArrElem3(svOpenArrayHandle, svBit, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  689 | void svPutBitArrElem3(const svOpenArrayHandle d, svBit value, int indx1, int indx2, int indx3) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:692:6: warning: 'void svPutLogicArrElem(svOpenArrayHandle, svLogic, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  692 | void svPutLogicArrElem(const svOpenArrayHandle d, svLogic value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:714:6: warning: 'void svPutLogicArrElem1(svOpenArrayHandle, svLogic, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  714 | void svPutLogicArrElem1(const svOpenArrayHandle d, svLogic value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:718:6: warning: 'void svPutLogicArrElem2(svOpenArrayHandle, svLogic, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  718 | void svPutLogicArrElem2(const svOpenArrayHandle d, svLogic value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:722:6: warning: 'void svPutLogicArrElem3(svOpenArrayHandle, svLogic, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  722 | void svPutLogicArrElem3(const svOpenArrayHandle d, svLogic value, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:731:9: warning: 'void* svGetScope()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  731 | svScope svGetScope() {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:740:9: warning: 'void* svSetScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  740 | svScope svSetScope(const svScope scope) {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:748:13: warning: 'const char* svGetNameFromScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  748 | const char* svGetNameFromScope(const svScope scope) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:753:9: warning: 'void* svGetScopeFromName(const char*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  753 | svScope svGetScopeFromName(const char* scopeName) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:758:5: warning: 'int svPutUserData(svScope, void*, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  758 | int svPutUserData(const svScope scope, void* userKey, void* userData) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:763:7: warning: 'void* svGetUserData(svScope, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  763 | void* svGetUserData(const svScope scope, void* userKey) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:767:5: warning: 'int svGetCallerInfo(const char**, int*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  767 | int svGetCallerInfo(const char** fileNamepp, int* lineNumberp) {
+      |     ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:780:5: warning: 'int svGetTime(svScope, svTimeVal*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  780 | int svGetTime(const svScope /*scope*/, svTimeVal* time) {
+      |     ^~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_hotfix1'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.229 MB sources in 12 modules, into 7.201 MB in 10 C++ files needing 0.010 MB
+- Verilator: Walltime 16.403 s (elab=0.034, cvt=0.918, bld=15.335); cpu 0.000 s on 16 threads; allocated 95.371 MB
+== running xianli32_core hotfix1 directed test ==
+TRACE 0 eip=0000fff0 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000002
+TRACE 1 eip=00001000 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000002
+TRACE 2 eip=00001001 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000046
+TRACE 3 eip=00001003 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000046
+TRACE 4 eip=00001005 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000046
+TRACE 5 eip=00001007 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00000000 cr0=60000010 eflags=00000046
+TRACE 6 eip=00001009 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 7 eip=0000100c eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 8 eip=00001011 eax=00000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 9 eip=00001016 eax=0000f123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 10 eip=00001019 eax=0000f123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 11 eip=0000101b eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 12 eip=00001021 eax=0000f123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 13 eip=00001024 eax=0000f123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 14 eip=0000102a eax=0000f123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 15 eip=0000102c eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 16 eip=00001032 eax=fffff123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 17 eip=00001034 eax=fffff123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 18 eip=0000103a eax=fffff123 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 19 eip=0000103c eax=ffffbeef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 20 eip=0000103f eax=ffffbeef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 21 eip=00001041 eax=12340000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 22 eip=00001047 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 23 eip=0000104a eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 24 eip=00001050 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 25 eip=00001052 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 26 eip=0000106f eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 27 eip=00001078 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 28 eip=0000107c eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 29 eip=00001085 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 30 eip=00001087 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 31 eip=00001090 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 32 eip=00001095 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 33 eip=0000109e eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 34 eip=000010a0 eax=0000beef ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 35 eip=000010ab eax=6000003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 36 eip=000010b1 eax=6000003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 37 eip=000010b4 eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 38 eip=000010ba eax=0000003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 39 eip=000010be eax=0000003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 40 eip=000010c2 eax=0000003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 41 eip=000010c4 eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 42 eip=000010ca eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 43 eip=000010cd eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 44 eip=000010d3 eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 45 eip=000010d5 eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 46 eip=000010de eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 47 eip=000010e4 eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 48 eip=000010ed eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 49 eip=000010ef eax=ffff003c ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 50 eip=0000110c eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000003c eflags=00000046
+TRACE 51 eip=00001112 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 52 eip=00001115 eax=aaaaaaaa ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 53 eip=0000111b eax=aaaa000d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=60000010 eflags=00000046
+TRACE 54 eip=0000111e eax=aaaa000d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 55 eip=00001121 eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 56 eip=00001124 eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 57 eip=0000112a eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 58 eip=0000112c eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 59 eip=00001137 eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 60 eip=0000113f eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 61 eip=00001143 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 62 eip=00001145 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 63 eip=00001147 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 64 eip=00001149 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 65 eip=0000114b eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00008000 cr0=6000001d eflags=00000046
+TRACE 66 eip=0000114d eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 67 eip=00001152 eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 68 eip=00001155 eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 69 eip=0000115a eax=6000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 70 eip=00001166 eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 71 eip=0000116b eax=00000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 72 eip=0000116d eax=00000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 73 eip=00001170 eax=00000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 74 eip=00001172 eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 75 eip=00001177 eax=ffff0010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 76 eip=0000117a eax=ffff0010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 77 eip=0000117f eax=ffff0010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 78 eip=00001181 eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 79 eip=00001186 eax=00000008 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 80 eip=00001188 eax=00000008 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 81 eip=0000118b eax=00000008 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 82 eip=0000118d eax=00000008 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 83 eip=000011ad eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 84 eip=000011b2 eax=0000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 85 eip=000011b5 eax=0000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 86 eip=000011b8 eax=0000001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 87 eip=000011ba eax=ffff0000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 88 eip=000011bf eax=ffff001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 89 eip=000011c3 eax=ffff001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 90 eip=000011c8 eax=ffff001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 91 eip=000011ca eax=ffff001d ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 92 eip=000011e0 eax=ffff0002 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001d eflags=00000046
+TRACE 93 eip=000011e4 eax=ffff0002 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000013 eflags=00000046
+TRACE 94 eip=000011e7 eax=60000013 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000013 eflags=00000046
+TRACE 95 eip=000011ea eax=60000013 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000013 eflags=00000046
+TRACE 96 eip=000011ef eax=60000013 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000013 eflags=00000046
+TRACE 97 eip=000011f1 eax=60000004 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000013 eflags=00000046
+TRACE 98 eip=000011f5 eax=60000004 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000015 eflags=00000046
+TRACE 99 eip=000011f8 eax=60000015 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000015 eflags=00000046
+TRACE 100 eip=000011fb eax=60000015 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000015 eflags=00000046
+TRACE 101 eip=00001200 eax=60000015 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000015 eflags=00000046
+TRACE 102 eip=00001202 eax=6000000f ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000015 eflags=00000046
+TRACE 103 eip=00001206 eax=6000000f ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001f eflags=00000046
+TRACE 104 eip=00001209 eax=6000001f ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001f eflags=00000046
+TRACE 105 eip=0000120c eax=6000001f ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001f eflags=00000046
+TRACE 106 eip=00001211 eax=6000001f ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001f eflags=00000046
+TRACE 107 eip=00001213 eax=60000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=6000001f eflags=00000046
+TRACE 108 eip=00001217 eax=60000000 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 109 eip=0000121a eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 110 eip=0000121d eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 111 eip=00001222 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 112 eip=00001224 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 113 eip=0000124e eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 114 eip=00001258 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 115 eip=00001262 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 116 eip=0000126c eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 117 eip=00001276 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 118 eip=00001280 eax=60000011 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 119 eip=0000128a eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=13 error=00000018 saved_eip=0000128e
+TRACE 120 eip=000015d4 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 121 eip=000015d5 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 122 eip=000015d6 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 123 eip=000015d7 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 124 eip=000015da eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 125 eip=000015dd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 126 eip=000015e1 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 127 eip=000015e3 eax=60000010 ebx=00000010 ecx=00000018 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 128 eip=000015e7 eax=60000010 ebx=00000010 ecx=00000018 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 129 eip=000015ed eax=60000010 ebx=00000010 ecx=0000128e edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 130 eip=000015f1 eax=60000010 ebx=00000010 ecx=0000128e edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 131 eip=000015f7 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 132 eip=000015fb eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 133 eip=00001601 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 134 eip=00001605 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 135 eip=0000160b eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 136 eip=00001615 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 137 eip=0000161b eax=60000010 ebx=00000010 ecx=00001290 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 138 eip=00001621 eax=60000010 ebx=00000010 ecx=00001290 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 139 eip=00001625 eax=60000010 ebx=00000010 ecx=00001290 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 140 eip=00001627 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 141 eip=00001628 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 142 eip=00001629 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 143 eip=0000162a eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 144 eip=0000162d eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 145 eip=00001290 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 146 eip=00001297 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 147 eip=00001299 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 148 eip=000012a0 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 149 eip=000012a2 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 150 eip=000012a9 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 151 eip=000012ab eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 152 eip=000012b5 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 153 eip=000012b7 eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 154 eip=000012be eax=60000018 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 155 eip=000012c0 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 156 eip=000012c3 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 157 eip=000012c7 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 158 eip=000012c9 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 159 eip=000012d5 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 160 eip=000012df eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 161 eip=000012e9 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 162 eip=000012f3 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 163 eip=000012fd eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 164 eip=00001307 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 165 eip=00001311 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=12 error=00000020 saved_eip=00001315
+TRACE 166 eip=0000157a eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 167 eip=0000157b eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 168 eip=0000157c eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 169 eip=0000157d eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 170 eip=00001580 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 171 eip=00001583 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 172 eip=00001587 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 173 eip=00001589 eax=60000010 ebx=00000010 ecx=00000020 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 174 eip=0000158d eax=60000010 ebx=00000010 ecx=00000020 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 175 eip=00001593 eax=60000010 ebx=00000010 ecx=00001315 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 176 eip=00001597 eax=60000010 ebx=00000010 ecx=00001315 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 177 eip=0000159d eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 178 eip=000015a1 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 179 eip=000015a7 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 180 eip=000015ab eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 181 eip=000015b1 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 182 eip=000015bb eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 183 eip=000015c1 eax=60000010 ebx=00000010 ecx=00001317 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 184 eip=000015c7 eax=60000010 ebx=00000010 ecx=00001317 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 185 eip=000015cb eax=60000010 ebx=00000010 ecx=00001317 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 186 eip=000015cd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 187 eip=000015ce eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 188 eip=000015cf eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 189 eip=000015d0 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 190 eip=000015d3 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 191 eip=00001317 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 192 eip=0000131e eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 193 eip=00001320 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 194 eip=00001327 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 195 eip=00001329 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 196 eip=00001330 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 197 eip=00001332 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 198 eip=0000133c eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 199 eip=0000133e eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 200 eip=00001345 eax=60000020 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 201 eip=00001347 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 202 eip=0000134a eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 203 eip=0000134e eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 204 eip=00001350 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 205 eip=0000135c eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 206 eip=00001366 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 207 eip=00001370 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 208 eip=0000137a eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 209 eip=00001384 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 210 eip=0000138e eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 211 eip=00001398 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=13 error=00000030 saved_eip=0000139c
+TRACE 212 eip=000015d4 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 213 eip=000015d5 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 214 eip=000015d6 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 215 eip=000015d7 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 216 eip=000015da eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 217 eip=000015dd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 218 eip=000015e1 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 219 eip=000015e3 eax=60000010 ebx=00000010 ecx=00000030 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 220 eip=000015e7 eax=60000010 ebx=00000010 ecx=00000030 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 221 eip=000015ed eax=60000010 ebx=00000010 ecx=0000139c edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 222 eip=000015f1 eax=60000010 ebx=00000010 ecx=0000139c edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 223 eip=000015f7 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 224 eip=000015fb eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 225 eip=00001601 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 226 eip=00001605 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 227 eip=0000160b eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 228 eip=00001615 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 229 eip=0000161b eax=60000010 ebx=00000010 ecx=0000139e edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 230 eip=00001621 eax=60000010 ebx=00000010 ecx=0000139e edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 231 eip=00001625 eax=60000010 ebx=00000010 ecx=0000139e edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 232 eip=00001627 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 233 eip=00001628 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 234 eip=00001629 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 235 eip=0000162a eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 236 eip=0000162d eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 237 eip=0000139e eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 238 eip=000013a5 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 239 eip=000013a7 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 240 eip=000013ae eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 241 eip=000013b0 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 242 eip=000013b7 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 243 eip=000013b9 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 244 eip=000013c3 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 245 eip=000013c5 eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 246 eip=000013cc eax=60000030 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 247 eip=000013ce eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 248 eip=000013d1 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 249 eip=000013d5 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 250 eip=000013d7 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 251 eip=000013e3 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 252 eip=000013ed eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 253 eip=000013f7 eax=60000010 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 254 eip=00001401 eax=60000028 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 255 eip=00001405 eax=60000028 ebx=00000000 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 256 eip=00001407 eax=60000028 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 257 eip=0000140a eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 258 eip=0000140e eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 259 eip=00001410 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 260 eip=00001414 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 261 eip=00001416 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 262 eip=0000141d eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 263 eip=0000141f eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 264 eip=00001431 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 265 eip=0000143b eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 266 eip=00001445 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 267 eip=0000144f eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 268 eip=00001459 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=13 error=00000010 saved_eip=0000145d
+TRACE 269 eip=000015d4 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 270 eip=000015d5 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 271 eip=000015d6 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 272 eip=000015d7 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 273 eip=000015da eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 274 eip=000015dd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 275 eip=000015e1 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 276 eip=000015e3 eax=60000010 ebx=00000010 ecx=00000010 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 277 eip=000015e7 eax=60000010 ebx=00000010 ecx=00000010 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 278 eip=000015ed eax=60000010 ebx=00000010 ecx=0000145d edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 279 eip=000015f1 eax=60000010 ebx=00000010 ecx=0000145d edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 280 eip=000015f7 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 281 eip=000015fb eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 282 eip=00001601 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 283 eip=00001605 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 284 eip=0000160b eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 285 eip=00001615 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 286 eip=0000161b eax=60000010 ebx=00000010 ecx=0000145f edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 287 eip=00001621 eax=60000010 ebx=00000010 ecx=0000145f edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 288 eip=00001625 eax=60000010 ebx=00000010 ecx=0000145f edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 289 eip=00001627 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 290 eip=00001628 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 291 eip=00001629 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 292 eip=0000162a eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 293 eip=0000162d eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 294 eip=0000145f eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 295 eip=00001466 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 296 eip=00001468 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 297 eip=0000146f eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 298 eip=00001471 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 299 eip=00001478 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 300 eip=0000147a eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 301 eip=00001484 eax=60000013 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 302 eip=00001486 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 303 eip=00001489 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 304 eip=0000148d eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 305 eip=0000148f eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 306 eip=0000149b eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 307 eip=000014a5 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 308 eip=000014af eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 309 eip=000014b9 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 310 eip=000014c3 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=13 error=00000020 saved_eip=000014c7
+TRACE 311 eip=000015d4 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 312 eip=000015d5 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 313 eip=000015d6 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 314 eip=000015d7 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 315 eip=000015da eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 316 eip=000015dd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 317 eip=000015e1 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 318 eip=000015e3 eax=60000010 ebx=00000010 ecx=00000020 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 319 eip=000015e7 eax=60000010 ebx=00000010 ecx=00000020 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 320 eip=000015ed eax=60000010 ebx=00000010 ecx=000014c7 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 321 eip=000015f1 eax=60000010 ebx=00000010 ecx=000014c7 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 322 eip=000015f7 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 323 eip=000015fb eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 324 eip=00001601 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 325 eip=00001605 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 326 eip=0000160b eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 327 eip=00001615 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 328 eip=0000161b eax=60000010 ebx=00000010 ecx=000014c9 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 329 eip=00001621 eax=60000010 ebx=00000010 ecx=000014c9 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 330 eip=00001625 eax=60000010 ebx=00000010 ecx=000014c9 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 331 eip=00001627 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 332 eip=00001628 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 333 eip=00001629 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 334 eip=0000162a eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 335 eip=0000162d eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 336 eip=000014c9 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 337 eip=000014d0 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 338 eip=000014d2 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 339 eip=000014d9 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 340 eip=000014db eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 341 eip=000014e2 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 342 eip=000014e4 eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 343 eip=000014ee eax=60000023 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 344 eip=000014f0 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 345 eip=000014f3 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 346 eip=000014f7 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 347 eip=000014f9 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 348 eip=00001502 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 349 eip=0000150c eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 350 eip=00001516 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 351 eip=00001520 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 352 eip=0000152a eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 353 eip=0000152e eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 354 eip=00001530 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+EXC vector=13 error=00000018 saved_eip=00001534
+TRACE 355 eip=000015d4 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000046
+TRACE 356 eip=000015d5 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000046
+TRACE 357 eip=000015d6 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 358 eip=000015d7 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 359 eip=000015da eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 360 eip=000015dd eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 361 eip=000015e1 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 362 eip=000015e3 eax=60000010 ebx=00000010 ecx=00000018 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 363 eip=000015e7 eax=60000010 ebx=00000010 ecx=00000018 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 364 eip=000015ed eax=60000010 ebx=00000010 ecx=00001534 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 365 eip=000015f1 eax=60000010 ebx=00000010 ecx=00001534 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 366 eip=000015f7 eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 367 eip=000015fb eax=60000010 ebx=00000010 ecx=00000008 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 368 eip=00001601 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 369 eip=00001605 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 370 eip=0000160b eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000046
+TRACE 371 eip=00001615 eax=60000010 ebx=00000010 ecx=00000046 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 372 eip=0000161b eax=60000010 ebx=00000010 ecx=00001536 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 373 eip=00001621 eax=60000010 ebx=00000010 ecx=00001536 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 374 eip=00001625 eax=60000010 ebx=00000010 ecx=00001536 edx=00000000 esp=0007ffe4 cr0=60000011 eflags=00000002
+TRACE 375 eip=00001627 eax=60000010 ebx=00000010 ecx=00000000 edx=00000000 esp=0007ffe8 cr0=60000011 eflags=00000002
+TRACE 376 eip=00001628 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=0007ffec cr0=60000011 eflags=00000002
+TRACE 377 eip=00001629 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff0 cr0=60000011 eflags=00000002
+TRACE 378 eip=0000162a eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=0007fff4 cr0=60000011 eflags=00000002
+TRACE 379 eip=0000162d eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 380 eip=00001536 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 381 eip=0000153d eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 382 eip=0000153f eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 383 eip=00001546 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 384 eip=00001548 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 385 eip=0000154f eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 386 eip=00001551 eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 387 eip=0000155b eax=6000001b ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 388 eip=0000155d eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 389 eip=00001560 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 390 eip=00001564 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 391 eip=00001566 eax=60000010 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 392 eip=0000156f eax=5a5a1234 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+TRACE 393 eip=00001575 eax=5a5a1234 ebx=00000028 ecx=00000000 edx=00000000 esp=00080000 cr0=60000011 eflags=00000046
+RESULT PASS: EAX=5a5a1234 traces=394 exceptions=6 last_eip=00001575
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\hotfix1_snapshot\tb_xianli32_hotfix.sv:136: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 94us; walltime 0.018 s; speed 5.353 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+HOTFIX1 DIRECTED PASS

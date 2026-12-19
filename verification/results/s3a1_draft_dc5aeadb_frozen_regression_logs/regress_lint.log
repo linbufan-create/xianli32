@@ -1,0 +1,41 @@
+== lint xianli32_alu ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.076 MB sources in 4 modules, into 0.063 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.019 s (elab=0.002, cvt=0.008, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.500 MB
+== lint xianli32_regfile ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.033 MB sources in 3 modules, into 0.031 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.012 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.000 s on 1 threads; allocated 16.461 MB
+== lint xianli32_tlb ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.035 MB sources in 3 modules, into 0.119 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.001, cvt=0.009, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.543 MB
+== lint xianli32_core ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.915 MB sources in 11 modules, into 5.883 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 1.333 s (elab=0.031, cvt=1.185, bld=0.000); cpu 0.000 s on 1 threads; allocated 76.035 MB
+== lint xianli32_uart16550 ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.048 MB sources in 3 modules, into 0.089 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.003, cvt=0.007, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.621 MB
+== lint xianli32_bringup_ram ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.077 MB sources in 4 modules, into 0.063 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.002, cvt=0.006, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.535 MB
+== lint xianli32_boot_rom ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.036 MB sources in 3 modules, into 0.023 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.000 s on 1 threads; allocated 16.375 MB
+== lint xianli32_pic8259 ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.046 MB sources in 3 modules, into 0.120 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.019 s (elab=0.001, cvt=0.010, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.879 MB
+== lint xianli32_pit8254 ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.043 MB sources in 3 modules, into 0.113 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.020 s (elab=0.002, cvt=0.011, bld=0.000); cpu 0.000 s on 1 threads; allocated 19.008 MB
+== lint xianli32_soc ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 3.003 MB sources in 17 modules, into 6.649 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 1.324 s (elab=0.046, cvt=1.148, bld=0.000); cpu 0.000 s on 1 threads; allocated 80.098 MB
+LINT PASS

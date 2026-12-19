@@ -1,0 +1,193 @@
+== building gap_tb ==
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__3.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_gapfix__ALL.a    -pthread -lpthread -latomic   -o gap_tb.exe
+rm Vtb_gapfix__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s1/official_gapfix/work/obj'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.104 MB sources in 11 modules, into 6.948 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 13.008 s (elab=0.044, cvt=1.297, bld=11.506); cpu 0.000 s on 16 threads; allocated 101.754 MB
+BUILD OK
+== RUN iostr bin bytes=45092 ==
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+SUMMARY test=iostr cycles=55542 tr=3860 state=5 sig=600d1616 marker=10a0b0c0 exc_events=4 obs_cnt=0 io_count=10
+BUSCNT total_dr=1274 total_dw=2973 total_ir=1617 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=48311 value=00000000
+MARKER #1 cycle=48768 value=00000011
+MARKER #2 cycle=48956 value=00000021
+MARKER #3 cycle=49167 value=00000012
+MARKER #4 cycle=49309 value=00000022
+MARKER #5 cycle=49414 value=00000013
+MARKER #6 cycle=49583 value=00000023
+MARKER #7 cycle=49688 value=00000014
+MARKER #8 cycle=49836 value=00000024
+MARKER #9 cycle=49941 value=00000015
+MARKER #10 cycle=51201 value=00000025
+MARKER #11 cycle=51320 value=00000016
+MARKER #12 cycle=52589 value=00000026
+MARKER #13 cycle=52701 value=00000017
+MARKER #14 cycle=53969 value=00000027
+MARKER #15 cycle=54081 value=00000018
+MARKER #16 cycle=55361 value=00000028
+MARKER #17 cycle=55506 value=10a0b0c0
+S3CNT writes=0 reads=0
+EXDBUS #0.0 cyc=50159 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=50160 R addr=00021004 size=2 be=f byp=1
+EXDBUS #0.2 cyc=50167 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.3 cyc=50168 R addr=00021004 size=2 be=f byp=1
+EXDBUS #0.4 cyc=50177 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.5 cyc=50178 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #1.0 cyc=51545 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=51546 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.2 cyc=51556 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.3 cyc=51557 R addr=000211bc size=2 be=f byp=1
+EXDBUS #1.4 cyc=51559 R addr=00020004 size=2 be=f byp=1
+EXDBUS #2.0 cyc=52926 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.1 cyc=52927 R addr=00021004 size=2 be=f byp=1
+EXDBUS #2.2 cyc=52938 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.3 cyc=52939 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #3.0 cyc=54306 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.1 cyc=54307 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.2 cyc=54318 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.3 cyc=54319 R addr=000211bc size=2 be=f byp=1
+EXDBUS #3.4 cyc=54321 R addr=0006fffe size=0 be=4 byp=1
+EXDBUS #3.5 cyc=54324 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.6 cyc=54325 R addr=000211bc size=2 be=f byp=1
+EXDBUS #3.7 cyc=54327 R addr=0006ffff size=0 be=8 byp=1
+EXDBUS #3.8 cyc=54330 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.9 cyc=54331 R addr=000211c0 size=2 be=f byp=1
+EXCTRACE #0 cycle=50180 vec=14 has_error=1 error_code=00000002 saved_eip=0000122f | pre-bus dr=6 dw=0 ir=2 io=0
+EXCSTATE #0 state=6 pc=0000122f cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=aaaaaaaa ebx=cccccccc ecx=00000001 edx=000003f8 esi=bbbbbbbb edi=00070000 ebp=00000000
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=0000122f gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=0 intr_ph=0 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=51561 vec=14 has_error=1 error_code=00000002 saved_eip=00001291 | pre-bus dr=5 dw=0 ir=1 io=0
+EXCSTATE #1 state=6 pc=00001291 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=a6a6a6a6 ebx=cccccccc ecx=00000003 edx=000003f8 esi=bbbbbbbb edi=0006fffe ebp=00000000
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=00001245 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001291 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #2 cycle=52941 vec=14 has_error=1 error_code=00000000 saved_eip=000012f3 | pre-bus dr=4 dw=0 ir=1 io=0
+EXCSTATE #2 state=6 pc=000012f3 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=a7a7a7a7 ebx=c7c7c7c7 ecx=00000002 edx=000003f8 esi=00070000 edi=dddddddd ebp=00000000
+EXCSEGS #2 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #2 iret_eip=000012a7 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000012f3 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #3 cycle=54333 vec=14 has_error=1 error_code=00000000 saved_eip=00001355 | pre-bus dr=10 dw=0 ir=1 io=0
+EXCSTATE #3 state=6 pc=00001355 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=a8a8a8a8 ebx=c8c8c8c8 ecx=00000002 edx=000003f8 esi=0006fffe edi=d8d8d8d8 ebp=00000000
+EXCSEGS #3 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #3 iret_eip=00001309 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001355 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+HALTSTATE state=5 pc=00001396 insn_start=00001395 exc_vec=14 exc_err=00000000 exc_has=1 exc_saved=00001355 cr2=00070000 df_halt=0 intr_vec=14 intr_sw=0 intr_ext=0 intr_derived=0 intr_ph=12
+IO #0 cycle=48856 R port=03f8 size=2 wdata=00000000
+IO #1 cycle=48875 R port=03f8 size=2 wdata=00000000
+IO #2 cycle=48894 R port=03f8 size=2 wdata=00000000
+IO #3 cycle=48913 R port=03f8 size=2 wdata=00000000
+IO #4 cycle=49259 W port=03f8 size=2 wdata=11223344
+IO #5 cycle=49274 W port=03f8 size=2 wdata=55667788
+IO #6 cycle=49502 R port=03f8 size=0 wdata=00000000
+IO #7 cycle=49521 R port=03f8 size=0 wdata=00000000
+IO #8 cycle=49540 R port=03f8 size=0 wdata=00000000
+IO #9 cycle=49775 R port=03f8 size=2 wdata=00000000
+STAGE #0 cycle=50180 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=51561 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001245 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #2 cycle=52941 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000012a7 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #3 cycle=54333 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001309 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+IRETOBS #0 vec=2 err=00070000 cr2=0000122f saved_eip=0008fff0 saved_cs=00070000 saved_efl=00000001 entry_esp=bbbbbbbb live_cs=aaaaaaaa live_ss=0002 live_esp=00070000
+IRETOBS #1 vec=0 err=00070000 cr2=000012f3 saved_eip=0008fff0 saved_cs=dddddddd saved_efl=00000002 entry_esp=00070000 live_cs=a7a7a7a7 live_ss=0000 live_esp=00070000
+IRETOBS #2 vec=0 err=00000000 cr2=00000000 saved_eip=00000000 saved_cs=00000000 saved_efl=00000000 entry_esp=00000000 live_cs=0000 live_ss=0000 live_esp=00000000
+IRETOBS #3 vec=0 err=00000000 cr2=00000000 saved_eip=00000000 saved_cs=00000000 saved_efl=00000000 entry_esp=00000000 live_cs=0000 live_ss=0000 live_esp=00000000
+CHECK PASS: iostr reached terminal success signature expected=600d1616 actual=600d1616
+CHECK PASS: iostr final marker expected=10a0b0c0 actual=10a0b0c0
+CHECK PASS: iostr terminates in S_HALT via HLT expected=00000005 actual=00000005
+CHECK PASS: T1 EDI advanced by 16 expected=00060010 actual=00060010
+CHECK PASS: T1 ECX counted down to zero expected=00000000 actual=00000000
+CHECK PASS: T1 EDX port preserved expected=000003f8 actual=000003f8
+CHECK PASS: T1 dword0 written from port expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: T1 dword1 written from port expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: T1 dword2 written from port expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: T1 dword3 written from port expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: T1 no overrun past 4 dwords expected=00000000 actual=00000000
+CHECK PASS: T2 ESI advanced by 8 expected=00061008 actual=00061008
+CHECK PASS: T2 ECX counted down to zero expected=00000000 actual=00000000
+CHECK PASS: T3 EDI advanced by 3 expected=00060023 actual=00060023
+CHECK PASS: T3 ECX counted down to zero expected=00000000 actual=00000000
+CHECK PASS: T3 4 bytes: exactly 3 low-byte writes then zero expected=00d4d4d4 actual=00d4d4d4
+CHECK PASS: T4 non-REP EDI advanced by 4 expected=00062102 actual=00062102
+CHECK PASS: T4 non-REP ECX preserved expected=55aa55aa actual=55aa55aa
+CHECK PASS: T4 low half at 0x620FE/FF expected=c3d40000 actual=c3d40000
+CHECK PASS: T4 high half at 0x62100/01 expected=0000a1b2 actual=0000a1b2
+CHECK PASS: exactly 10 successful port handshakes total expected=0000000a actual=0000000a
+CHECK PASS: io_log has 10 entries expected=0000000a actual=0000000a
+CHECK PASS: IO0 is a read expected=00000000 actual=00000000
+CHECK PASS: IO0 port 3F8 expected=000003f8 actual=000003f8
+CHECK PASS: IO0 INSD dword expected=00000002 actual=00000002
+CHECK PASS: IO1 is a read expected=00000000 actual=00000000
+CHECK PASS: IO1 INSD dword expected=00000002 actual=00000002
+CHECK PASS: IO2 is a read expected=00000000 actual=00000000
+CHECK PASS: IO2 INSD dword expected=00000002 actual=00000002
+CHECK PASS: IO3 is a read expected=00000000 actual=00000000
+CHECK PASS: IO3 INSD dword expected=00000002 actual=00000002
+CHECK PASS: IO4 is a write expected=00000001 actual=00000001
+CHECK PASS: IO4 OUTSD dword expected=00000002 actual=00000002
+CHECK PASS: IO4 data first OUTSD expected=11223344 actual=11223344
+CHECK PASS: IO5 is a write expected=00000001 actual=00000001
+CHECK PASS: IO5 OUTSD dword expected=00000002 actual=00000002
+CHECK PASS: IO5 data second OUTSD expected=55667788 actual=55667788
+CHECK PASS: IO6 is a read expected=00000000 actual=00000000
+CHECK PASS: IO6 INSB byte expected=00000000 actual=00000000
+CHECK PASS: IO7 is a read expected=00000000 actual=00000000
+CHECK PASS: IO7 INSB byte expected=00000000 actual=00000000
+CHECK PASS: IO8 is a read expected=00000000 actual=00000000
+CHECK PASS: IO8 INSB byte expected=00000000 actual=00000000
+CHECK PASS: IO9 is a read expected=00000000 actual=00000000
+CHECK PASS: IO9 T4 crossing INSD dword expected=00000002 actual=00000002
+CHECK PASS: four faults: T5/T6 INS dest, T7/T8 OUTS src expected=00000004 actual=00000004
+CHECK PASS: guest #PF handler records = 4 expected=00000004 actual=00000004
+CHECK PASS: no BAD early-stop signature written expected=00000000 actual=00000000
+CHECK PASS: T5 vector #PF expected=0000000e actual=0000000e
+CHECK PASS: T5 error W=1,U=0,P=0 expected=00000002 actual=00000002
+CHECK PASS: T5 saved EIP = REP INSD start expected=0000122f actual=0000122f
+CHECK PASS: T5 CR2=dest line 0x70000 expected=00070000 actual=00070000
+CHECK PASS: T5 handler err expected=00000002 actual=00000002
+CHECK PASS: T5 handler CR2 expected=00070000 actual=00070000
+CHECK PASS: T5 handler EDI restored=0x70000 expected=00070000 actual=00070000
+CHECK PASS: T5 handler ECX restored=1 expected=00000001 actual=00000001
+CHECK PASS: T5 handler ESI restored expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: T5 handler EAX restored expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: T6 vector #PF expected=0000000e actual=0000000e
+CHECK PASS: T6 error W=1,U=0,P=0 expected=00000002 actual=00000002
+CHECK PASS: T6 saved EIP = REP INSD start expected=00001291 actual=00001291
+CHECK PASS: T6 CR2=second page 0x70000 expected=00070000 actual=00070000
+CHECK PASS: T6 handler err expected=00000002 actual=00000002
+CHECK PASS: T6 handler CR2 expected=00070000 actual=00070000
+CHECK PASS: T6 handler EDI restored=0x6FFFE expected=0006fffe actual=0006fffe
+CHECK PASS: T6 handler ECX restored=3 expected=00000003 actual=00000003
+CHECK PASS: T6 handler ESI restored expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: T6 handler EAX restored expected=a6a6a6a6 actual=a6a6a6a6
+CHECK PASS: T7 vector #PF expected=0000000e actual=0000000e
+CHECK PASS: T7 error read W=0,U=0,P=0 expected=00000000 actual=00000000
+CHECK PASS: T7 saved EIP = REP OUTSD start expected=000012f3 actual=000012f3
+CHECK PASS: T7 CR2=source line 0x70000 expected=00070000 actual=00070000
+CHECK PASS: T7 handler err expected=00000000 actual=00000000
+CHECK PASS: T7 handler CR2 expected=00070000 actual=00070000
+CHECK PASS: T7 handler EDI restored expected=dddddddd actual=dddddddd
+CHECK PASS: T7 handler ECX restored=2 expected=00000002 actual=00000002
+CHECK PASS: T7 handler ESI restored=0x70000 expected=00070000 actual=00070000
+CHECK PASS: T7 handler EAX restored expected=a7a7a7a7 actual=a7a7a7a7
+CHECK PASS: T8 vector #PF expected=0000000e actual=0000000e
+CHECK PASS: T8 error read W=0,U=0,P=0 expected=00000000 actual=00000000
+CHECK PASS: T8 saved EIP = REP OUTSD start expected=00001355 actual=00001355
+CHECK PASS: T8 CR2=second page 0x70000 expected=00070000 actual=00070000
+CHECK PASS: T8 handler err expected=00000000 actual=00000000
+CHECK PASS: T8 handler CR2 expected=00070000 actual=00070000
+CHECK PASS: T8 handler EDI restored expected=d8d8d8d8 actual=d8d8d8d8
+CHECK PASS: T8 handler ECX restored=2 expected=00000002 actual=00000002
+CHECK PASS: T8 handler ESI restored=0x6FFFE expected=0006fffe actual=0006fffe
+CHECK PASS: T8 handler EAX restored expected=a8a8a8a8 actual=a8a8a8a8
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 555us; walltime 0.152 s; speed 3.665 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB
+CASE PASS iostr
+
+--- STDERR ---

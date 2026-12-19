@@ -1,0 +1,59 @@
+BUILD C:\msys64\ucrt64\bin\verilator_bin.exe --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_pm_golden --Mdir C:\Tools\x86_cpu_from_scratch\verification\build\pm_rtl\obj -o xianli32_pm_golden.exe --build-jobs 0 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_dec_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_alu.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_decoder.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_mem.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_muldiv.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_core.sv C:\Tools\x86_cpu_from_scratch\verification\rtl\tb_pm_golden.sv
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+BUILD elapsed=6.6s rc=0 exe=C:\Tools\x86_cpu_from_scratch\verification\build\pm_rtl\obj\xianli32_pm_golden.exe
+PASS T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.06s
+PASS T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.03s
+PASS T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.03s
+PASS T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.03s
+PASS T-PM-005_flags_stack  events=64 commit=64 exc=0 time=0.03s
+PASS T-PM-006_software_int  events=45 commit=45 exc=0 time=0.03s
+PASS T-PM-007_gate_failures  events=103 commit=94 exc=9 time=0.04s
+PASS T-PM-008_far_call_ret  events=72 commit=72 exc=0 time=0.03s
+PASS T-PM-009_far_call_faults  events=114 commit=104 exc=10 time=0.04s
+PASS T-PM-010_retf_target_faults  events=198 commit=183 exc=15 time=0.04s
+PASS T-PM-011_df_delivered_idt8  events=43 commit=41 exc=2 time=0.03s
+PASS T-PM-012_df_second_gate_invalid  events=28 commit=26 exc=2 time=0.03s
+PASS T-PM-013_soft_gate_to_gp_to_df  events=43 commit=41 exc=2 time=0.04s
+PASS T-PM-014_soft_gate_to_gp_to_df_terminal  events=28 commit=26 exc=2 time=0.03s
+PM RTL vs independent contract golden (narrow ring-0 slice)  time=2026-12-18 23:52:30
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  d87900b3555cf746171ce808c6da85bd1c2eebc4c8e948241dd71de6cb01719a  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  e102c0755efcfe6cc70365596869d5e03fef02a485b9b7fa7704e9902a1859e6  rtl/xianli32_core.sv
+TB  SHA256 950f0aab96900fee25c451f880c49c187572b29c83a9d2f62ad8cfb5cc6afc32  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+
+PASS T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.06s
+PASS T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.03s
+PASS T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.03s
+PASS T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.03s
+PASS T-PM-005_flags_stack  events=64 commit=64 exc=0 time=0.03s
+PASS T-PM-006_software_int  events=45 commit=45 exc=0 time=0.03s
+PASS T-PM-007_gate_failures  events=103 commit=94 exc=9 time=0.04s
+PASS T-PM-008_far_call_ret  events=72 commit=72 exc=0 time=0.03s
+PASS T-PM-009_far_call_faults  events=114 commit=104 exc=10 time=0.04s
+PASS T-PM-010_retf_target_faults  events=198 commit=183 exc=15 time=0.04s
+PASS T-PM-011_df_delivered_idt8  events=43 commit=41 exc=2 time=0.03s
+PASS T-PM-012_df_second_gate_invalid  events=28 commit=26 exc=2 time=0.03s
+PASS T-PM-013_soft_gate_to_gp_to_df  events=43 commit=41 exc=2 time=0.04s
+PASS T-PM-014_soft_gate_to_gp_to_df_terminal  events=28 commit=26 exc=2 time=0.03s
+
+SUMMARY passed=14 failed=0 total=14
+

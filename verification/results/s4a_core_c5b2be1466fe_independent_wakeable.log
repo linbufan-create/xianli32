@@ -1,0 +1,41 @@
+TRACE_HLT cycle=1120 eip=00001106
+AUTO_WAKE cycle=1128
+ACK n=1 cycle=1129 vec=20 saved=00001107 sleeps=8 hlts=1
+TRACE_HLT cycle=1379 eip=0000111e
+ACK n=2 cycle=1381 vec=20 saved=0000111f sleeps=1 hlts=1
+INJECT_DESC cycle=1638
+TRACE_HLT cycle=1667 eip=0000113b
+ACK n=3 cycle=1669 vec=20 saved=0000113c sleeps=1 hlts=1
+INJECT_DESC cycle=1935
+TRACE_HLT cycle=1964 eip=00001155
+ACK n=4 cycle=1966 vec=20 saved=00001156 sleeps=1 hlts=1
+ACK n=5 cycle=2185 vec=20 saved=0000116c sleeps=0 hlts=0
+TRACE_HLT cycle=2330 eip=0000116c
+AUTO_WAKE cycle=2338
+ACK n=6 cycle=2339 vec=20 saved=0000116d sleeps=8 hlts=1
+TRACE_HLT cycle=2624 eip=00001189
+ACK n=7 cycle=2626 vec=20 saved=0000118a sleeps=1 hlts=1
+TRACE_HLT cycle=2982 eip=000011b0
+ACK n=8 cycle=2984 vec=20 saved=000011b1 sleeps=1 hlts=1
+INJECT_STI_AFTER_COMMIT cycle=3206 eip=000011c6
+TRACE_HLT cycle=3220 eip=000011c7
+ACK n=9 cycle=3222 vec=20 saved=000011c8 sleeps=1 hlts=1
+TRACE_HLT cycle=3458 eip=000011de
+SUMMARY cfg=1 cycles=3489 acks=9 auto_wake=2 sleep_cycles=22 hlt_traces=9 ack_bad=0 overlap=0 cfg_bad=0 halted=1 sleeping=0 irq=1 parked=32
+MAIL success=00000000 handler_count=9 parked_bad=00000000 progress=11111119
+OBS n=1 saved=00001107 vec=20 sleeps=8 hlts=1
+OBS n=2 saved=0000111f vec=20 sleeps=1 hlts=1
+OBS n=3 saved=0000113c vec=20 sleeps=1 hlts=1
+OBS n=4 saved=00001156 vec=20 sleeps=1 hlts=1
+OBS n=5 saved=0000116c vec=20 sleeps=0 hlts=0
+OBS n=6 saved=0000116d vec=20 sleeps=8 hlts=1
+OBS n=7 saved=0000118a vec=20 sleeps=1 hlts=1
+OBS n=8 saved=000011b1 vec=20 sleeps=1 hlts=1
+OBS n=9 saved=000011c8 vec=20 sleeps=1 hlts=1
+EXPS s1_hlt=00001106 s1_next=00001107 s2_hlt=0000111e s2_next=0000111f s3_hlt=0000113b s3_next=0000113c s4_hlt=00001155 s4_next=00001156
+EXPS s5_hlt=0000116c s5_next=0000116d s6_hlt=00001189 s6_next=0000118a s6b_hlt=000011b0 s6b_next=000011b1 s7_hlt=000011c7 s7_next=000011c8
+FINISH reached_parked=32
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a\official_candidate\independent_probe\tb_s4a_independent.sv:159: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 35us; walltime 0.009 s; speed 4.057 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

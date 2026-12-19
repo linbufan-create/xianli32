@@ -1,0 +1,122 @@
+GENERATE C:\msys64\ucrt64\bin\verilator_bin.exe --cc --exe --main --timing -Wno-fatal --Mdir C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\obj_s3a1_independent --top-module tb_mmu_s3a1_independent C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_pkg.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_dec_pkg.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_alu.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_decoder.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mem.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_muldiv.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mmu.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_tlb.sv C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_mmu_s3a1_independent.sv
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_mmu_s3a1_independent.sv:193:44: Bit extraction of array[65535:0] requires 16 bit index, not 18 bits.
+                                                                                                                                     : ... note: In instance 'tb_mmu_s3a1_independent'
+  193 |     chk(last_done===1 && last_mc===0 && ram[18'h08000]===32'h55667788 && tlb_valid===16'h0001,"M4 hit write commits successfully, memory updated, TLB entry stays valid");
+      |                                            ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_mmu_s3a1_independent.sv:210:12: Bit extraction of array[65535:0] requires 16 bit index, not 18 bits.
+                                                                                                                                     : ... note: In instance 'tb_mmu_s3a1_independent'
+  210 |     chk(ram[18'h08000]===32'hCAFEBABE,"O4 failed commit does not modify physical memory");
+      |            ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_mmu_s3a1_independent.sv:221:12: Bit extraction of array[65535:0] requires 16 bit index, not 18 bits.
+                                                                                                                                     : ... note: In instance 'tb_mmu_s3a1_independent'
+  221 |     chk(ram[18'h0C400]===32'h33445566,"P3 failed new-VPN write leaves PA31000 unchanged");
+      |            ^
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.746 MB sources in 11 modules, into 0.898 MB in 7 C++ files needing 0.002 MB
+- Verilator: Walltime 0.107 s (elab=0.011, cvt=0.052, bld=0.000); cpu 0.000 s on 1 threads; allocated 28.668 MB
+
+generate_rc 0
+MAKE C:\Strawberry\c\bin\mingw32-make.EXE PYTHON3 C:\Python315\python.EXE
+ocation of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+g++   -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_mmu_s3a1_independent__pch.h -o Vtb_mmu_s3a1_independent__pch.h.slow.gch
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.fast -c Vtb_mmu_s3a1_independent.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.fast -c Vtb_mmu_s3a1_independent___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.fast -c Vtb_mmu_s3a1_independent___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.fast -c Vtb_mmu_s3a1_independent__main.cpp
+g++   -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.slow -c Vtb_mmu_s3a1_independent___024root__Slow.cpp
+g++   -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.slow -c Vtb_mmu_s3a1_independent___024root__0__Slow.cpp
+g++   -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_mmu_s3a1_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_mmu_s3a1_independent__pch.h.slow -c Vtb_mmu_s3a1_independent__Syms__Slow.cpp
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_mmu_s3a1_independent__ALL.a    -pthread -lpthread -latomic   -o Vtb_mmu_s3a1_independent
+rm Vtb_mmu_s3a1_independent__ALL.verilator_deplist.tmp
+mingw32-make.EXE: Leaving directory 'C:/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/independent_probe/obj_s3a1_independent'
+
+make_rc 0
+EXE_SHA256 ba83aebc3d7ba0a1abd9df97b2dc4ed966a097518f05acf16475fd6f4e0c3d3f
+CHECK PASS: A first fetch completes without exception
+CHECK PASS: A first fetch gets mapped physical-line data BEEF0001, not direct DEAD0001
+CHECK PASS: A first fetch bus target is translated PA 00020000 with frozen-contract bypass=1
+CHECK PASS: A first fetch performs PDE then PTE walker reads
+CHECK PASS: B first normal load completes without #PF/#MC
+CHECK PASS: B first normal load returns mapped CAFEBABE, not direct DEADBEEF
+CHECK PASS: B normal load walks then issues translated final PA read 00020000 with frozen-contract bypass=1
+CHECK PASS: C first probe completes without fault
+CHECK PASS: C first probe walks PDE/PTE instead of immediate stale bypass
+CHECK PASS: D1 explicit bypass read returns direct physical 11111111
+CHECK PASS: D1 bypass read issues one bypass bus access, no walk
+CHECK PASS: D2 normal read immediately after bypass uses translation CAFEBABE
+CHECK PASS: D2 immediately after bypass walks PDE/PTE/PA then reads mapped
+CHECK PASS: D3 another bypass read direct 22222222
+CHECK PASS: D4 normal fetch after bypass reads mapped BEEF0001
+CHECK PASS: D4 normal fetch walker + mapped imem after bypass sequence
+CHECK PASS: E WP=1 supervisor write to RO PTE faults with #PF
+CHECK PASS: E #PF error code W=1,U/S=0,P=0 and CR2=linear address
+CHECK PASS: E #PF occurs during walk, no final access/write bus request
+CHECK PASS: E2 WP=0 supervisor write to RO PTE is permitted
+CHECK PASS: E2 commit completes without bus error
+CHECK PASS: E2 commit writes translated PA00020000 with data and bypass=1
+CHECK PASS: F CPL3 read supervisor-only gives #PF err=5 U/S=1
+CHECK PASS: F permission fault has no final data access
+CHECK PASS: F2 CPL3 read user mapping succeeds with mapped data
+CHECK PASS: G present PTE reserved bit7 gives #PF err=9
+CHECK PASS: G reserved-bit fault has no final access
+CHECK PASS: H not-present PTE gives #PF err=0
+CHECK PASS: H not-present fault has no final access
+CHECK PASS: I PDE bus error gives fetch #MC, no #PF/imem access
+CHECK PASS: J1 normal first load mapped
+CHECK PASS: J2 following bypass load direct
+CHECK PASS: J3 normal again after bypass mapped
+CHECK PASS: K1 first miss returns mapped data, TLB empty, one pending candidate
+CHECK PASS: K1 first miss has two walker reads plus final mapped read
+CHECK PASS: K2 successful commit with tlb_commit installs exactly one TLB entry and clears pending
+CHECK PASS: K3 second read hits TLB: one final mapped bus read, no PDE/PTE walk
+CHECK PASS: L1 CPL3 read of cached supervisor-only page #PF err=5
+CHECK PASS: L1 hit permission fault issues no bus access and preserves the TLB entry
+CHECK PASS: L2 CPL0 read of same cached page succeeds without a walk
+CHECK PASS: M1 fill RO supervisor TLB entry via allowed read
+CHECK PASS: M1 entry installed
+CHECK PASS: M2 WP=1 supervisor write hit to RW=0 #PF err=3
+CHECK PASS: M2 hit write fault has no bus access and does not alter TLB
+CHECK PASS: M3 WP=0 cached write hit is accepted into internal buffer without bus access or pending fill [d0=3 dcnt=3 pending=0 pf=0 ld_err=0]
+CHECK PASS: M4 hit write commits successfully, memory updated, TLB entry stays valid
+CHECK PASS: M4 commit emits the buffered hit write to cached PA with requested data and bypass=1
+CHECK PASS: N1 pending set after walk
+CHECK PASS: N2 abort clears pending without installing
+CHECK PASS: N3 later commit cannot install aborted candidate
+CHECK PASS: N4 next read still misses and walks PDE/PTE/PA
+CHECK PASS: O1 RO write allowed under WP=0; walk pending before commit
+CHECK PASS: O2 final write bus error reports commit_done=1 and commit_mc=1
+CHECK PASS: O3 failed final write commit installs nothing and clears pending
+CHECK PASS: O4 failed commit does not modify physical memory
+CHECK PASS: O5 later read misses, re-walks and sees original memory value
+CHECK PASS: P1 fill first VPN 401000
+CHECK PASS: P1 old entry valid
+CHECK PASS: P2 write to second VPN 402000 walked and pending
+CHECK PASS: P3 failed new-VPN commit does not install and preserves old valid bit
+CHECK PASS: P3 failed new-VPN write leaves PA31000 unchanged
+CHECK PASS: P4 old VPN still hits with one bus access after unrelated failed commit
+CHECK PASS: P5 failed new VPN still misses and walks on later read
+CHECK PASS: Q1 prime VPN1
+CHECK PASS: Q1 prime VPN2
+CHECK PASS: Q2 two VPN entries valid
+CHECK PASS: Q3 without invalidation old TLB hit ignores modified PTE
+CHECK PASS: Q4 selective INVLPG clears one entry, keeps other
+CHECK PASS: Q5 invalidated VPN misses, walks new PTE and returns new PA data 55667788
+CHECK PASS: Q5 walk for invalidated VPN left a fresh pending candidate
+CHECK PASS: Q6 refill after selective invalidation restores two valid entries, preserving untouched entry and allocating an invalid slot [valid=0006 pending=0 lastdone=1]
+CHECK PASS: Q7 other VPN was never invalidated and still hits
+CHECK PASS: Q8 flush_all clears all committed entries and an uncommitted pending candidate
+CHECK PASS: Q9 commit after flush cannot revive discarded candidate
+CHECK PASS: Q10 after flush first load misses and observes modified PTE mapping
+DBG final dcnt=15 icnt=0
+INDEPENDENT S3A1 MMU CHECKS: checks=75 errors=0
+INDEPENDENT S3A1 MMU RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_mmu_s3a1_independent.sv:256: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 3ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+
+run_rc 0

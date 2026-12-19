@@ -1,0 +1,12 @@
+built width_rt_sim.exe in 8.8s
+o2_lmsw_000d: rc=0 0.135s lines=49
+o1_mov_ss_present_readonly: rc=0 0.028s lines=64
+o1b_mov_ss_not_present_control: rc=0 0.026s lines=64
+o1c_mov_ss_rpl3_mismatch_gp0020: rc=0 0.026s lines=64
+o2pm_lmsw_0002: rc=0 0.025s lines=63
+o2pm_lmsw_0004: rc=0 0.029s lines=63
+o2pm_lmsw_0008: rc=0 0.026s lines=63
+o2pm_lmsw_000f: rc=0 0.026s lines=63
+o2pm_lmsw_0000: rc=0 0.026s lines=63
+o2pm_lmsw_ffff: rc=0 0.026s lines=63
+total 9.2s

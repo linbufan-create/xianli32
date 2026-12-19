@@ -1,0 +1,275 @@
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+SUMMARY test=deliver cycles=86129 tr=6496 state=7 sig=00000000 marker=00000077 exc_events=9 obs_cnt=5 io_count=0
+BUSCNT total_dr=1633 total_dw=5628 total_ir=1564 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=1
+MARKER #0 cycle=79805 value=00000001
+MARKER #1 cycle=81423 value=00000002
+MARKER #2 cycle=83088 value=00000003
+MARKER #3 cycle=84023 value=00000004
+MARKER #4 cycle=84950 value=00000005
+MARKER #5 cycle=85902 value=00000006
+MARKER #6 cycle=85942 value=00000077
+S3CNT writes=0 reads=0
+EXDBUS #0.0 cyc=80071 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=80072 R addr=00021004 size=2 be=f byp=1
+EXDBUS #0.2 cyc=80084 R addr=00020004 size=2 be=f byp=1
+EXDBUS #0.3 cyc=80085 R addr=0002243c size=2 be=f byp=1
+EXDBUS #1.0 cyc=81734 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=81735 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.2 cyc=81747 R addr=00020004 size=2 be=f byp=1
+EXDBUS #1.3 cyc=81748 R addr=00022438 size=2 be=f byp=1
+EXDBUS #1.4 cyc=81750 R addr=00041f88 size=2 be=f byp=1
+EXDBUS #1.5 cyc=81755 R addr=00020004 size=2 be=f byp=1
+EXDBUS #1.6 cyc=81756 R addr=00022438 size=2 be=f byp=1
+EXDBUS #1.7 cyc=81758 R addr=00041f8c size=2 be=f byp=1
+EXDBUS #1.8 cyc=81763 R addr=00020004 size=2 be=f byp=1
+EXDBUS #1.9 cyc=81764 R addr=0002203c size=2 be=f byp=1
+EXDBUS #2.0 cyc=83169 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.1 cyc=83170 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.0 cyc=83183 R addr=00020004 size=2 be=f byp=1
+EXDBUS #3.1 cyc=83184 R addr=00022438 size=2 be=f byp=1
+EXDBUS #3.2 cyc=83186 R addr=00041e80 size=2 be=f byp=1
+EXDBUS #3.3 cyc=83191 R addr=00020004 size=2 be=f byp=1
+EXDBUS #3.4 cyc=83192 R addr=00022438 size=2 be=f byp=1
+EXDBUS #3.5 cyc=83194 R addr=00041e84 size=2 be=f byp=1
+EXDBUS #3.6 cyc=83199 R addr=00020004 size=2 be=f byp=1
+EXDBUS #3.7 cyc=83200 R addr=0002203c size=2 be=f byp=1
+EXDBUS #4.0 cyc=84087 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.1 cyc=84088 R addr=00021004 size=2 be=f byp=1
+EXDBUS #4.2 cyc=84103 R addr=00020004 size=2 be=f byp=1
+EXDBUS #4.3 cyc=84104 R addr=00022440 size=2 be=f byp=1
+EXDBUS #5.0 cyc=84110 R addr=00020004 size=2 be=f byp=1
+EXDBUS #5.1 cyc=84111 R addr=00022438 size=2 be=f byp=1
+EXDBUS #5.2 cyc=84113 R addr=00041ef0 size=2 be=f byp=1
+EXDBUS #5.3 cyc=84118 R addr=00020004 size=2 be=f byp=1
+EXDBUS #5.4 cyc=84119 R addr=00022438 size=2 be=f byp=1
+EXDBUS #5.5 cyc=84121 R addr=00041ef4 size=2 be=f byp=1
+EXDBUS #5.6 cyc=84126 R addr=00020004 size=2 be=f byp=1
+EXDBUS #5.7 cyc=84127 R addr=0002203c size=2 be=f byp=1
+EXDBUS #6.0 cyc=85046 R addr=00020004 size=2 be=f byp=1
+EXDBUS #6.1 cyc=85047 R addr=00022438 size=2 be=f byp=1
+EXDBUS #6.2 cyc=85049 R addr=00041f80 size=2 be=f byp=1
+EXDBUS #6.3 cyc=85054 R addr=00020004 size=2 be=f byp=1
+EXDBUS #6.4 cyc=85055 R addr=00022438 size=2 be=f byp=1
+EXDBUS #6.5 cyc=85057 R addr=00041f84 size=2 be=f byp=1
+EXDBUS #6.6 cyc=85062 R addr=00020004 size=2 be=f byp=1
+EXDBUS #6.7 cyc=85063 R addr=0002203c size=2 be=f byp=1
+EXDBUS #7.0 cyc=86088 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.1 cyc=86089 R addr=00021004 size=2 be=f byp=1
+EXDBUS #8.0 cyc=86102 R addr=00020004 size=2 be=f byp=1
+EXDBUS #8.1 cyc=86103 R addr=00022438 size=2 be=f byp=1
+EXDBUS #8.2 cyc=86105 R addr=00041fe0 size=2 be=f byp=1
+EXDBUS #8.3 cyc=86110 R addr=00020004 size=2 be=f byp=1
+EXDBUS #8.4 cyc=86111 R addr=00022438 size=2 be=f byp=1
+EXDBUS #8.5 cyc=86113 R addr=00041fe4 size=2 be=f byp=1
+EXDBUS #8.6 cyc=86118 R addr=00020004 size=2 be=f byp=1
+EXDBUS #8.7 cyc=86119 R addr=0002203c size=2 be=f byp=1
+EXCTRACE #0 cycle=80087 vec=13 has_error=1 error_code=00000302 saved_eip=0000115b | pre-bus dr=4 dw=0 ir=1 io=0
+EXCSTATE #0 state=6 pc=0000115d cr2=0050f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=0000115b gdtr=0000c000/00000017 idtr=0050ee80/000007ff intr_vec=0 intr_ph=1 intr_flags=0008 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=81766 vec=13 has_error=1 error_code=00000212 saved_eip=000011bd | pre-bus dr=10 dw=0 ir=1 io=0
+EXCSTATE #1 state=6 pc=000011bf cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=a1a1a1a1 ebx=a4a4a4a4 ecx=a2a2a2a2 edx=a3a3a3a3 esi=a6a6a6a6 edi=a7a7a7a7 ebp=a5a5a5a5
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=0000115d iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000011bd gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=1 intr_ph=3 intr_flags=0008 mmu_state=0 bufcnt=0
+EXCTRACE #2 cycle=83179 vec=0 has_error=0 error_code=00000000 saved_eip=000011f3 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #2 state=6 pc=000011f5 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000246 cpl=0 code32=1 esp=00090000 eax=a1a1a1a1 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #2 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #2 iret_eip=000011bf iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000011f3 gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #3 cycle=83202 vec=8 has_error=1 error_code=00000000 saved_eip=000011f3 | pre-bus dr=8 dw=0 ir=0 io=0
+EXCSTATE #3 state=6 pc=000011f5 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000246 cpl=0 code32=1 esp=00090000 eax=a1a1a1a1 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #3 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #3 iret_eip=000011bf iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000011f3 gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=0 intr_ph=3 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #4 cycle=84106 vec=14 has_error=1 error_code=00000000 saved_eip=0000120b | pre-bus dr=4 dw=0 ir=1 io=0
+EXCSTATE #4 state=6 pc=0000120b cr2=00510000 cr0=e0000011 cr3=00020000 efl=00000246 cpl=0 code32=1 esp=00090000 eax=00000000 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #4 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #4 iret_eip=000011f5 iret_cs=0008 iret_efl=00000246 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000120b gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=8 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #5 cycle=84129 vec=8 has_error=1 error_code=00000000 saved_eip=0000120b | pre-bus dr=8 dw=0 ir=0 io=0
+EXCSTATE #5 state=6 pc=0000120b cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000246 cpl=0 code32=1 esp=00090000 eax=00000000 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #5 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #5 iret_eip=000011f5 iret_cs=0008 iret_efl=00000246 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000120b gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=14 intr_ph=3 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #6 cycle=85065 vec=8 has_error=1 error_code=00000000 saved_eip=0000122f | pre-bus dr=8 dw=0 ir=0 io=0
+EXCSTATE #6 state=6 pc=0000122f cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000246 cpl=0 code32=1 esp=00090000 eax=00000000 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #6 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #6 iret_eip=00001210 iret_cs=0008 iret_efl=00000246 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001225 gdtr=0040ef60/000001ff idtr=0050ee80/000007ff intr_vec=0 intr_ph=3 intr_flags=0004 mmu_state=0 bufcnt=0
+EXCTRACE #7 cycle=86098 vec=0 has_error=0 error_code=00000000 saved_eip=00001258 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #7 state=6 pc=0000125a cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000046 cpl=0 code32=1 esp=00090000 eax=00000000 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #7 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #7 iret_eip=00001231 iret_cs=0008 iret_efl=00000246 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001258 gdtr=0040ef60/000001ff idtr=0050efe0/000007ff intr_vec=8 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #8 cycle=86121 vec=8 has_error=1 error_code=00000000 saved_eip=00001258 | pre-bus dr=8 dw=0 ir=0 io=0
+EXCSTATE #8 state=6 pc=0000125a cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000046 cpl=0 code32=1 esp=00090000 eax=00000000 ebx=a4a4a4a4 ecx=00000000 edx=00000000 esi=00090000 edi=0000e164 ebp=a5a5a5a5
+EXCSEGS #8 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #8 iret_eip=00001231 iret_cs=0008 iret_efl=00000246 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001258 gdtr=0040ef60/000001ff idtr=0050efe0/000007ff intr_vec=0 intr_ph=3 intr_flags=0000 mmu_state=0 bufcnt=0
+HALTSTATE state=7 pc=0000125a insn_start=00001258 exc_vec=8 exc_err=00000000 exc_has=1 exc_saved=00001258 cr2=0050f020 df_halt=1 intr_vec=8 intr_sw=0 intr_ext=0 intr_derived=0 intr_ph=1
+OBSLOG #0 vec=13 err=00000302 cr2=0050f000 saved_eip=0000115b
+OBSLOG #1 vec=13 err=00000212 cr2=0040f000 saved_eip=000011bd
+OBSLOG #2 vec=8 err=00000000 cr2=0040f000 saved_eip=000011f3
+OBSLOG #3 vec=8 err=00000000 cr2=0040f000 saved_eip=0000120b
+OBSLOG #4 vec=8 err=00000000 cr2=0040f000 saved_eip=0000122f
+STAGE #0 cycle=80087 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=81766 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=0000115d cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #2 cycle=83179 vec=0 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000011bf cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #3 cycle=83202 vec=8 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000011bf cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #4 cycle=84106 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000011f5 cs=0008 efl=00000246 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #5 cycle=84129 vec=8 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000011f5 cs=0008 efl=00000246 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #6 cycle=85065 vec=8 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001210 cs=0008 efl=00000246 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #7 cycle=86098 vec=0 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001231 cs=0008 efl=00000246 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #8 cycle=86121 vec=8 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001231 cs=0008 efl=00000246 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+CHECK PASS: deliver sig is not a pass signature (halt tail) expected=00000000 actual=00000000
+CHECK PASS: deliver final marker reached H3 expected=00000077 actual=00000077
+CHECK PASS: deliver handler records = 5 expected=00000005 actual=00000005
+CHECK PASS: deliver terminates in S_EXC_HALT expected=00000007 actual=00000007
+CHECK PASS: deliver handlers did not overflow expected=1 actual=1
+CHECK PASS: TB external IRQ acknowledged exactly once expected=1 actual=1
+CHECK PASS: deliver raise_exc_f events = 9 expected=00000009 actual=00000009
+CHECK PASS: S1 vec = #GP(13) expected=0000000d actual=0000000d
+CHECK PASS: S1 has error code expected=00000001 actual=00000001
+CHECK PASS: S1 #GP ext error = 0x30*16+2 expected=00000302 actual=00000302
+CHECK PASS: S1 saved EIP = INT 0x30 instruction start expected=0000115b actual=0000115b
+CHECK PASS: S1 CR2 = absent IDT vector page expected=0050f000 actual=0050f000
+CHECK PASS: S1 fault raised at CPL0 expected=00000000 actual=00000000
+CHECK PASS: S1 EAX untouched expected=11111111 actual=11111111
+CHECK PASS: S1 EBX untouched expected=44444444 actual=44444444
+CHECK PASS: S1 ECX untouched expected=22222222 actual=22222222
+CHECK PASS: S1 EDX untouched expected=33333333 actual=33333333
+CHECK PASS: S1 ESI untouched expected=66666666 actual=66666666
+CHECK PASS: S1 EDI untouched expected=77777777 actual=77777777
+CHECK PASS: S1 EBP untouched expected=55555555 actual=55555555
+CHECK PASS: S1 ESP untouched expected=00090000 actual=00090000
+CHECK PASS: S1 EFLAGS untouched expected=00000202 actual=00000202
+CHECK PASS: S1 CS still 0x08 expected=00000008 actual=00000008
+CHECK PASS: S1 SS still 0x10 expected=00000010 actual=00000010
+CHECK PASS: S1 CS base still 0 expected=00000000 actual=00000000
+CHECK PASS: S1 SS base still 0 expected=00000000 actual=00000000
+CHECK PASS: S1 CS access still 9A expected=0000009a actual=0000009a
+CHECK PASS: S1 SS access still 92 expected=00000092 actual=00000092
+CHECK PASS: S1 CS cache valid expected=00000001 actual=00000001
+CHECK PASS: S1 SS cache valid expected=00000001 actual=00000001
+CHECK PASS: S1 code32 expected=00000001 actual=00000001
+CHECK PASS: S1 MMU write buffer empty at raise expected=00000000 actual=00000000
+CHECK PASS: S1 raise observed with intr_sw latched expected=00000008 actual=00000008
+CHECK PASS: S1 restored EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: S1 restored EAX=11111111 expected=11111111 actual=11111111
+CHECK PASS: S1 restored ECX=22222222 expected=22222222 actual=22222222
+CHECK PASS: S1 restored EDX=33333333 expected=33333333 actual=33333333
+CHECK PASS: S1 restored EBX=44444444 expected=44444444 actual=44444444
+CHECK PASS: S1 restored ESP pre-pushad expected=00090000 actual=00090000
+CHECK PASS: S1 restored EBP=55555555 expected=55555555 actual=55555555
+CHECK PASS: S1 restored ESI=66666666 expected=66666666 actual=66666666
+CHECK PASS: S1 restored EDI=77777777 expected=77777777 actual=77777777
+CHECK PASS: S2 vec = #GP(13) expected=0000000d actual=0000000d
+CHECK PASS: S2 has error code expected=00000001 actual=00000001
+CHECK PASS: S2 #GP ext error = 0x21*16+2 expected=00000212 actual=00000212
+CHECK PASS: S2 saved EIP = INT 0x21 instruction start expected=000011bd actual=000011bd
+CHECK PASS: S2 CR2 = absent target GDT descriptor page expected=0040f000 actual=0040f000
+CHECK PASS: S2 CS still 0x08 expected=00000008 actual=00000008
+CHECK PASS: S2 EAX untouched expected=a1a1a1a1 actual=a1a1a1a1
+CHECK PASS: S2 EBX untouched expected=a4a4a4a4 actual=a4a4a4a4
+CHECK PASS: S2 ECX untouched expected=a2a2a2a2 actual=a2a2a2a2
+CHECK PASS: S2 EDX untouched expected=a3a3a3a3 actual=a3a3a3a3
+CHECK PASS: S2 ESI untouched expected=a6a6a6a6 actual=a6a6a6a6
+CHECK PASS: S2 EDI untouched expected=a7a7a7a7 actual=a7a7a7a7
+CHECK PASS: S2 EBP untouched expected=a5a5a5a5 actual=a5a5a5a5
+CHECK PASS: S2 ESP untouched expected=00090000 actual=00090000
+CHECK PASS: S2 EFLAGS untouched expected=00000202 actual=00000202
+CHECK PASS: S2 SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: S2 raise observed with intr_sw latched expected=00000008 actual=00000008
+CHECK PASS: S2 restored EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: S2 restored EAX=A1A1A1A1 expected=a1a1a1a1 actual=a1a1a1a1
+CHECK PASS: S2 restored ECX=A2A2A2A2 expected=a2a2a2a2 actual=a2a2a2a2
+CHECK PASS: S2 restored EDX=A3A3A3A3 expected=a3a3a3a3 actual=a3a3a3a3
+CHECK PASS: S2 restored EBX=A4A4A4A4 expected=a4a4a4a4 actual=a4a4a4a4
+CHECK PASS: S2 restored ESP pre-pushad expected=00090000 actual=00090000
+CHECK PASS: S2 restored EBP=A5A5A5A5 expected=a5a5a5a5 actual=a5a5a5a5
+CHECK PASS: S2 restored ESI=A6A6A6A6 expected=a6a6a6a6 actual=a6a6a6a6
+CHECK PASS: S2 restored EDI=A7A7A7A7 expected=a7a7a7a7 actual=a7a7a7a7
+CHECK PASS: H1 original hardware exception is #DE(0) expected=00000000 actual=00000000
+CHECK PASS: H1 #DE has no error code expected=00000000 actual=00000000
+CHECK PASS: H1 #DE saved EIP = div ecx expected=000011f3 actual=000011f3
+CHECK PASS: H1 delivery failure raises #DF(8) expected=00000008 actual=00000008
+CHECK PASS: H1 #DF pushes error code expected=00000001 actual=00000001
+CHECK PASS: H1 #DF error code 0 expected=00000000 actual=00000000
+CHECK PASS: H1 #DF saved EIP = original faulting div expected=000011f3 actual=000011f3
+CHECK PASS: H1 #DF CR2 = delivery GDT fault address expected=0040f000 actual=0040f000
+CHECK PASS: H3 #DF delivered at CPL0 CS=0x08 expected=00000008 actual=00000008
+CHECK PASS: H1 #DF delivery on same ring0 stack expected=00090000 actual=00090000
+CHECK PASS: H1 raised #DF is a derived hardware exception expected=00000000 actual=00000000
+CHECK PASS: H2 original hardware #PF raised expected=0000000e actual=0000000e
+CHECK PASS: H2 original #PF has error code expected=00000001 actual=00000001
+CHECK PASS: H2 original #PF error = not-present read at CPL0 expected=00000000 actual=00000000
+CHECK PASS: H2 original #PF saved EIP = faulting load expected=0000120b actual=0000120b
+CHECK PASS: H2 original CR2 = data address 0x00510000 expected=00510000 actual=00510000
+CHECK PASS: H2 faulting load did not write EAX expected=00000000 actual=00000000
+CHECK PASS: H2 original #PF left ESP unchanged expected=00090000 actual=00090000
+CHECK PASS: H2 delivery failure raises #DF(8) expected=00000008 actual=00000008
+CHECK PASS: H2 #DF has error code expected=00000001 actual=00000001
+CHECK PASS: H2 #DF error code 0 expected=00000000 actual=00000000
+CHECK PASS: H2 #DF saved EIP = original faulting load expected=0000120b actual=0000120b
+CHECK PASS: H2 CR2 overwritten by delivery GDT fault 0x0040F000 expected=0040f000 actual=0040f000
+CHECK PASS: H2 CR2 changed from original data fault to delivery fault expected=1 actual=1
+CHECK PASS: H2 #DF still sees EAX unmodified expected=00000000 actual=00000000
+CHECK PASS: H2 #DF delivery on same ring0 stack expected=00090000 actual=00090000
+CHECK PASS: H2 #DF CS=0x08 expected=00000008 actual=00000008
+CHECK PASS: IRQ delivery failure raises #DF(8) expected=00000008 actual=00000008
+CHECK PASS: IRQ-derived #DF has error code expected=00000001 actual=00000001
+CHECK PASS: IRQ-derived #DF error code 0 expected=00000000 actual=00000000
+CHECK PASS: IRQ-derived #DF saved EIP = return after triggering store expected=0000122f actual=0000122f
+CHECK PASS: IRQ-derived #DF CR2 = delivery GDT fault address expected=0040f000 actual=0040f000
+CHECK PASS: IRQ raise observed with intr_ext latched, not software INT expected=00000004 actual=00000004
+CHECK PASS: IRQ #DF CS=0x08 expected=00000008 actual=00000008
+CHECK PASS: IRQ #DF on same ring0 stack expected=00090000 actual=00090000
+CHECK PASS: IRQ #DF raised at CPL0 expected=00000000 actual=00000000
+CHECK PASS: H3 hardware #DE raised expected=00000000 actual=00000000
+CHECK PASS: H3 #DE has no error code expected=00000000 actual=00000000
+CHECK PASS: H3 #DE saved EIP = div ecx expected=00001258 actual=00001258
+CHECK PASS: H3 first delivery fault raises #DF(8,0) expected=00000008 actual=00000008
+CHECK PASS: H3 #DF has error code expected=00000001 actual=00000001
+CHECK PASS: H3 #DF error code 0 expected=00000000 actual=00000000
+CHECK PASS: H3 #DF saved EIP kept as original div expected=00001258 actual=00001258
+CHECK PASS: H3 first delivery fault CR2 = GDT target page expected=0040f000 actual=0040f000
+CHECK PASS: H3 #DF raise CS still 0x08 expected=00000008 actual=00000008
+CHECK PASS: H3 #DF raise CPL still 0 expected=00000000 actual=00000000
+CHECK PASS: H3 terminal state value is S_EXC_HALT expected=00000007 actual=00000007
+CHECK PASS: H3 df_halt latch set expected=00000001 actual=00000001
+CHECK PASS: H3 final CR2 = second fault (#DF IDT[8] read) 0x0050F020 expected=0050f020 actual=0050f020
+CHECK PASS: H3 latched exception vector = #DF expected=00000008 actual=00000008
+CHECK PASS: H3 latched #DF error = 0 expected=00000000 actual=00000000
+CHECK PASS: H3 latched #DF has error expected=00000001 actual=00000001
+CHECK PASS: H3 latched saved EIP = original div expected=00001258 actual=00001258
+CHECK PASS: H3 failing delivery vector = #DF expected=00000008 actual=00000008
+CHECK PASS: H3 stopped while fetching #DF IDT gate expected=00000001 actual=00000001
+CHECK PASS: H3 pc frozen inside div instruction expected=0000125a actual=0000125a
+CHECK PASS: obs0 vec #GP=13 expected=0000000d actual=0000000d
+CHECK PASS: obs0 #GP error ext for INT 0x30 expected=00000302 actual=00000302
+CHECK PASS: obs0 CR2 seen by handler expected=0050f000 actual=0050f000
+CHECK PASS: obs0 saved EIP IRETD returns to resume expected=0000115b actual=0000115b
+CHECK PASS: obs1 vec #GP=13 expected=0000000d actual=0000000d
+CHECK PASS: obs1 #GP error ext for INT 0x21 expected=00000212 actual=00000212
+CHECK PASS: obs1 CR2 seen by handler expected=0040f000 actual=0040f000
+CHECK PASS: obs1 saved EIP INT 0x21 expected=000011bd actual=000011bd
+CHECK PASS: obs2 #DF vec=8 expected=00000008 actual=00000008
+CHECK PASS: obs2 #DF error code pushed=0 expected=00000000 actual=00000000
+CHECK PASS: obs2 CR2 seen by #DF handler expected=0040f000 actual=0040f000
+CHECK PASS: obs2 saved EIP original div expected=000011f3 actual=000011f3
+CHECK PASS: obs3 #DF vec=8 for nested PF expected=00000008 actual=00000008
+CHECK PASS: obs3 #DF error code pushed=0 for nested PF expected=00000000 actual=00000000
+CHECK PASS: obs3 CR2 seen by #DF handler overwritten expected=0040f000 actual=0040f000
+CHECK PASS: obs3 saved EIP original faulting load expected=0000120b actual=0000120b
+CHECK PASS: obs4 #DF vec=8 for IRQ failure expected=00000008 actual=00000008
+CHECK PASS: obs4 #DF error code pushed=0 expected=00000000 actual=00000000
+CHECK PASS: obs4 CR2 seen by #DF handler expected=0040f000 actual=0040f000
+CHECK PASS: obs4 saved EIP IRQ return address expected=0000122f actual=0000122f
+CHECK PASS: PD_A[0] unchanged expected=00021003 actual=00021003
+CHECK PASS: PD_A[1] unchanged expected=00022003 actual=00022003
+CHECK PASS: PT1[14] virtual GDT mapping unchanged expected=00040003 actual=00040003
+CHECK PASS: PT1[15] absent GDT index-20 page stays non-present/zero expected=00000000 actual=00000000
+CHECK PASS: PT1[270] virtual IDT mapping unchanged expected=00041003 actual=00041003
+CHECK PASS: PT1[271] absent IDT hole stays non-present/zero expected=00000000 actual=00000000
+CHECK PASS: virtual GDT handler desc low unchanged expected=0000ffff actual=0000ffff
+CHECK PASS: virtual GDT handler desc high unchanged expected=00cf9a00 actual=00cf9a00
+CHECK PASS: H3 IDT[0] gate low slot at phys 0x41FE0 intact expected=00a0144f actual=00a0144f
+INFO deliver checks done: 5 handler-visible records, 9 raise events, terminal halt CR2=0050f020
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 861us; walltime 0.216 s; speed 3.992 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB

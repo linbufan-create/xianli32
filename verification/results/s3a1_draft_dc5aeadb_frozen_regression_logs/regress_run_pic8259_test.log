@@ -1,0 +1,14 @@
+== lint xianli32_pic8259 (RTL only, -Wall) ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.046 MB sources in 3 modules, into 0.120 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.018 s (elab=0.001, cvt=0.009, bld=0.000); cpu 0.000 s on 1 threads; allocated 17.844 MB
+RTL LINT CLEAN (0 warnings, 0 errors)
+== building xianli32_pic8259 test ==
+BUILD OK (0 Verilator warnings)
+== running xianli32_pic8259 test ==
+RESULT PASS: tb_xianli32_pic8259 checks=240 errors=0
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_pic8259.sv:843: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 8ns; walltime 0.001 s; speed 7.979 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+PIC8259 TEST PASS

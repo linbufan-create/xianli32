@@ -1,0 +1,30 @@
+S4a wakeable-HLT independent evidence manifest
+Candidate snapshot: snapshots/xianli32_s4a_core_c5b2be1466fe (read-only)
+RTL SHA256SUMS.txt SHA256: c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae
+16 RTL manifest entries verified; core SHA256: 20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c
+Compiled RTL source: verification/prep/batch4b/s4a/official_candidate/isolated_snapshot/xianli32_s4a_core_c5b2be1466fe/rtl (isolated copy)
+Verifier-authored probe directory: verification/prep/batch4b/s4a/official_candidate/independent_probe
+Not derived from design selftest program; design selftest rerun only counts as design-oracle reproduction, not in the independent counts below.
+
+SHA256 files:
+1B2510E3A8FE8AA71D85A3C43DD7F07792DC52B3819E516F812D2B38B943921C  independent_probe/s4a_independent.asm
+7D5A1AB767C8729D7BC95114E22D7CF0700B321825594B3BC07E24D1182EA785  independent_probe/tb_s4a_independent.sv
+2797AF7B65FA41A991FCE3574D72749BEA8DB83419047DF1BC9FF59FF86E2B09  independent_probe/run_probe.py
+F7F4583E7ACCA455C95AEF388F36C6169EB4C490700347C012876C7D4687DA41  independent_probe/check_s4a.py
+3488C86432A88898A10A0CD11AAAFD0341F8B686D6522A481CF58DA3BEA443F5  independent_probe/README.md
+EF842DD38BAFB2098750880436B872C738B09C1CA7E373960E6E151E77DB452A  results/s4a_core_c5b2be1466fe_independent_wakeable.log
+738754411C6BF6543EE54BB2D9B5BF7FC3BD587DA8733E0779A8AA2FD2629E93  results/s4a_core_c5b2be1466fe_independent_legacy_cfg0.log
+D951E065555F41C021401B0F6F9AAD30B6989DDA1F3A828003AA27252D36F10C  results/s4a_core_c5b2be1466fe_independent_check.log
+
+Independent actual results:
+cfg=1 WAKEABLE_HLT=1: standard positive scenarios 6/6 (S1 clean sleep/auto wake; S2 STI IF0->1 round boundary; S3 MOV SS; S4 POP SS; S5 ordinary pending-first saved at HLT; S6 later real sleep/auto wake). Implementation-specific legacy shadow behavior observed 3 (POPFD IF0->1 then HLT saved next 0x118a; IRETD->IF1 then HLT saved next 0x11b1; STI when IF already1 with post-STI pending then HLT saved next 0x11c8). Those 3 are NOT counted as standard positives; strict standard pending-first addresses are respectively 0x1189, 0x11b0, 0x11c7. Checker pass=24 fail=0. Global acks=9 auto_wake=2 sleep_cycles=22 hlt_traces=9 ack_bad=0 overlap=0 cfg_bad=0 halted=1 sleeping=0 irq=1 parked=32; MAIL handler_count=9 parked_bad=0 progress=11111119. success marker remains 0 intentionally because program parks at IF0 HLT after final ack.
+cfg=0 WAKEABLE_HLT=0: first IF1 HLT terminal parks; acks=0 auto_wake=0 sleep_cycles=0 halted=1 sleeping=0 parked=16 handler_count=0 progress=11111111. Confirms parameter gating.
+Real mode not executed; design states even parameter1 real-mode stays terminal and does not count as implemented/covered.
+
+Verifier-side self-correction retained in README: nonexistent dut.regs_q debug reference compile error; own manual IRETD frame order reversed and push dword SEL_CODE optimized to sign-extended imm8, causing timeout after ack7; fixed own assembly with push EFLAGS; push strict dword CS; push strict dword EIP; iretd. Early failed raw overwritten; not RTL defect.
+
+Mutable documentation at closure:
+0385FE10421D1E48F19B40A02A2142253A73103C35F2B9B6BE8095D6354061C9  docs/verification.md
+073F652FF2926DD1AD40FD81C260D1D9A047ADE2EEB82C7C734F13E60981E178  verification/README.md
+
+Scope conclusion: only protected-mode CPL0 wakeable-HLT slice passes listed standard positives; no new RTL defect found for this slice; three disclosed implementation-specific shadows not standard pass. Not full S4a, M4, Ring3, FPGA synthesis, or Linux acceptance.

@@ -1,0 +1,21 @@
+PM RTL vs independent contract golden (narrow ring-0 slice)  time=2026-12-18 22:59:42
+RTL SHA256:
+  2b554a85d1625d826508e15a0a456c0b56a02810b893197eb21faf350edef377  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  0facd4c073e119f153987ed11969a5991bd5608e6ba110355522ee61a85418d0  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  7a8b2f23377bb43eecbc68b3b7fa65c8b8e3c09930d8d019fe478ab10a8ebf23  rtl/xianli32_core.sv
+TB  SHA256 e4cc57e21b2a94bf0e3f1a9179053679a238d126e56c4e945d2f2cc79f1dbe88  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+
+PASS T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.03s
+PASS T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.03s
+PASS T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.03s
+PASS T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.03s
+PASS T-PM-005_flags_stack  events=64 commit=64 exc=0 time=0.03s
+
+SUMMARY passed=5 failed=0 total=5

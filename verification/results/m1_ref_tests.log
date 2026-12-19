@@ -1,0 +1,25 @@
+test_neg_min_int32_and_size_prefixes (__main__.DecoderBoundaryTests.test_neg_min_int32_and_size_prefixes) ... ok
+test_push_imm8_sign_extends (__main__.DecoderBoundaryTests.test_push_imm8_sign_extends) ... ok
+test_reserved_or_out_of_subset_opcode_raises_ud (__main__.DecoderBoundaryTests.test_reserved_or_out_of_subset_opcode_raises_ud) ... ok
+test_short_and_long_inc_dec_are_equivalent (__main__.DecoderBoundaryTests.test_short_and_long_inc_dec_are_equivalent) ... ok
+test_sign_extended_imm8_and_dec_preserves_cf (__main__.DecoderBoundaryTests.test_sign_extended_imm8_and_dec_preserves_cf) ... ok
+test_step_after_halt_is_noop (__main__.DecoderBoundaryTests.test_step_after_halt_is_noop) ... ok
+test_reset_and_t001 (__main__.DirectedStateTests.test_reset_and_t001) ... ok
+test_t002_mov_imm_and_partial_regs (__main__.DirectedStateTests.test_t002_mov_imm_and_partial_regs) ... ok
+test_t003_mov_rm_and_memory (__main__.DirectedStateTests.test_t003_mov_rm_and_memory) ... ok
+test_t004_alu_flags_key_steps (__main__.DirectedStateTests.test_t004_alu_flags_key_steps) ... ok
+test_t005_logic_test (__main__.DirectedStateTests.test_t005_logic_test) ... ok
+test_t006_inc_dec_preserve_cf (__main__.DirectedStateTests.test_t006_inc_dec_preserve_cf) ... ok
+test_t007_jcc_all_16_conditions (__main__.DirectedStateTests.test_t007_jcc_all_16_conditions) ... ok
+test_t008_stack_call_ret (__main__.DirectedStateTests.test_t008_stack_call_ret) ... ok
+test_t009_addr32_and_16bit_ea (__main__.DirectedStateTests.test_t009_addr32_and_16bit_ea) ... ok
+test_t011_reserved_ud_is_precise (__main__.DirectedStateTests.test_t011_reserved_ud_is_precise) ... ok
+test_t012_neg_not (__main__.DirectedStateTests.test_t012_neg_not) ... ok
+test_t013_misaligned_and_wrap (__main__.DirectedStateTests.test_t013_misaligned_and_wrap) ... ok
+test_golden_sha_and_traces_are_stable (__main__.GoldenTests.test_golden_sha_and_traces_are_stable) ... ok
+test_goldens_match_reference (__main__.GoldenTests.test_goldens_match_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.039s
+
+OK

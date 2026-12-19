@@ -1,0 +1,1355 @@
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+SUMMARY test=cmp8 cycles=149567 tr=10124 state=5 sig=600d5a5a marker=000000ee exc_events=30 obs_cnt=30 io_count=0
+BUSCNT total_dr=4774 total_dw=8013 total_ir=3758 gated_dr=2 gated_dw=1 gated_ir=3 err_dmem=0 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=106310 value=00000001
+MARKER #2 cycle=129555 value=00000002
+MARKER #3 cycle=130094 value=00000003
+MARKER #4 cycle=130601 value=00000004
+MARKER #5 cycle=131100 value=00000005
+MARKER #6 cycle=131600 value=00000006
+MARKER #7 cycle=131699 value=00000010
+MARKER #8 cycle=148622 value=00000011
+MARKER #9 cycle=149045 value=00000012
+MARKER #10 cycle=149472 value=00000013
+MARKER #11 cycle=149535 value=000000ee
+S3CNT writes=3 reads=0
+S3LOG #0 cycle=130321 addr=00030ff0 wdata=cafebabe hi=0badf00d
+S3LOG #1 cycle=131320 addr=00030000 wdata=89abcdef hi=01234567
+S3LOG #2 cycle=148812 addr=00030ff8 wdata=13572468 hi=24681357
+EXDBUS #0.0 cyc=106536 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=106537 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.0 cyc=107959 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=107960 R addr=00021004 size=2 be=f byp=1
+EXDBUS #2.0 cyc=109389 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.1 cyc=109390 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.0 cyc=110819 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.1 cyc=110820 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.2 cyc=110829 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.3 cyc=110830 R addr=00021004 size=2 be=f byp=1
+EXDBUS #4.0 cyc=112263 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.1 cyc=112264 R addr=00021004 size=2 be=f byp=1
+EXDBUS #5.0 cyc=113686 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.1 cyc=113687 R addr=00021004 size=2 be=f byp=1
+EXDBUS #6.0 cyc=115116 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.1 cyc=115117 R addr=00021004 size=2 be=f byp=1
+EXDBUS #7.0 cyc=116546 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.1 cyc=116547 R addr=00021004 size=2 be=f byp=1
+EXDBUS #7.2 cyc=116556 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.3 cyc=116557 R addr=00021004 size=2 be=f byp=1
+EXDBUS #8.0 cyc=117990 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.1 cyc=117991 R addr=00021004 size=2 be=f byp=1
+EXDBUS #9.0 cyc=119413 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.1 cyc=119414 R addr=00021004 size=2 be=f byp=1
+EXDBUS #10.0 cyc=120843 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.1 cyc=120844 R addr=00021004 size=2 be=f byp=1
+EXDBUS #11.0 cyc=122273 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.1 cyc=122274 R addr=00021004 size=2 be=f byp=1
+EXDBUS #11.2 cyc=122283 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.3 cyc=122284 R addr=00021004 size=2 be=f byp=1
+EXDBUS #12.0 cyc=123717 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.1 cyc=123718 R addr=00021004 size=2 be=f byp=1
+EXDBUS #13.0 cyc=125140 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.1 cyc=125141 R addr=00021004 size=2 be=f byp=1
+EXDBUS #14.0 cyc=126570 R addr=00020000 size=2 be=f byp=1
+EXDBUS #14.1 cyc=126571 R addr=00021004 size=2 be=f byp=1
+EXDBUS #15.0 cyc=128000 R addr=00020000 size=2 be=f byp=1
+EXDBUS #15.1 cyc=128001 R addr=00021004 size=2 be=f byp=1
+EXDBUS #15.2 cyc=128010 R addr=00020000 size=2 be=f byp=1
+EXDBUS #15.3 cyc=128011 R addr=00021004 size=2 be=f byp=1
+EXCTRACE #0 cycle=106551 vec=13 has_error=1 error_code=00000000 saved_eip=000011c1 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #0 state=6 pc=000011c8 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000000 edi=00021000 ebp=00000000
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=000011c1 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=0 intr_ph=0 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=107974 vec=13 has_error=1 error_code=00000000 saved_eip=00001215 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #1 state=6 pc=0000121c cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=000011c8 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001215 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #2 cycle=109404 vec=13 has_error=1 error_code=00000000 saved_eip=00001269 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #2 state=6 pc=00001270 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #2 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #2 iret_eip=0000121c iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001269 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #3 cycle=110841 vec=13 has_error=1 error_code=00000000 saved_eip=000012bd | pre-bus dr=4 dw=0 ir=2 io=0
+EXCSTATE #3 state=6 pc=000012c4 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #3 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #3 iret_eip=00001270 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000012bd gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #4 cycle=112278 vec=13 has_error=1 error_code=00000000 saved_eip=00001311 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #4 state=6 pc=00001318 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #4 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #4 iret_eip=000012c4 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001311 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #5 cycle=113701 vec=13 has_error=1 error_code=00000000 saved_eip=00001365 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #5 state=6 pc=0000136c cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #5 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #5 iret_eip=00001318 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001365 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #6 cycle=115131 vec=13 has_error=1 error_code=00000000 saved_eip=000013b9 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #6 state=6 pc=000013c0 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #6 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #6 iret_eip=0000136c iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000013b9 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #7 cycle=116568 vec=13 has_error=1 error_code=00000000 saved_eip=0000140d | pre-bus dr=4 dw=0 ir=2 io=0
+EXCSTATE #7 state=6 pc=00001414 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #7 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #7 iret_eip=000013c0 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000140d gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #8 cycle=118005 vec=13 has_error=1 error_code=00000000 saved_eip=00001461 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #8 state=6 pc=00001468 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #8 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #8 iret_eip=00001414 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001461 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #9 cycle=119428 vec=13 has_error=1 error_code=00000000 saved_eip=000014b5 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #9 state=6 pc=000014bc cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #9 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #9 iret_eip=00001468 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000014b5 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #10 cycle=120858 vec=13 has_error=1 error_code=00000000 saved_eip=00001509 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #10 state=6 pc=00001510 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #10 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #10 iret_eip=000014bc iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001509 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #11 cycle=122295 vec=13 has_error=1 error_code=00000000 saved_eip=0000155d | pre-bus dr=4 dw=0 ir=2 io=0
+EXCSTATE #11 state=6 pc=00001564 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #11 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #11 iret_eip=00001510 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000155d gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #12 cycle=123732 vec=13 has_error=1 error_code=00000000 saved_eip=000015b1 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #12 state=6 pc=000015b8 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #12 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #12 iret_eip=00001564 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000015b1 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #13 cycle=125155 vec=13 has_error=1 error_code=00000000 saved_eip=00001605 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #13 state=6 pc=0000160c cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #13 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #13 iret_eip=000015b8 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001605 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #14 cycle=126585 vec=13 has_error=1 error_code=00000000 saved_eip=00001659 | pre-bus dr=2 dw=0 ir=1 io=0
+EXCSTATE #14 state=6 pc=00001660 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #14 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #14 iret_eip=0000160c iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001659 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #15 cycle=128022 vec=13 has_error=1 error_code=00000000 saved_eip=000016ad | pre-bus dr=4 dw=0 ir=2 io=0
+EXCSTATE #15 state=6 pc=000016b4 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #15 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #15 iret_eip=00001660 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000016ad gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #16 cycle=131908 vec=13 has_error=1 error_code=00000000 saved_eip=000018d2 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #16 state=6 pc=000018d9 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000242 edi=00021000 ebp=00000000
+EXCSEGS #16 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #16 iret_eip=000016b4 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000018d2 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #17 cycle=133114 vec=13 has_error=1 error_code=00000000 saved_eip=00001926 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #17 state=6 pc=0000192d cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #17 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #17 iret_eip=000018d9 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001926 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #18 cycle=134320 vec=13 has_error=1 error_code=00000000 saved_eip=0000197a | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #18 state=6 pc=00001981 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #18 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #18 iret_eip=0000192d iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000197a gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #19 cycle=135526 vec=13 has_error=1 error_code=00000000 saved_eip=000019ce | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #19 state=6 pc=000019d5 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #19 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #19 iret_eip=00001981 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000019ce gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #20 cycle=136732 vec=13 has_error=1 error_code=00000000 saved_eip=00001a22 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #20 state=6 pc=00001a29 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #20 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #20 iret_eip=000019d5 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001a22 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #21 cycle=137938 vec=13 has_error=1 error_code=00000000 saved_eip=00001a76 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #21 state=6 pc=00001a7d cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #21 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #21 iret_eip=00001a29 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001a76 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #22 cycle=139144 vec=13 has_error=1 error_code=00000000 saved_eip=00001aca | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #22 state=6 pc=00001ad1 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #22 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #22 iret_eip=00001a7d iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001aca gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #23 cycle=140350 vec=13 has_error=1 error_code=00000000 saved_eip=00001b1e | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #23 state=6 pc=00001b25 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #23 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #23 iret_eip=00001ad1 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001b1e gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #24 cycle=141556 vec=13 has_error=1 error_code=00000000 saved_eip=00001b72 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #24 state=6 pc=00001b79 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #24 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #24 iret_eip=00001b25 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001b72 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #25 cycle=142762 vec=13 has_error=1 error_code=00000000 saved_eip=00001bc6 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #25 state=6 pc=00001bcd cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #25 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #25 iret_eip=00001b79 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001bc6 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #26 cycle=143968 vec=13 has_error=1 error_code=00000000 saved_eip=00001c1a | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #26 state=6 pc=00001c21 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #26 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #26 iret_eip=00001bcd iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001c1a gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #27 cycle=145174 vec=13 has_error=1 error_code=00000000 saved_eip=00001c6e | pre-bus dr=0 dw=0 ir=2 io=0
+EXCSTATE #27 state=6 pc=00001c75 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #27 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #27 iret_eip=00001c21 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001c6e gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #28 cycle=146380 vec=13 has_error=1 error_code=00000000 saved_eip=00001cc2 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #28 state=6 pc=00001cc9 cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #28 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #28 iret_eip=00001c75 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001cc2 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #29 cycle=147586 vec=13 has_error=1 error_code=00000000 saved_eip=00001d16 | pre-bus dr=0 dw=0 ir=1 io=0
+EXCSTATE #29 state=6 pc=00001d1d cr2=cafebabe cr0=60000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000202 edi=00021000 ebp=00000000
+EXCSEGS #29 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #29 iret_eip=00001cc9 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001d16 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+HALTSTATE state=5 pc=00001e18 insn_start=00001e17 exc_vec=13 exc_err=00000000 exc_has=1 exc_saved=00001d16 cr2=cafebabe df_halt=0 intr_vec=13 intr_sw=0 intr_ext=0 intr_derived=0 intr_ph=12
+OBSLOG #0 vec=13 err=00000000 cr2=cafebabe saved_eip=000011c1
+OBSLOG #1 vec=13 err=00000000 cr2=cafebabe saved_eip=00001215
+OBSLOG #2 vec=13 err=00000000 cr2=cafebabe saved_eip=00001269
+OBSLOG #3 vec=13 err=00000000 cr2=cafebabe saved_eip=000012bd
+OBSLOG #4 vec=13 err=00000000 cr2=cafebabe saved_eip=00001311
+OBSLOG #5 vec=13 err=00000000 cr2=cafebabe saved_eip=00001365
+OBSLOG #6 vec=13 err=00000000 cr2=cafebabe saved_eip=000013b9
+OBSLOG #7 vec=13 err=00000000 cr2=cafebabe saved_eip=0000140d
+OBSLOG #8 vec=13 err=00000000 cr2=cafebabe saved_eip=00001461
+OBSLOG #9 vec=13 err=00000000 cr2=cafebabe saved_eip=000014b5
+OBSLOG #10 vec=13 err=00000000 cr2=cafebabe saved_eip=00001509
+OBSLOG #11 vec=13 err=00000000 cr2=cafebabe saved_eip=0000155d
+OBSLOG #12 vec=13 err=00000000 cr2=cafebabe saved_eip=000015b1
+OBSLOG #13 vec=13 err=00000000 cr2=cafebabe saved_eip=00001605
+OBSLOG #14 vec=13 err=00000000 cr2=cafebabe saved_eip=00001659
+OBSLOG #15 vec=13 err=00000000 cr2=cafebabe saved_eip=000016ad
+OBSLOG #16 vec=13 err=00000000 cr2=cafebabe saved_eip=000018d2
+OBSLOG #17 vec=13 err=00000000 cr2=cafebabe saved_eip=00001926
+OBSLOG #18 vec=13 err=00000000 cr2=cafebabe saved_eip=0000197a
+OBSLOG #19 vec=13 err=00000000 cr2=cafebabe saved_eip=000019ce
+OBSLOG #20 vec=13 err=00000000 cr2=cafebabe saved_eip=00001a22
+OBSLOG #21 vec=13 err=00000000 cr2=cafebabe saved_eip=00001a76
+OBSLOG #22 vec=13 err=00000000 cr2=cafebabe saved_eip=00001aca
+OBSLOG #23 vec=13 err=00000000 cr2=cafebabe saved_eip=00001b1e
+OBSLOG #24 vec=13 err=00000000 cr2=cafebabe saved_eip=00001b72
+OBSLOG #25 vec=13 err=00000000 cr2=cafebabe saved_eip=00001bc6
+OBSLOG #26 vec=13 err=00000000 cr2=cafebabe saved_eip=00001c1a
+OBSLOG #27 vec=13 err=00000000 cr2=cafebabe saved_eip=00001c6e
+OBSLOG #28 vec=13 err=00000000 cr2=cafebabe saved_eip=00001cc2
+OBSLOG #29 vec=13 err=00000000 cr2=cafebabe saved_eip=00001d16
+STAGE #0 cycle=106551 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=107974 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000011c8 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #2 cycle=109404 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=0000121c cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #3 cycle=110841 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001270 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #4 cycle=112278 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000012c4 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #5 cycle=113701 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001318 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #6 cycle=115131 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=0000136c cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #7 cycle=116568 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000013c0 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #8 cycle=118005 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001414 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #9 cycle=119428 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001468 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #10 cycle=120858 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000014bc cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #11 cycle=122295 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001510 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #12 cycle=123732 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001564 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #13 cycle=125155 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000015b8 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #14 cycle=126585 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=0000160c cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #15 cycle=128022 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001660 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #16 cycle=131908 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000016b4 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #17 cycle=133114 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000018d9 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #18 cycle=134320 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=0000192d cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #19 cycle=135526 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001981 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #20 cycle=136732 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000019d5 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #21 cycle=137938 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001a29 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #22 cycle=139144 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001a7d cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #23 cycle=140350 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001ad1 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #24 cycle=141556 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001b25 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #25 cycle=142762 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001b79 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #26 cycle=143968 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001bcd cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #27 cycle=145174 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001c21 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #28 cycle=146380 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001c75 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #29 cycle=147586 vec=13 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001cc9 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+CHECK PASS: cmp8 final signature expected=600d5a5a actual=600d5a5a
+CHECK PASS: cmp8 final marker expected=000000ee actual=000000ee
+CHECK PASS: cmp8 ended in S_HALT expected=1 actual=1
+CHECK PASS: cmp8 saw exactly 30 #GP exception events expected=1 actual=1
+CHECK PASS: cmp8 handler logged exactly 30 exceptions expected=0000001e actual=0000001e
+CHECK PASS: cmp8 issued no port I/O expected=1 actual=1
+CHECK PASS: cmp8 had no injected/unexpected bus error expected=1 actual=1
+CHECK PASS: slot0 ran with CR0.PG=1 expected=1 actual=1
+CHECK PASS: slot15 ran with CR0.PG=1 expected=1 actual=1
+CHECK PASS: slot16 ran with CR0.PG=0 expected=1 actual=1
+CHECK PASS: slot29 ran with CR0.PG=0 expected=1 actual=1
+CHECK PASS: slot0 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot0 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot0 #GP has error code expected=1 actual=1
+CHECK PASS: slot0 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot0 saved EIP = cmpxchg8b start expected=000011c1 actual=000011c1
+CHECK PASS: slot0 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000011c8 actual=000011c8
+CHECK PASS: slot0 insn_start = cmpxchg8b start expected=000011c1 actual=000011c1
+CHECK PASS: slot0 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot0 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot0 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot0 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot0 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot0 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot0 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot0 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot0 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot0 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot0 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot0 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot0 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot0 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot0 OBSLOG saved EIP expected=000011c1 actual=000011c1
+CHECK PASS: slot0 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot0 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot0 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot0 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot0 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot0 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot0 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot0 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot0 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot0 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot1 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot1 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot1 #GP has error code expected=1 actual=1
+CHECK PASS: slot1 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot1 saved EIP = cmpxchg8b start expected=00001215 actual=00001215
+CHECK PASS: slot1 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=0000121c actual=0000121c
+CHECK PASS: slot1 insn_start = cmpxchg8b start expected=00001215 actual=00001215
+CHECK PASS: slot1 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot1 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot1 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot1 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot1 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot1 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot1 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot1 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot1 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot1 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot1 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot1 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot1 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot1 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot1 OBSLOG saved EIP expected=00001215 actual=00001215
+CHECK PASS: slot1 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot1 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot1 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot1 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot1 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot1 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot1 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot1 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot1 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot1 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot2 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot2 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot2 #GP has error code expected=1 actual=1
+CHECK PASS: slot2 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot2 saved EIP = cmpxchg8b start expected=00001269 actual=00001269
+CHECK PASS: slot2 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001270 actual=00001270
+CHECK PASS: slot2 insn_start = cmpxchg8b start expected=00001269 actual=00001269
+CHECK PASS: slot2 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot2 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot2 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot2 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot2 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot2 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot2 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot2 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot2 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot2 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot2 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot2 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot2 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot2 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot2 OBSLOG saved EIP expected=00001269 actual=00001269
+CHECK PASS: slot2 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot2 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot2 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot2 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot2 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot2 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot2 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot2 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot2 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot2 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot3 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot3 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot3 #GP has error code expected=1 actual=1
+CHECK PASS: slot3 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot3 saved EIP = cmpxchg8b start expected=000012bd actual=000012bd
+CHECK PASS: slot3 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000012c4 actual=000012c4
+CHECK PASS: slot3 insn_start = cmpxchg8b start expected=000012bd actual=000012bd
+CHECK PASS: slot3 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot3 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot3 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot3 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot3 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot3 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot3 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot3 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot3 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot3 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot3 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot3 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot3 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot3 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot3 OBSLOG saved EIP expected=000012bd actual=000012bd
+CHECK PASS: slot3 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot3 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot3 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot3 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[2] not a write expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[2] walker bypass read expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[2] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[3] not a write expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[3] walker bypass read expected=1 actual=1
+CHECK PASS: slot3 PG1 EXDBUS[3] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot3 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot3 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot3 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot3 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot3 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot4 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot4 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot4 #GP has error code expected=1 actual=1
+CHECK PASS: slot4 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot4 saved EIP = cmpxchg8b start expected=00001311 actual=00001311
+CHECK PASS: slot4 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001318 actual=00001318
+CHECK PASS: slot4 insn_start = cmpxchg8b start expected=00001311 actual=00001311
+CHECK PASS: slot4 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot4 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot4 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot4 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot4 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot4 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot4 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot4 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot4 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot4 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot4 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot4 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot4 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot4 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot4 OBSLOG saved EIP expected=00001311 actual=00001311
+CHECK PASS: slot4 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot4 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot4 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot4 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot4 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot4 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot4 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot4 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot4 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot4 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot5 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot5 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot5 #GP has error code expected=1 actual=1
+CHECK PASS: slot5 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot5 saved EIP = cmpxchg8b start expected=00001365 actual=00001365
+CHECK PASS: slot5 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=0000136c actual=0000136c
+CHECK PASS: slot5 insn_start = cmpxchg8b start expected=00001365 actual=00001365
+CHECK PASS: slot5 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot5 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot5 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot5 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot5 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot5 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot5 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot5 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot5 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot5 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot5 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot5 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot5 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot5 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot5 OBSLOG saved EIP expected=00001365 actual=00001365
+CHECK PASS: slot5 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot5 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot5 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot5 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot5 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot5 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot5 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot5 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot5 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot5 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot6 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot6 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot6 #GP has error code expected=1 actual=1
+CHECK PASS: slot6 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot6 saved EIP = cmpxchg8b start expected=000013b9 actual=000013b9
+CHECK PASS: slot6 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000013c0 actual=000013c0
+CHECK PASS: slot6 insn_start = cmpxchg8b start expected=000013b9 actual=000013b9
+CHECK PASS: slot6 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot6 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot6 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot6 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot6 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot6 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot6 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot6 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot6 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot6 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot6 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot6 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot6 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot6 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot6 OBSLOG saved EIP expected=000013b9 actual=000013b9
+CHECK PASS: slot6 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot6 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot6 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot6 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot6 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot6 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot6 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot6 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot6 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot6 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot7 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot7 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot7 #GP has error code expected=1 actual=1
+CHECK PASS: slot7 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot7 saved EIP = cmpxchg8b start expected=0000140d actual=0000140d
+CHECK PASS: slot7 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001414 actual=00001414
+CHECK PASS: slot7 insn_start = cmpxchg8b start expected=0000140d actual=0000140d
+CHECK PASS: slot7 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot7 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot7 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot7 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot7 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot7 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot7 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot7 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot7 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot7 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot7 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot7 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot7 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot7 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot7 OBSLOG saved EIP expected=0000140d actual=0000140d
+CHECK PASS: slot7 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot7 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot7 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot7 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[2] not a write expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[2] walker bypass read expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[2] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[3] not a write expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[3] walker bypass read expected=1 actual=1
+CHECK PASS: slot7 PG1 EXDBUS[3] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot7 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot7 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot7 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot7 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot7 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot8 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot8 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot8 #GP has error code expected=1 actual=1
+CHECK PASS: slot8 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot8 saved EIP = cmpxchg8b start expected=00001461 actual=00001461
+CHECK PASS: slot8 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001468 actual=00001468
+CHECK PASS: slot8 insn_start = cmpxchg8b start expected=00001461 actual=00001461
+CHECK PASS: slot8 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot8 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot8 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot8 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot8 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot8 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot8 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot8 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot8 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot8 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot8 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot8 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot8 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot8 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot8 OBSLOG saved EIP expected=00001461 actual=00001461
+CHECK PASS: slot8 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot8 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot8 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot8 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot8 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot8 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot8 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot8 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot8 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot8 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot9 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot9 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot9 #GP has error code expected=1 actual=1
+CHECK PASS: slot9 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot9 saved EIP = cmpxchg8b start expected=000014b5 actual=000014b5
+CHECK PASS: slot9 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000014bc actual=000014bc
+CHECK PASS: slot9 insn_start = cmpxchg8b start expected=000014b5 actual=000014b5
+CHECK PASS: slot9 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot9 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot9 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot9 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot9 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot9 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot9 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot9 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot9 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot9 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot9 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot9 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot9 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot9 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot9 OBSLOG saved EIP expected=000014b5 actual=000014b5
+CHECK PASS: slot9 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot9 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot9 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot9 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot9 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot9 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot9 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot9 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot9 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot9 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot10 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot10 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot10 #GP has error code expected=1 actual=1
+CHECK PASS: slot10 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot10 saved EIP = cmpxchg8b start expected=00001509 actual=00001509
+CHECK PASS: slot10 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001510 actual=00001510
+CHECK PASS: slot10 insn_start = cmpxchg8b start expected=00001509 actual=00001509
+CHECK PASS: slot10 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot10 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot10 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot10 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot10 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot10 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot10 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot10 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot10 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot10 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot10 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot10 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot10 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot10 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot10 OBSLOG saved EIP expected=00001509 actual=00001509
+CHECK PASS: slot10 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot10 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot10 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot10 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot10 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot10 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot10 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot10 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot10 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot10 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot11 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot11 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot11 #GP has error code expected=1 actual=1
+CHECK PASS: slot11 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot11 saved EIP = cmpxchg8b start expected=0000155d actual=0000155d
+CHECK PASS: slot11 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001564 actual=00001564
+CHECK PASS: slot11 insn_start = cmpxchg8b start expected=0000155d actual=0000155d
+CHECK PASS: slot11 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot11 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot11 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot11 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot11 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot11 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot11 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot11 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot11 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot11 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot11 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot11 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot11 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot11 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot11 OBSLOG saved EIP expected=0000155d actual=0000155d
+CHECK PASS: slot11 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot11 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot11 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot11 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[2] not a write expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[2] walker bypass read expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[2] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[3] not a write expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[3] walker bypass read expected=1 actual=1
+CHECK PASS: slot11 PG1 EXDBUS[3] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot11 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot11 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot11 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot11 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot11 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot12 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot12 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot12 #GP has error code expected=1 actual=1
+CHECK PASS: slot12 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot12 saved EIP = cmpxchg8b start expected=000015b1 actual=000015b1
+CHECK PASS: slot12 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000015b8 actual=000015b8
+CHECK PASS: slot12 insn_start = cmpxchg8b start expected=000015b1 actual=000015b1
+CHECK PASS: slot12 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot12 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot12 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot12 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot12 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot12 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot12 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot12 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot12 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot12 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot12 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot12 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot12 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot12 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot12 OBSLOG saved EIP expected=000015b1 actual=000015b1
+CHECK PASS: slot12 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot12 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot12 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot12 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot12 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot12 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot12 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot12 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot12 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot12 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot13 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot13 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot13 #GP has error code expected=1 actual=1
+CHECK PASS: slot13 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot13 saved EIP = cmpxchg8b start expected=00001605 actual=00001605
+CHECK PASS: slot13 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=0000160c actual=0000160c
+CHECK PASS: slot13 insn_start = cmpxchg8b start expected=00001605 actual=00001605
+CHECK PASS: slot13 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot13 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot13 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot13 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot13 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot13 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot13 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot13 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot13 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot13 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot13 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot13 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot13 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot13 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot13 OBSLOG saved EIP expected=00001605 actual=00001605
+CHECK PASS: slot13 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot13 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot13 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot13 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot13 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot13 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot13 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot13 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot13 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot13 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot14 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot14 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot14 #GP has error code expected=1 actual=1
+CHECK PASS: slot14 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot14 saved EIP = cmpxchg8b start expected=00001659 actual=00001659
+CHECK PASS: slot14 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001660 actual=00001660
+CHECK PASS: slot14 insn_start = cmpxchg8b start expected=00001659 actual=00001659
+CHECK PASS: slot14 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot14 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot14 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot14 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot14 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot14 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot14 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot14 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot14 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot14 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot14 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot14 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot14 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot14 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot14 OBSLOG saved EIP expected=00001659 actual=00001659
+CHECK PASS: slot14 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot14 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot14 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot14 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot14 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot14 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot14 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot14 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot14 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot14 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot15 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot15 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot15 #GP has error code expected=1 actual=1
+CHECK PASS: slot15 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot15 saved EIP = cmpxchg8b start expected=000016ad actual=000016ad
+CHECK PASS: slot15 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000016b4 actual=000016b4
+CHECK PASS: slot15 insn_start = cmpxchg8b start expected=000016ad actual=000016ad
+CHECK PASS: slot15 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot15 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot15 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot15 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot15 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot15 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot15 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot15 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot15 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot15 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot15 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot15 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot15 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot15 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot15 OBSLOG saved EIP expected=000016ad actual=000016ad
+CHECK PASS: slot15 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot15 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot15 PG1 fetch lines counted expected=1 actual=1
+CHECK PASS: slot15 PG1 dmem reads = 2 per fetched line (fetch walker only) expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[0] not a write expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[0] walker bypass read expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[0] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[1] not a write expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[1] walker bypass read expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[1] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[2] not a write expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[2] walker bypass read expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[2] addr 00020000 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[3] not a write expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[3] walker bypass read expected=1 actual=1
+CHECK PASS: slot15 PG1 EXDBUS[3] addr 00021004 is fetch-walk PDE/PTE only expected=1 actual=1
+CHECK PASS: slot15 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot15 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot15 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot15 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot15 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot16 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot16 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot16 #GP has error code expected=1 actual=1
+CHECK PASS: slot16 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot16 saved EIP = cmpxchg8b start expected=000018d2 actual=000018d2
+CHECK PASS: slot16 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000018d9 actual=000018d9
+CHECK PASS: slot16 insn_start = cmpxchg8b start expected=000018d2 actual=000018d2
+CHECK PASS: slot16 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot16 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot16 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot16 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot16 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot16 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot16 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot16 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot16 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot16 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot16 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot16 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot16 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot16 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot16 OBSLOG saved EIP expected=000018d2 actual=000018d2
+CHECK PASS: slot16 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot16 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot16 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot16 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot16 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot16 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot16 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot16 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot17 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot17 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot17 #GP has error code expected=1 actual=1
+CHECK PASS: slot17 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot17 saved EIP = cmpxchg8b start expected=00001926 actual=00001926
+CHECK PASS: slot17 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=0000192d actual=0000192d
+CHECK PASS: slot17 insn_start = cmpxchg8b start expected=00001926 actual=00001926
+CHECK PASS: slot17 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot17 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot17 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot17 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot17 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot17 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot17 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot17 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot17 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot17 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot17 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot17 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot17 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot17 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot17 OBSLOG saved EIP expected=00001926 actual=00001926
+CHECK PASS: slot17 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot17 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot17 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot17 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot17 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot17 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot17 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot17 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot18 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot18 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot18 #GP has error code expected=1 actual=1
+CHECK PASS: slot18 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot18 saved EIP = cmpxchg8b start expected=0000197a actual=0000197a
+CHECK PASS: slot18 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001981 actual=00001981
+CHECK PASS: slot18 insn_start = cmpxchg8b start expected=0000197a actual=0000197a
+CHECK PASS: slot18 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot18 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot18 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot18 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot18 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot18 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot18 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot18 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot18 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot18 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot18 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot18 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot18 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot18 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot18 OBSLOG saved EIP expected=0000197a actual=0000197a
+CHECK PASS: slot18 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot18 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot18 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot18 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot18 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot18 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot18 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot18 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot19 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot19 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot19 #GP has error code expected=1 actual=1
+CHECK PASS: slot19 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot19 saved EIP = cmpxchg8b start expected=000019ce actual=000019ce
+CHECK PASS: slot19 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=000019d5 actual=000019d5
+CHECK PASS: slot19 insn_start = cmpxchg8b start expected=000019ce actual=000019ce
+CHECK PASS: slot19 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot19 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot19 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot19 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot19 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot19 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot19 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot19 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot19 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot19 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot19 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot19 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot19 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot19 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot19 OBSLOG saved EIP expected=000019ce actual=000019ce
+CHECK PASS: slot19 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot19 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot19 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot19 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot19 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot19 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot19 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot19 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot20 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot20 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot20 #GP has error code expected=1 actual=1
+CHECK PASS: slot20 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot20 saved EIP = cmpxchg8b start expected=00001a22 actual=00001a22
+CHECK PASS: slot20 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001a29 actual=00001a29
+CHECK PASS: slot20 insn_start = cmpxchg8b start expected=00001a22 actual=00001a22
+CHECK PASS: slot20 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot20 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot20 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot20 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot20 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot20 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot20 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot20 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot20 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot20 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot20 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot20 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot20 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot20 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot20 OBSLOG saved EIP expected=00001a22 actual=00001a22
+CHECK PASS: slot20 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot20 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot20 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot20 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot20 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot20 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot20 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot20 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot21 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot21 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot21 #GP has error code expected=1 actual=1
+CHECK PASS: slot21 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot21 saved EIP = cmpxchg8b start expected=00001a76 actual=00001a76
+CHECK PASS: slot21 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001a7d actual=00001a7d
+CHECK PASS: slot21 insn_start = cmpxchg8b start expected=00001a76 actual=00001a76
+CHECK PASS: slot21 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot21 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot21 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot21 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot21 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot21 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot21 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot21 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot21 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot21 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot21 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot21 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot21 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot21 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot21 OBSLOG saved EIP expected=00001a76 actual=00001a76
+CHECK PASS: slot21 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot21 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot21 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot21 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot21 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot21 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot21 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot21 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot22 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot22 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot22 #GP has error code expected=1 actual=1
+CHECK PASS: slot22 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot22 saved EIP = cmpxchg8b start expected=00001aca actual=00001aca
+CHECK PASS: slot22 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001ad1 actual=00001ad1
+CHECK PASS: slot22 insn_start = cmpxchg8b start expected=00001aca actual=00001aca
+CHECK PASS: slot22 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot22 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot22 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot22 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot22 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot22 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot22 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot22 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot22 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot22 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot22 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot22 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot22 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot22 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot22 OBSLOG saved EIP expected=00001aca actual=00001aca
+CHECK PASS: slot22 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot22 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot22 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot22 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot22 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot22 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot22 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot22 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot23 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot23 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot23 #GP has error code expected=1 actual=1
+CHECK PASS: slot23 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot23 saved EIP = cmpxchg8b start expected=00001b1e actual=00001b1e
+CHECK PASS: slot23 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001b25 actual=00001b25
+CHECK PASS: slot23 insn_start = cmpxchg8b start expected=00001b1e actual=00001b1e
+CHECK PASS: slot23 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot23 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot23 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot23 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot23 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot23 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot23 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot23 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot23 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot23 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot23 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot23 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot23 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot23 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot23 OBSLOG saved EIP expected=00001b1e actual=00001b1e
+CHECK PASS: slot23 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot23 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot23 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot23 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot23 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot23 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot23 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot23 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot24 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot24 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot24 #GP has error code expected=1 actual=1
+CHECK PASS: slot24 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot24 saved EIP = cmpxchg8b start expected=00001b72 actual=00001b72
+CHECK PASS: slot24 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001b79 actual=00001b79
+CHECK PASS: slot24 insn_start = cmpxchg8b start expected=00001b72 actual=00001b72
+CHECK PASS: slot24 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot24 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot24 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot24 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot24 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot24 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot24 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot24 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot24 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot24 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot24 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot24 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot24 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot24 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot24 OBSLOG saved EIP expected=00001b72 actual=00001b72
+CHECK PASS: slot24 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot24 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot24 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot24 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot24 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot24 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot24 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot24 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot25 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot25 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot25 #GP has error code expected=1 actual=1
+CHECK PASS: slot25 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot25 saved EIP = cmpxchg8b start expected=00001bc6 actual=00001bc6
+CHECK PASS: slot25 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001bcd actual=00001bcd
+CHECK PASS: slot25 insn_start = cmpxchg8b start expected=00001bc6 actual=00001bc6
+CHECK PASS: slot25 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot25 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot25 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot25 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot25 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot25 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot25 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot25 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot25 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot25 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot25 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot25 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot25 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot25 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot25 OBSLOG saved EIP expected=00001bc6 actual=00001bc6
+CHECK PASS: slot25 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot25 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot25 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot25 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot25 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot25 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot25 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot25 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot26 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot26 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot26 #GP has error code expected=1 actual=1
+CHECK PASS: slot26 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot26 saved EIP = cmpxchg8b start expected=00001c1a actual=00001c1a
+CHECK PASS: slot26 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001c21 actual=00001c21
+CHECK PASS: slot26 insn_start = cmpxchg8b start expected=00001c1a actual=00001c1a
+CHECK PASS: slot26 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot26 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot26 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot26 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot26 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot26 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot26 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot26 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot26 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot26 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot26 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot26 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot26 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot26 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot26 OBSLOG saved EIP expected=00001c1a actual=00001c1a
+CHECK PASS: slot26 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot26 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot26 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot26 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot26 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot26 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot26 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot26 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot27 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot27 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot27 #GP has error code expected=1 actual=1
+CHECK PASS: slot27 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot27 saved EIP = cmpxchg8b start expected=00001c6e actual=00001c6e
+CHECK PASS: slot27 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001c75 actual=00001c75
+CHECK PASS: slot27 insn_start = cmpxchg8b start expected=00001c6e actual=00001c6e
+CHECK PASS: slot27 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot27 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot27 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot27 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot27 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot27 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot27 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot27 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot27 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot27 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot27 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot27 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot27 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot27 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot27 OBSLOG saved EIP expected=00001c6e actual=00001c6e
+CHECK PASS: slot27 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot27 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot27 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot27 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot27 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot27 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot27 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot27 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot28 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot28 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot28 #GP has error code expected=1 actual=1
+CHECK PASS: slot28 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot28 saved EIP = cmpxchg8b start expected=00001cc2 actual=00001cc2
+CHECK PASS: slot28 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001cc9 actual=00001cc9
+CHECK PASS: slot28 insn_start = cmpxchg8b start expected=00001cc2 actual=00001cc2
+CHECK PASS: slot28 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot28 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot28 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot28 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot28 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot28 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot28 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot28 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot28 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot28 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot28 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot28 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot28 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot28 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot28 OBSLOG saved EIP expected=00001cc2 actual=00001cc2
+CHECK PASS: slot28 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot28 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot28 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot28 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot28 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot28 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot28 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot28 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: slot29 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: slot29 vector is #GP(13) expected=1 actual=1
+CHECK PASS: slot29 #GP has error code expected=1 actual=1
+CHECK PASS: slot29 #GP error code is 0 expected=00000000 actual=00000000
+CHECK PASS: slot29 saved EIP = cmpxchg8b start expected=00001d16 actual=00001d16
+CHECK PASS: slot29 exc snapshot pc_q = start+7 (current pc shadow), saved EIP is start expected=00001d1d actual=00001d1d
+CHECK PASS: slot29 insn_start = cmpxchg8b start expected=00001d16 actual=00001d16
+CHECK PASS: slot29 CR2 untouched by #GP expected=cafebabe actual=cafebabe
+CHECK PASS: slot29 exited in S_EXC expected=00000006 actual=00000006
+CHECK PASS: slot29 snapshot CPL0 code32 expected=1 actual=1
+CHECK PASS: slot29 EAX uncommitted at fault expected=eeff0011 actual=eeff0011
+CHECK PASS: slot29 EDX uncommitted at fault expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot29 EBX uncommitted at fault expected=12345678 actual=12345678
+CHECK PASS: slot29 ECX uncommitted at fault expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot29 EFLAGS uncommitted at fault expected=00000202 actual=00000202
+CHECK PASS: slot29 ESP uncommitted at fault expected=00090000 actual=00090000
+CHECK PASS: slot29 SS.base preserved expected=00000000 actual=00000000
+CHECK PASS: slot29 CS/SS selectors preserved expected=1 actual=1
+CHECK PASS: slot29 OBSLOG vec expected=0000000d actual=0000000d
+CHECK PASS: slot29 OBSLOG error code expected=00000000 actual=00000000
+CHECK PASS: slot29 OBSLOG CR2 expected=cafebabe actual=cafebabe
+CHECK PASS: slot29 OBSLOG saved EIP expected=00001d16 actual=00001d16
+CHECK PASS: slot29 data-path dw==0 expected=1 actual=1
+CHECK PASS: slot29 EXDBUS count matches pre-bus counters expected=1 actual=1
+CHECK PASS: slot29 PG0 #GP: zero physical dmem transactions expected=1 actual=1
+CHECK PASS: slot29 post-IRET EAX preserved expected=eeff0011 actual=eeff0011
+CHECK PASS: slot29 post-IRET EDX preserved expected=aabbccdd actual=aabbccdd
+CHECK PASS: slot29 post-IRET EBX preserved expected=12345678 actual=12345678
+CHECK PASS: slot29 post-IRET ECX preserved expected=9abcdef0 actual=9abcdef0
+CHECK PASS: slot29 post-IRET EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: PT1[0] still clean after all PG=1 #GP cases expected=00030003 actual=00030003
+CHECK PASS: PT1[1] still clean after all PG=1 #GP cases expected=00031003 actual=00031003
+CHECK PASS: CR2 still sentinel after all #GP cases expected=cafebabe actual=cafebabe
+INFO cmp8 PD_A[0]=00021003 PD_A[1]=00022003
+CHECK PASS: success slot30 EAX expected=11223344 actual=11223344
+CHECK PASS: success slot30 EDX expected=55667788 actual=55667788
+CHECK PASS: success slot30 EBX expected=01020304 actual=01020304
+CHECK PASS: success slot30 ECX expected=05060708 actual=05060708
+CHECK PASS: success slot30 EFLAGS (ZF only change) expected=00000202 actual=00000202
+CHECK PASS: success slot31 EAX expected=11223344 actual=11223344
+CHECK PASS: success slot31 EDX expected=55667788 actual=55667788
+CHECK PASS: success slot31 EBX expected=cafebabe actual=cafebabe
+CHECK PASS: success slot31 ECX expected=0badf00d actual=0badf00d
+CHECK PASS: success slot31 EFLAGS (ZF only change) expected=00000242 actual=00000242
+CHECK PASS: success slot32 EAX expected=11111111 actual=11111111
+CHECK PASS: success slot32 EDX expected=22222222 actual=22222222
+CHECK PASS: success slot32 EBX expected=11121314 actual=11121314
+CHECK PASS: success slot32 ECX expected=15161718 actual=15161718
+CHECK PASS: success slot32 EFLAGS (ZF only change) expected=00000202 actual=00000202
+CHECK PASS: success slot33 EAX expected=11111111 actual=11111111
+CHECK PASS: success slot33 EDX expected=22222222 actual=22222222
+CHECK PASS: success slot33 EBX expected=89abcdef actual=89abcdef
+CHECK PASS: success slot33 ECX expected=01234567 actual=01234567
+CHECK PASS: success slot33 EFLAGS (ZF only change) expected=00000242 actual=00000242
+CHECK PASS: success slot34 EAX expected=99aabbcc actual=99aabbcc
+CHECK PASS: success slot34 EDX expected=ddeeff00 actual=ddeeff00
+CHECK PASS: success slot34 EBX expected=13572468 actual=13572468
+CHECK PASS: success slot34 ECX expected=24681357 actual=24681357
+CHECK PASS: success slot34 EFLAGS (ZF only change) expected=00000242 actual=00000242
+CHECK PASS: success slot35 EAX expected=cafebabe actual=cafebabe
+CHECK PASS: success slot35 EDX expected=0badf00d actual=0badf00d
+CHECK PASS: success slot35 EBX expected=aaaa5555 actual=aaaa5555
+CHECK PASS: success slot35 ECX expected=5555aaaa actual=5555aaaa
+CHECK PASS: success slot35 EFLAGS (ZF only change) expected=00000202 actual=00000202
+CHECK PASS: phys 0x30000 low dword written by slot33 expected=89abcdef actual=89abcdef
+CHECK PASS: phys 0x30004 high dword written by slot33 expected=01234567 actual=01234567
+CHECK PASS: phys 0x30FF0 low dword written by slot31 expected=cafebabe actual=cafebabe
+CHECK PASS: phys 0x30FF4 high dword written by slot31 expected=0badf00d actual=0badf00d
+CHECK PASS: phys 0x30FF8 low dword written by slot34 (PG=0 0xFF8) expected=13572468 actual=13572468
+CHECK PASS: phys 0x30FFC high dword written by slot34 (PG=0 0xFF8) expected=24681357 actual=24681357
+CHECK PASS: guard 0x30FE0 untouched expected=aaaa0000 actual=aaaa0000
+CHECK PASS: guard 0x30FE4 untouched expected=bbbb0001 actual=bbbb0001
+CHECK PASS: guard 0x30FE8 untouched expected=cccc0002 actual=cccc0002
+CHECK PASS: guard 0x30FEC untouched expected=dddd0003 actual=dddd0003
+CHECK PASS: next page 0x31000 low untouched (no cross-page write) expected=600dcafe actual=600dcafe
+CHECK PASS: next page 0x31004 high untouched (no cross-page write) expected=0badbeef actual=0badbeef
+CHECK PASS: interior target 0x30F00 untouched expected=01010101 actual=01010101
+CHECK PASS: interior target 0x30F04 untouched expected=02020202 actual=02020202
+CHECK PASS: PG1 page1 sentinel low still intact expected=600dcafe actual=600dcafe
+CHECK PASS: PG1 page1 sentinel high still intact expected=0badbeef actual=0badbeef
+CHECK PASS: exactly 3 size=3 writes to targets (got 3 of 3 total size3 writes) expected=1 actual=1
+CHECK PASS: no other size=3 writes anywhere (got 3) expected=1 actual=1
+CHECK PASS: no size=3 bus reads (got 0) expected=1 actual=1
+CHECK PASS: S3 write#0 address (PG1 slot31) expected=00030ff0 actual=00030ff0
+CHECK PASS: S3 write#0 low dword = EBX expected=cafebabe actual=cafebabe
+CHECK PASS: S3 write#0 high dword = ECX expected=0badf00d actual=0badf00d
+CHECK PASS: S3 write#1 address (PG1 slot33) expected=00030000 actual=00030000
+CHECK PASS: S3 write#1 low dword = EBX expected=89abcdef actual=89abcdef
+CHECK PASS: S3 write#1 high dword = ECX expected=01234567 actual=01234567
+CHECK PASS: S3 write#2 address (PG0 slot34 legacy 0xFF8) expected=00030ff8 actual=00030ff8
+CHECK PASS: S3 write#2 low dword = EBX expected=13572468 actual=13572468
+CHECK PASS: S3 write#2 high dword = ECX expected=24681357 actual=24681357
+INFO cmp8 checks done: 30 #GP cases + 6 successful CMPXCHG8B cases verified
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\diag_trace\tb_gapfix.sv:590: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.397 s; speed 3.768 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB

@@ -1,0 +1,29 @@
+== building gap_tb ==
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__3.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_gapfix__ALL.a    -pthread -lpthread -latomic   -o gap_tb.exe
+rm Vtb_gapfix__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s1/official_gapfix/work/obj'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.108 MB sources in 11 modules, into 6.983 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 12.928 s (elab=0.046, cvt=1.203, bld=11.517); cpu 0.000 s on 16 threads; allocated 102.590 MB
+BUILD OK
+== RUN cmp8 bin bytes=51206 ==
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+TBSTOP requested by MMIO write to 0xB0F0
+SUMMARY test=cmp8 cycles=1186 tr=84 state=4 sig=00000000 marker=00000000 exc_events=0 obs_cnt=0 io_count=0
+BUSCNT total_dr=16 total_dw=61 total_ir=27 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=535 value=00000000
+S3CNT writes=0 reads=0
+CHECK FAIL: cmp8 final signature expected=600d5a5a actual=00000000
+[11896000] %Fatal: tb_gapfix.sv:471: Assertion failed in tb_gapfix.eq32
+%Error: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:471: Verilog $stop
+Aborting...
+CASE FAIL cmp8 rc=1
+
+--- STDERR ---

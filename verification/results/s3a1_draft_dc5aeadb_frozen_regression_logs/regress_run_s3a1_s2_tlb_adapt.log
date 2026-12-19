@@ -1,0 +1,47 @@
+== RUN s2_main_tlb (bin bytes=57344) ==
+CHECK PASS: TREPZ skip EDX expected=dddd0004 actual=dddd0004
+CHECK PASS: TREPZ skip EBX expected=bbbb0002 actual=bbbb0002
+CHECK PASS: TREPZ skip EBP expected=12340007 actual=12340007
+CHECK PASS: TREPZ skip ESI expected=eeee0005 actual=eeee0005
+CHECK PASS: TREPZ skip EDI expected=00412000 actual=00412000
+CHECK PASS: TREPZ skip ESP expected=00411f00 actual=00411f00
+CHECK PASS: SUP_RW first dword unchanged by user write faults expected=51525354 actual=51525354
+CHECK PASS: SUP_RW+0x100 supervisor WP=1 write persisted expected=c0ffee02 actual=c0ffee02
+CHECK PASS: SUP_RO unchanged by failed supervisor/user writes expected=000000a1 actual=000000a1
+CHECK PASS: phys 0x3E000 (PT2[0]) unchanged by PDE U/S=0 user writes expected=8e8e8e8e actual=8e8e8e8e
+CHECK PASS: phys 0x3F000 (PT2[1]) unchanged by PTE U/S=0 user writes expected=9f9f9f9f actual=9f9f9f9f
+CHECK PASS: DATA_RO phys after COW retry expected=12345678 actual=12345678
+CHECK PASS: DATA_RO phys+4 unchanged expected=0badf00d actual=0badf00d
+CHECK PASS: DATA_RO phys+8 pattern untouched expected=c0c0c0c0 actual=c0c0c0c0
+CHECK PASS: REP committed iteration 0 phys expected=11111111 actual=11111111
+CHECK PASS: REP committed iteration 1 phys expected=22222222 actual=22222222
+CHECK PASS: REP retried iteration 2 phys expected=33333333 actual=33333333
+CHECK PASS: REP retried iteration 3 phys expected=44444444 actual=44444444
+CHECK PASS: REP page2 beyond final EDI untouched expected=3a3a3a3a actual=3a3a3a3a
+CHECK PASS: phys new stack page holds final CAP_TREPZ pushad-frame EDI expected=00412000 actual=00412000
+CHECK PASS: phys new stack page slot 0x3CEFC holds session E pushfd EFLAGS=2 expected=00000002 actual=00000002
+CHECK PASS: phys 0x3C000 offset 0 still zero (no stray writes) expected=00000000 actual=00000000
+CHECK PASS: phys 0x3D000 frame page low dword 0 still zero expected=00000000 actual=00000000
+CHECK PASS: phys 0x3D004 frame page low dword 1 still zero expected=00000000 actual=00000000
+CHECK PASS: E frame page slot +0xFF4 holds the frame's oldEIP expected=004010fa actual=004010fa
+CHECK PASS: E frame oldEIP is the user_e_entry label in user code range expected=1 actual=1
+CHECK PASS: E frame oldEIP (user_e_entry) differs from faulting IRETD saved EIP (kernel identity label) expected=1 actual=1
+CHECK PASS: E frame page slot +0xFF8 holds newCS=0x1B expected=0000001b actual=0000001b
+CHECK PASS: E frame page slot +0xFFC holds newEFLAGS=0x2 expected=00000002 actual=00000002
+CHECK PASS: E old-stack page phys 0x3B000 dword0 oldESP=0x411F00 expected=00411f00 actual=00411f00
+CHECK PASS: E old-stack page phys 0x3B004 dword1 oldSS=0x23 expected=00000023 actual=00000023
+CHECK PASS: PT1[0x12] DATA_RO left RO after prep3 expected=00035005 actual=00035005
+CHECK PASS: PT1[0x17] REP2 repaired to RW expected=0003a007 actual=0003a007
+CHECK PASS: PT1[0x11] final RW mapping to phys 0x3C000 set by session E expected=0003c007 actual=0003c007
+CHECK PASS: PT1[0x1F] final supervisor RW mapping to IRET frame page phys 0x3D000 expected=0003d003 actual=0003d003
+CHECK PASS: PT1[0x20] repaired by #PF handler to phys 0x3B000 P|RW U/S=0 expected=0003b003 actual=0003b003
+CHECK PASS: PT1[0x10] control page unchanged expected=00033007 actual=00033007
+CHECK PASS: PT2[0] unchanged expected=0003e007 actual=0003e007
+CHECK PASS: PT2[1] unchanged U/S=0 expected=0003f003 actual=0003f003
+CHECK PASS: PD[2] final supervisor-only (session B) expected=00023003 actual=00023003
+BATCH4B S2 SELFTEST PASS test=s2_main_tlb_adapt checks completed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_s3a1_s2_tlb_adapt.sv:607: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 3ms; walltime 0.506 s; speed 5.419 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB
+CASE PASS s2_main_tlb_adapt

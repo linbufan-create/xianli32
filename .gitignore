@@ -1,0 +1,9 @@
+# Generated build outputs and local toolchains
+/build/
+/snapshots/
+/verification/build/
+/verification/prep/
+
+# Python bytecode
+__pycache__/
+*.pyc

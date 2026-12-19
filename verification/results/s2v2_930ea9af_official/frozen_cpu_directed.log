@@ -1,0 +1,224 @@
+PG_ON cycle=118574 cr0=e0000011 cr3=00020000
+BUS #0 cyc=118581 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #1 cyc=118582 D RD pa=00021004 bypass=1 be=f wdata=00000000
+BUS #2 cyc=118584 I RD pa=000401e0 bypass=1
+BUS #3 cyc=118599 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #4 cyc=118600 D RD pa=00021030 bypass=1 be=f wdata=00000000
+BUS #5 cyc=118602 D RD pa=0000c008 bypass=1 be=f wdata=00000000
+BUS #6 cyc=118607 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #7 cyc=118608 D RD pa=00021030 bypass=1 be=f wdata=00000000
+BUS #8 cyc=118610 D RD pa=0000c00c bypass=1 be=f wdata=00000000
+BUS #9 cyc=118620 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #10 cyc=118621 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #11 cyc=118623 I RD pa=00060000 bypass=1
+BUS #12 cyc=118636 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #13 cyc=118637 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #14 cyc=118639 I RD pa=00060000 bypass=1
+BUS #15 cyc=118656 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #16 cyc=118657 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #17 cyc=118662 D WR pa=0000b108 bypass=1 be=f wdata=53544550
+BUS #18 cyc=118669 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #19 cyc=118670 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #20 cyc=118672 I RD pa=00060000 bypass=1
+BUS #21 cyc=118685 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #22 cyc=118686 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #23 cyc=118688 D RD pa=00070000 bypass=1 be=f wdata=00000000
+BUS #24 cyc=118699 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #25 cyc=118700 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #26 cyc=118702 I RD pa=00060010 bypass=1
+BUS #27 cyc=118715 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #28 cyc=118716 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #29 cyc=118721 D WR pa=0000b10c bypass=1 be=f wdata=a5a50001
+BUS #30 cyc=118728 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #31 cyc=118729 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #32 cyc=118731 I RD pa=00060010 bypass=1
+BUS #33 cyc=118748 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #34 cyc=118749 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #35 cyc=118754 D WR pa=00070004 bypass=1 be=f wdata=11223344
+BUS #36 cyc=118761 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #37 cyc=118762 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #38 cyc=118764 I RD pa=00060010 bypass=1
+BUS #39 cyc=118770 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #40 cyc=118771 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #41 cyc=118773 I RD pa=00060020 bypass=1
+BUS #42 cyc=118784 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #43 cyc=118785 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #44 cyc=118787 D RD pa=00070004 bypass=1 be=f wdata=00000000
+BUS #45 cyc=118798 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #46 cyc=118799 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #47 cyc=118801 I RD pa=00060020 bypass=1
+BUS #48 cyc=118814 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #49 cyc=118815 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #50 cyc=118820 D WR pa=0000b110 bypass=1 be=f wdata=11223344
+BUS #51 cyc=118827 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #52 cyc=118828 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #53 cyc=118830 I RD pa=00060020 bypass=1
+BUS #54 cyc=118846 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #55 cyc=118847 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #56 cyc=118849 I RD pa=00060020 bypass=1
+BUS #57 cyc=118859 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #58 cyc=118860 D RD pa=00021030 bypass=1 be=f wdata=00000000
+BUS #59 cyc=118862 D RD pa=0000c010 bypass=1 be=f wdata=00000000
+BUS #60 cyc=118867 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #61 cyc=118868 D RD pa=00021030 bypass=1 be=f wdata=00000000
+BUS #62 cyc=118870 D RD pa=0000c014 bypass=1 be=f wdata=00000000
+BUS #63 cyc=118880 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #64 cyc=118881 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #65 cyc=118883 I RD pa=00060020 bypass=1
+BUS #66 cyc=118889 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #67 cyc=118890 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #68 cyc=118892 I RD pa=00060030 bypass=1
+BUS #69 cyc=118907 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #70 cyc=118908 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #71 cyc=118910 I RD pa=00060030 bypass=1
+BUS #72 cyc=118926 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #73 cyc=118927 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #74 cyc=118929 I RD pa=00060030 bypass=1
+BUS #75 cyc=118946 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #76 cyc=118947 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #77 cyc=118949 I RD pa=00060030 bypass=1
+BUS #78 cyc=118956 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #79 cyc=118957 D RD pa=00021200 bypass=1 be=f wdata=00000000
+IO #0 cycle=118960 write=0 addr=03f8 size=2 wdata=00000000
+BUS #80 cyc=118964 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #81 cyc=118965 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #82 cyc=118970 D WR pa=00070008 bypass=1 be=f wdata=000000a5
+BUS #83 cyc=118977 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #84 cyc=118978 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #85 cyc=118980 I RD pa=00060030 bypass=1
+BUS #86 cyc=118987 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #87 cyc=118988 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #88 cyc=118990 I RD pa=00060040 bypass=1
+BUS #89 cyc=119000 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #90 cyc=119001 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #91 cyc=119006 D WR pa=0000b114 bypass=1 be=f wdata=55667788
+BUS #92 cyc=119013 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #93 cyc=119014 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #94 cyc=119016 I RD pa=00060040 bypass=1
+BUS #95 cyc=119029 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #96 cyc=119030 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #97 cyc=119035 D WR pa=0000b13c bypass=1 be=f wdata=0008000c
+BUS #98 cyc=119042 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #99 cyc=119043 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #100 cyc=119045 I RD pa=00060040 bypass=1
+BUS #101 cyc=119058 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #102 cyc=119059 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #103 cyc=119061 D RD pa=00070008 bypass=1 be=f wdata=00000000
+BUS #104 cyc=119072 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #105 cyc=119073 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #106 cyc=119075 I RD pa=00060040 bypass=1
+BUS #107 cyc=119082 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #108 cyc=119083 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #109 cyc=119085 I RD pa=00060050 bypass=1
+BUS #110 cyc=119095 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #111 cyc=119096 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #112 cyc=119101 D WR pa=0000b118 bypass=1 be=f wdata=000000a5
+BUS #113 cyc=119108 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #114 cyc=119109 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #115 cyc=119111 I RD pa=00060050 bypass=1
+BUS #116 cyc=119124 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #117 cyc=119125 D RD pa=00021200 bypass=1 be=f wdata=00000000
+BUS #118 cyc=119127 D RD pa=0007000c bypass=1 be=f wdata=00000000
+BUS #119 cyc=119138 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #120 cyc=119139 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #121 cyc=119141 I RD pa=00060050 bypass=1
+BUS #122 cyc=119154 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #123 cyc=119155 D RD pa=0002102c bypass=1 be=f wdata=00000000
+BUS #124 cyc=119160 D WR pa=0000b11c bypass=1 be=f wdata=44444444
+BUS #125 cyc=119167 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #126 cyc=119168 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #127 cyc=119170 I RD pa=00060050 bypass=1
+BUS #128 cyc=119185 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #129 cyc=119186 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #130 cyc=119188 I RD pa=00060060 bypass=1
+BUS #131 cyc=119205 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #132 cyc=119206 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #133 cyc=119208 I RD pa=00060060 bypass=1
+BUS #134 cyc=119223 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #135 cyc=119224 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #136 cyc=119226 I RD pa=00060060 bypass=1
+BUS #137 cyc=119243 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #138 cyc=119244 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #139 cyc=119246 I RD pa=00060060 bypass=1
+BUS #140 cyc=119254 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #141 cyc=119255 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #142 cyc=119257 I RD pa=00060070 bypass=1
+BUS #143 cyc=119269 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #144 cyc=119270 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #145 cyc=119272 I RD pa=00060070 bypass=1
+BUS #146 cyc=119289 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #147 cyc=119290 D RD pa=00021140 bypass=1 be=f wdata=00000000
+BUS #148 cyc=119292 I RD pa=00060070 bypass=1
+BUS #149 cyc=119299 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #150 cyc=119300 D RD pa=00021204 bypass=1 be=f wdata=00000000
+EXC #0 cycle=119302 vec=14 err=00000003 has_err=1 saved_eip=00050076 cr2=00081000 cpl=0
+BUS #151 cyc=119306 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #152 cyc=119307 D RD pa=00021034 bypass=1 be=f wdata=00000000
+BUS #153 cyc=119309 D RD pa=0000d070 bypass=1 be=f wdata=00000000
+BUS #154 cyc=119314 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #155 cyc=119315 D RD pa=00021034 bypass=1 be=f wdata=00000000
+BUS #156 cyc=119317 D RD pa=0000d074 bypass=1 be=f wdata=00000000
+BUS #157 cyc=119322 D RD pa=00020000 bypass=1 be=f wdata=00000000
+BUS #158 cyc=119323 D RD pa=00021030 bypass=1 be=f wdata=00000000
+BUS #159 cyc=119325 D RD pa=0000c008 bypass=1 be=f wdata=00000000
+SUMMARY test=s2v2_cpu_new cycles=120037 tr=8232 state=5 halted=1 sig=5a5a1234 stage2_tag=53544550 pg_next_va=000011e0 exp_alias_fetch_line=000401e0
+MONITOR pg_active=1 first_bus_is_d=1 first_bus_addr=00020000 first_bus_byp=1 first_imem_addr=000401e0 first_imem_byp=1 imem_pg=53 dmem_pg=287
+MONITOR pde0_reads=114 pde1_reads=0 pte1_reads=14 pte50_reads=39 pte80_reads=7 pte81_reads=1 wr_70004=1 wr_70008=1 wr_80000_region=0 io_count=1 exc_seen=1
+CHECK PASS: core reached HALT within timeout
+CHECK PASS: ended in S_HALT (state_q==5)
+CHECK PASS: OBS_SIG success signature expected=5a5a1234 actual=5a5a1234
+CHECK PASS: CK_MAGIC expected=53325632 actual=53325632
+CHECK PASS: stage2 entered at VA 0x50000 (tag STEP) expected=53544550 actual=53544550
+CHECK PASS: bus activity observed after PG enable
+CHECK PASS: CR0.PG observed high
+CHECK PASS: first post-PG bus transaction is a dmem table read (not direct imem)
+CHECK PASS: first post-PG transaction reads PDE[0] at phys 0x20000 expected=00020000 actual=00020000
+CHECK PASS: first post-PG PDE read is a bypass walker read
+CHECK PASS: PDE[0] read count >= 1
+CHECK PASS: PT0[1] PTE (phys 0x21004) read count >= 1
+CHECK PASS: post-PG imem fetch observed
+CHECK PASS: post-PG first imem fetch is walker/translated bypass read
+CHECK PASS: first post-PG imem physical line == alias 0x40000 page line expected=000401e0 actual=000401e0
+CHECK PASS: CK_PGNEXT lies in remapped VA page 0x1000..0x1FFF
+CHECK PASS: low physical original at pg_next is patched HLT 0xF4
+CHECK PASS: copied alias page at pg_next holds far JMP opcode 0xEA
+CHECK PASS: PDE[0] reads for data/probe walks >= 1
+CHECK PASS: PT0[0x50] read count >= 1 (stage2 fetch VA 0x50000)
+CHECK PASS: PT0[0x80] read count >= 3 (normal ld read, write, readback)
+CHECK PASS: PT0[0x81] read count >= 1 (RO INS probe walk)
+CHECK PASS: multiple translated imem fetches after PG
+CHECK PASS: normal ld write committed at mapped PA 0x70004
+CHECK PASS: INS writeback committed at mapped PA 0x70008
+CHECK PASS: no post-PG write ever targets decoy physical 0x80000 page
+CHECK PASS: mapped PA 0x70000 holds preinit value expected=a5a50001 actual=a5a50001
+CHECK PASS: mapped PA 0x70004 holds normal write data expected=11223344 actual=11223344
+CHECK PASS: mapped PA 0x70008 holds INS port dword 0xA5 expected=000000a5 actual=000000a5
+CHECK PASS: mapped PA 0x7000C unchanged after normal read expected=44444444 actual=44444444
+CHECK PASS: RO mapped PA 0x71000 unchanged by faulted INS expected=7100aaaa actual=7100aaaa
+CHECK PASS: decoy phys 0x80000 dword0 untouched expected=dead0001 actual=dead0001
+CHECK PASS: decoy phys 0x80004 dword1 untouched expected=dead0002 actual=dead0002
+CHECK PASS: decoy phys 0x80008 dword2 untouched expected=dead0003 actual=dead0003
+CHECK PASS: decoy phys 0x8000C dword3 untouched expected=dead0004 actual=dead0004
+CHECK PASS: decoy phys 0x80200 untouched expected=dead0200 actual=dead0200
+CHECK PASS: CK_RD1 normal ld read returns mapped value expected=a5a50001 actual=a5a50001
+CHECK PASS: CK_WR_RD normal ld write/readback expected=11223344 actual=11223344
+CHECK PASS: CK_INS_EAX EAX retains preset value (core string-INS semantics) expected=55667788 actual=55667788
+CHECK PASS: CK_INS_EDI EDI advanced by 4 after successful INSD expected=0008000c actual=0008000c
+CHECK PASS: CK_INS_RD readback after INS writeback expected=000000a5 actual=000000a5
+CHECK PASS: CK_RD_AFTER_PRB normal ld after prb expected=44444444 actual=44444444
+CHECK PASS: CK_PFCNT exactly one #PF expected=00000001 actual=00000001
+CHECK PASS: CK_PFERR supervisor write to RO present page (P=1,W=1) expected=00000003 actual=00000003
+CHECK PASS: CK_PFCR2 faulting linear address expected=00081000 actual=00081000
+CHECK PASS: CK_AFTER_FAULT handler resumed after faulting INSD expected=46554c54 actual=46554c54
+CHECK PASS: CK_FAULT_EAX EAX rolled back across faulted INS expected=99887766 actual=99887766
+CHECK PASS: CK_FAULT_EDI EDI rolled back across faulted INS expected=00081000 actual=00081000
+CHECK PASS: CK_PFEIP equals precomputed fault instruction VA expected=00050076 actual=00050076
+CHECK PASS: CK_PFEIP lies in stage2 non-identity page
+CHECK PASS: exactly one port transaction (faulted probe never reached port) expected=00000001 actual=00000001
+CHECK PASS: exact one architectural exception trace (#PF) expected=00000001 actual=00000001
+CPU_DIRECTED_SUMMARY checks_passed=52 checks_failed=0 io_count=1 exc_seen=1 pf_count=1
+CPU_DIRECTED_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2v2\official_v2\isolated_bundle\evidence\sim\tb_xianli32_s2v2_cpu.sv:328: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.209 s; speed 5.753 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

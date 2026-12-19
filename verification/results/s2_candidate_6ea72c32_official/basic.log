@@ -1,0 +1,189 @@
+SUMMARY test=basic cycles=132154 tr=10080 state=5 sig=5a5a1234 marker=000000ee exc_events=8 obs_cnt=8 io_count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=5610 value=00000000
+MARKER #2 cycle=117679 value=00000001
+MARKER #3 cycle=119001 value=00000002
+MARKER #4 cycle=122108 value=00000003
+MARKER #5 cycle=122661 value=00000004
+MARKER #6 cycle=124423 value=00000005
+MARKER #7 cycle=128732 value=00000006
+MARKER #8 cycle=131418 value=00000007
+MARKER #9 cycle=132046 value=00000008
+MARKER #10 cycle=132119 value=000000ee
+EXCTRACE #0 cycle=119738 vec=13 has_error=1 error_code=00000000 saved_eip=00001383
+EXCTRACE #1 cycle=120864 vec=13 has_error=1 error_code=00000000 saved_eip=000013ac
+EXCTRACE #2 cycle=122691 vec=14 has_error=1 error_code=00000003 saved_eip=00001455
+EXCTRACE #3 cycle=124541 vec=13 has_error=1 error_code=00000000 saved_eip=000014fe
+EXCTRACE #4 cycle=125667 vec=13 has_error=1 error_code=00000000 saved_eip=00001527
+EXCTRACE #5 cycle=126793 vec=13 has_error=1 error_code=00000000 saved_eip=00001550
+EXCTRACE #6 cycle=128935 vec=13 has_error=1 error_code=00000000 saved_eip=00001634
+EXCTRACE #7 cycle=130091 vec=14 has_error=1 error_code=00000003 saved_eip=00001660
+PFLOG #0 vec=13 err=00000000 cr2=00000000 saved_eip=00001383
+PFLOG #1 vec=13 err=00000000 cr2=00000000 saved_eip=000013ac
+PFLOG #2 vec=14 err=00000003 cr2=00450010 saved_eip=00001455
+PFLOG #3 vec=13 err=00000000 cr2=00450010 saved_eip=000014fe
+PFLOG #4 vec=13 err=00000000 cr2=00450010 saved_eip=00001527
+PFLOG #5 vec=13 err=00000000 cr2=00450010 saved_eip=00001550
+PFLOG #6 vec=13 err=00000000 cr2=12345678 saved_eip=00001634
+PFLOG #7 vec=14 err=00000003 cr2=00450020 saved_eip=00001660
+CHECK PASS: basic ended in S_HALT expected=1 actual=1
+CHECK PASS: basic OBS_SIG success expected=5a5a1234 actual=5a5a1234
+CHECK PASS: basic marker writes observed expected=1 actual=1
+CHECK PASS: basic final marker EE expected=000000ee actual=000000ee
+CHECK PASS: basic marker count expected=1 actual=1
+CHECK PASS: marker[0] init expected=00000000 actual=00000000
+CHECK PASS: marker[1] after PG enable expected=00000000 actual=00000000
+CHECK PASS: marker[2] after basic identity ops expected=00000001 actual=00000001
+CHECK PASS: marker[3] after CR3 roots expected=00000002 actual=00000002
+CHECK PASS: marker[4] before RO fault expected=00000003 actual=00000003
+CHECK PASS: marker[5] after A/D pages expected=00000004 actual=00000004
+CHECK PASS: marker[6] after CR0 rules expected=00000005 actual=00000005
+CHECK PASS: marker[7] before remap expected=00000006 actual=00000006
+CHECK PASS: marker[8] after remap expected=00000007 actual=00000007
+CHECK PASS: marker[9] pre-final expected=00000008 actual=00000008
+CHECK PASS: marker[10] final expected=000000ee actual=000000ee
+CHECK PASS: CR0 after boot PE (reset 0x60000010 | PE) expected=60000011 actual=60000011
+CHECK PASS: CR2 reset value expected=00000000 actual=00000000
+CHECK PASS: CR3 reset value expected=00000000 actual=00000000
+CHECK PASS: CR0 after PG enable (PG=1,PE=1,WP=0) expected=e0000011 actual=e0000011
+CHECK PASS: identity ALU loop sum 1..10 expected=00000037 actual=00000037
+CHECK PASS: identity CALL/RET stack expected=22334455 actual=22334455
+CHECK PASS: identity REP MOVSD dest dword expected=10203040 actual=10203040
+CHECK PASS: identity REP MOVSD dest dword expected=11213141 actual=11213141
+CHECK PASS: identity REP MOVSD dest dword expected=12223242 actual=12223242
+CHECK PASS: identity REP MOVSD dest dword expected=13233343 actual=13233343
+CHECK PASS: identity REP MOVSD dest dword expected=14243444 actual=14243444
+CHECK PASS: identity REP MOVSD dest dword expected=15253545 actual=15253545
+CHECK PASS: identity REP MOVSD dest dword expected=16263646 actual=16263646
+CHECK PASS: identity REP MOVSD dest dword expected=17273747 actual=17273747
+CHECK PASS: CR3 root A readback expected=00020000 actual=00020000
+CHECK PASS: root A linear 0x00420000 -> phys 0x32000 expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: root A same-value CR3 reload x2 keeps mapping expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR3 root B readback expected=00024000 actual=00024000
+CHECK PASS: root B linear 0x00420000 -> phys 0x33000 expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: root B same-value CR3 reload keeps mapping expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: root B INVLPG no-op mapping stable expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: CR3 unchanged after reserved bit5 #GP expected=00024000 actual=00024000
+CHECK PASS: CR3 unchanged after reserved bit11 #GP expected=00024000 actual=00024000
+CHECK PASS: CR3 bits4:3 stored, low bits zero, root aligned expected=00020008 actual=00020008
+CHECK PASS: switch back root A sees A data expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: root B write landed in phys 0x33004 expected=0b0b0b0b actual=0b0b0b0b
+CHECK PASS: root A phys 0x32004 untouched by root B write expected=00000000 actual=00000000
+CHECK PASS: WP=0 ring0 write to RO present page succeeds expected=aabbccdd actual=aabbccdd
+CHECK PASS: RO PTE after WP=0 write (D not set) expected=00035021 actual=00035021
+CHECK PASS: RO page physical write visible expected=aabbccdd actual=aabbccdd
+CHECK PASS: CR0 WP=1 set expected=e0010011 actual=e0010011
+CHECK PASS: WP=1 read of RO page succeeds expected=aabbccdd actual=aabbccdd
+CHECK PASS: WP=1 RO write fault left memory unchanged expected=aabbccdd actual=aabbccdd
+CHECK PASS: RO PTE after WP=1 fault unchanged expected=00035021 actual=00035021
+CHECK PASS: CR0 WP cleared expected=e0000011 actual=e0000011
+CHECK PASS: RO page physical value unchanged expected=aabbccdd actual=aabbccdd
+CHECK PASS: A/D preset PTE page read works expected=13579bdf actual=13579bdf
+CHECK PASS: A/D preset PTE page write readback expected=600df00d actual=600df00d
+CHECK PASS: A/D preset PTE unchanged after rw expected=00034063 actual=00034063
+CHECK PASS: A/D page physical write visible expected=600df00d actual=600df00d
+CHECK PASS: U/S=1 page readable at CPL0 expected=0000c0de actual=0000c0de
+CHECK PASS: U/S=1 RW page writable at CPL0 expected=0000beef actual=0000beef
+CHECK PASS: A=0,D=0 U/S PTE unchanged after rw expected=00039007 actual=00039007
+CHECK PASS: U/S=1 RW page written under WP=1 by ring0 expected=12345678 actual=12345678
+CHECK PASS: user page physical write visible expected=12345678 actual=12345678
+CHECK PASS: CR0 unchanged after reserved bit6 #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 unchanged after PG=1&&PE=0 #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 unchanged after oldPG&&!newPE #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 legal direct write with WP=1 expected=e0010011 actual=e0010011
+CHECK PASS: CR0 legal clear PG keeping WP expected=60010011 actual=60010011
+CHECK PASS: unpaged flat read/write works after PG cleared expected=0f0f0f0f actual=0f0f0f0f
+CHECK PASS: CR0 re-enable PG expected=e0010011 actual=e0010011
+CHECK PASS: paging remap active after PG re-enable expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR0 legal clear WP direct write expected=e0000011 actual=e0000011
+CHECK PASS: LMSW 0x0005: bits3:1=010, PE sticky, bit4 kept, PG/WP kept expected=e0000015 actual=e0000015
+CHECK PASS: LMSW 0x0000: PE sticky, PG/WP kept expected=e0000011 actual=e0000011
+CHECK PASS: SMSW low 16 bits of CR0 expected=00000011 actual=00000011
+CHECK PASS: CR0 final restored state expected=e0000011 actual=e0000011
+CHECK PASS: paging still active after LMSW expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR2 retains #PF address across three #GP faults expected=00450010 actual=00450010
+CHECK PASS: MOV CR2 write stores raw value expected=12345678 actual=12345678
+CHECK PASS: CR2 unchanged by later #GP expected=12345678 actual=12345678
+CHECK PASS: CR2 updated by #PF to faulting linear address expected=00450020 actual=00450020
+CHECK PASS: second RO fault left memory unchanged expected=cccccccc actual=cccccccc
+CHECK PASS: CR3 final root A expected=00020000 actual=00020000
+CHECK PASS: RO PTE final unchanged (D never set) expected=00035021 actual=00035021
+CHECK PASS: remap blob read phys 0x32000 and wrote 0x32010 expected=bbbbcccc actual=bbbbcccc
+CHECK PASS: remap blob stack push/pop at remapped linear stack expected=55667788 actual=55667788
+CHECK PASS: remap blob ESP inside linear 0x00410000 page expected=00410020 actual=00410020
+CHECK PASS: remap stack push landed at physical 0x3101C expected=55667788 actual=55667788
+CHECK PASS: remap data write physical 0x32010 expected=bbbbcccc actual=bbbbcccc
+CHECK PASS: remap data source physical 0x32000 unchanged expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: remap recorded ESP physical 0x32018 expected=00410020 actual=00410020
+CHECK PASS: remap stack above ESP untouched expected=00000000 actual=00000000
+CHECK PASS: basic exception log count expected=00000008 actual=00000008
+CHECK PASS: basic hardware exception-trace event count expected=00000008 actual=00000008
+CHECK PASS: exc0 vec #GP expected=0000000d actual=0000000d
+CHECK PASS: exc0 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc0 CR2 still reset 0 expected=00000000 actual=00000000
+CHECK PASS: exc0 saved EIP == mov cr3 instr start (bit5) expected=00001383 actual=00001383
+CHECK PASS: exc0 expected EIP label sane expected=1 actual=1
+CHECK PASS: exc1 vec #GP expected=0000000d actual=0000000d
+CHECK PASS: exc1 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc1 CR2 still reset 0 expected=00000000 actual=00000000
+CHECK PASS: exc1 saved EIP == mov cr3 instr start (bit11) expected=000013ac actual=000013ac
+CHECK PASS: exc1 second mov cr3 later than first expected=1 actual=1
+CHECK PASS: exc2 vec #PF expected=0000000e actual=0000000e
+CHECK PASS: exc2 error P=1 W=1 RSVD=0 expected=00000003 actual=00000003
+CHECK PASS: exc2 CR2 exact RO write line expected=00450010 actual=00450010
+CHECK PASS: exc2 saved EIP == mov [RO] instr start expected=00001455 actual=00001455
+CHECK PASS: exc3 vec #GP CR0 bit6 expected=0000000d actual=0000000d
+CHECK PASS: exc3 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc3 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc3 saved EIP == mov cr0 instr start expected=000014fe actual=000014fe
+CHECK PASS: exc4 vec #GP PG=1&&PE=0 expected=0000000d actual=0000000d
+CHECK PASS: exc4 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc4 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc4 saved EIP == mov cr0 instr start expected=00001527 actual=00001527
+CHECK PASS: exc5 vec #GP oldPG&&!newPE expected=0000000d actual=0000000d
+CHECK PASS: exc5 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc5 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc5 saved EIP == mov cr0 instr start expected=00001550 actual=00001550
+CHECK PASS: exc6 vec #GP CR0 bad after CR2 write expected=0000000d actual=0000000d
+CHECK PASS: exc6 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc6 CR2 holds MOV CR2 value, not changed by #GP expected=12345678 actual=12345678
+CHECK PASS: exc6 saved EIP == mov cr0 instr start expected=00001634 actual=00001634
+CHECK PASS: exc7 vec #PF RO write 0x00450020 expected=0000000e actual=0000000e
+CHECK PASS: exc7 error P=1 W=1 RSVD=0 expected=00000003 actual=00000003
+CHECK PASS: exc7 CR2 exact 0x00450020 expected=00450020 actual=00450020
+CHECK PASS: exc7 saved EIP == mov [RO+0x20] instr start expected=00001660 actual=00001660
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001383 actual=00001383
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=000013ac actual=000013ac
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000e actual=0000000e
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000003 actual=00000003
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001455 actual=00001455
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=000014fe actual=000014fe
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001527 actual=00001527
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001550 actual=00001550
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001634 actual=00001634
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000e actual=0000000e
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000003 actual=00000003
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001660 actual=00001660
+CHECK PASS: basic no port handshakes expected=00000000 actual=00000000
+TABLE PASS: PD_A all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT0 all 256 entries identity|3 no A/D expected=OK actual=OK
+TABLE PASS: PD_B all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT_B all 256 entries unchanged expected=OK actual=OK
+TABLE PASS: PT1 all 256 entries unchanged incl A/D presets expected=OK actual=OK
+RESULT PASS: test=basic all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2\official_candidate\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.281 s; speed 4.698 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

@@ -1,0 +1,11 @@
+PASS d3_rpl3_gdt_0013 checks=9/9
+PASS d3_rpl1_gdt_0015 checks=9/9
+PASS d3_rpl2_gdt_0016 checks=9/9
+PASS d3_rpl3_gdt_0017 checks=9/9
+PASS d3_ldt_ti1_000c checks=9/9
+PASS d3_ldt_ti1_rpl3_001f checks=9/9
+PASS d3_null_ss_gp0 checks=8/8
+PASS d3_null_ds_valid checks=6/6
+PASS d3_valid_gdt_0018 checks=5/5
+PASS d3_ud_no_error_code checks=6/6
+TOTAL probes=10 passed=10 failed=0

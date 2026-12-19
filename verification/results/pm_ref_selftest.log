@@ -1,0 +1,16 @@
+PASS test_descriptors
+PASS test_flat_boot
+PASS test_segment_caches
+PASS test_divide_retry
+PASS test_invalid_opcode
+PASS test_flags_stack
+PASS test_software_int
+PASS test_gate_failures
+PASS test_far_call_ret
+PASS test_far_call_faults
+PASS test_retf_target_faults
+PASS test_df_delivered_idt8
+PASS test_df_second_gate_invalid
+PASS test_soft_gate_to_gp_to_df
+PASS test_soft_gate_terminal
+selftest_pm_ref: PASS 460 hand-calculated assertions

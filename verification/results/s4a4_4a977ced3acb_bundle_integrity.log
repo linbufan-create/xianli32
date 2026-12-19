@@ -1,0 +1,23 @@
+PASS candidate regular-file count 235 :: 235
+PASS baseline regular-file count 215 :: 215
+PASS all 235 candidate files readonly by mode bits
+PASS candidate root readable
+PASS manifest not writable :: False
+PASS manifest SHA256 :: ca0b8a492d78444f29b72c871e7d7d796be39845287b1d81e830c52a51bf9ce0
+PASS new-file manifest SHA256 :: d7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1
+PASS recursive added exactly 18 listed + 2 manifests :: ['S4A4_IF0_STAGE1_REPORT.md', 'S4A4_MANIFEST.json', 'S4A4_NEW_FILES_SHA256.txt', 'S4A4_STI_FIX_REPORT.md', 'logs/fixed_regression_console.log', 'logs/fixed_regression_summary.txt', 'logs/lead_rerun_directed.log', 'logs/legacy_negative_control_directed.log', 'logs/rtl_after_sti_fix.sha256', 'logs/rtl_before_frozen_c5b2.sha256', 'logs/rtl_diff_core.patch', 'logs/rtl_hash_evidence.txt', 'logs/rtl_manifest_names_sha256_after.txt', 'logs/rtl_manifest_names_sha256_before.txt', 'logs/s4a4_if0_directed.log', 'scripts/run_s4a4_if0_enable.ps1', 'sim/s4a4_symbols.svh', 'sim/tb_xianli32_s4a4_if0_enable.sv', 'sim/tests/s4a4_if0_enable.asm', 'tools_s4a4/build_image.py']
+PASS recursive changed exactly core + rtl/SHA256SUMS.txt :: ['rtl/SHA256SUMS.txt', 'rtl/xianli32_core.sv']
+PASS recursive removed none :: []
+PASS manifest rtl entries 16 :: 16
+PASS all 16 RTL individual SHA256 match manifest
+PASS RTL diff flags equal actual baseline byte comparisons
+PASS only core changed among RTL :: ['xianli32_core.sv']
+PASS new core SHA256 :: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+PASS accepted baseline core SHA256 :: 20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c
+PASS manifest new_files entries 18 (metadata excluded) :: 18
+PASS all 18 new files SHA256 and size match manifest
+PASS independent RTL aggregate reproduction :: {'expected': '4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c', 'matches': ['echo_sha_filename']}
+AGGREGATE_METHOD echo_sha_filename
+PASS independent new-files aggregate = SHA256 of manifest text, every listed hash verified :: {'expected': 'd7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1', 'computed': 'd7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1', 'entries': 18}
+PASS existing isolated copy 235 files byte-identical
+SUMMARY audit pass=21 fail=0 rtl_aggregate=4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c new_files_aggregate=d7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1

@@ -1,0 +1,31 @@
+== building xianli32_core moffs selftest ==
+- Verilator: Built from 1.235 MB sources in 12 modules, into 7.376 MB in 10 C++ files needing 0.010 MB
+- Verilator: Walltime 15.733 s (elab=0.035, cvt=0.856, bld=14.720); cpu 0.000 s on 16 threads; allocated 97.195 MB
+== running xianli32_core moffs selftest ==
+RESULT PASS: xianli32 A0/A1/A2/A3 moffs directed test (A0-A3 x 66/67 x real/protected + ES/DS override), 118 committed instructions, final EAX=4d4f4653
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_moffs.sv:256: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 28us; walltime 0.007 s; speed 3.944 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+== running illegal LOCK prefix negative tests (F0 A0..A3) ==
+RESULT PASS: illegal prefix F0 a0 raised #UD vector=6 saved_eip=00001000 has_error=0, only reset trampoline committed, no memory side effect
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 366ns; walltime 0.001 s; speed 726.854 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+RESULT PASS: illegal prefix F0 a1 raised #UD vector=6 saved_eip=00001004 has_error=0, only reset trampoline committed, no memory side effect
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 366ns; walltime 0.001 s; speed 365.504 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+RESULT PASS: illegal prefix F0 a2 raised #UD vector=6 saved_eip=00001008 has_error=0, only reset trampoline committed, no memory side effect
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 366ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+RESULT PASS: illegal prefix F0 a3 raised #UD vector=6 saved_eip=0000100c has_error=0, only reset trampoline committed, no memory side effect
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_moffs.sv:193: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 366ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+MOFFS SELFTEST ALL PASS (positive + 4 illegal prefix cases)

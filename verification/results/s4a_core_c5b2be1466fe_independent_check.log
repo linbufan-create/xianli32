@@ -1,0 +1,28 @@
+PASS cfg1.label.table.matches.verifier.assembly
+PASS cfg0.label.table.matches.verifier.assembly
+PASS cfg1.global.accounting
+PASS cfg1.mail.handler.and.progress
+PASS cfg1.finish.reached.terminal.park
+PASS cfg1.standard.S1.clean.IF1.sleep.auto.wake
+PASS cfg1.standard.S1.clean.IF1.sleep.auto.wake.exact.8.sleep.clocks
+PASS cfg1.standard.S2.STI.IF0to1.shadow.next.retired
+PASS cfg1.standard.S3.MOV.SS.shadow.next.retired
+PASS cfg1.standard.S4.POP.SS.shadow.next.retired
+PASS cfg1.standard.S5.pending.first.HLT.suppressed.at.address
+PASS cfg1.standard.S5.later.HLT.sleep.auto.wake
+PASS cfg1.standard.S5.later.HLT.sleep.auto.wake.exact.8.sleep.clocks
+PASS cfg1.ack.count.exact9
+PASS cfg1.baseline-only.S6.POPF.IFrise.shadow.observed.legacy.return.next
+INFO baseline-only.S6.POPF.IFrise.shadow: observed saved EIP=0x0000118a; strict standard pending-first would be 0x00001189; NOT a standard positive
+PASS cfg1.baseline-only.S6b.IRET.IFrise.shadow.observed.legacy.return.next
+INFO baseline-only.S6b.IRET.IFrise.shadow: observed saved EIP=0x000011b1; strict standard pending-first would be 0x000011b0; NOT a standard positive
+PASS cfg1.baseline-only.S7.STI.IF.already1.shadow.observed.legacy.return.next
+INFO baseline-only.S7.STI.IF.already1.shadow: observed saved EIP=0x000011c8; strict standard pending-first would be 0x000011c7; NOT a standard positive
+PASS cfg1.standard.positive.count.is6.not9
+PASS cfg1.hlt.trace.count.9
+PASS cfg1.s8.IF0.TB.pending.not.acked.and.parked
+PASS cfg0.global.legacy.control
+PASS cfg0.mail.zero.handlers.first.progress
+PASS cfg0.no.acks.observed
+PASS cfg0.finish.terminal.park
+SUMMARY independent S4a wakeable-HLT: standard_positive=6 implementation_specific_observed=3 checker_pass=24 fail=0

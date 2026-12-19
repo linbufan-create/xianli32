@@ -1,0 +1,34 @@
+SUMMARY test=audit3 cycles=85988 tr=6552 state=5 sig=5a5a5a03 marker=00000004 exc_events=1 obs_cnt=1 io_count=0
+AUDIT_OBS bus_reads=811 bus_writes=5470
+MARKER #0 cycle=82700 value=00000001
+MARKER #1 cycle=82998 value=00000002
+MARKER #2 cycle=83232 value=00000003
+MARKER #3 cycle=85913 value=00000004
+EXCTRACE #0 cycle=84303 vec=14 has_error=1 error_code=00000002 saved_eip=00001181
+PFLOG #0 vec=14 err=00000002 cr2=0040ffff saved_eip=00001181
+CHECK PASS: audit3 ended in S_HALT expected=1 actual=1
+CHECK PASS: audit3 marker writes observed expected=1 actual=1
+CHECK PASS: audit3 OBS_SIG success expected=5a5a5a03 actual=5a5a5a03
+CHECK PASS: audit3 marker count (MARK 1..4) expected=1 actual=1
+CHECK PASS: audit3 positive rep movsd iter0 copied expected=11223344 actual=11223344
+CHECK PASS: audit3 positive rep movsd iter1 copied expected=55667788 actual=55667788
+CHECK PASS: audit3 REP count0 ECX stays 0 expected=00000000 actual=00000000
+CHECK PASS: audit3 REP count0 ESI unchanged (no memory touch) expected=00414000 actual=00414000
+CHECK PASS: audit3 REP count0 EDI unchanged expected=00411000 actual=00411000
+CHECK PASS: audit3 ENTER fault ESP zero-commit (unchanged) expected=0041007b actual=0041007b
+CHECK PASS: audit3 ENTER fault EBP zero-commit (unchanged) expected=00070080 actual=00070080
+CHECK PASS: audit3 ENTER fault push region 0x41003 not committed expected=cccccccc actual=cccccccc
+CHECK PASS: audit3 ENTER fault push region 0x41043 not committed expected=cccccccc actual=cccccccc
+CHECK PASS: audit3 ENTER #PF frame error code at restored ESP (0x4106B) expected=00000002 actual=00000002
+CHECK PASS: audit3 ENTER #PF frame CS at restored ESP (0x41073) expected=00000008 actual=00000008
+CHECK PASS: audit3 ENTER #PF frame EFLAGS valid at restored ESP (0x41077) expected=1 actual=1
+CHECK PASS: audit3 exception log count == 1 expected=00000001 actual=00000001
+CHECK PASS: audit3 hardware exception-trace events == 1 expected=00000001 actual=00000001
+CHECK PASS: audit3 ENTER cross-page write #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit3 ENTER cross-page write #PF err expected=00000002 actual=00000002
+AUDIT3 ENTER fault CR2=0040ffff (push crossing 0x00410000 into NP page 0x0F)
+RESULT PASS: test=audit3 all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\audit_memmap_pro\sim\tb_audit_memmap.sv:315: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 860us; walltime 0.182 s; speed 4.717 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

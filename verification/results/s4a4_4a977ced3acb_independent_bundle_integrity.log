@@ -1,0 +1,20 @@
+CHECK PASS frozen bundle contains 235 files: 235
+CHECK PASS all frozen bundle files carry read-only attribute
+CHECK PASS isolated copy has same 235 relative paths
+CHECK PASS isolated verification copy is byte-identical
+INFO manifest_sha256 ca0b8a492d78444f29b72c871e7d7d796be39845287b1d81e830c52a51bf9ce0
+INFO new_files_list_sha256 d7974530283bc85ae9e784f12f1ef148bc7894f25eb96e7ae8a9272d2f6c6ba1
+CHECK PASS measured manifest SHA256 pinned
+CHECK PASS measured new-files SHA256 pinned
+CHECK PASS new-files list equals manifest aggregate
+CHECK PASS RTL catalog SHA256 equals manifest aggregate
+CHECK PASS all 16 RTL entries match embedded per-file hashes
+CHECK PASS catalog lists exactly the manifest's 16 RTL names
+CHECK PASS all 18 new/replaced test-report-log entries match embedded hashes: 18
+CHECK PASS exactly one RTL file differs from accepted S4a3 baseline: ['xianli32_core.sv']
+CHECK PASS other fifteen RTL files are byte-identical to accepted S4a3: 15
+INFO new_core_sha256 f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+INFO old_core_sha256 20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c
+CHECK PASS new core measured hash pinned
+CHECK PASS accepted old core measured hash pinned
+SUMMARY s4a4_bundle_integrity pass=15 fail=0

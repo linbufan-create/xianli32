@@ -1,0 +1,21 @@
+PASS frozen.file.count.is202 202
+PASS frozen.all.readonly.attribute 0
+PASS rtl.count16 16
+PASS rtl.manifest.keys.equal.filesystem
+PASS rtl.all.hashes.manifest
+PASS base.rtl.count16 16
+PASS rtl.bytes.equal.accepted.base
+PASS rtl.aggregate.recomputed c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae
+PASS rtl.aggregate.equals.manifest
+PASS rtl.sha256sums.file.bytes.equal.recomputed
+PASS new.tests.count4 ['sim/tb_xianli32_s4a2_wake.sv', 'sim/tb_xianli32_s4a2_priv.sv', 'sim/tests/s4a2_wake_soc.asm', 'sim/tests/s4a2_priv.asm']
+PASS new.tests.hashes.match.manifest
+PASS new.list.file.raw.sha256 b76d88fffc3654d6156e28af76513066ad6f41baa02658ef723bbd07c3ce28d6
+PASS new.list.matches.manifest.aggregate
+PASS new.list.contains.exact4.hashes
+PASS copy.file.count202 202
+PASS copy.every.file.bytes.equal.frozen
+HASH S4A2_MANIFEST.json be322ed2805886a0db06d9278500fb7a042a95b7ba8c345ccecb5aa2787d39cf
+HASH S4A2_NEW_FILES_SHA256.txt b76d88fffc3654d6156e28af76513066ad6f41baa02658ef723bbd07c3ce28d6
+HASH S4A2_SELFTEST_REPORT.md a6e9b174a80177557252db947b17c99513291b5a867d2aa94b40ccbc45c3d8e0
+SUMMARY verify_bundle check_pass=17 fail=0

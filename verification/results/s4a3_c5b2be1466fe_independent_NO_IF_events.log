@@ -1,0 +1,3 @@
+IRET_COMMIT cyc=33575 eip=000000d1 eax=60000023 ecx=00000000 edx=000003fc efl=00000002 cs=001b ss=0023 esp=00030000
+ENTRY_TRACE cyc=814137 eip=0000034d instr=00000000000080cd len=2 cs=0008 ss=0010 efl=00000046
+FINAL complete=1 cyc=832850 rx_count=57 expected=57 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=39117 tr3=36026 trk=3091 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=1 hlt=0 halt_cycles=0

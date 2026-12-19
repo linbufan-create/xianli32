@@ -1,0 +1,7 @@
+PASS c8_00_eq_ok: 3 writes, 4 reads, 14 traces, 0 exception events
+PASS c8_01_eq_bus_err: 3 writes, 2 reads, 11 traces, 1 exception events
+PASS c8_02_unaligned_eq: 3 writes, 0 reads, 9 traces, 1 exception events
+PASS c8_03_unaligned_ne: 2 writes, 0 reads, 8 traces, 1 exception events
+PASS c8_04_wrap_fffffffC: 0 writes, 0 reads, 4 traces, 1 exception events
+PASS c8_05_aligned_ne: 2 writes, 4 reads, 16 traces, 0 exception events
+SUMMARY independent cmp8 contract: 6/6 passed

@@ -1,0 +1,84 @@
+GOLD T-M2-018_alu_forms_audit.bin               sha256=fd7d4f21aeb0 events=130 commits=130 exc=0 bytes=57275
+GOLD T-M2-019a_jcc_short_all.bin                sha256=fa6211ee677a events=351 commits=351 exc=0 bytes=149393
+GOLD T-M2-019b_jcc_near16_all.bin               sha256=01aaed788df4 events=351 commits=351 exc=0 bytes=149778
+GOLD T-M2-019c_jcc_near32_all.bin               sha256=b184a4688f0c events=351 commits=351 exc=0 bytes=150354
+GOLD T-M2-020_misc_untested_ops.bin             sha256=bd2608812f65 events=174 commits=174 exc=0 bytes=75695
+OK: 5 golden records -> C:\Tools\x86_cpu_from_scratch\verification\tests\m2\expected
+NOTE: RTL/TB newer than exe; rebuilding
+BUILD C:\msys64\ucrt64\bin\verilator_bin.exe --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_m2_golden --Mdir C:\Tools\x86_cpu_from_scratch\verification\build\m2_rtl\obj -o xianli32_m2_golden.exe --build-jobs 0 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_dec_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_alu.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_decoder.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_mem.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_muldiv.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_core.sv C:\Tools\x86_cpu_from_scratch\verification\rtl\tb_m2_golden.sv
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+BUILD elapsed=6.8s rc=0 exe=C:\Tools\x86_cpu_from_scratch\verification\build\m2_rtl\obj\xianli32_m2_golden.exe
+PASS T-M2-018_alu_forms_audit  events=130 commit=130 exc=0 time=0.06s
+M2 RTL vs independent golden  time=2026-12-19 00:06:35
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+PASS T-M2-018_alu_forms_audit  events=130 commit=130 exc=0 time=0.06s
+
+SUMMARY passed=1 failed=0 total=1
+
+PASS T-M2-019a_jcc_short_all  events=351 commit=351 exc=0 time=0.05s
+PASS T-M2-019b_jcc_near16_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019c_jcc_near32_all  events=351 commit=351 exc=0 time=0.04s
+M2 RTL vs independent golden  time=2026-12-19 00:06:35
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+PASS T-M2-019a_jcc_short_all  events=351 commit=351 exc=0 time=0.05s
+PASS T-M2-019b_jcc_near16_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019c_jcc_near32_all  events=351 commit=351 exc=0 time=0.04s
+
+SUMMARY passed=3 failed=0 total=3
+
+FAIL T-M2-020_misc_untested_ops
+    event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+    event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+    event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+    event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+M2 RTL vs independent golden  time=2026-12-19 00:06:35
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+FAIL T-M2-020_misc_untested_ops  events=174 commit=174 exc=0 time=0.06s
+     event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+     event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+     event 42 commit @0000f097 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 43 commit @0000f098 [f8]: EAX expected 1234d7d7 got 1234d778
+     event 44 commit @0000f099 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 45 commit @0000f09a [f5]: EAX expected 1234d7d6 got 1234d678
+     ... further event differences suppressed
+     final EFLAGS(mask ffffffff) expected 00000086 got 00000886
+
+SUMMARY passed=0 failed=1 total=1
+
+[exit code: 1]

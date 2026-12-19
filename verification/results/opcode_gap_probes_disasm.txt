@@ -1,0 +1,85 @@
+00000000  27                daa
+00000001  2F                das
+00000002  37                aaa
+00000003  3F                aas
+00000004  60                pusha
+00000005  61                popa
+00000006  06                push es
+00000007  07                pop es
+00000008  0E                push cs
+00000009  16                push ss
+0000000A  17                pop ss
+0000000B  1E                push ds
+0000000C  1F                pop ds
+0000000D  6206              bound eax,[esi]
+0000000F  63C3              arpl bx,ax
+00000011  6C                insb
+00000012  666D              insw
+00000014  6D                insd
+00000015  6E                outsb
+00000016  666F              outsw
+00000018  6F                outsd
+00000019  9BC406            wait les eax,[esi]
+0000001C  C506              lds eax,[esi]
+0000001E  C8100000          enter 0x10,0x0
+00000022  C9                leave
+00000023  D40A              aam
+00000025  D50A              aad
+00000027  D7                xlatb
+00000028  D6                salc
+00000029  DBE3              fninit
+0000002B  D9EE              fldz
+0000002D  E2FE              loop 0x2d
+0000002F  E1FE              loope 0x2f
+00000031  E0FE              loopne 0x31
+00000033  E3FE              jecxz 0x33
+00000035  F00106            lock add [esi],eax
+00000038  F390              pause
+0000003A  F1                int1
+0000003B  FFD0              call eax
+0000003D  FFE0              jmp eax
+0000003F  FF1E              call far [esi]
+00000041  FF2E              jmp far [esi]
+00000043  0F0106            sgdt [esi]
+00000046  0F010E            sidt [esi]
+00000049  660F00C3          sldt bx
+0000004D  660F00CB          str bx
+00000051  0F00D3            lldt bx
+00000054  0F00DB            ltr bx
+00000057  0F013E            invlpg [esi]
+0000005A  0F02C2            lar eax,dx
+0000005D  0F03C2            lsl eax,dx
+00000060  0F06              clts
+00000062  0F08              invd
+00000064  0F09              wbinvd
+00000066  0F0B              ud2
+00000068  0F20D0            mov eax,cr2
+0000006B  0F22D0            mov cr2,eax
+0000006E  0F20D8            mov eax,cr3
+00000071  0F22D8            mov cr3,eax
+00000074  0F21C0            mov eax,dr0
+00000077  0F23C0            mov dr0,eax
+0000007A  0F30              wrmsr
+0000007C  0F31              rdtsc
+0000007E  0F32              rdmsr
+00000080  0F33              rdpmc
+00000082  0F34              sysenter
+00000084  0F35              sysexit
+00000086  0FA2              cpuid
+00000088  0F44C3            cmovz eax,ebx
+0000008B  0FA0              push fs
+0000008D  0FA1              pop fs
+0000008F  0FA8              push gs
+00000091  0FA9              pop gs
+00000093  0FB226            lss esp,[esi]
+00000096  0FB426            lfs esp,[esi]
+00000099  0FB526            lgs esp,[esi]
+0000009C  0FC006            xadd [esi],al
+0000009F  0FC106            xadd [esi],eax
+000000A2  0FB006            cmpxchg [esi],al
+000000A5  0FB106            cmpxchg [esi],eax
+000000A8  0FC70E            cmpxchg8b qword [esi]
+000000AB  0F77              emms
+000000AD  0F28C1            movaps xmm0,xmm1
+000000B0  0F58C1            addps xmm0,xmm1
+000000B3  0F6EC0            movd mm0,eax

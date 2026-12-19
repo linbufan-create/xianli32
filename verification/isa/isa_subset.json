@@ -1,0 +1,190 @@
+{
+  "schema": "xianli32-isa-subset/1",
+  "core": "Xianli-32",
+  "profile": "v1",
+  "status": "M1-baseline-frozen-for-verification",
+  "notes": [
+    "Verification-side contract for the M1 hand-written test subset. RTL is authoritative for decoding; discrepancies are triaged against docs/architecture.md and docs/microarchitecture.md.",
+    "M1 executes the reset real-mode 16-bit code segment only. ALU/MOV/push/pop/call/ret use 32-bit operand-size forms reached with the 0x66 prefix; default 16-bit ALU/memory/CALL/RET forms are M2 work.",
+    "Address-size defaults to 16 bits in the reset code segment; the 0x67 prefix selects 32-bit ModRM/SIB addressing. Effective offsets wrap at the active address size; linear address = segment base + offset (32-bit wrap).",
+    "AX..DI and EAX..EDI are the same register file; 8-bit writes preserve the upper 24 bits, 32-bit writes replace the full register. 16-bit ALU/MOV forms are not decoded in M1.",
+    "Only the encodings listed below are intentionally supported in M1. Anything else, including unsupported prefixes, operand-size combinations, truncation past 15 bytes, or REP/LOCK/segment prefixes, raises #UD. M1 #UD pulses exc_trace_o once with vector=6, has_error=0, saved_eip=faulting instruction start, then halts with halted_o=1; no general-IDT delivery path is required before M2."
+  ],
+  "reset": {
+    "mode": "real16",
+    "cs_base": "0xFFFF0000",
+    "eip": "0x0000FFF0",
+    "vector": "0xFFFFFFF0",
+    "cr0": "0x60000010",
+    "eflags": "0x00000002",
+    "gpr": "all zero",
+    "data_segment_bases": "DS=ES=SS=FS=GS=0",
+    "data_segment_selectors": "DS=ES=FS=GS=0, SS=0, CS=0xF000 (reset selector value per RTL; tests compare RTL reset against pkg/dbg contract)"
+  },
+  "registers": {
+    "gpr_order": ["EAX", "ECX", "EDX", "EBX", "ESP", "EBP", "ESI", "EDI"],
+    "gpr8_low": {"AL": "EAX", "CL": "ECX", "DL": "EDX", "BL": "EBX"},
+    "gpr8_high": {"AH": "EAX[15:8]", "CH": "ECX[15:8]", "DH": "EDX[15:8]", "BH": "EBX[15:8]"},
+    "segments": ["CS", "DS", "ES", "SS", "FS", "GS"]
+  },
+  "eflags": {
+    "status_bits": {"CF": 0, "PF": 2, "AF": 4, "ZF": 6, "SF": 7, "OF": 11},
+    "defined_all": ["CF", "PF", "AF", "ZF", "SF", "OF"],
+    "logical_AF": "undefined on x86; model and RTL convention must agree or checker masks AF for AND/OR/XOR/TEST",
+    "inc_dec_preserve_CF": true,
+    "not_changes_no_flags": true,
+    "reference_model": "verification/ref/x86_flags.py"
+  },
+  "trace_event_kinds": ["commit", "exc"],
+  "exceptions": {
+    "M1_generated": [
+      {"vector": 6, "name": "UD", "has_error": false, "M1_action": "pulse exc_trace once then halt"},
+      {"vector": 18, "name": "MC", "has_error": false, "M1_action": "only on imem/dmem rsp.err; pulse exc_trace once then halt if IDT unavailable (always in M1)"}
+    ],
+    "full_v1_table": [
+      {"vector": 0, "name": "DE", "has_error": false},
+      {"vector": 1, "name": "DB", "has_error": false},
+      {"vector": 2, "name": "NMI", "has_error": false},
+      {"vector": 3, "name": "BP", "has_error": false},
+      {"vector": 4, "name": "OF", "has_error": false},
+      {"vector": 5, "name": "BR", "has_error": false},
+      {"vector": 6, "name": "UD", "has_error": false},
+      {"vector": 7, "name": "NM", "has_error": false},
+      {"vector": 8, "name": "DF", "has_error": true},
+      {"vector": 10, "name": "TS", "has_error": true},
+      {"vector": 11, "name": "NP", "has_error": true},
+      {"vector": 12, "name": "SS", "has_error": true},
+      {"vector": 13, "name": "GP", "has_error": true},
+      {"vector": 14, "name": "PF", "has_error": true},
+      {"vector": 16, "name": "MF", "has_error": false},
+      {"vector": 17, "name": "AC", "has_error": true},
+      {"vector": 18, "name": "MC", "has_error": false}
+    ]
+  },
+  "branches": {
+    "conditions": [
+      {"code": "0x0", "name": "O", "expression": "OF==1"},
+      {"code": "0x1", "name": "NO", "expression": "OF==0"},
+      {"code": "0x2", "name": "B/C/NAE", "expression": "CF==1"},
+      {"code": "0x3", "name": "NB/NC/AE", "expression": "CF==0"},
+      {"code": "0x4", "name": "Z/E", "expression": "ZF==1"},
+      {"code": "0x5", "name": "NZ/NE", "expression": "ZF==0"},
+      {"code": "0x6", "name": "BE/NA", "expression": "CF==1 or ZF==1"},
+      {"code": "0x7", "name": "NBE/A", "expression": "CF==0 and ZF==0"},
+      {"code": "0x8", "name": "S", "expression": "SF==1"},
+      {"code": "0x9", "name": "NS", "expression": "SF==0"},
+      {"code": "0xA", "name": "P/PE", "expression": "PF==1"},
+      {"code": "0xB", "name": "NP/PO", "expression": "PF==0"},
+      {"code": "0xC", "name": "L/NGE", "expression": "SF!=OF"},
+      {"code": "0xD", "name": "NL/GE", "expression": "SF==OF"},
+      {"code": "0xE", "name": "LE/NG", "expression": "ZF==1 or SF!=OF"},
+      {"code": "0xF", "name": "NLE/G", "expression": "ZF==0 and SF==OF"}
+    ]
+  },
+  "instructions": [
+    {
+      "mnemonic": "MOV", "group": "data-transfer", "flags": "none",
+      "m1_forms": [
+        "B0+rb ib: r8, imm8",
+        "66 B8+rd id: r32, imm32",
+        "88 /r: r/m8, r8",
+        "66 89 /r: r/m32, r32",
+        "8A /r: r8, r/m8",
+        "66 8B /r: r32, r/m32",
+        "C6 /0 ib: r/m8, imm8",
+        "66 C7 /0 id: r/m32, imm32"
+      ]
+    },
+    {
+      "mnemonic": "ADD", "group": "integer-alu", "flags": "CF PF AF ZF SF OF",
+      "m1_forms": ["00 /r r/m8,r8", "66 01 /r r/m32,r32", "02 /r r8,r/m8", "66 03 /r r32,r/m32", "04 ib AL,imm8", "66 05 id EAX,imm32", "80 /0 ib r/m8,imm8", "66 81 /0 id r/m32,imm32", "66 83 /0 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "ADC", "group": "integer-alu", "flags": "CF PF AF ZF SF OF",
+      "m1_forms": ["10 /r r/m8,r8", "66 11 /r r/m32,r32", "12 /r r8,r/m8", "66 13 /r r32,r/m32", "14 ib AL,imm8", "66 15 id EAX,imm32", "80 /2 ib r/m8,imm8", "66 81 /2 id r/m32,imm32", "66 83 /2 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "SUB", "group": "integer-alu", "flags": "CF PF AF ZF SF OF",
+      "m1_forms": ["28 /r r/m8,r8", "66 29 /r r/m32,r32", "2A /r r8,r/m8", "66 2B /r r32,r/m32", "2C ib AL,imm8", "66 2D id EAX,imm32", "80 /5 ib r/m8,imm8", "66 81 /5 id r/m32,imm32", "66 83 /5 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "SBB", "group": "integer-alu", "flags": "CF PF AF ZF SF OF",
+      "m1_forms": ["18 /r r/m8,r8", "66 19 /r r/m32,r32", "1A /r r8,r/m8", "66 1B /r r32,r/m32", "1C ib AL,imm8", "66 1D id EAX,imm32", "80 /3 ib r/m8,imm8", "66 81 /3 id r/m32,imm32", "66 83 /3 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "AND", "group": "integer-alu", "flags": "CF=0 OF=0 PF ZF SF; AF undefined",
+      "m1_forms": ["20 /r r/m8,r8", "66 21 /r r/m32,r32", "22 /r r8,r/m8", "66 23 /r r32,r/m32", "24 ib AL,imm8", "66 25 id EAX,imm32", "80 /4 ib r/m8,imm8", "66 81 /4 id r/m32,imm32", "66 83 /4 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "OR", "group": "integer-alu", "flags": "CF=0 OF=0 PF ZF SF; AF undefined",
+      "m1_forms": ["08 /r r/m8,r8", "66 09 /r r/m32,r32", "0A /r r8,r/m8", "66 0B /r r32,r/m32", "0C ib AL,imm8", "66 0D id EAX,imm32", "80 /1 ib r/m8,imm8", "66 81 /1 id r/m32,imm32", "66 83 /1 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "XOR", "group": "integer-alu", "flags": "CF=0 OF=0 PF ZF SF; AF undefined",
+      "m1_forms": ["30 /r r/m8,r8", "66 31 /r r/m32,r32", "32 /r r8,r/m8", "66 33 /r r32,r/m32", "34 ib AL,imm8", "66 35 id EAX,imm32", "80 /6 ib r/m8,imm8", "66 81 /6 id r/m32,imm32", "66 83 /6 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "CMP", "group": "integer-alu", "flags": "CF PF AF ZF SF OF; result discarded",
+      "m1_forms": ["38 /r r/m8,r8", "66 39 /r r/m32,r32", "3A /r r8,r/m8", "66 3B /r r32,r/m32", "3C ib AL,imm8", "66 3D id EAX,imm32", "80 /7 ib r/m8,imm8", "66 81 /7 id r/m32,imm32", "66 83 /7 ib r/m32,imm8"]
+    },
+    {
+      "mnemonic": "TEST", "group": "integer-alu", "flags": "CF=0 OF=0 PF ZF SF; AF undefined",
+      "m1_forms": ["84 /r r/m8,r8", "66 85 /r r/m32,r32", "A8 ib AL,imm8", "66 A9 id EAX,imm32", "F6 /0 ib r/m8,imm8", "66 F7 /0 id r/m32,imm32"]
+    },
+    {
+      "mnemonic": "INC", "group": "integer-alu", "flags": "PF AF ZF SF OF; CF preserved",
+      "m1_forms": ["FE /0 r/m8", "66 FF /0 r/m32", "66 40+rd: INC r32 (short form, CF preserved)"]
+    },
+    {
+      "mnemonic": "DEC", "group": "integer-alu", "flags": "PF AF ZF SF OF; CF preserved",
+      "m1_forms": ["FE /1 r/m8", "66 FF /1 r/m32", "66 48+rd: DEC r32 (short form, CF preserved)"]
+    },
+    {
+      "mnemonic": "NEG", "group": "integer-alu", "flags": "CF PF AF ZF SF OF",
+      "m1_forms": ["F6 /3 r/m8", "66 F7 /3 r/m32"]
+    },
+    {
+      "mnemonic": "NOT", "group": "integer-alu", "flags": "none (all preserved)",
+      "m1_forms": ["F6 /2 r/m8", "66 F7 /2 r/m32"]
+    },
+    {
+      "mnemonic": "JMP", "group": "control-transfer", "flags": "none",
+      "m1_forms": ["EB cb rel8", "E9 cw rel16 (default op32? no: default 16-bit near, target EIP cleared upper 16)", "66 E9 cd rel32", "note: 66+EB uses 32-bit EIP update; near 16-bit rel is sign-extended and masked to low 16 EIP"]
+    },
+    {
+      "mnemonic": "Jcc", "group": "control-transfer", "flags": "reads status flags conditionally",
+      "m1_forms": ["70..7F cb rel8 (16-bit update default, 66 selects 32-bit update)", "0F 80..8F cw rel16 default", "66 0F 80..8F cd rel32"]
+    },
+    {
+      "mnemonic": "CALL", "group": "control-transfer", "flags": "none",
+      "m1_forms": ["66 E8 cd rel32: push 32-bit next EIP, ESP-=4, jump near32", "M2: default 16-bit E8 cw, indirect FF /2"]
+    },
+    {
+      "mnemonic": "RET", "group": "control-transfer", "flags": "none",
+      "m1_forms": ["66 C3 near ret32: pop EIP, ESP+=4", "66 C2 iw near ret32 imm16: pop EIP then ESP+=imm16", "M2: default 16-bit C3/C2 forms"]
+    },
+    {
+      "mnemonic": "PUSH", "group": "stack", "flags": "none",
+      "m1_forms": ["66 50+rd: push r32 (ESP-=4; PUSH ESP stores pre-decrement ESP)", "66 68 id: push imm32", "66 6A ib: push sign-extended imm8 (ib operand unchanged)"]
+    },
+    {
+      "mnemonic": "POP", "group": "stack", "flags": "none",
+      "m1_forms": ["66 58+rd: pop r32 (ESP+=4 after load; POP ESP loads then increments)", "M2: POP r/m"]
+    },
+    {"mnemonic": "NOP", "group": "control-transfer", "flags": "none", "m1_forms": ["90"]},
+    {"mnemonic": "HLT", "group": "control-transfer", "flags": "none", "m1_forms": ["F4: commit trace once with eip after HLT, then halted_o=1; if IF=1 in M1 no interrupt delivery is implemented"]}
+  ],
+  "m1_prefixes": {
+    "66": "operand-size override: default code segment operand size 16 -> 32; in 32-bit protected mode reaches 16 which is M2-only",
+    "67": "address-size override: default 16 -> 32 for ModRM/SIB memory operands; in 32-bit protected mode reaches 16 which is M2-only",
+    "rule": "At most one 66 and one 67 before the opcode; duplicate prefix is still valid x86 but not required in M1 tests and treated as unsupported/#UD by the verification decoder until M2.",
+    "unsupported_in_M1": ["F0 LOCK", "F2/F3 REP/REPNE", "2E/36/3E/26/64/65 segment overrides", "0F opcodes other than near Jcc 80..8F"]
+  },
+  "m1_not_in_scope": [
+    "16-bit operand-size ALU/MOV/push/pop/call/ret forms",
+    "shifts/rotates, MUL/DIV, LEA, MOVZX/MOVSX, XCHG, SETcc, bit ops, PUSHA/POPA, PUSHF/POPF, string ops, IN/OUT (M2)",
+    "indirect JMP/CALL, far JMP/CALL/RET, INT/IRET, LGDT/LIDT/MOV CR (M2+)",
+    "protected mode, paging, protected interrupts, TSS, privilege, SMC/cache/TLB (M2+)"
+  ],
+  "v1_excluded": ["x87/MMX/SSE/AVX", "PAE/NX/PSE/PGE/PCID", "SMP/APIC/ACPI/PCI", "64-bit mode", "ring1/ring2", "hardware task switch", "BOUND", "x87 FPU exceptions #MF/#NM generation", "#AC generation", "ARPL/LAR/LSL/VERW/VERR"]
+}

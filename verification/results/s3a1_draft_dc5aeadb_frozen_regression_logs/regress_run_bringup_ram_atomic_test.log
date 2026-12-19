@@ -1,0 +1,202 @@
+== building xianli32_bringup_ram atomic test ==
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_ram_atomic'
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_bringup_ram_atomic__pch.h -o Vtb_xianli32_bringup_ram_atomic__pch.h.fast.gch
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -x c++-header Vtb_xianli32_bringup_ram_atomic__pch.h -o Vtb_xianli32_bringup_ram_atomic__pch.h.slow.gch
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.slow -c Vtb_xianli32_bringup_ram_atomic___024root__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.slow -c Vtb_xianli32_bringup_ram_atomic___024root__0__Slow.cpp
+g++   -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.slow -c Vtb_xianli32_bringup_ram_atomic__Syms__Slow.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.fast -c Vtb_xianli32_bringup_ram_atomic.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.fast -c Vtb_xianli32_bringup_ram_atomic___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.fast -c Vtb_xianli32_bringup_ram_atomic___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_bringup_ram_atomic.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_xianli32_bringup_ram_atomic__pch.h.fast -c Vtb_xianli32_bringup_ram_atomic__main.cpp
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_xianli32_bringup_ram_atomic__ALL.a    -pthread -lpthread -latomic   -o xianli32_bringup_ram_atomic.exe
+rm Vtb_xianli32_bringup_ram_atomic__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_ram_atomic'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.122 MB sources in 5 modules, into 1.390 MB in 7 C++ files needing 0.004 MB
+- Verilator: Walltime 8.026 s (elab=0.003, cvt=0.041, bld=7.951); cpu 0.062 s on 16 threads; allocated 30.145 MB
+== running xianli32_bringup_ram atomic test ==
+CHECK ok   INIT [0x40] err = 00000000
+CHECK ok   INIT [0x40] = 11223344
+CHECK ok   INIT [0x44] err = 00000000
+CHECK ok   INIT [0x44] = 55667788
+CHECK ok   INIT [0x48] err = 00000000
+CHECK ok   INIT [0x48] = 99aabbcc
+CHECK ok   INIT [0x4c] err = 00000000
+CHECK ok   INIT [0x4c] = ddeeff00
+CHECK ok   ATOM01 err = 00000000
+CHECK ok   ATOM01 rdata = 00000000
+CHECK ok   ATOM01 [0x40] err = 00000000
+CHECK ok   ATOM01 [0x40] = deadbeef
+CHECK ok   ATOM01 [0x44] err = 00000000
+CHECK ok   ATOM01 [0x44] = cafebabe
+CHECK ok   ATOM01 [0x48] err = 00000000
+CHECK ok   ATOM01 [0x48] = 99aabbcc
+CHECK ok   ATOM01 [0x4c] err = 00000000
+CHECK ok   ATOM01 [0x4c] = ddeeff00
+CHECK ok   ATOM02 err = 00000000
+CHECK ok   ATOM02 rdata = 00000000
+CHECK ok   ATOM02 [0x40] err = 00000000
+CHECK ok   ATOM02 [0x40] = deadbeef
+CHECK ok   ATOM02 [0x44] err = 00000000
+CHECK ok   ATOM02 [0x44] = cafebabe
+CHECK ok   ATOM02 [0x48] err = 00000000
+CHECK ok   ATOM02 [0x48] = 0a0b0c0d
+CHECK ok   ATOM02 [0x4c] err = 00000000
+CHECK ok   ATOM02 [0x4c] = 10203040
+CHECK ok   BAD read 0x40 err = 00000001
+CHECK ok   BAD read 0x40 rdata = 00000000
+CHECK ok   BAD read [0x40] err = 00000000
+CHECK ok   BAD read [0x40] = deadbeef
+CHECK ok   BAD read [0x44] err = 00000000
+CHECK ok   BAD read [0x44] = cafebabe
+CHECK ok   BAD read [0x48] err = 00000000
+CHECK ok   BAD read [0x48] = 0a0b0c0d
+CHECK ok   BAD read [0x4c] err = 00000000
+CHECK ok   BAD read [0x4c] = 10203040
+CHECK ok   BAD misalign+1 err = 00000001
+CHECK ok   BAD misalign+1 rdata = 00000000
+CHECK ok   BAD misalign+1 [0x40] err = 00000000
+CHECK ok   BAD misalign+1 [0x40] = deadbeef
+CHECK ok   BAD misalign+1 [0x44] err = 00000000
+CHECK ok   BAD misalign+1 [0x44] = cafebabe
+CHECK ok   BAD misalign+1 [0x48] err = 00000000
+CHECK ok   BAD misalign+1 [0x48] = 0a0b0c0d
+CHECK ok   BAD misalign+1 [0x4c] err = 00000000
+CHECK ok   BAD misalign+1 [0x4c] = 10203040
+CHECK ok   BAD misalign+2 err = 00000001
+CHECK ok   BAD misalign+2 rdata = 00000000
+CHECK ok   BAD misalign+2 [0x40] err = 00000000
+CHECK ok   BAD misalign+2 [0x40] = deadbeef
+CHECK ok   BAD misalign+2 [0x44] err = 00000000
+CHECK ok   BAD misalign+2 [0x44] = cafebabe
+CHECK ok   BAD misalign+2 [0x48] err = 00000000
+CHECK ok   BAD misalign+2 [0x48] = 0a0b0c0d
+CHECK ok   BAD misalign+2 [0x4c] err = 00000000
+CHECK ok   BAD misalign+2 [0x4c] = 10203040
+CHECK ok   BAD misalign+4 err = 00000001
+CHECK ok   BAD misalign+4 rdata = 00000000
+CHECK ok   BAD misalign+4 [0x40] err = 00000000
+CHECK ok   BAD misalign+4 [0x40] = deadbeef
+CHECK ok   BAD misalign+4 [0x44] err = 00000000
+CHECK ok   BAD misalign+4 [0x44] = cafebabe
+CHECK ok   BAD misalign+4 [0x48] err = 00000000
+CHECK ok   BAD misalign+4 [0x48] = 0a0b0c0d
+CHECK ok   BAD misalign+4 [0x4c] err = 00000000
+CHECK ok   BAD misalign+4 [0x4c] = 10203040
+CHECK ok   BAD misalign+7 err = 00000001
+CHECK ok   BAD misalign+7 rdata = 00000000
+CHECK ok   BAD misalign+7 [0x40] err = 00000000
+CHECK ok   BAD misalign+7 [0x40] = deadbeef
+CHECK ok   BAD misalign+7 [0x44] err = 00000000
+CHECK ok   BAD misalign+7 [0x44] = cafebabe
+CHECK ok   BAD misalign+7 [0x48] err = 00000000
+CHECK ok   BAD misalign+7 [0x48] = 0a0b0c0d
+CHECK ok   BAD misalign+7 [0x4c] err = 00000000
+CHECK ok   BAD misalign+7 [0x4c] = 10203040
+CHECK ok   BAD be=0111 0x40 err = 00000001
+CHECK ok   BAD be=0111 0x40 rdata = 00000000
+CHECK ok   BAD be=0111 0x40 [0x40] err = 00000000
+CHECK ok   BAD be=0111 0x40 [0x40] = deadbeef
+CHECK ok   BAD be=0111 0x40 [0x44] err = 00000000
+CHECK ok   BAD be=0111 0x40 [0x44] = cafebabe
+CHECK ok   BAD be=0111 0x40 [0x48] err = 00000000
+CHECK ok   BAD be=0111 0x40 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=0111 0x40 [0x4c] err = 00000000
+CHECK ok   BAD be=0111 0x40 [0x4c] = 10203040
+CHECK ok   BAD be=1110 0x40 err = 00000001
+CHECK ok   BAD be=1110 0x40 rdata = 00000000
+CHECK ok   BAD be=1110 0x40 [0x40] err = 00000000
+CHECK ok   BAD be=1110 0x40 [0x40] = deadbeef
+CHECK ok   BAD be=1110 0x40 [0x44] err = 00000000
+CHECK ok   BAD be=1110 0x40 [0x44] = cafebabe
+CHECK ok   BAD be=1110 0x40 [0x48] err = 00000000
+CHECK ok   BAD be=1110 0x40 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=1110 0x40 [0x4c] err = 00000000
+CHECK ok   BAD be=1110 0x40 [0x4c] = 10203040
+CHECK ok   BAD be=0001 0x40 err = 00000001
+CHECK ok   BAD be=0001 0x40 rdata = 00000000
+CHECK ok   BAD be=0001 0x40 [0x40] err = 00000000
+CHECK ok   BAD be=0001 0x40 [0x40] = deadbeef
+CHECK ok   BAD be=0001 0x40 [0x44] err = 00000000
+CHECK ok   BAD be=0001 0x40 [0x44] = cafebabe
+CHECK ok   BAD be=0001 0x40 [0x48] err = 00000000
+CHECK ok   BAD be=0001 0x40 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=0001 0x40 [0x4c] err = 00000000
+CHECK ok   BAD be=0001 0x40 [0x4c] = 10203040
+CHECK ok   BAD be=0000 0x40 err = 00000001
+CHECK ok   BAD be=0000 0x40 rdata = 00000000
+CHECK ok   BAD be=0000 0x40 [0x40] err = 00000000
+CHECK ok   BAD be=0000 0x40 [0x40] = deadbeef
+CHECK ok   BAD be=0000 0x40 [0x44] err = 00000000
+CHECK ok   BAD be=0000 0x40 [0x44] = cafebabe
+CHECK ok   BAD be=0000 0x40 [0x48] err = 00000000
+CHECK ok   BAD be=0000 0x40 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=0000 0x40 [0x4c] err = 00000000
+CHECK ok   BAD be=0000 0x40 [0x4c] = 10203040
+CHECK ok   BAD be=0111 0x48 err = 00000001
+CHECK ok   BAD be=0111 0x48 rdata = 00000000
+CHECK ok   BAD be=0111 0x48 [0x40] err = 00000000
+CHECK ok   BAD be=0111 0x48 [0x40] = deadbeef
+CHECK ok   BAD be=0111 0x48 [0x44] err = 00000000
+CHECK ok   BAD be=0111 0x48 [0x44] = cafebabe
+CHECK ok   BAD be=0111 0x48 [0x48] err = 00000000
+CHECK ok   BAD be=0111 0x48 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=0111 0x48 [0x4c] err = 00000000
+CHECK ok   BAD be=0111 0x48 [0x4c] = 10203040
+CHECK ok   BAD be=1000 0x48 err = 00000001
+CHECK ok   BAD be=1000 0x48 rdata = 00000000
+CHECK ok   BAD be=1000 0x48 [0x40] err = 00000000
+CHECK ok   BAD be=1000 0x48 [0x40] = deadbeef
+CHECK ok   BAD be=1000 0x48 [0x44] err = 00000000
+CHECK ok   BAD be=1000 0x48 [0x44] = cafebabe
+CHECK ok   BAD be=1000 0x48 [0x48] err = 00000000
+CHECK ok   BAD be=1000 0x48 [0x48] = 0a0b0c0d
+CHECK ok   BAD be=1000 0x48 [0x4c] err = 00000000
+CHECK ok   BAD be=1000 0x48 [0x4c] = 10203040
+CHECK ok   ATOM03 err = 00000000
+CHECK ok   ATOM03 [0x40] err = 00000000
+CHECK ok   ATOM03 [0x40] = deadbeef
+CHECK ok   ATOM03 [0x44] err = 00000000
+CHECK ok   ATOM03 [0x44] = cafebabe
+CHECK ok   ATOM03 [0x48] err = 00000000
+CHECK ok   ATOM03 [0x48] = 00000000
+CHECK ok   ATOM03 [0x4c] err = 00000000
+CHECK ok   ATOM03 [0x4c] = ffffffff
+CHECK ok   LEGACY dword wr err = 00000000
+CHECK ok   LEGACY dword rd 0x40 err = 00000000
+CHECK ok   LEGACY dword rd 0x40 = 01020304
+CHECK ok   LEGACY neighbor 0x44 err = 00000000
+CHECK ok   LEGACY neighbor 0x44 = cafebabe
+CHECK ok   LEGACY neighbor 0x48 err = 00000000
+CHECK ok   LEGACY neighbor 0x48 = 00000000
+CHECK ok   LEGACY neighbor 0x4c err = 00000000
+CHECK ok   LEGACY neighbor 0x4c = ffffffff
+RESULT PASS: bringup_ram atomic 64-bit contract, 156 checks
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_bringup_ram_atomic.sv:216: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 2us; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+BRINGUP RAM ATOMIC TEST PASS

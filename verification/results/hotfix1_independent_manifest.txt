@@ -1,0 +1,60 @@
+xianli32 hotfix-1 independent verification evidence inventory
+generated_local=2026-12-19T00:59:25+08:00
+snapshot=C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173
+
+[Frozen RTL: actual SHA-256 checked against snapshot SHA256SUMS]
+OK 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611 xianli32_alu.sv
+OK 59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f xianli32_boot_rom.sv
+OK 46241e7f2c7b30305dd1d05ea65c5f551a674a797ddfd5632b27607b2290bd5f xianli32_bringup_ram.sv
+OK b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa xianli32_core.sv
+OK db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4 xianli32_dec_pkg.sv
+OK 54e841d8066b8df64997e582a1ce37fe8262e2fddcb42c7e231db0b3fc4394dd xianli32_decoder.sv
+OK e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b xianli32_mem.sv
+OK 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63 xianli32_muldiv.sv
+OK 408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51 xianli32_pic8259.sv
+OK 173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886 xianli32_pit8254.sv
+OK 6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87 xianli32_pkg.sv
+OK 22d78c9818321ca52083eeba0b04ffcff927287aee59881dd2af0226518d378d xianli32_regfile.sv
+OK e9f58b3a427120ee378a995f96c8ea8cd18740052e1017b0916f91335ed6e695 xianli32_soc.sv
+OK 09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1 xianli32_uart16550.sv
+RTL_FILES_EXPECTED=14 ACTUAL=14 ALL_MATCH=True
+CORE_SHA256=b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa
+
+[Rerun logs: SHA-256 and extracted verdict lines]
+e4c15e63c828ce5a2560e5b9283819de202bf5d020c11c5f20515e4a884929c2  verification/results/hotfix1_m1.log
+    SUMMARY passed=12 failed=0 total=12 finished 2026-12-19 00:50:49
+4a02c4fb618271f8dd23a23e9dbfefe0118408de53090710d6dc714e0a306f8c  verification/results/hotfix1_m2.log
+    SUMMARY passed=37 failed=0 total=37
+4c94ecf1d3bdd5f275375f0d69bcb93e8d4bf22c73a71b6744ddcff768ed30cc  verification/results/hotfix1_pm.log
+    SUMMARY passed=14 failed=0 total=14
+f67a868964979f3dca12327a8f8c07f87b6fd2b59c74b838ed6a3718de9eac21  verification/results/hotfix1_irq.log
+    SUMMARY passed=10 failed=0 total=10
+01a1ff689b59e0e7bb40e7a12e1dfd802332a4ff6bf8e162fbfec57ee45ec7d4  verification/results/hotfix1_o1o2_ext.log
+    TOTAL probes=10 pass=10 fail=0; expectations follow frozen hotfix-1 CONTRACT O1/O2/D2/D3.
+586c184de95fcb3bc80e01e2923976683b4fc358e8f227bec8fc7459922282af  verification/results/hotfix1_width34_ext.log
+    TOTAL probes=34 pass=34 fail=0
+27b309520b6134a719b8a3a6947e65d6ef91a01f19733025f1ed7527d25f1e9a  verification/results/hotfix1_d3_ext.log
+    TOTAL probes=10 passed=10 failed=0
+ab79fedbacf1f1b0b81b8a0627f1511734fc9b9176cb74e1276f8123e921c67d  verification/results/soc_b_hotfix1_t1.log
+    VERDICT PASS passed=35 total=35
+    embedded_core_rows=RTL_SHA256 b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173\rtl\xianli32_core.sv
+7111ee3f015871c46cfe44f5969f936c69bb1f18873bc9caeff706b6799552e6  verification/results/soc_b_hotfix1_t2.log
+    VERDICT PASS passed=51 total=51
+    embedded_core_rows=RTL_SHA256 b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173\rtl\xianli32_core.sv
+ff3741cc0a9b324e9b63edb0e382e9041b02e9db24120e8d01953f202475df07  verification/results/soc_b_hotfix1_t3.log
+    VERDICT PASS passed=40 total=40
+    embedded_core_rows=RTL_SHA256 b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173\rtl\xianli32_core.sv
+269024bf86be7631e92cd172a599bb8f1f57bc1dcded9bf5e10a73f721a3f573  verification/results/soc_b_hotfix1_obs_moffs.log
+    VERDICT PASS passed=5 total=5
+    embedded_core_rows=RTL_SHA256 b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173\rtl\xianli32_core.sv
+46e399d5609eb6ef8600708cc31b95f88776910348b8dbba5bba4747e4d30fd8  verification/results/incidents/hotfix1_pm_pre_contract_sync_12of14.log
+    SUMMARY passed=12 failed=2 total=14
+
+[Supplemental generated evidence]
+OK 7276e5a87423e4e6a23147a8d7f5c8198834c25cda3dafea5834d70f5a7a5907 hotfix1_o1o2_ext.json
+OK 2909c97050a4be84d3810af1d342e22430c241a7212feff20aab5ef7cbed5369 hotfix1_width34_ext.json
+OK e22c02cace04e2e2ab87807e8dda0484fc7d9f2150b0a19defe29ebb8237dc7e hotfix1_d3_ext.json
+
+[Boundaries]
+Independent at frozen snapshot; not a whole-M2 pass, not Ring3/paging/MMU/Linux, not synthesis/PnR/timing/board.
+Old width_rt (fa69) red conclusions remain historical in prep/batch2/width_rt; this rerun directory is the hotfix evidence.

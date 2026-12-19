@@ -1,0 +1,1769 @@
+{
+  "schema": "xianli32-verify-testplan/1",
+  "project": "x86_cpu_from_scratch",
+  "updated": "2026-12-18",
+  "owner": "cpu-verify-planner",
+  "source_of_truth": "docs/verification.md",
+  "notes": [
+    "本清单是回归脚本的机器可读输入；语义、期望和门禁阈值见 docs/verification.md。",
+    "里程碑归属按 cpu-design-lead 2026-12-18 定案：M1 仅直接单 uop 指令；M2 上线微码引擎并加入移位/乘除/串操作/保护模式基础等；M3 加 BSWAP/CMPXCHG/XADD/LOCK/INVLPG 与完整保护/分页检查；M4 加完整中断异常/定时器/机器检查；M5 加裸机 C/RTOS 与 Linux 实测缺口指令；M6 真实 Linux。",
+    "conditional 条目只在架构 ISA 表承诺实现对应特性时启用；未实现时必须验证规定异常(#UD/#GP)而非静默忽略。",
+    "first_batch=true 的 10 条为 M1 首批 P0 定向用例，不依赖 QEMU、外设中断、分页或异常交付。",
+    "编号说明：本清单是 95 条架构级验收计划；verification/tests/m1 与 tests/m2 下同名编号是已落盘的工程用例编号，二者含义不一一对应，不得仅凭编号把计划条目标为完成。",
+    "v1.3 实测进度(2026-12-18 22:40)：M1 子集 RTL 12/12 PASS；M2 指令纵切片 RTL 23/23 PASS，覆盖移位/循环/双移位、乘除及 #DE、位/字节操作、重复串操作、IN/OUT。整项 M2 仍未出口：真实保护模式/中断异常交付、系统类指令与随机差分等未完成，详见 docs/verification.md 0.2 节。"
+  ],
+  "gates": [
+    {
+      "id": "M0",
+      "title": "工具链与仿真骨架",
+      "exit": "Verilator 构建/复位/调试口/轨迹采集器自检通过，回归可非交互复现并记录版本与种子。"
+    },
+    {
+      "id": "M1",
+      "title": "最小取指执行(实模式16位入口，仅直接单uop)",
+      "exit": "T-M1-001..010、T-M1-012、T-M1-013 全绿(T-M1-011 仅在实现异常桩时启用)；m1_int 随机 profile 零差异；M1 已实现形式功能覆盖 100%。"
+    },
+    {
+      "id": "M2",
+      "title": "微码整数扩展与实模式到保护模式自检",
+      "exit": "M2 全部定向(含移位/乘除/LEA/MOVZX/串操作/位操作/双精度移位等微码整数)全绿；保护模式自检镜像串口 PASS；随机平坦 profile 零差异。"
+    },
+    {
+      "id": "M3",
+      "title": "分页、完整保护检查与 Ring3 系统调用",
+      "exit": "分页/TLB/SMC/Ring3/#GP/#SS/#PF/BSWAP/CMPXCHG/XADD/LOCK 定向全绿；vmon 可跑 Ring3 系统调用；m3_paging 与 m3_ring3 随机 profile 零差异。"
+    },
+    {
+      "id": "M4",
+      "title": "完整中断、异常、定时器与机器检查",
+      "exit": "异常精确性、门/错误码/影子/PIC/PIT/UART 中断、#MC 总线错误与延迟取指报告全绿；m4_exc_irq 随机 profile 零未解释差异；周期节拍可抢占用户态。"
+    },
+    {
+      "id": "M5",
+      "title": "简单 C 程序、裸机 RTOS 级测试与 Linux 实测缺口指令",
+      "exit": "vmon、纯 C 算法套件、抢占式任务切换、故障隔离全绿；UD2/多字节 NOP/PAUSE/CPUID 等 Linux 实测缺口按定案通过；长跑无挂死。"
+    },
+    {
+      "id": "M6",
+      "title": "真实 32 位 Linux 与 BusyBox 验收",
+      "exit": "同一镜像在 Verilator 与 FPGA 上均由串口记录到达 init 并完成 BusyBox ash 验收脚本 PASS。"
+    },
+    {
+      "id": "OPT",
+      "title": "架构未承诺或当前范围外的可选增强",
+      "exit": "仅在对应架构特性立项后启用；不阻塞 M0-M6。"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-M0-001",
+      "gate": "M0",
+      "priority": "P0",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Verilator 构建、复位释放与确定性复现",
+      "features": [
+        "build",
+        "reset",
+        "clk_i",
+        "rst_ni"
+      ],
+      "check": "非交互构建 xianli32_core 最小壳；rst_ni 异步置位同步释放；两次运行同一镜像输出逐拍一致；记录 git 版本与工具版本。",
+      "oracle": "hand"
+    },
+    {
+      "id": "T-M0-002",
+      "gate": "M0",
+      "priority": "P0",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "只读调试口复位值与无副作用读",
+      "features": [
+        "dbg_reg_i",
+        "dbg_data_o",
+        "reset"
+      ],
+      "check": "复位后按 dbg_reg_i 读各已实现索引返回值确定且无 X；连续读不改变架构状态；实测索引表与 pkg 一致。",
+      "oracle": "hand"
+    },
+    {
+      "id": "T-M0-003",
+      "gate": "M0",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "harness",
+      "title": "轨迹采集器与 JSONL 写出自检",
+      "features": [
+        "xianli32_trace_t",
+        "xianli32_exc_trace_t",
+        "trace_writer"
+      ],
+      "check": "用合成激励验证 JSONL 字段、seq 递增、kind 区分、截断与复位清空；适配器夹具单元测试防止解析错位。",
+      "oracle": "self-check"
+    },
+    {
+      "id": "T-M1-001",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "复位首次取指、NOP、HLT",
+      "features": [
+        "reset_vector",
+        "NOP",
+        "HLT",
+        "real16"
+      ],
+      "check": "复位后 RESET_EIP=0xFFF0、CS.base=0xFFFF0000，首条提交 EIP 与指令字节/长度正确；HLT 进入停机时发一条 trace(eip 指 HLT 之后)，此后不再有 trace.valid；无异常记录。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M1-002",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "MOV 立即数写入全部 8 个 GPR(8/32 位已实现形式)",
+      "features": [
+        "MOV",
+        "GPR",
+        "AL_AH_BL_BH",
+        "imm8",
+        "imm32",
+        "operand_size"
+      ],
+      "check": "B0+rd/B8+rd 等已实现形式写各寄存器；8 位写 AL/AH/CL/CH/BL/BH 不影响同寄存器的另一字节与高 16 位；ESP/EBP 可作普通目的。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M1-003",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "MOV reg-reg、load/store 与字节使能",
+      "features": [
+        "MOV",
+        "dmem",
+        "little_endian",
+        "byte_enable"
+      ],
+      "check": "88/89/8A/8B/C6/C7 等已实现形式；dmem 宽度 1/2/4B、byte enable、符号扩展 imm8 正确；读回值与最终内存镜像一致。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M1-004",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "ADD/ADC/SUB/SBB/CMP 结果与六标志边界",
+      "features": [
+        "ADD",
+        "ADC",
+        "SUB",
+        "SBB",
+        "CMP",
+        "CF",
+        "PF",
+        "AF",
+        "ZF",
+        "SF",
+        "OF"
+      ],
+      "check": "8/32 位边界向量含 0,1,-1,0x7f,0x80,0xff,0x7fff,0x8000,0xffff,0x7fffffff,0x80000000,0xffffffff 与 CF 进出；逐位比 CF/PF/AF/ZF/SF/OF；CMP 不写目的寄存器。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M1-005",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "AND/OR/XOR/TEST 逻辑标志",
+      "features": [
+        "AND",
+        "OR",
+        "XOR",
+        "TEST",
+        "CF",
+        "OF",
+        "SF",
+        "ZF",
+        "PF",
+        "AF_undefined"
+      ],
+      "check": "CF=OF=0；SF/ZF/PF 按结果；AF 未定义按掩码忽略；TEST 不写目的；8/32 位及 0xffffffff 等边界。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M1-006",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "INC/DEC 保留 CF",
+      "features": [
+        "INC",
+        "DEC",
+        "CF_preserve",
+        "OF",
+        "SF",
+        "ZF",
+        "AF",
+        "PF"
+      ],
+      "check": "分别从 CF=0 与 CF=1 进入；0x7f->0x80、0xff->0x00、0x7fffffff->0x80000000、0xffffffff->0 等边界；仅指定标志与目的改变。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M1-007",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "全部 16 个 Jcc 条件的真/假路径",
+      "features": [
+        "Jcc",
+        "rel8",
+        "rel32",
+        "EFLAGS"
+      ],
+      "check": "JO/JNO/JB/JAE/JE/JNE/JBE/JA/JS/JNS/JP/JNP/JL/JGE/JLE/JG 各取真与假，位移 0、正、负(向后有界)、最大边界；EFLAGS 不被分支改动。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M1-008",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "JMP rel、CALL/RET near、PUSH/POP reg/imm",
+      "features": [
+        "JMP",
+        "CALL",
+        "RET",
+        "PUSH",
+        "POP",
+        "ESP",
+        "stack"
+      ],
+      "check": "栈小端、ESP 逐次变化、CALL 压入返回地址、RET 恢复 ESP；嵌套调用与栈内保存的 GPR/立即数；按已实现形式覆盖。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M1-009",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "0x66/0x67 覆盖与实模式地址折算",
+      "features": [
+        "prefix_66",
+        "prefix_67",
+        "real_mode",
+        "seg_base",
+        "address_size"
+      ],
+      "check": "默认 16 位指令流中 0x66 切 32 位操作数、0x67 切 32 位寻址；段基址<<4+偏移正确；不依赖未实现形式；16 位默认操作数形式按 ISA 表启用。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M1-010",
+      "gate": "M1",
+      "priority": "P0",
+      "first_batch": true,
+      "kind": "directed",
+      "title": "提交快照逐条回放与轨迹契约",
+      "features": [
+        "xianli32_trace_t.valid",
+        "xianli32_trace_t.gpr",
+        "xianli32_trace_t.eflags",
+        "xianli32_trace_t.eip",
+        "xianli32_trace_t.instr",
+        "xianli32_trace_t.len"
+      ],
+      "check": "TRACE_LEVEL=2 下对首批程序的每条提交比对参考模型的 GPR/EFLAGS/下一条 EIP/字节长度；valid 单拍；与异常 trace 互斥；复位后无 X；HLT 终止语义与 pkg 一致。",
+      "oracle": "model"
+    },
+    {
+      "id": "T-M1-011",
+      "gate": "M1",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "M1 最小 #UD 异常桩(仅当架构提供异常交付时启用)",
+      "features": [
+        "invalid_opcode",
+        "#UD",
+        "exception_stub"
+      ],
+      "check": "仅当 M1 RTL 已提供异常交付与最小 #UD 桩时启用: 用未实现/保留编码触发规定向量, 只发一次异常 trace 且不产生普通提交; M1 不含 DIV/UD2, 除零验证归 M2 T-M2-012, UD2 归 M5 T-M5-008; 本项不阻塞 M1 出口除非架构承诺 M1 交付 #UD。",
+      "oracle": "hand+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-M1-012",
+      "gate": "M1",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "NEG/NOT 结果与标志(8/32 位)",
+      "features": [
+        "NEG",
+        "NOT",
+        "CF",
+        "OF",
+        "AF",
+        "ZF",
+        "SF",
+        "PF"
+      ],
+      "check": "NEG 结果=0-src且 CF=(src!=0), OF 仅在 src 为 0x80/0x8000/0x80000000 等最小负数时为 1, 其余 SF/ZF/AF/PF 按结果; NOT 按位取反且不改任何标志; 8/32 位边界 0,1,-1,最小负数与非边界值; INC/DEC 的 CF 保留见 T-M1-006。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M1-013",
+      "gate": "M1",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "未对齐与跨边界访存(核心拆分为 dmem 对齐单元)",
+      "features": [
+        "dmem",
+        "unaligned",
+        "byte_enable",
+        "split_access"
+      ],
+      "check": "M1 起验证核心把未对齐 1/2/4B 读写拆为 dmem 自然对齐请求; 偏移 1/2/3、跨 4B/16B 行/16B 取指块、跨 4KB 页时字节序与结果正确; 与 QEMU 最终值一致; 跨页故障无部分写的高层语义归 M3 T-M3-007。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-001",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "实模式完整段折算与 32 位地址覆盖边界",
+      "features": [
+        "real_mode",
+        "segment_base",
+        "address_override",
+        "wrap_16bit"
+      ],
+      "check": "段基址<<4+16 位偏移回绕语义；0x67 下 32 位偏移不按 16 位回绕(或按架构定义)；最大选择子/偏移边界与 QEMU 对齐。",
+      "oracle": "qemu+hand"
+    },
+    {
+      "id": "T-M2-002",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "LGDT/LIDT/SGDT/SIDT 往返",
+      "features": [
+        "LGDT",
+        "LIDT",
+        "SGDT",
+        "SIDT",
+        "GDTR",
+        "IDTR"
+      ],
+      "check": "装载 24 位基址与 16 位限长(80286 风格高字节按架构)；SGDT/SIDT 读回值正确且 32 位模式下高 16 位行为按架构；不破坏其他状态。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-003",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "CR0.PE 置位与远跳转进入平坦保护模式",
+      "features": [
+        "MOV_CR0",
+        "far_jmp",
+        "protected_mode",
+        "GDT",
+        "32bit_code"
+      ],
+      "check": "置 PE 后远跳转装载 CS 描述子并清流水；进入 32 位平坦代码执行 ADD/内存/栈/CALL 自检并串口打印 PASS；CS 缓存 base/limit/access 正确。",
+      "oracle": "qemu+serial_marker"
+    },
+    {
+      "id": "T-M2-004",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "保护模式数据段选择子、基址、限长与覆盖前缀",
+      "features": [
+        "DS",
+        "ES",
+        "SS",
+        "FS",
+        "GS",
+        "segment_override",
+        "base",
+        "limit"
+      ],
+      "check": "各段选择子加载可见部分与缓存；FS/GS 非零基址下访存偏移正确；DS 覆盖前缀选段；SS 用于栈操作；限长边界内最后字节可访问。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-006",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "IN/OUT 端口指令宽度与轮询串口回环",
+      "features": [
+        "IN",
+        "OUT",
+        "io_channel",
+        "UART16550",
+        "loopback"
+      ],
+      "check": "8/32 位 IN/OUT(按实现)地址与数据/宽度正确、xianli32_io_req_t.valid 保持到 io_req_ready_i、io_rsp_i.done 单拍应答；初始化 UART 回环发送字符串并逐字节读回；轮询 LSR 不丢字符。",
+      "oracle": "uart_model"
+    },
+    {
+      "id": "T-M2-008",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "远 JMP/CALL/RET 基本形式",
+      "features": [
+        "far_jmp",
+        "far_call",
+        "far_ret",
+        "CS_reload",
+        "descriptor"
+      ],
+      "check": "M2 承诺的 far JMP/CALL/RET 基本形式: 描述子装载/重载 CS 缓存, 压入与弹出旧 CS:EIP, 同级远跳转/远调用/返回的栈与权限检查正确; 返回栈宽度按已实现形式。调用门/硬件任务切换未承诺, 放 T-OPT-006。",
+      "oracle": "qemu+hand",
+      "conditional": true
+    },
+    {
+      "id": "T-M2-009",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "SHL/SHR/SAR/ROL/ROR/RCL/RCR 计数边界",
+      "features": [
+        "SHL",
+        "SHR",
+        "SAR",
+        "ROL",
+        "ROR",
+        "RCL",
+        "RCR",
+        "count_mask",
+        "OF_undefined"
+      ],
+      "check": "计数来源 imm8 与 CL；32 位取 0,1,2,15,31,32,33；8/16 位取 0,1,宽度-1,宽度,宽度+1 及掩码后高值；计数 0 不改标志；未定义结果/OF 掩码，已定义位逐位比。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M2-010",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "SHLD/SHRD 双精度移位",
+      "features": [
+        "SHLD",
+        "SHRD",
+        "count_mask"
+      ],
+      "check": "计数 0,1,15,16,17,31,32,33；计数大于操作数宽度时结果与标志未定义按掩码；仅 16/32 位形式。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-M2-011",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "MUL/IMUL 各形式与 CF/OF 边界",
+      "features": [
+        "MUL",
+        "IMUL",
+        "CF",
+        "OF",
+        "undefined_flags"
+      ],
+      "check": "8/32 位 MUL 与一/二/三操作数 IMUL(按实现)；EDX:EAX 或 AX 乘积正确；CF=OF=0/1 边界；SF/ZF/AF/PF 掩码，不误要求。",
+      "oracle": "qemu+hand_boundary"
+    },
+    {
+      "id": "T-M2-012",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "DIV/IDIV 正常商余、除零与商溢出",
+      "features": [
+        "DIV",
+        "IDIV",
+        "#DE",
+        "undefined_flags"
+      ],
+      "check": "EDX:EAX/AX 被除数、8/32 位有符号/无符号商余正确；除零与商溢出(#DE)精确保留故障现场；正常时算术标志不比较。",
+      "oracle": "qemu+hand"
+    },
+    {
+      "id": "T-M2-013",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "LEA 与 ModRM/SIB/位移寻址组合",
+      "features": [
+        "LEA",
+        "ModRM",
+        "SIB",
+        "disp8",
+        "disp32",
+        "address_size"
+      ],
+      "check": "LEA 各寻址形式只算有效地址不改标志、不访问内存；含 base+index*scale、无 base、disp8/disp32、ESP 作 base/SIB；与 MOV 访存同址对照。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-014",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "MOVZX/MOVSX 与 XCHG",
+      "features": [
+        "MOVZX",
+        "MOVSX",
+        "XCHG",
+        "operand_size"
+      ],
+      "check": "8->32、16->32(若实现)零扩展/符号扩展；XCHG reg-reg 与 reg-mem 双向原子可见；标志不变(除 XCHG 无标志)。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-M2-015",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "MOVS/STOS 与 DF/REP 迭代提交",
+      "features": [
+        "MOVS",
+        "STOS",
+        "DF",
+        "REP",
+        "xianli32_trace_t.rep",
+        "xianli32_trace_t.iter_last"
+      ],
+      "check": "DF=0/1；REP 计数 0/1/n；每迭代提交 rep=1，非最后迭代 eip 指回 REP 且 iter_last=0，最后迭代 iter_last=1 且 eip 为下一条；ESI/EDI/ECX 每迭代更新正确；中间状态与最终内存镜像一致；地址/操作数宽度覆盖按实现。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-016",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "CMPS/SCAS 与 REPE/REPNE 提前终止",
+      "features": [
+        "CMPS",
+        "SCAS",
+        "REPE",
+        "REPNE",
+        "DF",
+        "ZF"
+      ],
+      "check": "首项/中间项/末项不等提前终止，ECX 与指针余量正确；计数 0 不改标志；DF=0/1；比较仅改标志。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-017",
+      "gate": "M2",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "LODS 与 INS/OUTS 串加载/串端口(INS/OUTS 按实现)",
+      "features": [
+        "LODS",
+        "INS",
+        "OUTS",
+        "DF",
+        "REP"
+      ],
+      "check": "M2 必测 LODS: 累加器加载宽度与指针推进、DF=0/1、REP 迭代提交正确; INS/OUTS 仅当 ISA 表列入时启用并经 I/O 通道验证宽度/次数/REP; 未列入的串端口形式确认按未实现处理(#UD 或按架构)。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-018",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "位测试与位扫描 BT/BTS/BTR/BTC/BSF/BSR",
+      "features": [
+        "BT",
+        "BTS",
+        "BTR",
+        "BTC",
+        "BSF",
+        "BSR",
+        "ZF",
+        "undefined_result"
+      ],
+      "check": "寄存器与内存位基址(含负位移按位串语义)、位 0/中间/31、源为 0 时 ZF=1 且目的未定义掩码；已定义标志按 SDM。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-M2-019",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "符号扩展、进位/方向标志与杂项指令",
+      "features": [
+        "CBW",
+        "CWDE",
+        "CWD",
+        "CDQ",
+        "CLC",
+        "STC",
+        "CLD",
+        "STD",
+        "CMC",
+        "LAHF",
+        "SAHF",
+        "CLI",
+        "STI"
+      ],
+      "check": "M2 定案: CBW/CWDE/CDQ 符号扩展结果正确, CLC/STC/CLD/STD/CMC 只改对应标志, CLI/STI 在 Ring0 只改 IF(中断阴影/外部效果归 M4 T-M4-007); CWD/LAHF/SAHF 仅当 ISA 表列入时验证, 未列入确认 #UD; 未定义标志位按掩码。",
+      "oracle": "flags_model+qemu"
+    },
+    {
+      "id": "T-M2-020",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "PUSHA/POPA 与 PUSHF/POPF 的栈布局与标志掩码",
+      "features": [
+        "PUSHA",
+        "POPA",
+        "PUSHF",
+        "POPF",
+        "PUSHAD",
+        "POPAD",
+        "PUSHFD",
+        "POPFD",
+        "EFLAGS"
+      ],
+      "check": "按已实现宽度验证 PUSHA/POPA(或 PUSHAD/POPAD)压入/恢复 8 个 GPR 的顺序与 ESP 原始值恢复; POPA/POPAD 对 ESP 槽的处理符合 SDM; PUSHF/POPF 往返仅允许架构规定/IOPL 特权下可改的标志位, 保留位与固定位正确; 未定义/特权行为按架构定案。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M2-021",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "SETcc 全 16 条件按标志写字节",
+      "features": [
+        "SETcc",
+        "EFLAGS",
+        "8bit_destination",
+        "AL_AH_BL_BH"
+      ],
+      "check": "16 个条件各在真/假两组标志下写 r/m8: 真写 1 假写 0, 只改目的字节不改同寄存器其他字节/高位, 不改任何标志; 内存目的写 1 字节; 与 T-M1-007 的 16 条件真值表交叉一致。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M2-022",
+      "gate": "M2",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "MOV CR/DR、LMSW/SMSW/SLDT/STR/LLDT/LTR 与段寄存器加载",
+      "features": [
+        "MOV_CR",
+        "MOV_DR",
+        "LMSW",
+        "SMSW",
+        "SLDT",
+        "STR",
+        "LLDT",
+        "LTR",
+        "MOV_Sreg",
+        "POP_Sreg"
+      ],
+      "check": "Ring0 下已实现控制/调试寄存器读写值正确且保留位按架构; LMSW 只改 PE/MP/EM/TS 等已定义低位, SMSW 读回格式按架构; SLDT/STR/LLDT/LTR 与 GDT/LDT/TSS 装载正确(LLDT/LTR 后续效果归 M2 保护自检与 M3); MOV r/m,Sreg 与 MOV Sreg,r/m、POP Sreg 的可见部分与描述子缓存正确; Ring3 访问触发 #GP。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M3-001",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "开启分页: 4KB 恒等映射与高低地址重映射",
+      "features": [
+        "CR0.PG",
+        "CR3",
+        "PDE",
+        "PTE",
+        "4KB_page",
+        "identity_map"
+      ],
+      "check": "写 CR3 与置 PG 后取指进入分页域；虚拟地址经 PDE/PTE 到物理地址正确；页表 U/S/RW/P 位组合的基础正确；CS 预取在开分页后不取错。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M3-002",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "缺页 #PF: CR2、错误码与补页重试",
+      "features": [
+        "#PF",
+        "CR2",
+        "error_code",
+        "demand_paging",
+        "IRET_retry"
+      ],
+      "check": "访问不存在页触发向量 14，CR2=故障虚拟地址，错误码 P=0 且 W/R/U 位正确，保存 EIP=故障指令且无写提交；处理程序装 PTE 后 IRET 重试成功且只完成一次。取指缺页同样验证。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-003",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "写保护与用户/监督权限 #PF 错误码组合",
+      "features": [
+        "CR0.WP",
+        "PTE.RW",
+        "PTE.US",
+        "error_code",
+        "CPL",
+        "write_protect"
+      ],
+      "check": "监督态写只读页在 WP=0 与 WP=1 下行为按 SDM；用户态写只读页、读/写监督页、执行监督页各触发 #PF，P/W/U 位正确；用户读只读页允许。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-004",
+      "gate": "M3",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "4MB 大页(PSE)与 A/D 位更新策略",
+      "features": [
+        "PSE",
+        "CR4",
+        "4MB_page",
+        "accessed_dirty"
+      ],
+      "check": "条件启用 PSE；PDE.PS=1 映射 4MB 对齐物理基址并正确翻译。A/D 位按架构选定策略(硬件更新或保留给软件)验证，回写字与页表自修改不丢更新。",
+      "oracle": "qemu+model",
+      "conditional": true
+    },
+    {
+      "id": "T-M3-005",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "CR3 切换与 INVLPG 单页失效",
+      "features": [
+        "MOV_CR3",
+        "INVLPG",
+        "TLB_flush",
+        "address_space_switch"
+      ],
+      "check": "两个页表集合映射同一虚拟地址到不同物理页，写 CR3 后立即切到新映射；修改某一 PTE 后 INVLPG 该页只失效该页，其他页仍正确；写相同 CR3 也刷新非全局项。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M3-006",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "取指预取不得在未执行页上误报缺页",
+      "features": [
+        "imem",
+        "16B_fetch",
+        "prefetch",
+        "#PF",
+        "page_boundary"
+      ],
+      "check": "把含跳转/返回的指令放在有效页最后几字节，下一页不存在；顺序执行至页尾离开或跳转，不应为未执行字节触发 #PF。仅执行到不存在页才 #PF。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-007",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "跨页未对齐读写、拆分访问与故障无部分写",
+      "features": [
+        "unaligned",
+        "split_access",
+        "dmem",
+        "#PF",
+        "precise_exception"
+      ],
+      "check": "2/4B 访问跨入不存在页或只读/监督页: 触发 #PF，已写入部分不得成为架构可见半写(允许的 A/D 位除外)，修复后重试结果正确；两页均有效时数据完整正确。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-008",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "TLB 不残留陈旧翻译: 改 PTE 后刷新",
+      "features": [
+        "TLB",
+        "PTE_modify",
+        "INVLPG",
+        "CR3_reload",
+        "stale_translation"
+      ],
+      "check": "先访问填充 TLB，再改 PTE(重映射、撤销存在、改权限)，INVLPG 或重装 CR3 后必须用新翻译/新权限；不得把无效或错误权限项继续命中。刷新后连续压力访问多页无串页。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M3-009",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "同核自修改代码覆盖矩阵",
+      "features": [
+        "SMC",
+        "I_cache_coherence",
+        "prefetch",
+        "INVLPG",
+        "alias",
+        "15B_instruction"
+      ],
+      "check": "写代码后执行可见: 改立即下一条、改已预取/缓存块内指令、循环下一轮、任意 1..15 字节长指令局部改写、跨 16B 行/跨页、经另一虚拟别名改写执行、写页表页自身；按架构承诺测是否需跳转/串行化，弱承诺情形记台账。",
+      "oracle": "qemu+model"
+    },
+    {
+      "id": "T-M3-010",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "代码页权限/存在位改变后的取指行为",
+      "features": [
+        "execute_protection",
+        "TLB",
+        "INVLPG",
+        "CR3_reload",
+        "#PF",
+        "SMC"
+      ],
+      "check": "将代码页 PTE 改为只读不改变执行权；改为监督页后 Ring3 经别名执行 #PF；改为不存在并刷新后 #PF；修改代码内容并经别名访问，刷新后取新内容。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-011",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Ring3 进入与 IRETD 返回",
+      "features": [
+        "Ring3",
+        "IRETD",
+        "CPL",
+        "SS",
+        "ESP",
+        "EFLAGS"
+      ],
+      "check": "内核伪造 Ring3 帧 IRETD 进入用户代码(CPL=3，CS RPL=3，SS/ESP 为用户栈，IF/IOPL 按帧)；用户代码执行普通指令后经系统调用回到内核，检查内核栈选择子与状态。",
+      "oracle": "model+qemu"
+    },
+    {
+      "id": "T-M3-012",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "INT 0x80 Ring3 系统调用与返回",
+      "features": [
+        "INT_80",
+        "interrupt_gate",
+        "DPL3",
+        "Ring3",
+        "syscall_return"
+      ],
+      "check": "IDT 向量 0x80 为 DPL=3 中断门；用户置 EAX/EBX/ECX/EDX 发起调用；内核在 Ring0 内核栈运行并按约定返回结果；IRETD 后用户 CS/SS/ESP/EFLAGS/EBX..EDI 正确，EAX 为返回值，CPL 恢复 3，IF 按门类型与保存帧恢复。",
+      "oracle": "model+qemu"
+    },
+    {
+      "id": "T-M3-013",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Ring3 特权指令与敏感操作触发 #GP(0)",
+      "features": [
+        "Ring3",
+        "#GP",
+        "privileged_instruction",
+        "HLT",
+        "CLI",
+        "MOV_CR",
+        "LGDT",
+        "IN",
+        "OUT"
+      ],
+      "check": "CPL=3 执行 CLI/STI/HLT/IN/OUT/MOV CRx/LGDT/LIDT/LLDT/LTR/IRET 到低权限等按规定触发 #GP(0)，错误码为 0，保存 EIP=该指令且无提交；CPL=0 同样操作合法。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-014",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Ring3->Ring0 经中断门的 TSS 栈切换与返回",
+      "features": [
+        "TSS",
+        "TR",
+        "SS0",
+        "ESP0",
+        "interrupt_gate",
+        "Ring3",
+        "stack_switch"
+      ],
+      "check": "TR/LTR 与 TSS 的 SS0:ESP0 生效；从 Ring3 接受中断/系统调用时压入旧 SS/ESP/EFLAGS/CS/EIP 到内核栈，入口 CPL=0；IRETD 恢复用户 SS/ESP 与 CPL=3；嵌套不能破坏原帧。",
+      "oracle": "model+qemu"
+    },
+    {
+      "id": "T-M3-015",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Ring3 访问监督页与写只读页的 #PF 错误码",
+      "features": [
+        "Ring3",
+        "#PF",
+        "PTE.US",
+        "PTE.RW",
+        "error_code",
+        "CR2"
+      ],
+      "check": "用户读/写监督页 #PF(U=0 或按 PTE U/S 语义)，用户写用户只读页 #PF(W=1,U=1)，用户取指监督页 #PF；CR2 与保存 EIP 正确。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-016",
+      "gate": "M3",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "内核访问用户指针缺页的 fixup 恢复路径",
+      "features": [
+        "copy_from_user",
+        "Ring0",
+        "#PF",
+        "exception_table",
+        "fault_recovery"
+      ],
+      "check": "vmon 桩: 内核读 Ring3 传入的跨页用户缓冲区，第二页不存在时 #PF 在内核态被捕获，异常表跳转返回 -EFAULT，内核栈与寄存器完好、不泄露半拷贝数据。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M3-018",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "段限长/访问权限违规 #GP/#SS(完整保护检查)",
+      "features": [
+        "#GP",
+        "#SS",
+        "segment_limit",
+        "null_selector",
+        "CPL",
+        "RPL"
+      ],
+      "check": "M3 起完整保护检查: 数据访问越限 #GP(0)、栈越限 #SS(0)、空选择子加载、写代码段/只读段、RPL/CPL 违规的错误码与故障精确性; M2 仅保留加载/IRET 时的基本段权限自检。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M3-019",
+      "gate": "M3",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "BSWAP/XADD/CMPXCHG/CMPXCHG8B 与 LOCK 前缀 RMW",
+      "features": [
+        "BSWAP",
+        "CMPXCHG",
+        "CMPXCHG8B",
+        "XADD",
+        "LOCK",
+        "XCHG",
+        "INC",
+        "DEC",
+        "ADD"
+      ],
+      "check": "M3 定案: BSWAP 32 位字节反转; CMPXCHG/XADD/CMPXCHG8B 累加器相等与不等两分支及 ZF; LOCK 合法形式(ADD/ADC/SUB/SBB/AND/OR/XOR/INC/DEC/NEG/NOT/XCHG/XADD/CMPXCHG 等)在同核上串行化且语义同非 LOCK; 非法 LOCK 位置/无内存目的按 SDM 触发 #UD; 内存写结果与总线监视器一致。自修改写代码区可见性归 M3 SMC。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-M4-001",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "代表性非法/保留编码触发 #UD",
+      "features": [
+        "invalid_opcode",
+        "#UD",
+        "precise_exception"
+      ],
+      "check": "M4 用未实现/保留编码、无效前缀组合等验证 #UD: 进入向量 6, 无错误码, saved_eip=故障指令 EIP, GPR/EFLAGS 无提交; 处理程序跳过或修复后继续; 超 15 字节指令按规定异常。UD2(0F 0B)属 M5-M6 Linux 实测缺口, 在 T-M5-008 单独验证。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-002",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "除零与商溢出触发 #DE 及精确重试",
+      "features": [
+        "#DE",
+        "DIV",
+        "IDIV",
+        "divide_error",
+        "fault_retry"
+      ],
+      "check": "DIV/IDIV 除零、无符号/有符号商溢出(如 0x80000000/-1、EDX:EAX 过大)进入向量 0，无错误码，保存 EIP=故障指令，无寄存器/内存改写；处理程序修正操作数后 IRET 重试成功一次。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-003",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "INT3/INTO/INT imm8/IRETD 软件中断语义",
+      "features": [
+        "INT3",
+        "INTO",
+        "INT_n",
+        "IRETD",
+        "trap",
+        "DPL"
+      ],
+      "check": "INT3 向量 3 保存 EIP=下一条(陷阱)；INTO 仅 OF=1 触发向量 4；INT imm8 走 IDT 且检查 DPL>=CPL；IRETD 按帧恢复 EFLAGS(含 IF)/CS/EIP；向量 3/4/软件 INT 无错误码。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-004",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "异常错误码格式表",
+      "features": [
+        "error_code",
+        "has_err",
+        "#DF",
+        "#TS",
+        "#NP",
+        "#SS",
+        "#GP",
+        "#PF",
+        "EXT",
+        "IDT",
+        "TI"
+      ],
+      "check": "逐向量核对是否有错误码(#DE/#UD/#DB/#BP/#OF/INT 等无；#DF/#TS/#NP/#SS/#GP/#PF 有)；#DF 压 0；选择子类错误码的索引/TI/EXT/IDT 位；#PF 的 P/W/U/RSVD/ID。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-005",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "异常优先级与带副作用指令的精确重试",
+      "features": [
+        "exception_priority",
+        "precise_exception",
+        "retry",
+        "RMW",
+        "PUSH"
+      ],
+      "check": "多故障并存时按 SDM/架构优先级交付；PUSH/RMW/CALL 等遇到故障时无部分寄存器/内存提交；修复原因后 IRET 重试完成恰好一次；故障指令不产生普通提交(xianli32_trace_t.valid=0)，只产生 xianli32_exc_trace_t.valid 且 saved_eip=故障指令 EIP。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-006",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "中断门与陷阱门差异、DPL 检查与多向量服务",
+      "features": [
+        "IDT",
+        "interrupt_gate",
+        "trap_gate",
+        "DPL",
+        "IF"
+      ],
+      "check": "Ring0 下中断门清 IF、陷阱门不清；软件 INT 经陷阱门/中断门行为按 SDM；低 DPL 门软件调用触发 #GP；多个向量入口正确解析各自处理程序地址。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-007",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "CLI/STI、STI 影子与 MOV SS/POP SS 影子",
+      "features": [
+        "CLI",
+        "STI",
+        "IF",
+        "interrupt_shadow",
+        "MOV_SS",
+        "POP_SS"
+      ],
+      "check": "IF=0 挂起中断不进；STI 后紧接着的一条指令先完成，之后才接受挂起 IRQ；MOV SS/POP SS 后禁止中断/某些异常一拍，下一条完成后恢复；嵌套 CLI/STI 状态正确。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-008",
+      "gate": "M4",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "软件 INT 嵌套、#DF 双重故障与三故障行为",
+      "features": [
+        "#DF",
+        "triple_fault",
+        "double_fault",
+        "reset",
+        "nested_interrupt"
+      ],
+      "check": "处理程序中再发软件 INT 的栈嵌套正确；交付异常时又发生不可恢复异常产生 #DF(向量 8，错误码 0)且不递归破坏；三故障按架构规定复位或停机，仿真可观测。",
+      "oracle": "hand+qemu"
+    },
+    {
+      "id": "T-M4-009",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "irq_i 注入、指令边界接受与 INTA 向量握手",
+      "features": [
+        "irq_i",
+        "int_ack_o",
+        "int_vec_i",
+        "int_vec_valid_i",
+        "interrupt_injection"
+      ],
+      "check": "测试台在指定提交后拉高 irq_i；核在指令边界响应并仅发单周期 int_ack_o；等待 int_vec_valid_i 正确取向量；IF=0 时 irq 保持挂起不丢；不在指令中间或前缀中间响应；响应后正确压栈跳转。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M4-010",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "8259A 初始化重映射、屏蔽、EOI 优先级与级联",
+      "features": [
+        "PIC8259",
+        "ICW1",
+        "ICW2",
+        "ICW3",
+        "ICW4",
+        "OCW1",
+        "OCW2",
+        "EOI",
+        "cascade"
+      ],
+      "check": "按芯片初始化序列写端口，读回 IMR/IRR/ISR 符合期望；重映射到 0x20/0x28；屏蔽/解除；同片高优先级先服务且低优先级不抢占；非特定 EOI 清除最高 ISR；从片经 IR2 的向量/EOI 正确；边沿锁存。",
+      "oracle": "pic_model+hand"
+    },
+    {
+      "id": "T-M4-011",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "8254 PIT 通道 0 周期节拍与重装",
+      "features": [
+        "PIT8254",
+        "channel0",
+        "mode2",
+        "mode3",
+        "IRQ0",
+        "periodic_tick"
+      ],
+      "check": "模式 2/3 下初值小/中/大计数正确，到 0 重装，输出接 IRQ0 周期触发；tick 数在参考时钟容差内；每次 EOI 后下一 tick 不丢；写新初值/锁存命令行为正确。",
+      "oracle": "pit_model+hand"
+    },
+    {
+      "id": "T-M4-012",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "16550A UART 中断驱动收发",
+      "features": [
+        "UART16550",
+        "IRQ4",
+        "IER",
+        "IIR",
+        "THRE",
+        "RX_data_ready",
+        "loopback"
+      ],
+      "check": "IER 使能发送保持寄存器空中断->IRQ4，处理程序写 THR 清源；接收中断按 DR 触发并可读 RBR；IIR 标识优先级正确；回环模式多字节收发无丢；屏蔽后不再触发。",
+      "oracle": "uart_model+hand"
+    },
+    {
+      "id": "T-M4-013",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "HLT 被挂起中断唤醒并返回",
+      "features": [
+        "HLT",
+        "irq_i",
+        "IF",
+        "wakeup",
+        "STI"
+      ],
+      "check": "IF=1 执行 HLT 后停止提交，挂起/新到 IRQ 唤醒并进入处理程序；IRET 返回 HLT 之后指令；若架构定义 HLT 提交点与恢复 EIP，trace 与之一致；IF=0 且无 NMI 时保持停止。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M4-014",
+      "gate": "M4",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "NMI 注入、不受 IF 屏蔽与嵌套返回",
+      "features": [
+        "nmi_i",
+        "NMI",
+        "vector2",
+        "#NMI"
+      ],
+      "check": "仅当 M4 后支持 nmi_i 时启用；NMI 在边界被接受且不受 IF=0 阻止；进入向量 2 无错误码；NMI 处理中发生 NMI 按架构/SDM 嵌套或停机；IRET 返回被中断点。",
+      "oracle": "hand+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-M4-015",
+      "gate": "M4",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "TF 单步 #DB 与调试寄存器(conditional)",
+      "features": [
+        "TF",
+        "#DB",
+        "DR0_DR7",
+        "single_step",
+        "breakpoint"
+      ],
+      "check": "若实现 #DB/DRx: 置 TF 后每条指令后向量 1 陷阱(执行断点等按 SDM)，保存 EIP=下一条，IRET 继续；MOV DRx 特权检查；未实现则确认 MOV DRx 按规定 #UD。",
+      "oracle": "hand+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-M4-016",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "REP 迭代间中断、保存 EIP 回指与精确续做",
+      "features": [
+        "REP",
+        "interrupt",
+        "xianli32_trace_t.rep",
+        "xianli32_trace_t.iter_last",
+        "restart",
+        "REP_iteration"
+      ],
+      "check": "长 REP MOVS/STOS 在中间迭代提交后接受 IRQ；异常帧 saved_eip 指回 REP 指令，ECX/ESI/EDI 为已完成迭代后的值；IRET 后从剩余计数继续，总写入次数与结果恰好一次；trace 每迭代 rep=1，非最后迭代 eip 指回 REP 且 iter_last=0，仅最后迭代 iter_last=1 且 eip 为下一条。",
+      "oracle": "model+hand"
+    },
+    {
+      "id": "T-M4-017",
+      "gate": "M4",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "异常交付期间二次故障与双重故障",
+      "features": [
+        "#DF",
+        "double_fault",
+        "#PF",
+        "#GP",
+        "#SS",
+        "exception_delivery"
+      ],
+      "check": "调用门/中断交付时压栈遇到栈段不存在或栈页缺页，或 IDT 门描述子无效，按 SDM 升级为 #DF 并保存正确状态；#DF 交付再失败进入三故障按架构规定。",
+      "oracle": "hand+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-M4-018",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "数据总线错误 -> #MC(向量 18)精确故障",
+      "features": [
+        "dmem_rsp.err",
+        "MC",
+        "vector18",
+        "precise_exception",
+        "REP",
+        "halted"
+      ],
+      "check": "令 dmem_rsp.err 在数据访问当拍生效(注意 xianli32_io_rsp_t 只有 done/rdata, 无 err; xianli32_imem/dmem_rsp_t 才有 err): 进入机器检查向量 18(#MC)并总是发一次 xianli32_exc_trace_t.valid(vector=18, saved_eip=...); 不提交出错指令任何 GPR/EFLAGS 修改, 不发有效写(内存镜像无半写), 冲刷流水; 非 REP 指令 saved_eip=该指令起始 EIP; REP 已完成迭代保留且 saved_eip 指回 REP 指令; 不实现 IA32_MCG_STATUS 等 MSR, 属文档化偏差。取指侧规则见 T-M4-019。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M4-019",
+      "gate": "M4",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "取指总线错误延迟报告、#MC 交付失败与终止态",
+      "features": [
+        "imem_rsp.err",
+        "speculative_prefetch",
+        "MC",
+        "IDT",
+        "halted",
+        "double_fault"
+      ],
+      "check": "取指返回 err 的行只标记 bad 不立即报错; 若分支跳走从不执行该行则永不报; 只有取指/译码真正需要执行该行内指令时才报 #MC, saved_eip=该指令起始 EIP 且只发一次异常 trace。复位早期/IDT 尚不可用(IDT limit=0)或 #MC 交付期间再次总线出错时进入终止态 halted=1 不再取指, 但仍保持那一次 xianli32_exc_trace_t.valid; 交付成功时处理程序入口与压栈状态正确, 未定义 MSR 访问按架构。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M5-001",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "system",
+      "title": "vmon 微型内核自检与串口 PASS 标记",
+      "features": [
+        "vmon",
+        "serial",
+        "GDT",
+        "IDT",
+        "TSS",
+        "exception_reporting"
+      ],
+      "check": "自写 start.S/串口/GDT/IDT/TSS/异常现场打印/测试注册表；运行全套自检并在串口打印 ALL PASS n；任何失败打印向量/EIP/错误码/CR2 并以非零码退出。",
+      "oracle": "self-check+model"
+    },
+    {
+      "id": "T-M5-002",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "system",
+      "title": "Ring3 用户任务、PIT 抢占与系统调用",
+      "features": [
+        "vmon",
+        "Ring3",
+        "PIT",
+        "preemption",
+        "syscall",
+        "TSS"
+      ],
+      "check": "内核建立 Ring3 任务并由 PIT tick 抢占切换；任务经 INT 0x80 请求服务/让出；挂起任务上下文完整恢复；计数验证两任务均推进且无栈破坏。",
+      "oracle": "model+hand"
+    },
+    {
+      "id": "T-M5-003",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "system",
+      "title": "纯 C 算法套件在 DUT 与参考 QEMU 结果一致",
+      "features": [
+        "i386_freestanding_C",
+        "CRC32",
+        "sort",
+        "memcpy",
+        "memset",
+        "switch",
+        "function_pointer"
+      ],
+      "check": "用 clang --target=i386-none-elf -m32 -ffreestanding -nostdlib(或后续 i686-elf-gcc)编译；覆盖整数算术/移位/分支/递归/结构体/函数指针/字符串库自实现；逐用例结果哈希与 QEMU 一致。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-M5-004",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "system",
+      "title": "裸机 RTOS 最小任务切换、tick 与同步原语",
+      "features": [
+        "RTOS",
+        "context_switch",
+        "PIT_tick",
+        "semaphore",
+        "message_queue",
+        "sleep"
+      ],
+      "check": "两个以上任务共享 CPU，上下文切换保存/恢复全部 GPR/EFLAGS/ESP；tick 睡眠唤醒误差在容差内；信号量/消息队列阻塞唤醒无丢失；长跑(数百万 tick)无泄漏/挂死。",
+      "oracle": "model+hand"
+    },
+    {
+      "id": "T-M5-005",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "system",
+      "title": "M2-M3 已实现微码整数扩展全表回归汇总",
+      "features": [
+        "M2_M3_integer",
+        "ISA_coverage",
+        "microcode"
+      ],
+      "check": "验证侧遍历 ISA 表确认所有标记 implemented 的整数形式(M2 移位/乘除/串操作/位操作/栈/系统指令，M3 BSWAP/XADD/CMPXCHG/CMPXCHG8B/LOCK 等)都至少有定向+边界用例且通过；未实现形式统一按未实现处理；剩余缺口清零或带负责人签字豁免。",
+      "oracle": "model+qemu"
+    },
+    {
+      "id": "T-M5-006",
+      "gate": "M5",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "system",
+      "title": "用户任务故障隔离与内核恢复",
+      "features": [
+        "Ring3",
+        "#PF",
+        "#GP",
+        "#UD",
+        "fault_isolation",
+        "task_exit"
+      ],
+      "check": "Ring3 任务蓄意除零/访问监督页/执行非法指令，被内核捕获并终止该任务，其他任务继续运行；内核无锁死或栈破坏，记录正确退出原因。",
+      "oracle": "hand+model"
+    },
+    {
+      "id": "T-M5-007",
+      "gate": "M5",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "system",
+      "title": "中断风暴/高负载下的优先级与不丢计数",
+      "features": [
+        "PIC8259",
+        "PIT",
+        "UART",
+        "interrupt_storm",
+        "priority",
+        "EOI"
+      ],
+      "check": "多源高频中断与计算负载并发，总 tick 与 UART 接收字节可核对不丢失(允许架构定义的合并边界有记录)；低优先级不饿死高优先级或按规格；无中断嵌套溢出/栈崩溃。",
+      "oracle": "model+hand"
+    },
+    {
+      "id": "T-M5-008",
+      "gate": "M5",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "Linux 实测缺口指令: UD2/多字节 NOP/PAUSE/CPUID",
+      "features": [
+        "UD2",
+        "0F0B",
+        "multi_byte_NOP",
+        "0F1F",
+        "66_90",
+        "PAUSE",
+        "F3_90",
+        "CPUID"
+      ],
+      "check": "按 M5-M6 定案: UD2(0F 0B)精确触发 #UD 向量 6 且无提交; 多字节 NOP(0F 1F /0 及已实现寻址形式、66 90 等)与 PAUSE(F3 90)不改变任何架构状态(GPR/EFLAGS/内存); CPUID 最小叶返回架构定案值且不触发 #UD(结果不照抄 QEMU, 写定向期望); 未实现叶按架构规定。RDTSC/SYSENTER/CMOV 仅实测需要时在 T-M5-009/T-M3-019 等对应项加入。",
+      "oracle": "hand+qemu+model"
+    },
+    {
+      "id": "T-M5-009",
+      "gate": "M5",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "SYSENTER/SYSEXIT(仅在工具链/内核实测需要时加入)",
+      "features": [
+        "SYSENTER",
+        "SYSEXIT",
+        "MSR",
+        "Ring3",
+        "fast_syscall"
+      ],
+      "check": "仅当实现时启用；设置 SYSENTER_CS/ESP/EIP MSR 后 Ring3 发起快速调用，CS/SS/ESP/EIP 切换正确，寄存器约定与返回符合 SDM/架构；EFI 标志不清除按 SDM。未实现时确认 Linux 配置不用该路径。",
+      "oracle": "hand+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-M6-001",
+      "gate": "M6",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "Linux earlyprintk 串口早期输出",
+      "features": [
+        "Linux32",
+        "earlyprintk",
+        "UART16550",
+        "serial_console",
+        "boot"
+      ],
+      "check": "以架构支持的 32 位内核镜像启动，串口在仿真预算内收到 earlyprintk 文本并持续输出；记录首字节延迟与镜像哈希；无乱码/丢字符。",
+      "oracle": "serial_marker"
+    },
+    {
+      "id": "T-M6-002",
+      "gate": "M6",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "内核初始化、initramfs 解包与到达 init",
+      "features": [
+        "Linux32",
+        "initramfs",
+        "memory_init",
+        "IDT",
+        "PIT",
+        "TSS"
+      ],
+      "check": "串口日志显示内核完成段/页表/中断/定时器/串口初始化并解包 initramfs，出现执行 /init 的标记；保存完整启动日志作为基线。失败时用 vmon 与 trace 定位，不直接归因内核。",
+      "oracle": "serial_marker"
+    },
+    {
+      "id": "T-M6-003",
+      "gate": "M6",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "BusyBox ash 与验收脚本 PASS",
+      "features": [
+        "BusyBox",
+        "ash",
+        "acceptance_script",
+        "initramfs",
+        "PASS"
+      ],
+      "check": "init 启动 BusyBox ash 运行验收脚本: 基本内建/外部命令、管道、重定向、子进程、循环、测试运算均正确，末行输出约定 PASS 标记并正常退出；FPGA 上复现同一镜像与标记。",
+      "oracle": "serial_marker"
+    },
+    {
+      "id": "T-M6-004",
+      "gate": "M6",
+      "priority": "P1",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "Linux 系统调用与内存管理覆盖冒烟",
+      "features": [
+        "syscalls",
+        "fork",
+        "execve",
+        "wait4",
+        "mmap",
+        "brk",
+        "COW",
+        "signal",
+        "pipe"
+      ],
+      "check": "验收套件覆盖 getpid/write/read/open/close/brk/mmap/munmap/fork/wait4/execve/pipe/dup2/nanosleep/kill 等；页故障按需分配、fork 写时复制、栈增长、信号递送与从系统调用返回均正确。",
+      "oracle": "linux_behavior+hand"
+    },
+    {
+      "id": "T-M6-005",
+      "gate": "M6",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "Linux 启动后用户态回归: 自编静态 i686 程序与 selftests 子集",
+      "features": [
+        "i686_userland",
+        "selftests_x86_subset",
+        "regression"
+      ],
+      "check": "在已启动的 Linux 上运行自编静态测试(如自写信号/上下文切换/页表压力)与筛选后可构建的 tools/testing/selftests/x86 子集；只把确实适用于本 32 位配置的用例纳入门禁并记录筛选依据。",
+      "oracle": "linux_selftests+hand"
+    },
+    {
+      "id": "T-M6-006",
+      "gate": "M6",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "Linux 下 SMC/TLB 压力与 mprotect 代码改写(按需)",
+      "features": [
+        "Linux32",
+        "mprotect",
+        "SMC",
+        "TLB_stress",
+        "fork_exec"
+      ],
+      "check": "用户态动态代码生成(mprotect RW->RX 后执行)与高频 fork/exec 地址空间切换压力测试通过；如失败可归到 T-M3-008/009 的 CPU 语义。",
+      "oracle": "linux_behavior"
+    },
+    {
+      "id": "T-M6-007",
+      "gate": "M6",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "linux",
+      "title": "关机重启或 panic 路径与日志落盘(按内核配置)",
+      "features": [
+        "Linux32",
+        "reboot",
+        "halt",
+        "panic",
+        "serial_log"
+      ],
+      "check": "若内核配置启用，验证有序关机重启路径的指令/重启机制符合架构；保存完整串口日志、内核配置、initramfs 清单与镜像 SHA256 作为发布基线。",
+      "oracle": "serial_marker",
+      "conditional": true
+    },
+    {
+      "id": "T-OPT-001",
+      "gate": "OPT",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "SMP TLB shootdown/IPI 失效协议(当前 UP 范围外)",
+      "features": [
+        "SMP",
+        "APIC",
+        "IPI",
+        "TLB_shootdown",
+        "INVLPG"
+      ],
+      "check": "仅当未来架构增加多核/APIC 时启用: 远端改 PTE 发 IPI，目标核边界响应执行 INVLPG/重装 CR3 并应答，发起核等到应答后释放页表页；先填旧 TLB 再远端改页的并发压力无陈旧访问。",
+      "oracle": "model+hand",
+      "conditional": true
+    },
+    {
+      "id": "T-OPT-002",
+      "gate": "OPT",
+      "priority": "P3",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "若引入 cache 后的命中/替换/行填充与取指数据一致性",
+      "features": [
+        "I_cache",
+        "D_cache",
+        "line_fill",
+        "eviction",
+        "coherence"
+      ],
+      "check": "仅当微架构超出无 cache 阶段加入 cache 时启用；覆盖命中/缺失/替换/跨行访问、写穿或写回策略、store 触发取指行失效、别名与自修改代码；在此之前只验证无 cache 直连与 TLB(SMC/TLB 已归 M3)。",
+      "oracle": "model+hand",
+      "conditional": true
+    },
+    {
+      "id": "T-OPT-003",
+      "gate": "OPT",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "ENTER/LEAVE/BOUND 与栈帧(架构未承诺，conditional)",
+      "features": [
+        "ENTER",
+        "LEAVE",
+        "BOUND",
+        "stack_frame"
+      ],
+      "check": "不同嵌套层级的 EBP 链与 ESP；LEAVE 等价 MOV ESP,EBP/POP EBP；BOUND 越界 #BR 向量 5(若实现)。",
+      "oracle": "qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-OPT-004",
+      "gate": "OPT",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "BCD 类 DAA/DAS/AAA/AAS/AAM/AAD(架构未承诺，conditional)",
+      "features": [
+        "DAA",
+        "DAS",
+        "AAA",
+        "AAS",
+        "AAM",
+        "AAD",
+        "undefined_flags"
+      ],
+      "check": "仅当 ISA 表承诺时启用；按 SDM 表格向量验证已定义 AL/AH/CF/AF 等，未定义标志掩码；AAM/AAD 的立即数基按实现边界。",
+      "oracle": "hand_table+qemu",
+      "conditional": true
+    },
+    {
+      "id": "T-OPT-005",
+      "gate": "OPT",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "LDT/ARPL/LAR/LSL/VERR/VERW(架构未承诺，conditional)",
+      "features": [
+        "LLDT",
+        "SLDT",
+        "ARPL",
+        "LAR",
+        "LSL",
+        "VERR",
+        "VERW",
+        "LDT"
+      ],
+      "check": "GDT/LDT 描述子读取权限与限长；非法选择子 ZF=0/异常；ARPL 按 RPL 提升；按 ISA 表裁剪。",
+      "oracle": "qemu"
+    },
+    {
+      "id": "T-OPT-006",
+      "gate": "OPT",
+      "priority": "P2",
+      "first_batch": false,
+      "kind": "directed",
+      "title": "调用门、任务门与硬件任务切换(架构未承诺，conditional)",
+      "features": [
+        "call_gate",
+        "task_gate",
+        "TSS",
+        "hardware_task_switch",
+        "far_ret"
+      ],
+      "check": "仅当 ISA 表承诺时启用: 同级/提权调用门参数复制、返回特权检查; 硬件任务切换保存/恢复 TSS; Linux 平坦启动不依赖, 不阻塞 M0-M6。",
+      "oracle": "qemu+hand",
+      "conditional": true
+    }
+  ],
+  "revision": "1.2"
+}

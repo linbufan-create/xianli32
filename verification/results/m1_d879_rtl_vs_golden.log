@@ -1,0 +1,24 @@
+[build] C:\msys64\ucrt64\bin\verilator_bin.exe --binary --timing -Wno-fatal -Wno-DECLFILENAME -Wno-UNUSED --top-module tb_m1_golden --Mdir C:\Tools\x86_cpu_from_scratch\verification\build\obj_m1_golden -o xianli32_m1_golden.exe --build-jobs 0 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_dec_pkg.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_alu.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_decoder.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_mem.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_muldiv.sv C:\Tools\x86_cpu_from_scratch\rtl\xianli32_core.sv C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv
+[build] exit=0 elapsed=6.5s
+[build] warnings=6
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:74:13: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 16 bits.
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:76:57: Operator AND expects 32 bits on the RHS, but RHS's CONST '16'hffff' generates 16 bits.
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:78:13: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's REPLICATE generates 20 bits.
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:80:57: Operator AND expects 32 bits on the RHS, but RHS's CONST '20'hfffff' generates 20 bits.
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:181:66: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'h1000' generates 20 bits.
+  %Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\tb\tb_m1_golden.sv:184:66: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'h7e00' generates 20 bits.
+xianli32 M1 RTL vs frozen golden: 12 tests, started 2026-12-18 23:52:18
+PASS T-M1-001_reset_nop_hlt events=4/4 elapsed=0.05s stop={'halted': True, 'reason': 0, 'committed': 4, 'exc_seen': 0, 'seq': 4}
+PASS T-M1-002_mov_imm_gprs events=18/18 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 18, 'exc_seen': 0, 'seq': 18}
+PASS T-M1-003_mov_rm_mem events=28/28 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 28, 'exc_seen': 0, 'seq': 28}
+PASS T-M1-004_alu_flags events=31/31 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 31, 'exc_seen': 0, 'seq': 31}
+PASS T-M1-005_logic_test events=26/26 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 26, 'exc_seen': 0, 'seq': 26}
+PASS T-M1-006_inc_dec_cf events=37/37 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 37, 'exc_seen': 0, 'seq': 37}
+PASS T-M1-007_jcc_all16 events=135/135 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 135, 'exc_seen': 0, 'seq': 135}
+PASS T-M1-008_stack_call_ret events=22/22 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 22, 'exc_seen': 0, 'seq': 22}
+PASS T-M1-009_prefix_addr32 events=35/35 elapsed=0.04s stop={'halted': True, 'reason': 0, 'committed': 35, 'exc_seen': 0, 'seq': 35}
+PASS T-M1-011_reserved_ud events=5/5 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 4, 'exc_seen': 1, 'seq': 5}
+PASS T-M1-012_neg_not events=21/21 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 21, 'exc_seen': 0, 'seq': 21}
+PASS T-M1-013_misaligned events=18/18 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 18, 'exc_seen': 0, 'seq': 18}
+SUMMARY passed=12 failed=0 total=12 finished 2026-12-18 23:52:19
+log: C:\Tools\x86_cpu_from_scratch\verification\results\m1_rtl_vs_golden.log

@@ -1,0 +1,21 @@
+FAIL T-PM-014_soft_gate_to_gp_to_df_terminal
+    event 26 exception: error_code expected 00000802 got 00000402
+PM RTL vs independent contract golden (narrow ring-0 slice)  time=2026-12-18 23:21:53
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  0facd4c073e119f153987ed11969a5991bd5608e6ba110355522ee61a85418d0  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  9d505513f3b48ade9c628b5dde03ef1df34e677d93946cb0d2578780086d6c10  rtl/xianli32_core.sv
+TB  SHA256 950f0aab96900fee25c451f880c49c187572b29c83a9d2f62ad8cfb5cc6afc32  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+
+FAIL T-PM-014_soft_gate_to_gp_to_df_terminal  events=28 commit=26 exc=2 time=0.03s
+     event 26 exception: error_code expected 00000802 got 00000402
+
+SUMMARY passed=0 failed=1 total=1
+

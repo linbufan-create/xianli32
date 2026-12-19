@@ -1,0 +1,379 @@
+PASS run_manifest.six.cases ['MAIN', 'MAIN5', 'NO_IF', 'NO_PIT', 'PENDING', 'POSTEOI']
+PASS results.paths
+PASS runner.only.uses.isolated.rtl
+PASS isolated.rtl.equals.frozen.manifest
+PASS tb.sha.manifest.and.file
+PASS snapshot.manifest.sha.isolated.and.frozen
+PASS tb.top.only.no.force.no.hierarchy
+PASS runner.does.not.invoke.design.tb.asm.scripts
+PASS independent.bundle.audit23.zero.fail
+PASS own.tss.esp0.literal.3f000 0x3f000
+PASS tb.uses.documented.divider4
+CASE MAIN {'kind': 'irq', 'count': 4, 'goal': 4, 'pit': 8192, 'magic': 1395929889, 'expected': 317, 'progress': 263, 'frames_eax': [0, 85, 174, 262], 'frames_ecx': [0, 1, 2, 3], 'frames_eip': [757, 809, 819, 811], 'frames_efl': [514, 659, 659, 663], 'final_irr': 0}
+PASS MAIN.manifest.hashes.and.sizes
+PASS MAIN.exit0.no.rx.frame.error.no.exc.pin
+PASS MAIN.sample.count.indices.cycles.monotonic 317
+PASS MAIN.protocol.fully.consumed []
+PASS MAIN.record.order.and.terminal.F0
+PASS MAIN.FINAL.complete.and.counters FINAL complete=1 cyc=172025 rx_count=317 expected=317 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=9091 tr3
+PASS MAIN.listing.one.store.one.int80 ([(814, 'A3[08080000]')], [(843, 'CD80')])
+PASS MAIN.listing.machine.code ('A3[08080000]', 'CD80')
+PASS MAIN.all.user.trace.CPL3.flat.selectors 1608
+PASS MAIN.retired.store.opcode.matches.listing 0x808a3
+PASS MAIN.retired.store.eax.strict.1.to.N 263
+PASS MAIN.F0.progress.equals.retired.count 263
+PASS MAIN.F0.user.ECX.and.magic.observed.in.user.trace ('0x53343321', '0x346')
+PASS MAIN.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x34d', '0x246')
+PASS MAIN.F0.irq.eoi.and.PIC.rest (4, 4, 0, 0)
+PASS MAIN.actual.retired.EOI.OUT.count.equals.firmware.eoi [(52960, '0x1dc'), (85647, '0x1dc'), (118415, '0x1dc'), (151194, '0x1dc')]
+PASS MAIN.TRK.PIT.mode2.then.count.high.low ([(667, 52)], [(718, '0x0'), (751, '0x20')])
+PASS MAIN.PIC.edge.init.within.low.gap.before.unmask (751, 32768, [32622], [32847], 751, 33519)
+PASS MAIN.entry.traces.exact.IRQ.and.INT80.count (4, 1)
+PASS MAIN.INT80.entry.top.trace.vector.opcode {'cyc': 153642, 'eip': 845, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS MAIN.top.trace.no.hardware.exception.vector.claim
+PASS MAIN.IRQ.return.IRET.count
+PASS MAIN.entry.handler.CS.SS.IF0.pushad.first.commit
+PASS MAIN.timeline.user.return.entry.return
+PASS MAIN.initial.iret.flags
+PASS MAIN.frame1.identity.and.rx.order (34556, 52717, 53653, 54971)
+PASS MAIN.frame1.entry.then.A1.then.IRET.cycle.order (33773, 34556, 54971, 55123)
+PASS MAIN.frame1.saved.CS.SS.ESP.EFLAGS.IF1 ('0x2f5', '0x202')
+PASS MAIN.frame1.tss0.kernel.stack.frame.link
+PASS MAIN.frame1.PUSHAD.GPR.shadow (0, 0, 0, 1020, '0x0', '0x0', '0x0')
+PASS MAIN.frame1.saved.EIP.EFLAGS ('0x2f5', '0x202')
+PASS MAIN.frame1.real.user.progress.before.entry (0, 0)
+PASS MAIN.frame1.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN.frame1.EOI.clears.ISR.no.extra.pending
+PASS MAIN.frame1.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN.frame1.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN.frame1.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 52960)], 33993, 53250, 34556, 52717, 53653, 54971, 55123)
+PASS MAIN.frame2.identity.and.rx.order (67243, 85404, 86340, 87658)
+PASS MAIN.frame2.entry.then.A1.then.IRET.cycle.order (66460, 67243, 87658, 87810)
+PASS MAIN.frame2.saved.CS.SS.ESP.EFLAGS.IF1 ('0x329', '0x293')
+PASS MAIN.frame2.tss0.kernel.stack.frame.link
+PASS MAIN.frame2.PUSHAD.GPR.shadow (85, 572662306, 1, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN.frame2.saved.EIP.EFLAGS ('0x329', '0x293')
+PASS MAIN.frame2.real.user.progress.before.entry (85, 85)
+PASS MAIN.frame2.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN.frame2.EOI.clears.ISR.no.extra.pending
+PASS MAIN.frame2.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN.frame2.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN.frame2.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 85647)], 66680, 85937, 67243, 85404, 86340, 87658, 87810)
+PASS MAIN.frame3.identity.and.rx.order (100011, 118172, 119108, 120426)
+PASS MAIN.frame3.entry.then.A1.then.IRET.cycle.order (99228, 100011, 120426, 120578)
+PASS MAIN.frame3.saved.CS.SS.ESP.EFLAGS.IF1 ('0x333', '0x293')
+PASS MAIN.frame3.tss0.kernel.stack.frame.link
+PASS MAIN.frame3.PUSHAD.GPR.shadow (174, 572662306, 2, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN.frame3.saved.EIP.EFLAGS ('0x333', '0x293')
+PASS MAIN.frame3.real.user.progress.before.entry (174, 174)
+PASS MAIN.frame3.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN.frame3.EOI.clears.ISR.no.extra.pending
+PASS MAIN.frame3.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN.frame3.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN.frame3.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 118415)], 99448, 118705, 100011, 118172, 119108, 120426, 120578)
+PASS MAIN.frame4.identity.and.rx.order (132790, 150951, 151887, 153205)
+PASS MAIN.frame4.entry.then.A1.then.IRET.cycle.order (132007, 132790, 153205, 153357)
+PASS MAIN.frame4.saved.CS.SS.ESP.EFLAGS.IF1 ('0x32b', '0x297')
+PASS MAIN.frame4.tss0.kernel.stack.frame.link
+PASS MAIN.frame4.PUSHAD.GPR.shadow (262, 572662306, 3, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN.frame4.saved.EIP.EFLAGS ('0x32b', '0x297')
+PASS MAIN.frame4.real.user.progress.before.entry (262, 262)
+PASS MAIN.frame4.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN.frame4.EOI.clears.ISR.no.extra.pending
+PASS MAIN.frame4.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN.frame4.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN.frame4.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 151194)], 132227, 151484, 132790, 150951, 151887, 153205, 153357)
+PASS MAIN.retired.progress.counts.monotonic [0, 85, 174, 262]
+PASS MAIN.retired.stores.across.windows ([0, 85, 174, 262], [0, 85, 89, 88, 1])
+PASS MAIN.each.post.IRET.user.window.makes.real.progress ([0, 85, 174, 262], [0, 85, 89, 88, 1])
+PASS MAIN.each.IRQ.aligned.distinct.PIT.terminal (32768, [254, 173, 173, 184], [32687, 32768, 32779])
+PASS MAIN.distinct.physical.timer.terminals.per.accepted.IRQ [33519, 66287, 99055, 131823]
+PASS MAIN.IRQ.causality.fresh.tick.or.queued.then.IRETD.shape [(33519, 33773, 33578), (66287, 66460, 55123), (99055, 99228, 87810), (131823, 132007, 120578)]
+CASE MAIN5 {'kind': 'irq', 'count': 5, 'goal': 5, 'pit': 9216, 'magic': 1395929893, 'expected': 382, 'progress': 513, 'frames_eax': [29, 150, 271, 391, 512], 'frames_ecx': [0, 1, 2, 3, 4], 'frames_eip': [806, 819, 814, 811, 806], 'frames_efl': [659, 663, 659, 659, 663], 'final_irr': 0}
+PASS MAIN5.manifest.hashes.and.sizes
+PASS MAIN5.exit0.no.rx.frame.error.no.exc.pin
+PASS MAIN5.sample.count.indices.cycles.monotonic 382
+PASS MAIN5.protocol.fully.consumed []
+PASS MAIN5.record.order.and.terminal.F0
+PASS MAIN5.FINAL.complete.and.counters FINAL complete=1 cyc=225301 rx_count=382 expected=382 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=11690 tr
+PASS MAIN5.listing.one.store.one.int80 ([(814, 'A3[08080000]')], [(843, 'CD80')])
+PASS MAIN5.listing.machine.code ('A3[08080000]', 'CD80')
+PASS MAIN5.all.user.trace.CPL3.flat.selectors 3109
+PASS MAIN5.retired.store.opcode.matches.listing 0x808a3
+PASS MAIN5.retired.store.eax.strict.1.to.N 513
+PASS MAIN5.F0.progress.equals.retired.count 513
+PASS MAIN5.F0.user.ECX.and.magic.observed.in.user.trace ('0x53343325', '0x346')
+PASS MAIN5.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x34d', '0x246')
+PASS MAIN5.F0.irq.eoi.and.PIC.rest (5, 5, 0, 0)
+PASS MAIN5.actual.retired.EOI.OUT.count.equals.firmware.eoi [(56992, '0x1dc'), (93841, '0x1dc'), (130701, '0x1dc'), (167577, '0x1dc'), (204437, '0x1dc')]
+PASS MAIN5.TRK.PIT.mode2.then.count.high.low ([(667, 52)], [(718, '0x0'), (751, '0x24')])
+PASS MAIN5.PIC.edge.init.within.low.gap.before.unmask (751, 36864, [32622], [32847], 751, 37615)
+PASS MAIN5.entry.traces.exact.IRQ.and.INT80.count (5, 1)
+PASS MAIN5.INT80.entry.top.trace.vector.opcode {'cyc': 206918, 'eip': 845, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS MAIN5.top.trace.no.hardware.exception.vector.claim
+PASS MAIN5.IRQ.return.IRET.count
+PASS MAIN5.entry.handler.CS.SS.IF0.pushad.first.commit
+PASS MAIN5.timeline.user.return.entry.return
+PASS MAIN5.initial.iret.flags
+PASS MAIN5.frame1.identity.and.rx.order (38588, 56749, 57685, 59003)
+PASS MAIN5.frame1.entry.then.A1.then.IRET.cycle.order (37805, 38588, 59003, 59155)
+PASS MAIN5.frame1.saved.CS.SS.ESP.EFLAGS.IF1 ('0x326', '0x293')
+PASS MAIN5.frame1.tss0.kernel.stack.frame.link
+PASS MAIN5.frame1.PUSHAD.GPR.shadow (29, 572662306, 0, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN5.frame1.saved.EIP.EFLAGS ('0x326', '0x293')
+PASS MAIN5.frame1.real.user.progress.before.entry (29, 29)
+PASS MAIN5.frame1.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN5.frame1.EOI.clears.ISR.no.extra.pending
+PASS MAIN5.frame1.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN5.frame1.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN5.frame1.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 56992)], 38025, 57282, 38588, 56749, 57685, 59003, 59155)
+PASS MAIN5.frame2.identity.and.rx.order (75437, 93598, 94534, 95852)
+PASS MAIN5.frame2.entry.then.A1.then.IRET.cycle.order (74654, 75437, 95852, 96004)
+PASS MAIN5.frame2.saved.CS.SS.ESP.EFLAGS.IF1 ('0x333', '0x297')
+PASS MAIN5.frame2.tss0.kernel.stack.frame.link
+PASS MAIN5.frame2.PUSHAD.GPR.shadow (150, 572662306, 1, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN5.frame2.saved.EIP.EFLAGS ('0x333', '0x297')
+PASS MAIN5.frame2.real.user.progress.before.entry (150, 150)
+PASS MAIN5.frame2.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN5.frame2.EOI.clears.ISR.no.extra.pending
+PASS MAIN5.frame2.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN5.frame2.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN5.frame2.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 93841)], 74874, 94131, 75437, 93598, 94534, 95852, 96004)
+PASS MAIN5.frame3.identity.and.rx.order (112297, 130458, 131394, 132712)
+PASS MAIN5.frame3.entry.then.A1.then.IRET.cycle.order (111514, 112297, 132712, 132864)
+PASS MAIN5.frame3.saved.CS.SS.ESP.EFLAGS.IF1 ('0x32e', '0x293')
+PASS MAIN5.frame3.tss0.kernel.stack.frame.link
+PASS MAIN5.frame3.PUSHAD.GPR.shadow (271, 572662306, 2, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN5.frame3.saved.EIP.EFLAGS ('0x32e', '0x293')
+PASS MAIN5.frame3.real.user.progress.before.entry (270, 271)
+PASS MAIN5.frame3.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN5.frame3.EOI.clears.ISR.no.extra.pending
+PASS MAIN5.frame3.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN5.frame3.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN5.frame3.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 130701)], 111734, 130991, 112297, 130458, 131394, 132712, 132864)
+PASS MAIN5.frame4.identity.and.rx.order (149173, 167334, 168270, 169588)
+PASS MAIN5.frame4.entry.then.A1.then.IRET.cycle.order (148390, 149173, 169588, 169740)
+PASS MAIN5.frame4.saved.CS.SS.ESP.EFLAGS.IF1 ('0x32b', '0x293')
+PASS MAIN5.frame4.tss0.kernel.stack.frame.link
+PASS MAIN5.frame4.PUSHAD.GPR.shadow (391, 572662306, 3, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN5.frame4.saved.EIP.EFLAGS ('0x32b', '0x293')
+PASS MAIN5.frame4.real.user.progress.before.entry (391, 391)
+PASS MAIN5.frame4.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN5.frame4.EOI.clears.ISR.no.extra.pending
+PASS MAIN5.frame4.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN5.frame4.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN5.frame4.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 167577)], 148610, 167867, 149173, 167334, 168270, 169588, 169740)
+PASS MAIN5.frame5.identity.and.rx.order (186033, 204194, 205130, 206448)
+PASS MAIN5.frame5.entry.then.A1.then.IRET.cycle.order (185250, 186033, 206448, 206600)
+PASS MAIN5.frame5.saved.CS.SS.ESP.EFLAGS.IF1 ('0x326', '0x297')
+PASS MAIN5.frame5.tss0.kernel.stack.frame.link
+PASS MAIN5.frame5.PUSHAD.GPR.shadow (512, 572662306, 4, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS MAIN5.frame5.saved.EIP.EFLAGS ('0x326', '0x297')
+PASS MAIN5.frame5.real.user.progress.before.entry (512, 512)
+PASS MAIN5.frame5.PIC.entry.ISR.IRR.and.preEOI
+PASS MAIN5.frame5.EOI.clears.ISR.no.extra.pending
+PASS MAIN5.frame5.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1dc', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS MAIN5.frame5.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS MAIN5.frame5.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 204437)], 185470, 204727, 186033, 204194, 205130, 206448, 206600)
+PASS MAIN5.retired.progress.counts.monotonic [29, 150, 270, 391, 512]
+PASS MAIN5.retired.stores.across.windows ([29, 150, 270, 391, 512], [29, 121, 120, 121, 121, 1])
+PASS MAIN5.each.post.IRET.user.window.makes.real.progress ([29, 150, 270, 391, 512], [29, 121, 120, 121, 121, 1])
+PASS MAIN5.each.IRQ.aligned.distinct.PIT.terminal (36864, [190, 175, 171, 183, 179], [36849, 36860, 36876, 36860])
+PASS MAIN5.distinct.physical.timer.terminals.per.accepted.IRQ [37615, 74479, 111343, 148207, 185071]
+PASS MAIN5.IRQ.causality.fresh.tick.or.queued.then.IRETD.shape [(37615, 37805, 33578), (74479, 74654, 59155), (111343, 111514, 96004), (148207, 148390, 132864), (185071, 185250, 169740)]
+CASE PENDING {'kind': 'pending', 'count': 4, 'goal': 4, 'pit': 2500, 'magic': 1395929890, 'expected': 317, 'progress': 55, 'frames_eax': [54, 54, 54, 54], 'frames_ecx': [0, 0, 2, 2], 'frames_eip': [835, 816, 822, 825], 'frames_efl': [663, 663, 663, 659], 'final_irr': 1}
+PASS PENDING.manifest.hashes.and.sizes
+PASS PENDING.exit0.no.rx.frame.error.no.exc.pin
+PASS PENDING.sample.count.indices.cycles.monotonic 317
+PASS PENDING.protocol.fully.consumed []
+PASS PENDING.record.order.and.terminal.F0
+PASS PENDING.FINAL.complete.and.counters FINAL complete=1 cyc=145928 rx_count=317 expected=317 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=7858 tr3
+PASS PENDING.listing.one.store.one.int80 ([(830, 'A3[18080000]')], [(859, 'CD80')])
+PASS PENDING.listing.machine.code ('A3[18080000]', 'CD80')
+PASS PENDING.all.user.trace.CPL3.flat.selectors 360
+PASS PENDING.retired.store.opcode.matches.listing 0x818a3
+PASS PENDING.retired.store.eax.strict.1.to.N 55
+PASS PENDING.F0.progress.equals.retired.count 55
+PASS PENDING.F0.user.ECX.and.magic.observed.in.user.trace ('0x53343322', '0x356')
+PASS PENDING.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x35d', '0x246')
+PASS PENDING.F0.irq.eoi.and.PIC.rest (4, 4, 0, 1)
+PASS PENDING.actual.retired.EOI.OUT.count.equals.firmware.eoi [(60184, '0x1ed'), (81793, '0x1ed'), (103414, '0x1ed'), (125075, '0x1ed')]
+PASS PENDING.TRK.PIT.mode2.then.count.high.low ([(667, 52)], [(718, '0xc4'), (751, '0x9')])
+PASS PENDING.PIC.edge.init.within.low.gap.before.unmask (751, 10000, [32622], [32847], 30751, 40751)
+PASS PENDING.entry.traces.exact.IRQ.and.INT80.count (4, 1)
+PASS PENDING.INT80.entry.top.trace.vector.opcode {'cyc': 127545, 'eip': 861, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS PENDING.top.trace.no.hardware.exception.vector.claim
+PASS PENDING.IRQ.return.IRET.count
+PASS PENDING.entry.handler.CS.SS.IF0.pushad.first.commit
+PASS PENDING.timeline.user.return.entry.return
+PASS PENDING.initial.iret.flags
+PASS PENDING.frame1.identity.and.rx.order (41719, 59880, 60877, 62201)
+PASS PENDING.frame1.entry.then.A1.then.IRET.cycle.order (40936, 41719, 62201, 62353)
+PASS PENDING.frame1.saved.CS.SS.ESP.EFLAGS.IF1 ('0x343', '0x297')
+PASS PENDING.frame1.tss0.kernel.stack.frame.link
+PASS PENDING.frame1.PUSHAD.GPR.shadow (54, 572662306, 0, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS PENDING.frame1.saved.EIP.EFLAGS ('0x343', '0x297')
+PASS PENDING.frame1.real.user.progress.before.entry (54, 54)
+PASS PENDING.frame1.PIC.entry.ISR.IRR.and.preEOI
+PASS PENDING.frame1.new.tick.latched.during.ISR.IRR1
+PASS PENDING.frame1.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS PENDING.frame1.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 1), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 1)]
+PASS PENDING.frame1.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 60184)], 41156, 60474, 41719, 59880, 60877, 62201, 62353)
+PASS PENDING.frame2.identity.and.rx.order (63328, 81489, 82486, 83810)
+PASS PENDING.frame2.entry.then.A1.then.IRET.cycle.order (62545, 63328, 83810, 83962)
+PASS PENDING.frame2.saved.CS.SS.ESP.EFLAGS.IF1 ('0x330', '0x297')
+PASS PENDING.frame2.tss0.kernel.stack.frame.link
+PASS PENDING.frame2.PUSHAD.GPR.shadow (54, 572662306, 0, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS PENDING.frame2.saved.EIP.EFLAGS ('0x330', '0x297')
+PASS PENDING.frame2.real.user.progress.before.entry (54, 54)
+PASS PENDING.frame2.PIC.entry.ISR.IRR.and.preEOI
+PASS PENDING.frame2.new.tick.latched.during.ISR.IRR1
+PASS PENDING.frame2.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS PENDING.frame2.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 1), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 1)]
+PASS PENDING.frame2.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 81793)], 62765, 82083, 63328, 81489, 82486, 83810, 83962)
+PASS PENDING.frame3.identity.and.rx.order (84949, 103110, 104107, 105431)
+PASS PENDING.frame3.entry.then.A1.then.IRET.cycle.order (84166, 84949, 105431, 105583)
+PASS PENDING.frame3.saved.CS.SS.ESP.EFLAGS.IF1 ('0x336', '0x297')
+PASS PENDING.frame3.tss0.kernel.stack.frame.link
+PASS PENDING.frame3.PUSHAD.GPR.shadow (54, 572662306, 2, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS PENDING.frame3.saved.EIP.EFLAGS ('0x336', '0x297')
+PASS PENDING.frame3.real.user.progress.before.entry (54, 54)
+PASS PENDING.frame3.PIC.entry.ISR.IRR.and.preEOI
+PASS PENDING.frame3.new.tick.latched.during.ISR.IRR1
+PASS PENDING.frame3.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS PENDING.frame3.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 1), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 1)]
+PASS PENDING.frame3.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 103414)], 84386, 103704, 84949, 103110, 104107, 105431, 105583)
+PASS PENDING.frame4.identity.and.rx.order (106559, 124720, 125768, 127092)
+PASS PENDING.frame4.entry.then.A1.then.IRET.cycle.order (105776, 106559, 127092, 127244)
+PASS PENDING.frame4.saved.CS.SS.ESP.EFLAGS.IF1 ('0x339', '0x293')
+PASS PENDING.frame4.tss0.kernel.stack.frame.link
+PASS PENDING.frame4.PUSHAD.GPR.shadow (54, 572662306, 2, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS PENDING.frame4.saved.EIP.EFLAGS ('0x339', '0x293')
+PASS PENDING.frame4.real.user.progress.before.entry (54, 54)
+PASS PENDING.frame4.PIC.entry.ISR.IRR.and.preEOI
+PASS PENDING.frame4.new.tick.latched.during.ISR.IRR1
+PASS PENDING.frame4.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1e6', '0xee'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS PENDING.frame4.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 1), ('out', 33, 255), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 1)]
+PASS PENDING.frame4.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 125075)], 105996, 125365, 106559, 124720, 125768, 127092, 127244)
+PASS PENDING.retired.progress.counts.monotonic [54, 54, 54, 54]
+PASS PENDING.retired.stores.across.windows ([54, 54, 54, 54], [54, 0, 0, 0, 1])
+PASS PENDING.starvation.user.stalls.during.chained.IRQ ([54, 54, 54, 54], [54, 0, 0, 0, 1])
+PASS PENDING.IRETD.returns.then.queued.IRQ.within.205.cycles [192, 204, 193]
+PASS PENDING.handler.dominates.short.timer.realtime.boundary ([21417, 21417, 21417, 21468], [192, 204, 193], 10000)
+PASS PENDING.each.handler.overlaps.real.terminal.tick [[50751, 60751], [70751, 80751], [90751, 100751], [110751, 120751]]
+PASS PENDING.first.IRQ.aligns.fourth.PIT.terminal (40936, 40751, 185)
+PASS PENDING.final.pending.remains.after.mask.and.last.EOI
+PASS PENDING.distinct.physical.timer.terminals.per.accepted.IRQ [40751, 50751, 70751, 90751]
+PASS PENDING.IRQ.causality.fresh.tick.or.queued.then.IRETD.shape [(40751, 40936, 33578), (50751, 62545, 62353), (70751, 84166, 83962), (90751, 105776, 105583)]
+CASE POSTEOI {'kind': 'posteoi', 'count': 2, 'goal': 2, 'pit': 5000, 'magic': 1395929891, 'expected': 187, 'progress': 54, 'frames_eax': [54, 54], 'frames_ecx': [0, 0], 'frames_eip': [835, 816], 'frames_efl': [659, 659], 'final_irr': 1}
+PASS POSTEOI.manifest.hashes.and.sizes
+PASS POSTEOI.exit0.no.rx.frame.error.no.exc.pin
+PASS POSTEOI.sample.count.indices.cycles.monotonic 187
+PASS POSTEOI.protocol.fully.consumed []
+PASS POSTEOI.record.order.and.terminal.F0
+PASS POSTEOI.FINAL.complete.and.counters FINAL complete=1 cyc=102615 rx_count=187 expected=187 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=5648 tr3
+PASS POSTEOI.listing.one.store.one.int80 ([(830, 'A3[18080000]')], [(859, 'CD80')])
+PASS POSTEOI.listing.machine.code ('A3[18080000]', 'CD80')
+PASS POSTEOI.all.user.trace.CPL3.flat.selectors 352
+PASS POSTEOI.retired.store.opcode.matches.listing 0x818a3
+PASS POSTEOI.retired.store.eax.strict.1.to.N 54
+PASS POSTEOI.F0.progress.equals.retired.count 54
+PASS POSTEOI.F0.user.ECX.and.magic.observed.in.user.trace ('0x53343323', '0x356')
+PASS POSTEOI.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x35d', '0x246')
+PASS POSTEOI.F0.irq.eoi.and.PIC.rest (2, 2, 0, 1)
+PASS POSTEOI.actual.retired.EOI.OUT.count.equals.firmware.eoi [(60184, '0x1ed'), (81844, '0x1ed')]
+PASS POSTEOI.TRK.PIT.mode2.then.count.high.low ([(667, 52)], [(718, '0x88'), (751, '0x13')])
+PASS POSTEOI.PIC.edge.init.within.low.gap.before.unmask (751, 20000, [32622], [32847], 20751, 40751)
+PASS POSTEOI.entry.traces.exact.IRQ.and.INT80.count (2, 1)
+PASS POSTEOI.INT80.entry.top.trace.vector.opcode {'cyc': 84232, 'eip': 861, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS POSTEOI.top.trace.no.hardware.exception.vector.claim
+PASS POSTEOI.IRQ.return.IRET.count
+PASS POSTEOI.entry.handler.CS.SS.IF0.pushad.first.commit
+PASS POSTEOI.timeline.user.return.entry.return
+PASS POSTEOI.initial.iret.flags
+PASS POSTEOI.frame1.identity.and.rx.order (41719, 59880, 60877, 62201)
+PASS POSTEOI.frame1.entry.then.A1.then.IRET.cycle.order (40936, 41719, 62201, 62353)
+PASS POSTEOI.frame1.saved.CS.SS.ESP.EFLAGS.IF1 ('0x343', '0x293')
+PASS POSTEOI.frame1.tss0.kernel.stack.frame.link
+PASS POSTEOI.frame1.PUSHAD.GPR.shadow (54, 572662306, 0, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS POSTEOI.frame1.saved.EIP.EFLAGS ('0x343', '0x293')
+PASS POSTEOI.frame1.real.user.progress.before.entry (54, 54)
+PASS POSTEOI.frame1.PIC.entry.ISR.IRR.and.preEOI
+PASS POSTEOI.frame1.EOI.clears.ISR.no.extra.pending
+PASS POSTEOI.frame1.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS POSTEOI.frame1.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 0)]
+PASS POSTEOI.frame1.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 60184)], 41156, 60474, 41719, 59880, 60877, 62201, 62353)
+PASS POSTEOI.frame2.identity.and.rx.order (63328, 81489, 82537, 83861)
+PASS POSTEOI.frame2.entry.then.A1.then.IRET.cycle.order (62545, 63328, 83861, 84013)
+PASS POSTEOI.frame2.saved.CS.SS.ESP.EFLAGS.IF1 ('0x330', '0x293')
+PASS POSTEOI.frame2.tss0.kernel.stack.frame.link
+PASS POSTEOI.frame2.PUSHAD.GPR.shadow (54, 572662306, 0, 1145324612, '0x77777777', '0x55555555', '0x66666666')
+PASS POSTEOI.frame2.saved.EIP.EFLAGS ('0x330', '0x293')
+PASS POSTEOI.frame2.real.user.progress.before.entry (54, 54)
+PASS POSTEOI.frame2.PIC.entry.ISR.IRR.and.preEOI
+PASS POSTEOI.frame2.new.tick.latched.during.ISR.IRR1
+PASS POSTEOI.frame2.handler.only.kernel.and.PIC.INSNS.length [('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec'), ('0x1e6', '0xee'), ('0x1ed', '0xee'), ('0x103', '0xee'), ('0x104', '0xec'), ('0x10c', '0xee'), ('0x10d', '0xec')]
+PASS POSTEOI.frame2.retired.PIC.IO.values.and.EOI.order [('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 0), ('out', 32, 11), ('in', 32, 1), ('out', 32, 10), ('in', 32, 1), ('out', 33, 255), ('out', 32, 32), ('out', 32, 11), ('in', 32, 0), ('out', 32, 10), ('in', 32, 1)]
+PASS POSTEOI.frame2.single.actual.EOI.before.post.samples.and.A2.IRETD ([('out', 32, 32, 81844)], 62765, 82134, 63328, 81489, 82537, 83861, 84013)
+PASS POSTEOI.retired.progress.counts.monotonic [54, 54]
+PASS POSTEOI.retired.stores.across.windows ([54, 54], [54, 0, 0])
+PASS POSTEOI.postEOI.tick.then.immediate.reentry.stalls.user ([54, 54], [54, 0, 0])
+PASS POSTEOI.postEOI.IRETD.returns.then.queued.IRQ.within.205.cycles [192]
+PASS POSTEOI.postEOI.final.pending.and.masked.no.third.delivery (2, 2, 0, 1)
+PASS POSTEOI.distinct.physical.timer.terminals.per.accepted.IRQ [40751, 60751]
+PASS POSTEOI.IRQ.causality.fresh.tick.or.queued.then.IRETD.shape [(40751, 40936, 33578), (60751, 62545, 62353)]
+PASS POSTEOI.postEOI.tick.latched.after.post.IRR.read.and.before.IRETD (60184, 60474, 60751, 62353, 62545)
+PASS POSTEOI.postEOI.second.tick.before.actual.EOI.then.retained.under.mask (62545, 80751, 81844, 84013)
+CASE NO_IF {'kind': 'negative', 'count': 0, 'goal': 0, 'pit': 1024, 'magic': 1309605889, 'expected': 57, 'progress': 6000, 'final_irr': 1, 'checks': 6000}
+PASS NO_IF.manifest.hashes.and.sizes
+PASS NO_IF.exit0.no.rx.frame.error.no.exc.pin
+PASS NO_IF.sample.count.indices.cycles.monotonic 57
+PASS NO_IF.protocol.fully.consumed []
+PASS NO_IF.record.order.and.terminal.F0
+PASS NO_IF.FINAL.complete.and.counters FINAL complete=1 cyc=832850 rx_count=57 expected=57 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=39117 tr3=
+PASS NO_IF.listing.one.store.one.int80 ([(817, 'A3[08080000]')], [(843, 'CD80')])
+PASS NO_IF.listing.machine.code ('A3[08080000]', 'CD80')
+PASS NO_IF.all.user.trace.CPL3.flat.selectors 36026
+PASS NO_IF.retired.store.opcode.matches.listing 0x808a3
+PASS NO_IF.retired.store.eax.strict.1.to.N 6000
+PASS NO_IF.F0.progress.equals.retired.count 6000
+PASS NO_IF.F0.user.ECX.and.magic.observed.in.user.trace ('0x4e0f0001', '0x346')
+PASS NO_IF.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x34d', '0x46')
+PASS NO_IF.F0.irq.eoi.and.PIC.rest (0, 0, 0, 1)
+PASS NO_IF.actual.retired.EOI.OUT.count.equals.firmware.eoi []
+PASS NO_IF.TRK.PIT.mode2.then.count.high.low ([(667, 52)], [(718, '0x0'), (751, '0x4')])
+PASS NO_IF.PIC.edge.init.within.low.gap.before.unmask (751, 4096, [32622], [32847], 29423, 33519)
+PASS NO_IF.entry.traces.exact.IRQ.and.INT80.count (0, 1)
+PASS NO_IF.INT80.entry.top.trace.vector.opcode {'cyc': 814137, 'eip': 845, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS NO_IF.top.trace.no.hardware.exception.vector.claim
+PASS NO_IF.only.initial.IRET.user.commits.no.IRQ {'cyc': 33575, 'eip': 209, 'eax': 1610612771, 'ecx': 0, 'edx': 1020, 'efl': 2, 'cs': 27, 'ss': 35, 'esp': 196608}
+PASS NO_IF.no.user.IRQ.entry
+PASS NO_IF.user.IF.remains.zero.throughout
+PASS NO_IF.many.real.timer.terminals.while.IF0 (198, 190, [4847, 8943])
+PASS NO_IF.pending.IRR.bit.retained.not.delivered
+CASE NO_PIT {'kind': 'negative', 'count': 0, 'goal': 0, 'pit': None, 'magic': 1309605890, 'expected': 57, 'progress': 3000, 'final_irr': 1, 'checks': 3000}
+PASS NO_PIT.manifest.hashes.and.sizes
+PASS NO_PIT.exit0.no.rx.frame.error.no.exc.pin
+PASS NO_PIT.sample.count.indices.cycles.monotonic 57
+PASS NO_PIT.protocol.fully.consumed []
+PASS NO_PIT.record.order.and.terminal.F0
+PASS NO_PIT.FINAL.complete.and.counters FINAL complete=1 cyc=410613 rx_count=57 expected=57 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=19060 tr3=
+PASS NO_PIT.listing.one.store.one.int80 ([(801, 'A3[F8070000]')], [(827, 'CD80')])
+PASS NO_PIT.listing.machine.code ('A3[F8070000]', 'CD80')
+PASS NO_PIT.all.user.trace.CPL3.flat.selectors 18026
+PASS NO_PIT.retired.store.opcode.matches.listing 0x7f8a3
+PASS NO_PIT.retired.store.eax.strict.1.to.N 3000
+PASS NO_PIT.F0.progress.equals.retired.count 3000
+PASS NO_PIT.F0.user.ECX.and.magic.observed.in.user.trace ('0x4e0f0002', '0x336')
+PASS NO_PIT.F0.frame.CS.SS.ESP.EFLAGS.EIP ('0x33d', '0x246')
+PASS NO_PIT.F0.irq.eoi.and.PIC.rest (0, 0, 0, 1)
+PASS NO_PIT.actual.retired.EOI.OUT.count.equals.firmware.eoi []
+PASS NO_PIT.TRK.no.PIT.programming.only.masked.PIC
+PASS NO_PIT.entry.traces.exact.IRQ.and.INT80.count (0, 1)
+PASS NO_PIT.INT80.entry.top.trace.vector.opcode {'cyc': 392230, 'eip': 829, 'instr': 32973, 'len': 2, 'cs': 8, 'ss': 16, 'efl': 70}
+PASS NO_PIT.top.trace.no.hardware.exception.vector.claim
+PASS NO_PIT.only.initial.IRET.user.commits.no.IRQ {'cyc': 1668, 'eip': 187, 'eax': 1610612771, 'ecx': 0, 'edx': 1020, 'efl': 514, 'cs': 27, 'ss': 35, 'esp': 196608}
+PASS NO_PIT.no.user.IRQ.entry
+PASS NO_PIT.IF1.but.PIC.mask.prevents.delivery
+PASS NO_PIT.no.interrupt.with.IRQ0.masked.IRR.may.retain.reset.level
+SUMMARY s4a3_independent_check pass=372 fail=0

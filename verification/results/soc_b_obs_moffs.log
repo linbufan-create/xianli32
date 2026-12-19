@@ -1,0 +1,103 @@
+SOC_B_TEST moffs title=A3 MOV moffs32,EAX store observation (pre-fix finding; expected PASS on fixed decoder)
+time=2026-12-19 00:10:40 +0800
+RTL_SHA256 6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87 xianli32_pkg.sv
+RTL_SHA256 db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4 xianli32_dec_pkg.sv
+RTL_SHA256 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611 xianli32_alu.sv
+RTL_SHA256 1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18 xianli32_decoder.sv
+RTL_SHA256 e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b xianli32_mem.sv
+RTL_SHA256 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63 xianli32_muldiv.sv
+RTL_SHA256 8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499 xianli32_core.sv
+RTL_SHA256 46241e7f2c7b30305dd1d05ea65c5f551a674a797ddfd5632b27607b2290bd5f xianli32_bringup_ram.sv
+RTL_SHA256 09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1 xianli32_uart16550.sv
+RTL_SHA256 59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f xianli32_boot_rom.sv
+RTL_SHA256 408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51 xianli32_pic8259.sv
+RTL_SHA256 173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886 xianli32_pit8254.sv
+RTL_SHA256 e9f58b3a427120ee378a995f96c8ea8cd18740052e1017b0916f91335ed6e695 xianli32_soc.sv
+REF_SHA256 fbdbc37f60641018fb35acb35c9c7e55b5fbc7b2819586adbbb31eddc6bd1d6e verification/tests/soc/tb_soc_b_monitor.sv
+REF_SHA256 f8a89a7361531acca66fd3208fc39b5ed1bbac1292a192d25e0d7fbecb7845f8 verification/ref/soc_periph_ref.py
+REF_SHA256 7e5a7fbbaa7d5cc2fdc40ad583a21bf979092839b481e911ff039fdc9fae004f verification/tools/soc_b_soc.py
+# ASM_SHA256 a7607da7ef24d189b4601a51d540514d16d90a0afd7e169cd5a2a8463ec03766 verification/tests/soc/soc_b_moffs_store.asm
+# BIN_SHA256 74c62877d5b9561fe4ebb0f8fe14a930cbbb518fefea2ffbb404a5ddb7051728 bytes=118
+EXE_SHA256 3beecd7edaf38c980b841860e0c7ec940ce17c50b67879e04caa593fbb22fc63
+HEX_SHA256 caf64c790bedcf1e8ebaf1167a035baa87c24f50ae06628ee3fc41b41154db3c (generated from our own .asm)
+CMD C:\Users\linbufan\AppData\Local\Temp\soc_b_build\obj_soc_b\soc_b_monitor.exe +hex=C:\Users\linbufan\AppData\Local\Temp\soc_b_build\soc_b_moffs.hex +tx_div=1 +timeout=30000  (rc=0)
+RXD cyc=1 level=1
+SIG cyc=1 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x0f
+SIG cyc=9 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x0f
+END halted=1 cycles=395 traces=27 exc=0 eax=0x11223344 rx_count=0 frame_err=0 bit_clks=16
+RAM addr=0x00000e00 data=0x11223344
+RAM addr=0x00000e04 data=0x55667788
+RAM addr=0x00000e08 data=0x99aabbcc
+RAM addr=0x00000e0c data=0x00000000
+RAM addr=0x00000e10 data=0x00000000
+RAM addr=0x00000e14 data=0x00000000
+RAM addr=0x00000e18 data=0x00000000
+RAM addr=0x00000e1c data=0x00000000
+RAM addr=0x00000e20 data=0x00000000
+RAM addr=0x00000e24 data=0x00000000
+RAM addr=0x00000e28 data=0x00000000
+RAM addr=0x00000e2c data=0x00000000
+RAM addr=0x00000e30 data=0x00000000
+RAM addr=0x00000e34 data=0x00000000
+RAM addr=0x00000e38 data=0x00000000
+RAM addr=0x00000e3c data=0x00000000
+RAM addr=0x00000e40 data=0x00000000
+RAM addr=0x00000e44 data=0x00000000
+RAM addr=0x00000e48 data=0x00000000
+RAM addr=0x00000e4c data=0x00000000
+RAM addr=0x00000e50 data=0x00000000
+RAM addr=0x00000e54 data=0x00000000
+RAM addr=0x00000e58 data=0x00000000
+RAM addr=0x00000e5c data=0x00000000
+RAM addr=0x00000e60 data=0x00000000
+RAM addr=0x00000e64 data=0x00000000
+RAM addr=0x00000e68 data=0x00000000
+RAM addr=0x00000e6c data=0x00000000
+RAM addr=0x00000e70 data=0x00000000
+RAM addr=0x00000e74 data=0x00000000
+RAM addr=0x00000e78 data=0x00000000
+RAM addr=0x00000e7c data=0x00000000
+RAM addr=0x00000e80 data=0x00000000
+RAM addr=0x00000e84 data=0x00000000
+RAM addr=0x00000e88 data=0x00000000
+RAM addr=0x00000e8c data=0x00000000
+RAM addr=0x00000e90 data=0x00000000
+RAM addr=0x00000e94 data=0x00000000
+RAM addr=0x00000e98 data=0x00000000
+RAM addr=0x00000e9c data=0x00000000
+RAM addr=0x00000ea0 data=0x00000000
+RAM addr=0x00000ea4 data=0x00000000
+RAM addr=0x00000ea8 data=0x00000000
+RAM addr=0x00000eac data=0x00000000
+RAM addr=0x00000eb0 data=0x00000000
+RAM addr=0x00000eb4 data=0x00000000
+RAM addr=0x00000eb8 data=0x00000000
+RAM addr=0x00000ebc data=0x00000000
+RAM addr=0x00000ec0 data=0x00000000
+RAM addr=0x00000ec4 data=0x00000000
+RAM addr=0x00000ec8 data=0x00000000
+RAM addr=0x00000ecc data=0x00000000
+RAM addr=0x00000ed0 data=0x00000000
+RAM addr=0x00000ed4 data=0x00000000
+RAM addr=0x00000ed8 data=0x00000000
+RAM addr=0x00000edc data=0x00000000
+RAM addr=0x00000ee0 data=0x00000000
+RAM addr=0x00000ee4 data=0x00000000
+RAM addr=0x00000ee8 data=0x00000000
+RAM addr=0x00000eec data=0x00000000
+RAM addr=0x00000ef0 data=0x00000000
+RAM addr=0x00000ef4 data=0x00000000
+RAM addr=0x00000ef8 data=0x00000000
+RAM addr=0x00000efc data=0x00000000
+- C:\Tools\x86_cpu_from_scratch\verification\tests\soc\tb_soc_b_monitor.sv:340: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 14us; walltime 0.008 s; speed 1.776 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+# ---------------- independent checker ----------------
+CHECK PASS END.halted 
+CHECK PASS END.exceptions (no #UD expected) 
+CHECK PASS RAM[0E00] A3 store result 
+CHECK PASS RAM[0E04] C7 05 control store 
+CHECK PASS RAM[0E08] following store executed 
+INFO {'cycles': 395, 'end': {'halted': 1, 'cycles': 395, 'traces': 27, 'exc': 0, 'eax': 287454020, 'rx_count': 0, 'frame_err': 0, 'bit_clks': 16}, 'exceptions': [], 'ram_E00_E08': [287454020, 1432778632, 2578103244]}
+VERDICT PASS passed=5 total=5

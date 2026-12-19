@@ -1,0 +1,311 @@
+SUMMARY test=faults cycles=238771 tr=18809 state=5 sig=5a5a1234 marker=000000ee exc_events=22 obs_cnt=22 io_count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=7722 value=00000000
+MARKER #2 cycle=210568 value=00000001
+MARKER #3 cycle=214864 value=00000002
+MARKER #4 cycle=217273 value=00000003
+MARKER #5 cycle=227685 value=00000004
+MARKER #6 cycle=235709 value=00000005
+MARKER #7 cycle=237206 value=00000006
+MARKER #8 cycle=238663 value=00000007
+MARKER #9 cycle=238736 value=000000ee
+EXCTRACE #0 cycle=210688 vec=14 has_error=1 error_code=00000002 saved_eip=0000131e
+EXCTRACE #1 cycle=212103 vec=14 has_error=1 error_code=00000002 saved_eip=00001370
+EXCTRACE #2 cycle=213707 vec=14 has_error=1 error_code=00000002 saved_eip=000013d5
+EXCTRACE #3 cycle=215459 vec=14 has_error=1 error_code=00000003 saved_eip=00001465
+EXCTRACE #4 cycle=217413 vec=14 has_error=1 error_code=00000003 saved_eip=00001521
+EXCTRACE #5 cycle=218606 vec=14 has_error=1 error_code=00000000 saved_eip=0000154b
+EXCTRACE #6 cycle=219776 vec=14 has_error=1 error_code=00000000 saved_eip=00001570
+EXCTRACE #7 cycle=220937 vec=14 has_error=1 error_code=00000002 saved_eip=00001593
+EXCTRACE #8 cycle=222062 vec=14 has_error=1 error_code=00000010 saved_eip=00800000
+EXCTRACE #9 cycle=223202 vec=14 has_error=1 error_code=00000009 saved_eip=000015d9
+EXCTRACE #10 cycle=224363 vec=14 has_error=1 error_code=0000000b saved_eip=000015fc
+EXCTRACE #11 cycle=225495 vec=14 has_error=1 error_code=00000019 saved_eip=00c00000
+EXCTRACE #12 cycle=226622 vec=14 has_error=1 error_code=00000009 saved_eip=0000163d
+EXCTRACE #13 cycle=227797 vec=14 has_error=1 error_code=00000000 saved_eip=0000166a
+EXCTRACE #14 cycle=228959 vec=14 has_error=1 error_code=00000002 saved_eip=0000168d
+EXCTRACE #15 cycle=230085 vec=14 has_error=1 error_code=00000010 saved_eip=00440124
+EXCTRACE #16 cycle=231233 vec=14 has_error=1 error_code=00000009 saved_eip=000016d3
+EXCTRACE #17 cycle=232395 vec=14 has_error=1 error_code=0000000b saved_eip=000016f6
+EXCTRACE #18 cycle=233521 vec=14 has_error=1 error_code=00000019 saved_eip=00441000
+EXCTRACE #19 cycle=234653 vec=14 has_error=1 error_code=0000000b saved_eip=00001737
+EXCTRACE #20 cycle=235842 vec=14 has_error=1 error_code=00000010 saved_eip=00460ffe
+EXCTRACE #21 cycle=237389 vec=14 has_error=1 error_code=00000002 saved_eip=000017d2
+PFLOG #0 vec=14 err=00000002 cr2=00411000 saved_eip=0000131e
+PFLOG #1 vec=14 err=00000002 cr2=0046fffc saved_eip=00001370
+PFLOG #2 vec=14 err=00000002 cr2=00471000 saved_eip=000013d5
+PFLOG #3 vec=14 err=00000003 cr2=00450000 saved_eip=00001465
+PFLOG #4 vec=14 err=00000003 cr2=00450000 saved_eip=00001521
+PFLOG #5 vec=14 err=00000000 cr2=00440000 saved_eip=0000154b
+PFLOG #6 vec=14 err=00000000 cr2=00800000 saved_eip=00001570
+PFLOG #7 vec=14 err=00000002 cr2=00800000 saved_eip=00001593
+PFLOG #8 vec=14 err=00000010 cr2=00800000 saved_eip=00800000
+PFLOG #9 vec=14 err=00000009 cr2=00c00000 saved_eip=000015d9
+PFLOG #10 vec=14 err=0000000b cr2=00c00004 saved_eip=000015fc
+PFLOG #11 vec=14 err=00000019 cr2=00c00000 saved_eip=00c00000
+PFLOG #12 vec=14 err=00000009 cr2=01000000 saved_eip=0000163d
+PFLOG #13 vec=14 err=00000000 cr2=00440124 saved_eip=0000166a
+PFLOG #14 vec=14 err=00000002 cr2=00440124 saved_eip=0000168d
+PFLOG #15 vec=14 err=00000010 cr2=00440120 saved_eip=00440124
+PFLOG #16 vec=14 err=00000009 cr2=00441000 saved_eip=000016d3
+PFLOG #17 vec=14 err=0000000b cr2=00441004 saved_eip=000016f6
+PFLOG #18 vec=14 err=00000019 cr2=00441000 saved_eip=00441000
+PFLOG #19 vec=14 err=0000000b cr2=00442000 saved_eip=00001737
+PFLOG #20 vec=14 err=00000010 cr2=00461000 saved_eip=00460ffe
+PFLOG #21 vec=14 err=00000002 cr2=00440000 saved_eip=000017d2
+CHECK PASS: faults ended in S_HALT expected=1 actual=1
+CHECK PASS: faults OBS_SIG success expected=5a5a1234 actual=5a5a1234
+CHECK PASS: faults marker writes observed expected=1 actual=1
+CHECK PASS: faults final marker EE expected=000000ee actual=000000ee
+CHECK PASS: faults marker count expected=1 actual=1
+CHECK PASS: faults marker[0] boot expected=00000000 actual=00000000
+CHECK PASS: faults marker[1] start expected=00000000 actual=00000000
+CHECK PASS: faults marker[2] paging on expected=00000001 actual=00000001
+CHECK PASS: faults marker[3] zero-commit group expected=00000002 actual=00000002
+CHECK PASS: faults marker[4] cmpxchg8b expected=00000003 actual=00000003
+CHECK PASS: faults marker[5] PDE faults expected=00000004 actual=00000004
+CHECK PASS: faults marker[6] PTE faults expected=00000005 actual=00000005
+CHECK PASS: faults marker[7] boundary success expected=00000006 actual=00000006
+CHECK PASS: faults marker[8] retry expected=00000007 actual=00000007
+CHECK PASS: faults marker[9] final expected=000000ee actual=000000ee
+CHECK PASS: faults PUSHAD: EFLAGS unchanged across #PF expected=00000046 actual=00000046
+CHECK PASS: faults PUSHAD: ESP unchanged by faulting pushad expected=00470014 actual=00470014
+CHECK PASS: faults PUSHAD: EAX preserved expected=aaaa0001 actual=aaaa0001
+CHECK PASS: faults PUSHAD: ECX preserved expected=cccc0003 actual=cccc0003
+CHECK PASS: faults PUSHAD: EDX preserved expected=dddd0004 actual=dddd0004
+CHECK PASS: faults PUSHAD: EBX preserved expected=bbbb0002 actual=bbbb0002
+CHECK PASS: faults PUSHAD: EBP preserved expected=12340007 actual=12340007
+CHECK PASS: faults PUSHAD: ESI preserved expected=eeee0005 actual=eeee0005
+CHECK PASS: faults PUSHAD: EDI preserved expected=ffff0006 actual=ffff0006
+CHECK PASS: faults PUSHAD: fifth push not committed expected=51515151 actual=51515151
+CHECK PASS: faults PUSHAD: #PF frame error code expected=00000002 actual=00000002
+CHECK PASS: faults PUSHAD: #PF frame resume EIP written by handler expected=00001376 actual=00001376
+CHECK PASS: faults PUSHAD: #PF frame CS expected=00000008 actual=00000008
+CHECK PASS: faults cross-page store: first page (incl 0x310FE/F) untouched expected=00000000 actual=00000000
+CHECK PASS: faults REP MOVSD: ECX counts remaining iterations expected=00000002 actual=00000002
+CHECK PASS: faults REP MOVSD: ESI advanced by completed iterations expected=00010008 actual=00010008
+CHECK PASS: faults REP MOVSD: EDI at faulting destination expected=00471000 actual=00471000
+CHECK PASS: faults REP MOVSD: iteration0 commit visible expected=33333331 actual=33333331
+CHECK PASS: faults REP MOVSD: iteration1 commit visible expected=33333332 actual=33333332
+CHECK PASS: faults CMPXCHG8B unequal: ZF=0 expected=00000000 actual=00000000
+CHECK PASS: faults CMPXCHG8B unequal: EAX reloaded expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B unequal: EDX reloaded expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B unequal: EBX unchanged expected=88888888 actual=88888888
+CHECK PASS: faults CMPXCHG8B unequal: ECX unchanged expected=99999999 actual=99999999
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EAX unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EDX unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EBX unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: ECX unchanged expected=0badf00d actual=0badf00d
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: memlo unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: memhi unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP0: ZF=1 expected=00000040 actual=00000040
+CHECK PASS: faults CMPXCHG8B equal WP0: EAX unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP0: EDX unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP0: memlo replaced expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B equal WP0: memhi replaced expected=0badf00d actual=0badf00d
+CHECK PASS: faults CMPXCHG8B final phys memlo expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B final phys memhi expected=0badf00d actual=0badf00d
+CHECK PASS: faults INSB: EDI unchanged, port not committed expected=00450000 actual=00450000
+CHECK PASS: faults OUTSB: ESI unchanged expected=00440000 actual=00440000
+CHECK PASS: faults: zero port handshakes for faulting INS/OUTS expected=00000000 actual=00000000
+CHECK PASS: faults PDE.P=0 read: EAX unchanged expected=deadbeef actual=deadbeef
+CHECK PASS: faults PDE.PS=1 aligned read: EAX unchanged expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: faults PTE.P=0 read: EAX unchanged expected=13572468 actual=13572468
+CHECK PASS: faults PTE RSVD read: EAX unchanged expected=24681357 actual=24681357
+CHECK PASS: faults second-line fetch: EAX at handler unchanged expected=deadbeef actual=deadbeef
+CHECK PASS: faults second-line fetch: retried mov executed expected=12345678 actual=12345678
+CHECK PASS: faults second-line fetch: PTE61 mapping visible expected=0003b003 actual=0003b003
+CHECK PASS: faults second-line fetch: PTE60 untouched expected=0003a003 actual=0003a003
+CHECK PASS: faults boundary code bytes not modified expected=345678b8 actual=345678b8
+CHECK PASS: faults boundary tail code bytes not modified expected=ea123456 actual=ea123456
+CHECK PASS: faults retry: linear 0x440000 read after PTE patch expected=cafebabe actual=cafebabe
+CHECK PASS: faults retry: same data visible at physical 0x38000 expected=cafebabe actual=cafebabe
+CHECK PASS: faults retry: physical memory contains store expected=cafebabe actual=cafebabe
+CHECK PASS: faults exception log count expected=00000016 actual=00000016
+CHECK PASS: faults hardware exception-trace event count expected=00000016 actual=00000016
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00411000 actual=00411000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000131e actual=0000131e
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000131e actual=0000131e
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=0046fffc actual=0046fffc
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001370 actual=00001370
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001370 actual=00001370
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00471000 actual=00471000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000013d5 actual=000013d5
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000013d5 actual=000013d5
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000003 actual=00000003
+CHECK PASS: faults PFLOG CR2 expected=00450000 actual=00450000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001465 actual=00001465
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000003 actual=00000003
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001465 actual=00001465
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000003 actual=00000003
+CHECK PASS: faults PFLOG CR2 expected=00450000 actual=00450000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001521 actual=00001521
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000003 actual=00000003
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001521 actual=00001521
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00440000 actual=00440000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000154b actual=0000154b
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000154b actual=0000154b
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001570 actual=00001570
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001570 actual=00001570
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001593 actual=00001593
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001593 actual=00001593
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00800000 actual=00800000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000015d9 actual=000015d9
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000015d9 actual=000015d9
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00c00004 actual=00c00004
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000015fc actual=000015fc
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000015fc actual=000015fc
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000019 actual=00000019
+CHECK PASS: faults PFLOG CR2 expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00c00000 actual=00c00000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000019 actual=00000019
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=01000000 actual=01000000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000163d actual=0000163d
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000163d actual=0000163d
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000166a actual=0000166a
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000166a actual=0000166a
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000168d actual=0000168d
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000168d actual=0000168d
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00440120 actual=00440120
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00440124 actual=00440124
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000016d3 actual=000016d3
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000016d3 actual=000016d3
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00441004 actual=00441004
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000016f6 actual=000016f6
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000016f6 actual=000016f6
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000019 actual=00000019
+CHECK PASS: faults PFLOG CR2 expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00441000 actual=00441000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000019 actual=00000019
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00442000 actual=00442000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001737 actual=00001737
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001737 actual=00001737
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00461000 actual=00461000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00460ffe actual=00460ffe
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00460ffe actual=00460ffe
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00440000 actual=00440000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000017d2 actual=000017d2
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000017d2 actual=000017d2
+TABLE PASS: PD_A all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT0 all 256 entries identity|3 no A/D expected=OK actual=OK
+TABLE PASS: PD_B all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT_B all 256 entries unchanged expected=OK actual=OK
+TABLE PASS: PT1 all 256 entries unchanged incl A/D presets expected=OK actual=OK
+RESULT PASS: test=faults all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2\official_candidate\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 2ms; walltime 0.486 s; speed 4.913 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

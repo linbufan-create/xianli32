@@ -1,0 +1,22 @@
+xianli32 M1 RTL vs frozen golden: 12 tests, started 2026-12-19 00:20:08
+RTL dir: C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_core.sv
+PASS T-M1-001_reset_nop_hlt events=4/4 elapsed=0.05s stop={'halted': True, 'reason': 0, 'committed': 4, 'exc_seen': 0, 'seq': 4}
+PASS T-M1-002_mov_imm_gprs events=18/18 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 18, 'exc_seen': 0, 'seq': 18}
+PASS T-M1-003_mov_rm_mem events=28/28 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 28, 'exc_seen': 0, 'seq': 28}
+PASS T-M1-004_alu_flags events=31/31 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 31, 'exc_seen': 0, 'seq': 31}
+PASS T-M1-005_logic_test events=26/26 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 26, 'exc_seen': 0, 'seq': 26}
+PASS T-M1-006_inc_dec_cf events=37/37 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 37, 'exc_seen': 0, 'seq': 37}
+PASS T-M1-007_jcc_all16 events=135/135 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 135, 'exc_seen': 0, 'seq': 135}
+PASS T-M1-008_stack_call_ret events=22/22 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 22, 'exc_seen': 0, 'seq': 22}
+PASS T-M1-009_prefix_addr32 events=35/35 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 35, 'exc_seen': 0, 'seq': 35}
+PASS T-M1-011_reserved_ud events=5/5 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 4, 'exc_seen': 1, 'seq': 5}
+PASS T-M1-012_neg_not events=21/21 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 21, 'exc_seen': 0, 'seq': 21}
+PASS T-M1-013_misaligned events=18/18 elapsed=0.03s stop={'halted': True, 'reason': 0, 'committed': 18, 'exc_seen': 0, 'seq': 18}
+SUMMARY passed=12 failed=0 total=12 finished 2026-12-19 00:20:08

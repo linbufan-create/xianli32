@@ -1,0 +1,65 @@
+; T-M2-036: 0F 1F /0 multi-byte NOP valid forms. Any modrm.rm is legal when
+; reg=0. Prefixes change length; memory operands must not write or fault, and
+; no GPR/ESP/EFLAGS bit may change. Raw bytes make each length explicit.
+bits 16
+org 0
+times 0xF000 db 0
+start:
+    mov esp, 0x00008000
+    mov eax, 0x00001200          ; points at the sentinel below
+    mov ebx, 0x2468ACE0
+    mov ecx, 0x11223344
+    mov edx, 0x55667788
+    mov esi, 0xAABBCCDD
+    mov edi, 0x99AABBCC
+    mov ebp, 0xC0DEC0DE
+    mov dword [0x1200], 0xCAFEBABE
+    stc
+
+    ; Eight register-form /0 encodings, ModRM C0..C7, each 3 bytes.
+    db 0x0F, 0x1F, 0xC0
+    db 0x0F, 0x1F, 0xC1
+    db 0x0F, 0x1F, 0xC2
+    db 0x0F, 0x1F, 0xC3
+    db 0x0F, 0x1F, 0xC4
+    db 0x0F, 0x1F, 0xC5
+    db 0x0F, 0x1F, 0xC6
+    db 0x0F, 0x1F, 0xC7
+
+    ; Operand/address-size overrides on register form.
+    db 0x66, 0x0F, 0x1F, 0xC0  ; len 4
+    db 0x67, 0x0F, 0x1F, 0xC0  ; len 4
+    db 0x66, 0x67, 0x0F, 0x1F, 0xC0  ; len 5
+
+    ; 16-bit addressing modes: mod00/01/10, all /0.
+    db 0x0F, 0x1F, 0x00  ; len 3, [bx+si]
+    db 0x0F, 0x1F, 0x40, 0x7C  ; len 4, [bx+si+7C]
+    db 0x0F, 0x1F, 0x80, 0x34, 0x12  ; len 6, [bx+si+1234]
+
+    ; 32-bit addressing: [eax], [eax+7C], [eax+disp32=0].
+    db 0x67, 0x0F, 0x1F, 0x00  ; len 4, would read sentinel if not a NOP
+    db 0x67, 0x0F, 0x1F, 0x40, 0x7C  ; len 5
+    db 0x67, 0x0F, 0x1F, 0x80, 0x00, 0x00, 0x00, 0x00  ; len 8
+
+    ; SIB forms: [ecx*4+disp32=0] and [ebp+ecx*4+7C].
+    db 0x67, 0x0F, 0x1F, 0x04, 0x8D, 0x00, 0x00, 0x00, 0x00  ; len 9
+    db 0x67, 0x0F, 0x1F, 0x44, 0x8D, 0x7C  ; len 7
+
+    ; Save the final architectural state as durable RAM evidence. Stores and
+    ; PUSHFD/POP do not modify any tested register value except saved EAX.
+    mov [0x1000], eax
+    mov [0x1004], ebx
+    mov [0x1008], ecx
+    mov [0x100C], edx
+    mov [0x1010], esi
+    mov [0x1014], edi
+    mov [0x1018], ebp
+    pushfd
+    pop eax
+    mov [0x101C], eax
+    mov eax, 0x600D0001
+    hlt
+times 0xFFF0-($-$$) db 0x90
+reset_stub:
+    jmp near 0xF000
+times 0x10000-($-$$) db 0

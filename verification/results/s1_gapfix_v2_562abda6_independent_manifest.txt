@@ -1,0 +1,16 @@
+xianli32 S1 gapfix v2 official independent verification manifest
+snapshot=xianli32_s1_gapfix_v2_562abda6
+SHA256SUMS.txt sha256=562abda69d7fa37b59efaa92b4a649dba949abad5c53f69ccf749e877a97ac54
+PACKAGE_HASH payload_files=48; payload recomputed 48/48 match 0 mismatch 0 missing; packaged hash_package.ps1 -Check = HASH CHECK PASS
+isolated bundle copy: verification/prep/batch4b/s1/official_v2/isolated_bundle (50 files)
+fresh work root: verification/prep/batch4b/s1/official_v2/fresh_work (new empty before run)
+command: pwsh -NoProfile -File isolated_bundle/scripts/repro.ps1 -WorkRoot .../official_v2/fresh_work -OutDir .../official_v2/logs
+result: REPRO RESULT: PASS (5 cases); rc=0
+scope: S1 gapfix directed tests only; not full S1/S2/4B/Linux
+
+Fresh log SHA256:
+149bbafeaff6732a4b9329ab78095d4aea1fb372375e336af4878a1c1476cf1d  cmp8.log  (fresh independent 116640 bytes)
+433197e6359b0e9af1e7f7b3c0566535ea6380aa2c73ec106999804a917ed29d  walkerr.log  (fresh independent 32899 bytes)
+e56e503e63939b6da8a466fc8041bb8cdb4158d7161f0c99a4caedc3f96f816b  deliver.log  (fresh independent 24423 bytes)
+5d74e16a196f1de18e7bc06303c5be94cfc5bb1db5ece4004668d4326a9544b7  iret.log  (fresh independent 69263 bytes)
+a8f817574c74aed438e38d5819aad881b851d4757d92652fcbddd42f5876bab9  iostr.log  (fresh independent 13978 bytes)

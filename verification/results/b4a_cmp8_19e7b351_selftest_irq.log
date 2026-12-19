@@ -1,0 +1,11 @@
+PASS T-IRQ-001_level_interrupt_gate vec=0x82 gate=0xe return=0xf083 entry_eflags=0x2 marker=010001a0020001b0
+PASS T-IRQ-002_trap_gate_keeps_if vec=0x83 gate=0xf return=0xf083 entry_eflags=0x202 marker=010002a0020002b0
+PASS T-IRQ-003_cli_hold_sti_shadow vec=0x82 gate=0xe return=0xf088 entry_eflags=0x2 marker=010003a0020003b0
+PASS T-IRQ-004_movss_shadow vec=0x82 gate=0xe return=0xf088 entry_eflags=0x2 marker=010004a0020004b0
+PASS T-IRQ-005_popss_shadow vec=0x82 gate=0xe return=0xf08d entry_eflags=0x2 marker=010005a0020005b0
+PASS T-IRQ-006 no ack, pending held while IF=0, halted normally, marker=010006b0
+PASS T-IRQ-007 IRQ after last REP iteration; 3 iterations, return=0xf0b4, copy+marker correct
+PASS T-IRQ-008 POPFD 0->1 shadow: store commits before IRQ; handler observes 1; return=0xf074
+PASS T-IRQ-009 bad external gate -> #NP(0x413) then #DF(0): frame EIP=0xf05c CS=8 EFLAGS=0x206 err=0 ESP=0x1250
+PASS T-IRQ-010 POPFD old IF=1 does NOT re-arm: IRQ taken before next store; handler saw 0
+ALL IRQ REFERENCE CONTRACT SELF-TESTS PASSED (10 scripts, hand-derived expectations)

@@ -1,0 +1,277 @@
+CHECK PASS manifest has the nine frozen cases: ['G1', 'G3', 'G3OLD', 'G4', 'GP', 'LEG_IRETD', 'LEG_POPFD', 'NO_IF', 'NO_PIT']
+CHECK PASS manifest pins candidate RTL aggregate: 4a977ced3acb9018e08d462e26570717ff8d9dd1038eea10f927bd525a9fca9c
+CHECK PASS manifest pins verifier guest source: cac4a52a558b2f3ecf0f3fb1d9da481513468865fa36ab0bb0ee0c97aa567b9f
+CHECK PASS manifest pins verifier top-only TB: a992ac7c00879ea6450aba9282bda074d974f346eaef6f96c8825c1f54da43c5
+CLASSIFICATION G3 new: standard STI IF=1 no new shadow; G3OLD: legacy deviation observation (not golden).
+CLASSIFICATION G1/G4: standard shadow positive controls; GP: privilege rejection + preserved legacy IRETD delay observation.
+CLASSIFICATION LEG_POPFD/LEG_IRETD: implementation legacy approximations recorded, NOT SDM mandatory claims.
+CASE G3 rtl=new
+CHECK PASS G3/process exit0 and raw exists
+CHECK PASS G3/raw hash and size match manifest: 3a067ad42767294fd53b6b9d13d87a1954243ced71ae1a88b3ac21d22bba1138
+CHECK PASS G3/same verifier guest source hash in case metadata
+CHECK PASS G3/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS G3/one FINAL and expected receive length: 32
+CHECK PASS G3/RX indices contiguous and exact count: 32
+CHECK PASS G3/every top TXD byte belongs to a complete framed message
+CHECK PASS G3/UART frame order: ['Q', 'Z']
+CHECK PASS G3/TB complete, framed and halted: {'complete': 1, 'cyc': 14679, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 712, 'tr3': 27, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS G3/Z magic/progress/end-marker/top TXD timing: magic=53343403 progress=1 end=14679
+CHECK PASS G3/one intentional HLT termination and expected exception count
+CHECK PASS G3/one externally delivered IRQ and one EOI: saved_eip=00000217
+CHECK PASS G3/handler-disclosed saved EIP equals independent resume address: 00000217
+CHECK PASS G3/Q...E frame completed before final Z frame
+CHECK PASS G3/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS G3/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS G3/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS G3/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=216+1 saved=217 efl=3202
+CHECK PASS G3/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS G3/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS G3/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS G3/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS G3/AL=0x20 loaded before EOI OUT commits
+CHECK PASS G3/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2890 EOI@7240 E@7657
+CHECK PASS G3/EOI strictly precedes IRETD commit: EOI@7240 IRET@7815 gap=575
+CHECK PASS G3/no duplicate or replayed IRQ entry
+CHECK PASS G3/first ring3 commit after IRETD is the saved resume target: 217
+CHECK PASS G3/committed user boundary instructions before delivery match intended sequence: 0x214 0x216
+CHECK PASS G3/new final memory: one real delivery and one user increment
+CHECK PASS G3/new g3_next retires only after handler return: ret=7815 next=7850
+CASE G3OLD rtl=old
+CHECK PASS G3OLD/process exit0 and raw exists
+CHECK PASS G3OLD/raw hash and size match manifest: cebb3c63faa1f261fac0163163412a3988a5b1ec35596d311cfa72e00930a55f
+CHECK PASS G3OLD/same verifier guest source hash in case metadata
+CHECK PASS G3OLD/correct RTL core binary hash for new or accepted-old control: 20ae960e624146f2f7f6d897f1fab3a5ba650509a68135d868b199fd40639c4c
+CHECK PASS G3OLD/one FINAL and expected receive length: 32
+CHECK PASS G3OLD/RX indices contiguous and exact count: 32
+CHECK PASS G3OLD/every top TXD byte belongs to a complete framed message
+CHECK PASS G3OLD/UART frame order: ['Q', 'Z']
+CHECK PASS G3OLD/TB complete, framed and halted: {'complete': 1, 'cyc': 14679, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 712, 'tr3': 27, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS G3OLD/Z magic/progress/end-marker/top TXD timing: magic=53343403 progress=1 end=14679
+CHECK PASS G3OLD/one intentional HLT termination and expected exception count
+CHECK PASS G3OLD/one externally delivered IRQ and one EOI: saved_eip=0000021d
+CHECK PASS G3OLD/handler-disclosed saved EIP equals independent resume address: 0000021d
+CHECK PASS G3OLD/Q...E frame completed before final Z frame
+CHECK PASS G3OLD/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS G3OLD/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS G3OLD/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS G3OLD/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=217+6 saved=21d efl=3202
+CHECK PASS G3OLD/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS G3OLD/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS G3OLD/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS G3OLD/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS G3OLD/AL=0x20 loaded before EOI OUT commits
+CHECK PASS G3OLD/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2925 EOI@7275 E@7692
+CHECK PASS G3OLD/EOI strictly precedes IRETD commit: EOI@7275 IRET@7850 gap=575
+CHECK PASS G3OLD/no duplicate or replayed IRQ entry
+CHECK PASS G3OLD/first ring3 commit after IRETD is the saved resume target: 21d
+CHECK PASS G3OLD/committed user boundary instructions before delivery match intended sequence: 0x214 0x216 0x217
+CHECK PASS G3OLD/old negative control retires g3_next before delivery: next@2236 entry@2412
+CASE G1 rtl=new
+CHECK PASS G1/process exit0 and raw exists
+CHECK PASS G1/raw hash and size match manifest: e146a6fd05f95e452ee9c05ed15bfc7a6cabab6aff26ad14c35dd8c06204703b
+CHECK PASS G1/same verifier guest source hash in case metadata
+CHECK PASS G1/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS G1/one FINAL and expected receive length: 32
+CHECK PASS G1/RX indices contiguous and exact count: 32
+CHECK PASS G1/every top TXD byte belongs to a complete framed message
+CHECK PASS G1/UART frame order: ['Q', 'Z']
+CHECK PASS G1/TB complete, framed and halted: {'complete': 1, 'cyc': 14624, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 710, 'tr3': 25, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS G1/Z magic/progress/end-marker/top TXD timing: magic=53343401 progress=1 end=14624
+CHECK PASS G1/one intentional HLT termination and expected exception count
+CHECK PASS G1/one externally delivered IRQ and one EOI: saved_eip=00000217
+CHECK PASS G1/handler-disclosed saved EIP equals independent resume address: 00000217
+CHECK PASS G1/Q...E frame completed before final Z frame
+CHECK PASS G1/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS G1/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS G1/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS G1/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=211+6 saved=217 efl=3202
+CHECK PASS G1/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS G1/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS G1/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS G1/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS G1/AL=0x20 loaded before EOI OUT commits
+CHECK PASS G1/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2876 EOI@7226 E@7643
+CHECK PASS G1/EOI strictly precedes IRETD commit: EOI@7226 IRET@7801 gap=575
+CHECK PASS G1/no duplicate or replayed IRQ entry
+CHECK PASS G1/first ring3 commit after IRETD is the saved resume target: 217
+CHECK PASS G1/committed user boundary instructions before delivery match intended sequence: 0x210 0x211
+CHECK PASS G1/STI 0->1 lets protected INC retire exactly once before delivery
+CASE G4 rtl=new
+CHECK PASS G4/process exit0 and raw exists
+CHECK PASS G4/raw hash and size match manifest: 9a304f023c917454dff37c37ed1cfac199dd14a96cd7b958b1d334bf36d50823
+CHECK PASS G4/same verifier guest source hash in case metadata
+CHECK PASS G4/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS G4/one FINAL and expected receive length: 32
+CHECK PASS G4/RX indices contiguous and exact count: 32
+CHECK PASS G4/every top TXD byte belongs to a complete framed message
+CHECK PASS G4/UART frame order: ['Q', 'Z']
+CHECK PASS G4/TB complete, framed and halted: {'complete': 1, 'cyc': 14679, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 712, 'tr3': 27, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS G4/Z magic/progress/end-marker/top TXD timing: magic=53343404 progress=1 end=14679
+CHECK PASS G4/one intentional HLT termination and expected exception count
+CHECK PASS G4/one externally delivered IRQ and one EOI: saved_eip=0000021d
+CHECK PASS G4/handler-disclosed saved EIP equals independent resume address: 0000021d
+CHECK PASS G4/Q...E frame completed before final Z frame
+CHECK PASS G4/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS G4/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS G4/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS G4/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=217+6 saved=21d efl=3202
+CHECK PASS G4/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS G4/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS G4/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS G4/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS G4/AL=0x20 loaded before EOI OUT commits
+CHECK PASS G4/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2925 EOI@7275 E@7692
+CHECK PASS G4/EOI strictly precedes IRETD commit: EOI@7275 IRET@7850 gap=575
+CHECK PASS G4/no duplicate or replayed IRQ entry
+CHECK PASS G4/first ring3 commit after IRETD is the saved resume target: 21d
+CHECK PASS G4/committed user boundary instructions before delivery match intended sequence: 0x214 0x216 0x217
+CHECK PASS G4/MOV SS protects STI, then STI 0->1 protects next INC exactly once
+CASE GP rtl=new
+CHECK PASS GP/process exit0 and raw exists
+CHECK PASS GP/raw hash and size match manifest: b0611182f23afc353e0c78cc715750df3a2b2d9a9b66e84e0bdb3f89879c2240
+CHECK PASS GP/same verifier guest source hash in case metadata
+CHECK PASS GP/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS GP/one FINAL and expected receive length: 37
+CHECK PASS GP/RX indices contiguous and exact count: 37
+CHECK PASS GP/every top TXD byte belongs to a complete framed message
+CHECK PASS GP/UART frame order: ['G', 'Q', 'Z']
+CHECK PASS GP/TB complete, framed and halted: {'complete': 1, 'cyc': 16858, 'rx_count': 37, 'expected': 37, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 813, 'tr3': 25, 'trk': 788, 'ktrail': 0, 'exc': 1, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 1, 'iret': 3, 'hlt': 1, 'halt_cycles': 56}
+CHECK PASS GP/Z magic/progress/end-marker/top TXD timing: magic=53343405 progress=1 end=16858
+CHECK PASS GP/one intentional HLT termination and expected exception count
+CHECK PASS GP/one externally delivered IRQ and one EOI: saved_eip=00000217
+CHECK PASS GP/handler-disclosed saved EIP equals independent resume address: 00000217
+CHECK PASS GP/Q...E frame completed before final Z frame
+CHECK PASS GP/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS GP/live handler has IF cleared while saved frame retains preemption EFLAGS: live=2 saved=202
+CHECK PASS GP/saved EFLAGS contains observed IOPL flags: 0x202
+CHECK PASS GP/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=211+6 saved=217 efl=202
+CHECK PASS GP/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS GP/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS GP/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS GP/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS GP/AL=0x20 loaded before EOI OUT commits
+CHECK PASS GP/PIC EOI executes after UART Q-frame bytes and before E byte: Q@5278 EOI@9556 E@9973
+CHECK PASS GP/EOI strictly precedes IRETD commit: EOI@9556 IRET@10131 gap=575
+CHECK PASS GP/no duplicate or replayed IRQ entry
+CHECK PASS GP/first ring3 commit after IRETD is the saved resume target: 217
+CHECK PASS GP/one #GP(0) at faulting ring3 STI EIP 0x210
+CHECK PASS GP/#GP handler entered through real gate 0x0d
+CHECK PASS GP/handler IRETD commits at cycle 4554
+CHECK PASS GP/faulting STI never retires as ring3 instruction
+CHECK PASS GP/entry flags IF0, IOPL0 observed both by handler read and trace: tx=2
+CHECK PASS GP/gp_next retires after #GP return and before IRQ entry: legacy IRETD delay observation: iret@4554 next@4589 irq@4765
+CASE LEG_POPFD rtl=new
+CHECK PASS LEG_POPFD/process exit0 and raw exists
+CHECK PASS LEG_POPFD/raw hash and size match manifest: 17d313ff70df42bdea693bc89be1851a3130bc60957162a7dc51a85c17888e50
+CHECK PASS LEG_POPFD/same verifier guest source hash in case metadata
+CHECK PASS LEG_POPFD/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS LEG_POPFD/one FINAL and expected receive length: 32
+CHECK PASS LEG_POPFD/RX indices contiguous and exact count: 32
+CHECK PASS LEG_POPFD/every top TXD byte belongs to a complete framed message
+CHECK PASS LEG_POPFD/UART frame order: ['Q', 'Z']
+CHECK PASS LEG_POPFD/TB complete, framed and halted: {'complete': 1, 'cyc': 14663, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 711, 'tr3': 26, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 2, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS LEG_POPFD/Z magic/progress/end-marker/top TXD timing: magic=53343406 progress=1 end=14663
+CHECK PASS LEG_POPFD/one intentional HLT termination and expected exception count
+CHECK PASS LEG_POPFD/one externally delivered IRQ and one EOI: saved_eip=0000021c
+CHECK PASS LEG_POPFD/handler-disclosed saved EIP equals independent resume address: 0000021c
+CHECK PASS LEG_POPFD/Q...E frame completed before final Z frame
+CHECK PASS LEG_POPFD/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS LEG_POPFD/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS LEG_POPFD/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS LEG_POPFD/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=216+6 saved=21c efl=3202
+CHECK PASS LEG_POPFD/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS LEG_POPFD/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS LEG_POPFD/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS LEG_POPFD/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS LEG_POPFD/AL=0x20 loaded before EOI OUT commits
+CHECK PASS LEG_POPFD/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2909 EOI@7259 E@7676
+CHECK PASS LEG_POPFD/EOI strictly precedes IRETD commit: EOI@7259 IRET@7834 gap=575
+CHECK PASS LEG_POPFD/no duplicate or replayed IRQ entry
+CHECK PASS LEG_POPFD/first ring3 commit after IRETD is the saved resume target: 21c
+CHECK PASS LEG_POPFD/committed user boundary instructions before delivery match intended sequence: 0x216
+CHECK PASS LEG_POPFD/one extra instruction retires before delivery; recorded legacy approximation
+CASE LEG_IRETD rtl=new
+CHECK PASS LEG_IRETD/process exit0 and raw exists
+CHECK PASS LEG_IRETD/raw hash and size match manifest: 8c68d0a489005d0ce2e98924e98fe1272c47c60c8a0ea200529148f6f886d7c1
+CHECK PASS LEG_IRETD/same verifier guest source hash in case metadata
+CHECK PASS LEG_IRETD/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS LEG_IRETD/one FINAL and expected receive length: 32
+CHECK PASS LEG_IRETD/RX indices contiguous and exact count: 32
+CHECK PASS LEG_IRETD/every top TXD byte belongs to a complete framed message
+CHECK PASS LEG_IRETD/UART frame order: ['Q', 'Z']
+CHECK PASS LEG_IRETD/TB complete, framed and halted: {'complete': 1, 'cyc': 14744, 'rx_count': 32, 'expected': 32, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 713, 'tr3': 28, 'trk': 685, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 3, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS LEG_IRETD/Z magic/progress/end-marker/top TXD timing: magic=53343407 progress=1 end=14744
+CHECK PASS LEG_IRETD/one intentional HLT termination and expected exception count
+CHECK PASS LEG_IRETD/one externally delivered IRQ and one EOI: saved_eip=00000223
+CHECK PASS LEG_IRETD/handler-disclosed saved EIP equals independent resume address: 00000223
+CHECK PASS LEG_IRETD/Q...E frame completed before final Z frame
+CHECK PASS LEG_IRETD/IRQ enters CPL0 with verifier kernel CS/SS and TSS-shifted ESP after frame pushad: cs=8 ss=10 esp=3efcc
+CHECK PASS LEG_IRETD/live handler has IF cleared while saved frame retains preemption EFLAGS: live=3002 saved=3202
+CHECK PASS LEG_IRETD/saved EFLAGS contains observed IOPL flags: 0x3202
+CHECK PASS LEG_IRETD/saved EIP/EFLAGS equal last retired ring3 instruction boundary: last=21d+6 saved=223 efl=3202
+CHECK PASS LEG_IRETD/single ring0 IRQ IRETD return after UART E byte: 1
+CHECK PASS LEG_IRETD/handler commit range lies inside entry and IRETD boundaries
+CHECK PASS LEG_IRETD/exactly one EOI OUT instruction in handler region: ['0x138']
+CHECK PASS LEG_IRETD/trace operands establish DX=0x20 AL=0x20 for that OUT
+CHECK PASS LEG_IRETD/AL=0x20 loaded before EOI OUT commits
+CHECK PASS LEG_IRETD/PIC EOI executes after UART Q-frame bytes and before E byte: Q@2996 EOI@7346 E@7763
+CHECK PASS LEG_IRETD/EOI strictly precedes IRETD commit: EOI@7346 IRET@7921 gap=575
+CHECK PASS LEG_IRETD/no duplicate or replayed IRQ entry
+CHECK PASS LEG_IRETD/first ring3 commit after IRETD is the saved resume target: 223
+CHECK PASS LEG_IRETD/committed user boundary instructions before delivery match intended sequence: 0x21d
+CHECK PASS LEG_IRETD/same-privilege ring3 IRETD raises IF and returns to ring3: ['0xcc', '0x21c', '0x14f']
+CHECK PASS LEG_IRETD/one extra instruction retires before delivery; recorded legacy approximation
+CASE NO_IF rtl=new
+CHECK PASS NO_IF/process exit0 and raw exists
+CHECK PASS NO_IF/raw hash and size match manifest: 769d220d1effafcc299c5e67ac603232cdc157a4ad067af34253a97601b9f5e9
+CHECK PASS NO_IF/same verifier guest source hash in case metadata
+CHECK PASS NO_IF/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS NO_IF/one FINAL and expected receive length: 18
+CHECK PASS NO_IF/RX indices contiguous and exact count: 18
+CHECK PASS NO_IF/every top TXD byte belongs to a complete framed message
+CHECK PASS NO_IF/UART frame order: ['Z']
+CHECK PASS NO_IF/TB complete, framed and halted: {'complete': 1, 'cyc': 152784, 'rx_count': 18, 'expected': 18, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 6429, 'tr3': 6010, 'trk': 419, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS NO_IF/Z magic/progress/end-marker/top TXD timing: magic=53343408 progress=2000 end=152784
+CHECK PASS NO_IF/one intentional HLT termination and expected exception count
+CHECK PASS NO_IF/no IRQ handler commits
+CHECK PASS NO_IF/zero delivery and zero EOI
+CHECK PASS NO_IF/long ring3 progress genuine commits: 6010
+CHECK PASS NO_IF/IF stays 0 in every ring3 commit
+CHECK PASS NO_IF/long IF0 window exceeds nominal 56-tick count: cycles=152784
+CHECK PASS NO_IF/final Z transmitted only after ring3 work began
+CASE NO_PIT rtl=new
+CHECK PASS NO_PIT/process exit0 and raw exists
+CHECK PASS NO_PIT/raw hash and size match manifest: ef64de6803b4ad644f566e797b7bed4d6995395cb601c51b384de9fd3cc3bcf7
+CHECK PASS NO_PIT/same verifier guest source hash in case metadata
+CHECK PASS NO_PIT/correct RTL core binary hash for new or accepted-old control: f26d18f734dd4d0bfad99aaee84a8e9a34b96bbd5e5fab003906837172976501
+CHECK PASS NO_PIT/one FINAL and expected receive length: 18
+CHECK PASS NO_PIT/RX indices contiguous and exact count: 18
+CHECK PASS NO_PIT/every top TXD byte belongs to a complete framed message
+CHECK PASS NO_PIT/UART frame order: ['Z']
+CHECK PASS NO_PIT/TB complete, framed and halted: {'complete': 1, 'cyc': 82275, 'rx_count': 18, 'expected': 18, 'frame_err': 0, 'halted': 1, 'sleeping': 0, 'wakeable': 1, 'traces': 3493, 'tr3': 3082, 'trk': 411, 'ktrail': 0, 'exc': 0, 'irq_accept': 0, 'int80_accept': 0, 'other_exc': 0, 'iret': 1, 'hlt': 1, 'halt_cycles': 55}
+CHECK PASS NO_PIT/Z magic/progress/end-marker/top TXD timing: magic=53343409 progress=1024 end=82275
+CHECK PASS NO_PIT/one intentional HLT termination and expected exception count
+CHECK PASS NO_PIT/no IRQ handler commits
+CHECK PASS NO_PIT/zero delivery and zero EOI
+CHECK PASS NO_PIT/long ring3 progress genuine commits: 3082
+CHECK PASS NO_PIT/IF stays 1 in every ring3 commit
+CHECK PASS NO_PIT/long IF1 window with no PIT programmed: cycles=82275
+CHECK PASS NO_PIT/final Z transmitted only after ring3 work began
+CROSS-CHECK G3 new vs G3OLD
+CHECK PASS differential uses identical guest image and the one pinned TB
+CHECK PASS differential uses two distinct RTL binaries with labels new/old
+CHECK PASS g3_next ordering flips between new and old
+CHECK PASS saved EIP flips from pre-g3_next new to post-g3_next legacy old
+CHECK PASS new returns from handler 35 clocks earlier than old on identical stimulus: 7815 vs 7850
+CHECK PASS later total work/receive timing converge after the one-instruction difference
+CHECK PASS same MOV SS and STI commit cycles in both RTLs before the changed boundary
+TIMING_SUMMARY
+ G3 rtl=new entry=2377 EOI=7240 E=7657 IRET=7815 saved_eip=00000217 saved_efl=3202 Q@2890 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+ G3OLD rtl=old entry=2412 EOI=7275 E=7692 IRET=7850 saved_eip=0000021d saved_efl=3202 Q@2925 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+ G1 rtl=new entry=2363 EOI=7226 E=7643 IRET=7801 saved_eip=00000217 saved_efl=3202 Q@2876 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+ G4 rtl=new entry=2412 EOI=7275 E=7692 IRET=7850 saved_eip=0000021d saved_efl=3202 Q@2925 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+ GP rtl=new entry=4765 EOI=9556 E=9973 IRET=10131 saved_eip=00000217 saved_efl=0202 Q@5278 EOI_after_Q=4278 EOI_to_IRET=575 progress=1
+ LEG_POPFD rtl=new entry=2396 EOI=7259 E=7676 IRET=7834 saved_eip=0000021c saved_efl=3202 Q@2909 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+ LEG_IRETD rtl=new entry=2483 EOI=7346 E=7763 IRET=7921 saved_eip=00000223 saved_efl=3202 Q@2996 EOI_after_Q=4350 EOI_to_IRET=575 progress=1
+SUMMARY s4a4_independent_checker_1 pass=254 fail=0
+VERDICT PASS

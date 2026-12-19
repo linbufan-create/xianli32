@@ -1,0 +1,18 @@
+PASS test_alu_accumulator_imm_and_setcc_machine
+PASS test_alu_shift_flags_machine
+PASS test_bt_family_flags_machine
+PASS test_c6_c7_immediate_hand_vectors
+PASS test_cbw_cwd_machine
+PASS test_div_machine
+PASS test_double_shift_helpers
+PASS test_double_shift_machine_operand_size
+PASS test_lea_movx_bswap_machine
+PASS test_lea_sib_no_base_disp32_machine
+PASS test_moffs_accumulator_memory_hand_vectors
+PASS test_mov_88_8a_89_8b_moffs_are_distinct
+PASS test_mul_imul_machine
+PASS test_muldiv_helpers
+PASS test_port_io_machine_and_trace
+PASS test_shift_helpers
+PASS test_strings_machine
+SUMMARY passed=17 failed=0

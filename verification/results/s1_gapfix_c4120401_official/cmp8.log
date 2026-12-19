@@ -1,0 +1,34 @@
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+SUMMARY test=cmp8 cycles=106547 tr=8658 state=7 sig=00000000 marker=00000001 exc_events=2 obs_cnt=0 io_count=0
+BUSCNT total_dr=63 total_dw=7071 total_ir=1894 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=1
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=106310 value=00000001
+S3CNT writes=0 reads=0
+EXDBUS #0.0 cyc=106496 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=106497 R addr=00021034 size=2 be=f byp=1
+EXDBUS #0.2 cyc=106499 R addr=0000d000 size=2 be=f byp=1
+EXDBUS #0.3 cyc=106504 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.4 cyc=106505 R addr=00021034 size=2 be=f byp=1
+EXDBUS #0.5 cyc=106507 R addr=0000d004 size=2 be=f byp=1
+EXDBUS #1.0 cyc=106514 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=106515 R addr=00021034 size=2 be=f byp=1
+EXDBUS #1.2 cyc=106517 R addr=0000d058 size=2 be=f byp=1
+EXDBUS #1.3 cyc=106522 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.4 cyc=106523 R addr=00021034 size=2 be=f byp=1
+EXDBUS #1.5 cyc=106525 R addr=0000d05c size=2 be=f byp=1
+EXCTRACE #0 cycle=106510 vec=11 has_error=1 error_code=00000003 saved_eip=000011b7 | pre-bus dr=6 dw=0 ir=0 io=0
+EXCSTATE #0 state=6 pc=000011b7 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000000 edi=00021000 ebp=00000000
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=000011ad gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=0 intr_ph=2 intr_flags=0004 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=106528 vec=8 has_error=1 error_code=00000000 saved_eip=000011b7 | pre-bus dr=6 dw=0 ir=0 io=0
+EXCSTATE #1 state=6 pc=000011b7 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=eeff0011 ebx=12345678 ecx=9abcdef0 edx=aabbccdd esi=00000000 edi=00021000 ebp=00000000
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=000011ad gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=11 intr_ph=2 intr_flags=0002 mmu_state=0 bufcnt=0
+HALTSTATE state=7 pc=000011b7 insn_start=000011ad exc_vec=8 exc_err=00000000 exc_has=1 exc_saved=000011b7 cr2=cafebabe df_halt=1 intr_vec=8 intr_sw=0 intr_ext=0 intr_derived=0 intr_ph=2
+STAGE #0 cycle=106510 vec=11 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=106528 vec=8 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+CHECK FAIL: cmp8 final signature expected=600d5a5a actual=00000000
+[1065506000] %Fatal: tb_gapfix.sv:471: Assertion failed in tb_gapfix.eq32
+%Error: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:471: Verilog $stop
+Aborting...

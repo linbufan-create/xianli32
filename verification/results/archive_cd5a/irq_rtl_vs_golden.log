@@ -1,0 +1,16 @@
+IRQ slice-A RTL vs independent contract golden  time=2026-12-18 23:31:37
+core SHA256 cd5a622aac482acf58769e5ace669397f64243c4a23e4b003e26aed8893b9f04
+TB   SHA256 66f76d37763507ad68817a06905f1f2734a0cb23c2e7fd461829e19de877960a
+Contract scope: ring-0 PE=1 external maskable level IRQ; source armed by store32 to 0x1F00;
+one-cycle ack pulse/vector compared; IF/shadow gating; interrupt/trap gate; REP delayed baseline.
+Not covered: faulty IRQ gate/stack delivery, true mid-REP interruptibility, POPF IF shadow, ring3, NMI, PIC wiring.
+
+PASS T-IRQ-001_level_interrupt_gate  events=30 commit=30 acks_expected=1 time=0.03s
+PASS T-IRQ-002_trap_gate_keeps_if  events=34 commit=34 acks_expected=1 time=0.02s
+PASS T-IRQ-003_cli_hold_sti_shadow  events=35 commit=35 acks_expected=1 time=0.02s
+PASS T-IRQ-004_movss_shadow  events=34 commit=34 acks_expected=1 time=0.02s
+PASS T-IRQ-005_popss_shadow  events=36 commit=36 acks_expected=1 time=0.03s
+PASS T-IRQ-006_sti_cli_no_ack  events=32 commit=32 acks_expected=0 time=0.03s
+PASS T-IRQ-007_rep_movsd_delayed  events=41 commit=41 acks_expected=1 time=0.02s
+
+SUMMARY passed=7 failed=0 total=7

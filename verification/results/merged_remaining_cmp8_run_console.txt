@@ -1,0 +1,8 @@
+built width_rt_sim.exe in 9.2s
+c8_00_eq_ok: rc=0 0.136s lines=64
+c8_01_eq_bus_err: rc=0 0.108s lines=60
+c8_02_unaligned_eq: rc=0 0.106s lines=56
+c8_03_unaligned_ne: rc=0 0.107s lines=54
+c8_04_wrap_fffffffC: rc=0 0.097s lines=48
+c8_05_aligned_ne: rc=0 0.097s lines=65
+total 9.9s

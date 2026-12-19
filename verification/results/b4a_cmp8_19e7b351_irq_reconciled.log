@@ -1,0 +1,27 @@
+IRQ slice-A RTL vs independent contract golden  time=2026-12-19 03:12:44
+RTL dir: C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_b4a_cmp8_19e7b351\rtl
+RTL SHA256 1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c  xianli32_pkg.sv
+RTL SHA256 bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac  xianli32_dec_pkg.sv
+RTL SHA256 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  xianli32_alu.sv
+RTL SHA256 847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c  xianli32_decoder.sv
+RTL SHA256 e5f50996212cabaa9cac40e7a0660b98e957de45350a50e66d8bbebb2a6826ed  xianli32_mem.sv
+RTL SHA256 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  xianli32_muldiv.sv
+RTL SHA256 ffeb6daf7a4771a95d3153f0fe5c9619c3e99df04b976efa68aa50e0f3427da6  xianli32_core.sv
+TB   SHA256 66f76d37763507ad68817a06905f1f2734a0cb23c2e7fd461829e19de877960a
+Contract scope: ring-0 PE=1 external maskable level IRQ; source armed by store32 to 0x1F00;
+one-cycle ack pulse/vector compared; IF/shadow gating; interrupt/trap gate; REP delayed baseline.
+Covered additionally: POPF/POPFD 0->1 IF shadow; bad external IRQ gate escalates to one #DF(0) on a valid IDT[8], with full frame and handler PUSHF observed.
+Not covered: partial/failed stack delivery or rollback, failure of the #DF delivery itself (bad IDT[8]/stack), mid-REP interruptibility, ring3, NMI, PIC wiring.
+
+PASS T-IRQ-001_level_interrupt_gate  events=30 commit=30 acks_expected=1 time=0.03s
+PASS T-IRQ-002_trap_gate_keeps_if  events=34 commit=34 acks_expected=1 time=0.03s
+PASS T-IRQ-003_cli_hold_sti_shadow  events=35 commit=35 acks_expected=1 time=0.02s
+PASS T-IRQ-004_movss_shadow  events=34 commit=34 acks_expected=1 time=0.02s
+PASS T-IRQ-005_popss_shadow  events=36 commit=36 acks_expected=1 time=0.03s
+PASS T-IRQ-006_sti_cli_no_ack  events=32 commit=32 acks_expected=0 time=0.03s
+PASS T-IRQ-007_rep_movsd_delayed  events=41 commit=41 acks_expected=1 time=0.03s
+PASS T-IRQ-008_popfd_shadow  events=31 commit=31 acks_expected=1 time=0.03s
+PASS T-IRQ-009_bad_gate_to_df  events=39 commit=37 acks_expected=1 time=0.03s
+PASS T-IRQ-010_popfd_no_rearm  events=29 commit=29 acks_expected=1 time=0.03s
+
+SUMMARY passed=10 failed=0 total=10

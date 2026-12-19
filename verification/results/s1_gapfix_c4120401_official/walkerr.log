@@ -1,0 +1,367 @@
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+SUMMARY test=walkerr cycles=81778 tr=5407 state=5 sig=600d5a5a marker=000000ee exc_events=8 obs_cnt=0 io_count=0
+BUSCNT total_dr=2552 total_dw=3685 total_ir=2715 gated_dr=207 gated_dw=23 gated_ir=38 err_dmem=8 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=66622 value=00000001
+MARKER #1 cycle=68435 value=00000010
+MARKER #2 cycle=70263 value=00000011
+MARKER #3 cycle=72091 value=00000012
+MARKER #4 cycle=73918 value=00000013
+MARKER #5 cycle=75746 value=00000014
+MARKER #6 cycle=77793 value=00000015
+MARKER #7 cycle=79649 value=00000016
+MARKER #8 cycle=81490 value=00000017
+MARKER #9 cycle=81669 value=00000018
+MARKER #10 cycle=81742 value=000000ee
+S3CNT writes=0 reads=0
+EXDBUS #0.0 cyc=67054 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=67055 R addr=00021004 size=2 be=f byp=1
+EXDBUS #0.2 cyc=67070 R addr=00020004 size=2 be=f byp=1
+EXDBUS #1.0 cyc=68874 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=68875 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.2 cyc=68882 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.3 cyc=68883 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.4 cyc=68897 R addr=00020004 size=2 be=f byp=1
+EXDBUS #1.5 cyc=68898 R addr=00022000 size=2 be=f byp=1
+EXDBUS #2.0 cyc=70702 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.1 cyc=70703 R addr=00021004 size=2 be=f byp=1
+EXDBUS #2.2 cyc=70710 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.3 cyc=70711 R addr=00021004 size=2 be=f byp=1
+EXDBUS #2.4 cyc=70725 R addr=00020004 size=2 be=f byp=1
+EXDBUS #2.5 cyc=70726 R addr=00022004 size=2 be=f byp=1
+EXDBUS #3.0 cyc=72530 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.1 cyc=72531 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.2 cyc=72538 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.3 cyc=72539 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.4 cyc=72553 R addr=00020004 size=2 be=f byp=1
+EXDBUS #4.0 cyc=74357 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.1 cyc=74358 R addr=00021004 size=2 be=f byp=1
+EXDBUS #4.2 cyc=74365 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.3 cyc=74366 R addr=00021004 size=2 be=f byp=1
+EXDBUS #4.4 cyc=74380 R addr=00020004 size=2 be=f byp=1
+EXDBUS #4.5 cyc=74381 R addr=00022000 size=2 be=f byp=1
+EXDBUS #5.0 cyc=76305 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.1 cyc=76306 R addr=00021004 size=2 be=f byp=1
+EXDBUS #5.2 cyc=76316 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.3 cyc=76317 R addr=00021004 size=2 be=f byp=1
+EXDBUS #5.4 cyc=76330 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.5 cyc=76331 R addr=00021030 size=2 be=f byp=1
+EXDBUS #5.6 cyc=76333 R addr=0000c008 size=2 be=f byp=1
+EXDBUS #5.7 cyc=76338 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.8 cyc=76339 R addr=00021030 size=2 be=f byp=1
+EXDBUS #5.9 cyc=76341 R addr=0000c00c size=2 be=f byp=1
+EXDBUS #5.10 cyc=76346 R addr=00020004 size=2 be=f byp=1
+EXDBUS #5.11 cyc=76347 R addr=00022004 size=2 be=f byp=1
+EXDBUS #5.12 cyc=76353 R addr=00020004 size=2 be=f byp=1
+EXDBUS #5.13 cyc=76354 R addr=00022000 size=2 be=f byp=1
+EXDBUS #6.0 cyc=78271 R addr=00020004 size=2 be=f byp=1
+EXDBUS #6.1 cyc=78272 R addr=00022008 size=2 be=f byp=1
+EXDBUS #7.0 cyc=80127 R addr=00020004 size=2 be=f byp=1
+EXCTRACE #0 cycle=67073 vec=18 has_error=0 error_code=00000000 saved_eip=000011b0 | pre-bus dr=3 dw=0 ir=1 io=0
+EXCSTATE #0 state=6 pc=000011b5 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=000011b0 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=0 intr_ph=0 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=68901 vec=18 has_error=0 error_code=00000000 saved_eip=0000126f | pre-bus dr=6 dw=0 ir=2 io=0
+EXCSTATE #1 state=6 pc=00001275 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=000011b5 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000126f gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #2 cycle=70729 vec=18 has_error=0 error_code=00000000 saved_eip=0000132f | pre-bus dr=6 dw=0 ir=2 io=0
+EXCSTATE #2 state=6 pc=00001335 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #2 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #2 iret_eip=00001275 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000132f gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #3 cycle=72556 vec=18 has_error=0 error_code=00000000 saved_eip=000013ef | pre-bus dr=5 dw=0 ir=2 io=0
+EXCSTATE #3 state=6 pc=000013f5 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #3 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #3 iret_eip=00001335 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000013ef gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #4 cycle=74384 vec=18 has_error=0 error_code=00000000 saved_eip=000014af | pre-bus dr=6 dw=0 ir=2 io=0
+EXCSTATE #4 state=6 pc=000014b5 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #4 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #4 iret_eip=000013f5 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000014af gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #5 cycle=76357 vec=18 has_error=0 error_code=00000000 saved_eip=0000158d | pre-bus dr=14 dw=0 ir=2 io=0
+EXCSTATE #5 state=6 pc=00001594 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00401004 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #5 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #5 iret_eip=000014b5 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000158d gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=1
+EXCTRACE #6 cycle=78274 vec=18 has_error=0 error_code=00000000 saved_eip=00402000 | pre-bus dr=2 dw=0 ir=0 io=0
+EXCSTATE #6 state=6 pc=00402000 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #6 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #6 iret_eip=00001594 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00402000 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #7 cycle=80129 vec=18 has_error=0 error_code=00000000 saved_eip=00402000 | pre-bus dr=1 dw=0 ir=0 io=0
+EXCSTATE #7 state=6 pc=00402000 cr2=cafebabe cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=00090000 eax=11111111 ebx=22222222 ecx=33333333 edx=44444444 esi=55555555 edi=66666666 ebp=77777777
+EXCSEGS #7 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #7 iret_eip=00001664 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00402000 gdtr=0000c000/00000017 idtr=0000d000/000007ff intr_vec=2 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+HALTSTATE state=5 pc=000017b8 insn_start=000017b7 exc_vec=18 exc_err=00000000 exc_has=0 exc_saved=00402000 cr2=cafebabe df_halt=0 intr_vec=18 intr_sw=0 intr_ext=0 intr_derived=0 intr_ph=12
+STAGE #0 cycle=67073 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=68901 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000011b5 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #2 cycle=70729 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001275 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #3 cycle=72556 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=00001335 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #4 cycle=74384 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000013f5 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #5 cycle=76357 vec=18 arch_eq_snap=0 iret_eq_snap=1 iret_q[eip=000014b5 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #6 cycle=78274 vec=18 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001594 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #7 cycle=80129 vec=18 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001664 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+CHECK PASS: walkerr final signature expected=600d5a5a actual=600d5a5a
+CHECK PASS: walkerr final marker expected=000000ee actual=000000ee
+CHECK PASS: walkerr ended in S_HALT expected=1 actual=1
+CHECK PASS: walkerr saw exactly 8 #MC exception events expected=1 actual=1
+CHECK PASS: walkerr #MC handler logged exactly 8 exceptions expected=00000008 actual=00000008
+CHECK PASS: walkerr TB delivered exactly 8 injected dmem read errors expected=1 actual=1
+CHECK PASS: walkerr no imem bus error injected expected=1 actual=1
+CHECK PASS: walkerr issued no port I/O expected=1 actual=1
+CHECK PASS: walkerr no size-3 atomic bus transactions expected=1 actual=1
+CHECK PASS: case0 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case0 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case0 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case0 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case0 saved EIP = start of faulting instruction expected=000011b0 actual=000011b0
+CHECK PASS: case0 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case0 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case0 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case0 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case0 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case0 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case0 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case0 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case0 handler frame [esp]=EIP expected=000011b0 actual=000011b0
+CHECK PASS: case0 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case0 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case0 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case0 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case1 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case1 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case1 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case1 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case1 saved EIP = start of faulting instruction expected=0000126f actual=0000126f
+CHECK PASS: case1 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case1 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case1 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case1 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case1 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case1 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case1 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case1 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case1 handler frame [esp]=EIP expected=0000126f actual=0000126f
+CHECK PASS: case1 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case1 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case1 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case1 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case2 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case2 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case2 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case2 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case2 saved EIP = start of faulting instruction expected=0000132f actual=0000132f
+CHECK PASS: case2 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case2 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case2 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case2 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case2 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case2 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case2 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case2 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case2 handler frame [esp]=EIP expected=0000132f actual=0000132f
+CHECK PASS: case2 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case2 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case2 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case2 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case3 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case3 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case3 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case3 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case3 saved EIP = start of faulting instruction expected=000013ef actual=000013ef
+CHECK PASS: case3 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case3 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case3 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case3 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case3 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case3 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case3 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case3 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case3 handler frame [esp]=EIP expected=000013ef actual=000013ef
+CHECK PASS: case3 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case3 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case3 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case3 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case4 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case4 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case4 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case4 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case4 saved EIP = start of faulting instruction expected=000014af actual=000014af
+CHECK PASS: case4 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case4 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case4 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case4 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case4 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case4 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case4 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case4 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case4 handler frame [esp]=EIP expected=000014af actual=000014af
+CHECK PASS: case4 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case4 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case4 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case4 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case5 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case5 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case5 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case5 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case5 saved EIP = start of faulting instruction expected=0000158d actual=0000158d
+CHECK PASS: case5 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case5 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case5 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case5 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case5 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case5 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case5 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case5 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case5 handler frame [esp]=EIP expected=0000158d actual=0000158d
+CHECK PASS: case5 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case5 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case5 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case5 handler entry ESP = pre-fault 00401004 - 12 expected=00400ff8 actual=00400ff8
+CHECK PASS: case6 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case6 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case6 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case6 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case6 saved EIP = start of faulting instruction expected=00402000 actual=00402000
+CHECK PASS: case6 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case6 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case6 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case6 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case6 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case6 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case6 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case6 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case6 handler frame [esp]=EIP expected=00402000 actual=00402000
+CHECK PASS: case6 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case6 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case6 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case6 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case7 expected fault EIP recorded by asm expected=1 actual=1
+CHECK PASS: case7 vector is #MC(18) expected=1 actual=1
+CHECK PASS: case7 #MC pushes NO error code expected=1 actual=1
+CHECK PASS: case7 error-code field is 0 expected=00000000 actual=00000000
+CHECK PASS: case7 saved EIP = start of faulting instruction expected=00402000 actual=00402000
+CHECK PASS: case7 CR2 unchanged by bus-error #MC expected=cafebabe actual=cafebabe
+CHECK PASS: case7 entered S_EXC expected=00000006 actual=00000006
+CHECK PASS: case7 CPL0 code32 at fault expected=1 actual=1
+CHECK PASS: case7 EAX uncommitted at fault expected=11111111 actual=11111111
+CHECK PASS: case7 EBX uncommitted at fault expected=22222222 actual=22222222
+CHECK PASS: case7 ECX uncommitted at fault expected=33333333 actual=33333333
+CHECK PASS: case7 EDX uncommitted at fault expected=44444444 actual=44444444
+CHECK PASS: case7 handler frame vector log expected=00000012 actual=00000012
+CHECK PASS: case7 handler frame [esp]=EIP expected=00402000 actual=00402000
+CHECK PASS: case7 handler frame [esp+4]=CS=0008 (no error code) expected=00000008 actual=00000008
+CHECK PASS: case7 handler observed CR2 unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: case7 handler frame [esp+8]=EFLAGS 0x202 expected=00000202 actual=00000202
+CHECK PASS: case7 handler entry ESP = pre-fault 00090000 - 12 expected=0008fff4 actual=0008fff4
+CHECK PASS: case0 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case0 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case0 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case0 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case0 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case0 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case0 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case0 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case0 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case1 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case1 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case1 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case1 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case1 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case1 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case1 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case1 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case1 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case2 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case2 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case2 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case2 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case2 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case2 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case2 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case2 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case2 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case3 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case3 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case3 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case3 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case3 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case3 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case3 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case3 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case3 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case4 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case4 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case4 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case4 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case4 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case4 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case4 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case4 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case4 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case5 far-call after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case5 far-call after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case5 far-call after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case5 far-call after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case5 far-call after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case5 far-call after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case5 far-call after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case5 far-call fault did NOT commit return-stack ESP decrement expected=00401004 actual=00401004
+CHECK PASS: case5 far-call after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case6 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case6 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case6 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case6 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case6 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case6 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case6 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case6 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case6 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: case7 after IRETD EAX preserved expected=11111111 actual=11111111
+CHECK PASS: case7 after IRETD EBX preserved expected=22222222 actual=22222222
+CHECK PASS: case7 after IRETD ECX preserved expected=33333333 actual=33333333
+CHECK PASS: case7 after IRETD EDX preserved expected=44444444 actual=44444444
+CHECK PASS: case7 after IRETD ESI preserved (reloaded from stack) expected=55555555 actual=55555555
+CHECK PASS: case7 after IRETD EDI preserved expected=66666666 actual=66666666
+CHECK PASS: case7 after IRETD EBP preserved expected=77777777 actual=77777777
+CHECK PASS: case7 after IRETD ESP preserved expected=00090000 actual=00090000
+CHECK PASS: case7 after IRETD EFLAGS preserved expected=00000202 actual=00000202
+CHECK PASS: recovery paged store to phys 30000 landed expected=cafed00d actual=cafed00d
+CHECK PASS: failed load target phys 30004 unchanged expected=22222222 actual=22222222
+CHECK PASS: store_pde target phys 30008 unchanged expected=5555aaaa actual=5555aaaa
+CHECK PASS: store_pte target phys 3000C unchanged expected=aaaa5555 actual=aaaa5555
+CHECK PASS: recovery paged store to phys 30010 landed expected=55667788 actual=55667788
+CHECK PASS: far-call frame final [oldesp]=patched resume EIP expected=00001594 actual=00001594
+CHECK PASS: far-call frame [oldesp+4]=CS 0008 expected=00000008 actual=00000008
+CHECK PASS: far-call frame [oldesp+8]=EFLAGS 0202 (only writer of phys 31000) expected=00000202 actual=00000202
+CHECK PASS: phys 31004 sentinel untouched by abort and frame expected=0badbeef actual=0badbeef
+CHECK PASS: recovery paged load of phys 30000 returned sentinel expected=11111111 actual=11111111
+CHECK PASS: recorded c5_resume EIP is in test code area expected=1 actual=1
+CHECK PASS: marker#0: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#1: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#2: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#3: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#4: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#5: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#6: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#7: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#8: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#9: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: marker#10: never-run fetch stub / far-call target did not execute expected=1 actual=1
+CHECK PASS: gated bus log captured far-call window expected=1 actual=1
+CHECK PASS: far-call window: phys 31000 written exactly once (exception frame EFLAGS) expected=00000001 actual=00000001
+CHECK PASS: far-call window: no leaked staged CS=0008 write reached phys 31000 expected=00000000 actual=00000000
+CHECK PASS: case0 EXDBUS shows exactly one bypassed walker read of faulting phys 00020004 expected=00000001 actual=00000001
+CHECK PASS: case1 EXDBUS shows exactly one bypassed walker read of faulting phys 00022000 expected=00000001 actual=00000001
+CHECK PASS: case1 EXDBUS shows successful PDE read phys 20004 before the PTE error expected=1 actual=1
+CHECK PASS: case2 EXDBUS shows exactly one bypassed walker read of faulting phys 00022004 expected=00000001 actual=00000001
+CHECK PASS: case2 EXDBUS shows successful PDE read phys 20004 before the PTE error expected=1 actual=1
+CHECK PASS: case3 EXDBUS shows exactly one bypassed walker read of faulting phys 00020004 expected=00000001 actual=00000001
+CHECK PASS: case4 EXDBUS shows exactly one bypassed walker read of faulting phys 00022000 expected=00000001 actual=00000001
+CHECK PASS: case4 EXDBUS shows successful PDE read phys 20004 before the PTE error expected=1 actual=1
+CHECK PASS: case5 EXDBUS shows exactly one bypassed walker read of faulting phys 00022000 expected=00000001 actual=00000001
+CHECK PASS: case6 EXDBUS shows exactly one bypassed walker read of faulting phys 00022008 expected=00000001 actual=00000001
+CHECK PASS: case6 EXDBUS shows successful PDE read phys 20004 before the PTE error expected=1 actual=1
+CHECK PASS: case7 EXDBUS shows exactly one bypassed walker read of faulting phys 00020004 expected=00000001 actual=00000001
+INFO walkerr checks done: 8 #MC cases (2 data loads PDE/PTE, 2 stores PDE/PTE, staged far-call abort, 2 fetch walks) + recovery
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 818us; walltime 0.197 s; speed 4.159 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB

@@ -1,0 +1,86 @@
+=== build compat TB (tag=s3a1) ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 0.132 s (elab=0.000, cvt=0.000, bld=0.131); cpu 0.000 s on 8 threads; allocated 7.711 MB
+=== run compat TB (tag=s3a1, bin bytes=51206) ===
+BUS #126 cyc=119780 D RD pa=0000c008 bypass=1 be=f wdata=00000000
+BUS #127 cyc=119787 D RD pa=0000c00c bypass=1 be=f wdata=00000000
+BUS #128 cyc=119799 I RD pa=00060070 bypass=1
+BUS #129 cyc=119817 D WR pa=0000b138 bypass=1 be=f wdata=99887766
+BUS #130 cyc=119826 I RD pa=00060070 bypass=1
+BUS #131 cyc=119836 I RD pa=00060080 bypass=1
+BUS #132 cyc=119850 D WR pa=0000b140 bypass=1 be=f wdata=00081000
+BUS #133 cyc=119859 I RD pa=00060080 bypass=1
+BUS #134 cyc=119881 D WR pa=0000b134 bypass=1 be=f wdata=46554c54
+BUS #135 cyc=119890 I RD pa=00060080 bypass=1
+BUS #136 cyc=119900 I RD pa=00060090 bypass=1
+BUS #137 cyc=119918 D WR pa=0000b000 bypass=1 be=f wdata=5a5a1234
+BUS #138 cyc=119927 I RD pa=00060090 bypass=1
+BUS #139 cyc=119942 I RD pa=00060090 bypass=1
+SUMMARY test=s3a1_compat_s2v2_cpu_s3a1 cycles=119951 tr=8232 state=5 halted=1 sig=5a5a1234 stage2_tag=53544550 pg_next_va=000011e0 exp_alias_fetch_line=000401e0
+MONITOR pg_active=1 first_bus_is_d=1 first_bus_addr=00020000 first_bus_byp=1 first_imem_addr=000401e0 first_imem_byp=1 imem_pg=53 dmem_pg=87
+MONITOR pde0_reads=14 pde1_reads=0 pte1_reads=2 pte50_reads=1 pte80_reads=1 pte81_reads=1 wr_70004=1 wr_70008=1 wr_80000_region=0 io_count=1 exc_seen=1
+MONITOR_TLB vpn=00080 pte_reads=1 tlb_fills=1 tlb_lookups=7 tlb_hits=6 tlb_misses=1
+CHECK PASS: core reached HALT within timeout
+CHECK PASS: ended in S_HALT (state_q==5)
+CHECK PASS: OBS_SIG success signature expected=5a5a1234 actual=5a5a1234
+CHECK PASS: CK_MAGIC expected=53325632 actual=53325632
+CHECK PASS: stage2 entered at VA 0x50000 (tag STEP) expected=53544550 actual=53544550
+CHECK PASS: bus activity observed after PG enable
+CHECK PASS: CR0.PG observed high
+CHECK PASS: first post-PG bus transaction is a dmem table read (not direct imem)
+CHECK PASS: first post-PG transaction reads PDE[0] at phys 0x20000 expected=00020000 actual=00020000
+CHECK PASS: first post-PG PDE read is a bypass walker read
+CHECK PASS: PDE[0] read count >= 1
+CHECK PASS: PT0[1] PTE (phys 0x21004) read count >= 1
+CHECK PASS: post-PG imem fetch observed
+CHECK PASS: post-PG first imem fetch is walker/translated bypass read
+CHECK PASS: first post-PG imem physical line == alias 0x40000 page line expected=000401e0 actual=000401e0
+CHECK PASS: CK_PGNEXT lies in remapped VA page 0x1000..0x1FFF
+CHECK PASS: low physical original at pg_next is patched HLT 0xF4
+CHECK PASS: copied alias page at pg_next holds far JMP opcode 0xEA
+CHECK PASS: PDE[0] reads for data/probe walks >= 1
+CHECK PASS: PT0[0x50] read count >= 1 (stage2 fetch VA 0x50000)
+CHECK PASS: PT0[0x80] walker reads == TLB fills of VPN 0x80 (1 read per fill, 0 per hit)
+CHECK PASS: VPN 0x80 lookups == fills + hits (every translation is a miss-fill or a hit)
+CHECK PASS: VPN 0x80 filled exactly once (first ld misses and walks; entry stays resident: no invlpg/CR3/PG flush/eviction in this test)
+CHECK PASS: every VPN 0x80 translation after the first ld hits the TLB (no re-walk on write/readback/INS/prb)
+CHECK PASS: VPN 0x80 translated more than once (hit path actually exercised)
+CHECK PASS: PT0[0x81] read count >= 1 (RO INS probe walk)
+CHECK PASS: multiple translated imem fetches after PG
+CHECK PASS: normal ld write committed at mapped PA 0x70004
+CHECK PASS: INS writeback committed at mapped PA 0x70008
+CHECK PASS: no post-PG write ever targets decoy physical 0x80000 page
+CHECK PASS: mapped PA 0x70000 holds preinit value expected=a5a50001 actual=a5a50001
+CHECK PASS: mapped PA 0x70004 holds normal write data expected=11223344 actual=11223344
+CHECK PASS: mapped PA 0x70008 holds INS port dword 0xA5 expected=000000a5 actual=000000a5
+CHECK PASS: mapped PA 0x7000C unchanged after normal read expected=44444444 actual=44444444
+CHECK PASS: RO mapped PA 0x71000 unchanged by faulted INS expected=7100aaaa actual=7100aaaa
+CHECK PASS: decoy phys 0x80000 dword0 untouched expected=dead0001 actual=dead0001
+CHECK PASS: decoy phys 0x80004 dword1 untouched expected=dead0002 actual=dead0002
+CHECK PASS: decoy phys 0x80008 dword2 untouched expected=dead0003 actual=dead0003
+CHECK PASS: decoy phys 0x8000C dword3 untouched expected=dead0004 actual=dead0004
+CHECK PASS: decoy phys 0x80200 untouched expected=dead0200 actual=dead0200
+CHECK PASS: CK_RD1 normal ld read returns mapped value expected=a5a50001 actual=a5a50001
+CHECK PASS: CK_WR_RD normal ld write/readback expected=11223344 actual=11223344
+CHECK PASS: CK_INS_EAX EAX retains preset value (core string-INS semantics) expected=55667788 actual=55667788
+CHECK PASS: CK_INS_EDI EDI advanced by 4 after successful INSD expected=0008000c actual=0008000c
+CHECK PASS: CK_INS_RD readback after INS writeback expected=000000a5 actual=000000a5
+CHECK PASS: CK_RD_AFTER_PRB normal ld after prb expected=44444444 actual=44444444
+CHECK PASS: CK_PFCNT exactly one #PF expected=00000001 actual=00000001
+CHECK PASS: CK_PFERR supervisor write to RO present page (P=1,W=1) expected=00000003 actual=00000003
+CHECK PASS: CK_PFCR2 faulting linear address expected=00081000 actual=00081000
+CHECK PASS: CK_AFTER_FAULT handler resumed after faulting INSD expected=46554c54 actual=46554c54
+CHECK PASS: CK_FAULT_EAX EAX rolled back across faulted INS expected=99887766 actual=99887766
+CHECK PASS: CK_FAULT_EDI EDI rolled back across faulted INS expected=00081000 actual=00081000
+CHECK PASS: CK_PFEIP equals precomputed fault instruction VA expected=00050076 actual=00050076
+CHECK PASS: CK_PFEIP lies in stage2 non-identity page
+CHECK PASS: exactly one port transaction (faulted probe never reached port) expected=00000001 actual=00000001
+CHECK PASS: exact one architectural exception trace (#PF) expected=00000001 actual=00000001
+CPU_DIRECTED_SUMMARY checks_passed=56 checks_failed=0 io_count=1 exc_seen=1 pf_count=1
+CPU_DIRECTED_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_s3a1_s2v2_cpu_compat.sv:365: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.279 s; speed 4.298 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+=== end (tag=s3a1) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\logs_s3a1\s3a1_s2v2_cpu_compat_s3a1.log ===

@@ -1,0 +1,30 @@
+FAIL T-M2-020_misc_untested_ops
+    event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+    event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+    event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+    event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+M2 RTL vs independent golden  time=2026-12-19 00:07:38
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+FAIL T-M2-020_misc_untested_ops  events=184 commit=184 exc=0 time=0.05s
+     event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+     event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+     event 42 commit @0000f097 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 43 commit @0000f098 [f8]: EAX expected 1234d7d7 got 1234d778
+     event 44 commit @0000f099 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 45 commit @0000f09a [f5]: EAX expected 1234d7d6 got 1234d678
+     ... further event differences suppressed
+
+SUMMARY passed=0 failed=1 total=1
+
+[exit code: 1]

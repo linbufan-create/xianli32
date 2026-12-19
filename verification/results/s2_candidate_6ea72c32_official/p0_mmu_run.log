@@ -1,0 +1,12 @@
+=== P0-A: reset pg_q=0, CR0.PG=1, first fetch linear 0x00401000 (non-identity PTE->0x00020000) ===
+IMEM addr=00401000 bypass=1
+P0-A RESULT f_done=1 f_pf=0 f_mc=0 f_err=00 f_cr2=00000000 data_lo=dead0001
+=== P0-B: pg_q already1 from bypass read, then ordinary ld should walk VA 0x00401000 -> PA 0x00020000 ===
+DMEM addr=00030000 write=0 size=2 bypass=1 rdata=11111111 state=6
+P0-B first bypass rsp rdata=11111111 err=0 pf=0
+DMEM addr=00401000 write=0 size=2 bypass=1 rdata=deadbeef state=6
+P0-B RESULT normal rsp rdata=deadbeef err=0 pf=0 pf_err=00 pf_cr2=00000000 (expected mapped CAFEBABE)
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2\p0_probe\tb_mmu_p0.sv:69: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 166ps; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

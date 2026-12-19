@@ -1,0 +1,11 @@
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+TBSTOP requested by MMIO write to 0xB0F0
+SUMMARY test=cmp8 cycles=1186 tr=84 state=4 sig=00000000 marker=00000000 exc_events=0 obs_cnt=0 io_count=0
+BUSCNT total_dr=16 total_dw=61 total_ir=27 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=535 value=00000000
+S3CNT writes=0 reads=0
+CHECK FAIL: cmp8 final signature expected=600d5a5a actual=00000000
+[11896000] %Fatal: tb_gapfix.sv:471: Assertion failed in tb_gapfix.eq32
+%Error: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:471: Verilog $stop
+Aborting...

@@ -1,0 +1,34 @@
+PASS manifest.raw.sha256.expected 5d1cd528137797a653b2c3b1e1b09b993afd93846107c0bd18dcb8af6627e791
+PASS frozen.file.count215 215
+PASS frozen.all.readonly.attribute 0
+PASS rtl.count16 16
+PASS rtl.manifest.keys.equal.filesystem
+PASS rtl.all.hashes.manifest.and.declared.size
+PASS base.rtl.count16 16
+PASS rtl.bytes.equal.frozen.s4a2
+PASS rtl.aggregate.recomputed c5b2be1466fea0b6ce1b58a2bcf69152bd0f5f588e9ff3b995320bb336f2bcae
+PASS rtl.aggregate.equals.manifest.and.baseline.declaration
+PASS rtl.sha256sums.equals.recomputed
+PASS new.tests.count3 ['sim/tb_xianli32_s4a3_ring3_preempt.sv', 'sim/tests/s4a3_ring3_preempt.asm', 'scripts/run_s4a3_ring3_preempt.ps1']
+PASS new.tests.paths.exact.3.added
+PASS new.tests.hashes.and.sizes.match.manifest
+PASS new.list.raw.sha256 59c1eef78b18ea1579ec6f8094bcf6dfd66ddb937014598db74d41e5d97e3894
+PASS new.list.sha.equals.manifest
+PASS new.list.lines.exact.manifest
+PASS base.s4a2.file.count202 202
+PASS only.three.superseded.s4a2.top.level.reports.absent ['S4A2_MANIFEST.json', 'S4A2_NEW_FILES_SHA256.txt', 'S4A2_SELFTEST_REPORT.md']
+PASS common.199.s4a2.files.byte.equal.in.s4a3 199
+NEW_FILES_RELATIVE_TO_S4A2 16 ['S4A3_MANIFEST.json', 'S4A3_NEW_FILES_SHA256.txt', 'S4A3_RING3_REPORT.md', 'logs/lint.log', 'logs/outer_summary.log', 'logs/regression_full.log', 'logs/rtl_hash_after.txt', 'logs/rtl_hash_before.txt', 'logs/rtl_hash_snapshot_reference.txt', 'logs/rtl_hash_verify.log', 'logs/s4a3_checks.log', 'logs/s4a3_key_cycles.log', 'logs/s4a3_ring3_run.log', 'scripts/run_s4a3_ring3_preempt.ps1', 'sim/tb_xianli32_s4a3_ring3_preempt.sv', 'sim/tests/s4a3_ring3_preempt.asm']
+PASS new.entries.exact.16.expected.rtl.tests.logs.metadata 16
+PASS copy.file.count215 215
+PASS copy.every.file.bytes.equal.frozen
+HASH S4A3_MANIFEST.json 5d1cd528137797a653b2c3b1e1b09b993afd93846107c0bd18dcb8af6627e791
+HASH S4A3_NEW_FILES_SHA256.txt 59c1eef78b18ea1579ec6f8094bcf6dfd66ddb937014598db74d41e5d97e3894
+HASH S4A3_RING3_REPORT.md 5baf3abc2d0b9a1afcaceadb2d87fce9f1c2a6e7ffd5bca77289f78296280eb7
+HASH logs/s4a3_ring3_run.log b6a113f90ac074053627a096564ca72309d93a33e40ccd73fffe4ec6bf74d7e0
+HASH logs/s4a3_checks.log 563f2d12c40257ca9c17ae274783ca01da3d07546d5d0189118c1b849b724449
+HASH logs/s4a3_key_cycles.log 8635744d1acd3be7ca179b5f9e9d6835af3c3ee1b34c3e638b747fd52c45a3b8
+HASH logs/lint.log 90e051826086721193d8f685ff749c6a27f4b1696b107c435fe87efe1dcc965e
+HASH logs/regression_full.log 6421dffd02475a4a926516f444eca64574fb3b0ed4f3061502aa7184c5246f6d
+HASH logs/outer_summary.log c0c32cc7218c23d1237858d602550708d50398ffef8b0f2872bc7ac4a7556976
+SUMMARY verify_bundle_s4a3 check_pass=23 fail=0

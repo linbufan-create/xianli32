@@ -1,0 +1,15 @@
+== lint xianli32_pit8254 (RTL only, -Wall) ==
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.043 MB sources in 3 modules, into 0.113 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.000, cvt=0.010, bld=0.000); cpu 0.000 s on 1 threads; allocated 19.094 MB
+RTL LINT CLEAN (0 warnings, 0 errors)
+== building xianli32_pit8254 test ==
+BUILD OK (0 Verilator warnings)
+== running xianli32_pit8254 test ==
+tb_xianli32_pit8254: checks=240 errors=0
+RESULT PASS: tb_xianli32_pit8254 checks=240 errors=0
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_pit8254.sv:438: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 11ns; walltime 0.001 s; speed 10.734 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+PIT8254 TEST PASS

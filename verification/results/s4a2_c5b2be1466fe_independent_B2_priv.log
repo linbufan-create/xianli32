@@ -1,0 +1,14 @@
+EXC n=1 cyc=978 vec=13 err=00000000 has_err=1 saved=000010b7
+EXC n=2 cyc=992 vec=11 err=0000006a has_err=1 saved=000010b7
+EXC n=3 cyc=1006 vec=8 err=00000000 has_err=1 saved=000010b7
+HLT_COMMIT cyc=1714 eip=0000113e
+SUMMARY case=B2 cycles=1745 done=1 halted=1 sleeping=0 wakeable=1 trace_count=64 exc_count=3 hlt_commits=1 sleep_cycles=0 ack_count=0 halted_ones=35 wake_bad=0 halted_run=32
+EXCREC n=1 vec=13 err=00000000 has_err=1 saved=000010b7 cyc=978
+EXCREC n=2 vec=11 err=0000006a has_err=1 saved=000010b7 cyc=992
+EXCREC n=3 vec=8 err=00000000 has_err=1 saved=000010b7 cyc=1006
+REC sig=0000b2a5 done=00000001 entry_esp=0008efe8 errslot=00000000 saved_eip=000010b7 saved_cs=0000001b saved_efl=00003202 old_esp=00007000 old_ss=00000023 hcount=1234abcd
+REC eax=a1a1a1a1 ecx=c3c3c3c3 edx=d4d4d4d4 ebx=b2b2b2b2 ebp=e7e7e7e7 esi=e5e5e5e5 edi=f6f6f6f6 extra=00000000
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a2\official_candidate\independent_probe\tb_s4a2_priv_independent.sv:109: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 17us; walltime 0.010 s; speed 1.708 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

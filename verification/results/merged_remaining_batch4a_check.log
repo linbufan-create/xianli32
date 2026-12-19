@@ -1,0 +1,10 @@
+PASS exec_only_target: #GP(0x30) saved_eip=0x107e, handler CS=0x08 reached, marker=0x5A5A1234, target not executed
+PASS readable_control: access=0xFA target executed and wrote 0x5A5A1234 with zero exceptions
+PASS bad_tss_m0: SS0=0x10,ESP0=0x8F000 accepted; frame matches; iretd returned to ring3
+PASS bad_tss_m1: SS0 names a code segment: #TS(0x18) then #DF(0), saved EIP 0x10d5, no partial frame
+PASS bad_tss_m2: SS0 is null: #TS(0x0) then #DF(0), saved EIP 0x10d5, no partial frame
+PASS bad_tss_m3: SS0.RPL is nonzero: #TS(0x10) then #DF(0), saved EIP 0x10d5, no partial frame
+PASS bad_tss_m4: SS0.TI is one: #TS(0x1c) then #DF(0), saved EIP 0x10d5, no partial frame
+PASS bad_tss_m5: ESP0 below the 20-byte frame: #TS(0x10) then #DF(0), saved EIP 0x10d5, no partial frame
+PASS bad_tss_m6: ESP0 above the small SS0 limit: #TS(0x30) then #DF(0), saved EIP 0x10d5, no partial frame
+SUMMARY 7/7 PASS on merged 4A+cmp8 candidate b4a_cmp8_19e7b351

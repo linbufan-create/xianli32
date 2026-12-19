@@ -1,0 +1,36 @@
+S3a-1 draft dc5aeadb: verification-side audit of why the two legacy scripts fail
+All comparisons below are read-only diffs of frozen isolated_bundle sources.
+
+A. S2 original -> S3a1 adapted guest
+files:
+  sim/tests/batch4b_s2_main.asm
+  sim/tests/batch4b_s2_main_tlb.asm
+git diff --stat: 1 file changed, 20 insertions(+), 0 deletions(-)
+Only inserted refresh sequences:
+  at kern_ret_a: mov eax, cr3 ; mov cr3, eax  (CR3 same-value reload to flush after PD[2] change)
+  at kern_ret_b: mov eax, U_STACK_TOP ; invlpg [eax]  (after stack PTE change)
+  at iret_outer_prepare: mov eax,0x0041F000 ; invlpg [eax] ; mov eax,0x00420000 ; invlpg [eax] ; mov eax,U_STACK_TOP ; invlpg [eax]  (three rewritten PT1 pages)
+  at pf_isr after PTE repair: sub edx,PT1_PA ; shl edx,10 ; add edx,0x00400000 ; invlpg [edx]  (invalidate repaired 4 KiB mapping)
+No original instruction or memory expectation line is deleted or edited.
+
+B. S2 original -> S3a1 adapted TB
+files:
+  sim/tb_xianli32_batch4b_s2.sv
+  sim/tb_xianli32_s3a1_s2_tlb_adapt.sv
+Only module rename, inserted read-only hierarchical TLB observation (dump_tlb/tlb_trace counters via always_ff), and a TLB dump before end checks. Original functional checks (including OBS_SIG expected=0x5a5a1234) are unchanged. So original guest fails because it does not invalidate, adapted guest passes with real TLB.
+
+C. S2-v2 CPU directed original -> compat TB
+files:
+  sim/tb_xianli32_s2v2_cpu.sv
+  sim/tb_xianli32_s3a1_s2v2_cpu_compat.sv
+Only module/name/header and added read-only TLB observers for VPN 0x80. Original check:
+  chk(pte80_reads >= 3, "PT0[0x80] read count >= 3 (normal ld read, write, readback)");
+Replaced by counting relationships:
+  pte80_reads == tlb_fill80
+  tlb_lookup80 == tlb_fill80 + tlb_lookup80_hits
+  tlb_fill80 == 1
+  tlb_lookup80_hits == tlb_lookup80 - 1
+  tlb_lookup80 >= 2
+All other functional/permission/fault checks unchanged. Actual compat log MONITOR_TLB vpn=00080 pte_reads=1 tlb_fills=1 tlb_lookups=7 tlb_hits=6 tlb_misses=1; 56/56 PASS. The original expected >=3 reads on every access, which is valid only without a cache/TLB; it fails on intended cached behavior while all 51 other checks pass.
+
+Conclusion: both script failures are predicted by the S3a1 TLB contract change; no functional assertion was weakened to hide a failure. The compatible suites are not the unmodified originals and are reported separately. Independent verifier did not edit any frozen test; these observations come from comparing the supplied frozen files.

@@ -1,0 +1,9 @@
+EXC n=1 cyc=978 vec=13 err=00000000 has_err=1 saved=000010b7
+SUMMARY case=B1 cycles=1957 done=1 halted=0 sleeping=0 wakeable=1 trace_count=74 exc_count=1 hlt_commits=0 sleep_cycles=0 ack_count=0 halted_ones=1 wake_bad=0 halted_run=0
+EXCREC n=1 vec=13 err=00000000 has_err=1 saved=000010b7 cyc=978
+REC sig=0000b1a5 done=00000001 entry_esp=0008efe8 errslot=00000000 saved_eip=000010b7 saved_cs=0000001b saved_efl=00003202 old_esp=00007000 old_ss=00000023 hcount=1234abce
+REC eax=11111111 ecx=33333333 edx=44444444 ebx=22222222 ebp=77777777 esi=55555555 edi=66666666 extra=00000000
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a2\official_candidate\independent_probe\tb_s4a2_priv_independent.sv:109: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 20us; walltime 0.010 s; speed 2.059 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

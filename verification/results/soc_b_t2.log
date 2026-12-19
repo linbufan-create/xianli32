@@ -1,0 +1,453 @@
+SOC_B_TEST t2 title=UART THRE IRQ4 variant (base 0x50, divisor 3, specific EOI 0x64, masked PIT pending then single IRQ0)
+time=2026-12-19 02:06:56 +0800
+RTL_SHA256 6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pkg.sv
+RTL_SHA256 bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac C:\Tools\x86_cpu_from_scratch\rtl\xianli32_dec_pkg.sv
+RTL_SHA256 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_alu.sv
+RTL_SHA256 847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c C:\Tools\x86_cpu_from_scratch\rtl\xianli32_decoder.sv
+RTL_SHA256 e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b C:\Tools\x86_cpu_from_scratch\rtl\xianli32_mem.sv
+RTL_SHA256 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_muldiv.sv
+RTL_SHA256 cfb82008edc647626466af700cdd06bc5a39908f8de5af377ce71b32d19c7ef5 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_core.sv
+RTL_SHA256 46241e7f2c7b30305dd1d05ea65c5f551a674a797ddfd5632b27607b2290bd5f C:\Tools\x86_cpu_from_scratch\rtl\xianli32_bringup_ram.sv
+RTL_SHA256 09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_uart16550.sv
+RTL_SHA256 59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f C:\Tools\x86_cpu_from_scratch\rtl\xianli32_boot_rom.sv
+RTL_SHA256 408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pic8259.sv
+RTL_SHA256 173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pit8254.sv
+RTL_SHA256 e9f58b3a427120ee378a995f96c8ea8cd18740052e1017b0916f91335ed6e695 C:\Tools\x86_cpu_from_scratch\rtl\xianli32_soc.sv
+REF_SHA256 fbdbc37f60641018fb35acb35c9c7e55b5fbc7b2819586adbbb31eddc6bd1d6e verification/tests/soc/tb_soc_b_monitor.sv
+REF_SHA256 f8a89a7361531acca66fd3208fc39b5ed1bbac1292a192d25e0d7fbecb7845f8 verification/ref/soc_periph_ref.py
+REF_SHA256 49c5ac613c2b7bff1330ff0f0072c82bb10b5052a4c7d390559eadec20fbc265 verification/tools/soc_b_soc.py
+# ASM_SHA256 cf9d46895ece741bb479de928e3bab69170dd7423360a7b8aa74b5b703990367 verification/tests/soc/soc_b_uart_variant.asm
+# BIN_SHA256 1d243d9ae4c4a0a44bb88bc45f043112db3ea7eff55c336d780eeacdd915ecb6 bytes=3700
+EXE_SHA256 3beecd7edaf38c980b841860e0c7ec940ce17c50b67879e04caa593fbb22fc63
+HEX_SHA256 33f24573b842771790b881704b5adfd00f4dd66ad280f3a802d7be66ba9df76d (generated from our own .asm)
+CMD C:\Users\linbufan\AppData\Local\Temp\soc_b_build\obj_soc_b\soc_b_monitor.exe +hex=C:\Users\linbufan\AppData\Local\Temp\soc_b_build\soc_b_t2.hex +tx_div=3 +timeout=200000  (rc=0)
+RXD cyc=1 level=1
+SIG cyc=1 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x0f
+SIG cyc=9 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x0f
+IO_REQ cyc=967 wr=1 addr=0x0020 wdata=0x11 size=0
+IO_RSP cyc=968 rdata=0x00
+IO_REQ cyc=996 wr=1 addr=0x0021 wdata=0x50 size=0
+IO_RSP cyc=997 rdata=0x00
+SIG cyc=997 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=1013 wr=1 addr=0x0021 wdata=0x04 size=0
+IO_RSP cyc=1014 rdata=0x00
+IO_REQ cyc=1030 wr=1 addr=0x0021 wdata=0x01 size=0
+IO_RSP cyc=1031 rdata=0x00
+IO_REQ cyc=1047 wr=1 addr=0x0021 wdata=0xef size=0
+IO_RSP cyc=1048 rdata=0x00
+IO_REQ cyc=1056 wr=0 addr=0x0021 wdata=0xef size=0
+IO_RSP cyc=1057 rdata=0xef
+IO_REQ cyc=1145 wr=1 addr=0x00a0 wdata=0x11 size=0
+IO_RSP cyc=1146 rdata=0x00
+IO_REQ cyc=1172 wr=1 addr=0x00a1 wdata=0x58 size=0
+IO_RSP cyc=1173 rdata=0x00
+IO_REQ cyc=1189 wr=1 addr=0x00a1 wdata=0x02 size=0
+IO_RSP cyc=1190 rdata=0x00
+IO_REQ cyc=1208 wr=1 addr=0x00a1 wdata=0x01 size=0
+IO_RSP cyc=1209 rdata=0x00
+IO_REQ cyc=1225 wr=1 addr=0x00a1 wdata=0xff size=0
+IO_RSP cyc=1226 rdata=0x00
+IO_REQ cyc=1234 wr=0 addr=0x00a1 wdata=0xff size=0
+IO_RSP cyc=1235 rdata=0xff
+IO_REQ cyc=1281 wr=1 addr=0x0043 wdata=0x34 size=0
+IO_RSP cyc=1282 rdata=0x00
+SIG cyc=1282 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=1285 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=1308 wr=1 addr=0x0040 wdata=0x2c size=0
+IO_RSP cyc=1309 rdata=0x00
+SIG cyc=1309 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=1313 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=1325 wr=1 addr=0x0040 wdata=0x01 size=0
+IO_RSP cyc=1326 rdata=0x00
+SIG cyc=1326 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=1329 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=1354 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=1355 rdata=0x00
+IO_REQ cyc=1381 wr=1 addr=0x03fb wdata=0x80 size=0
+IO_RSP cyc=1382 rdata=0x00
+IO_REQ cyc=1410 wr=1 addr=0x03f8 wdata=0x03 size=0
+IO_RSP cyc=1411 rdata=0x00
+IO_REQ cyc=1437 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=1438 rdata=0x00
+IO_REQ cyc=1466 wr=1 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1467 rdata=0x00
+IO_REQ cyc=1493 wr=1 addr=0x03fa wdata=0x07 size=0
+IO_RSP cyc=1494 rdata=0x00
+IO_REQ cyc=1520 wr=1 addr=0x03fc wdata=0x03 size=0
+IO_RSP cyc=1521 rdata=0x00
+IO_REQ cyc=1541 wr=0 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1542 rdata=0x03
+IO_REQ cyc=1628 wr=1 addr=0x03fb wdata=0x80 size=0
+IO_RSP cyc=1629 rdata=0x00
+IO_REQ cyc=1649 wr=0 addr=0x03f8 wdata=0x80 size=0
+IO_RSP cyc=1650 rdata=0x03
+IO_REQ cyc=1728 wr=0 addr=0x03f9 wdata=0x03 size=0
+IO_RSP cyc=1729 rdata=0x00
+IO_REQ cyc=1817 wr=1 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1818 rdata=0x00
+IO_REQ cyc=1844 wr=1 addr=0x03ff wdata=0xa5 size=0
+IO_RSP cyc=1845 rdata=0x00
+IO_REQ cyc=1863 wr=0 addr=0x03ff wdata=0xa5 size=0
+IO_RSP cyc=1864 rdata=0xa5
+IO_REQ cyc=1964 wr=0 addr=0x03fd wdata=0xa5 size=0
+IO_RSP cyc=1965 rdata=0x60
+IO_REQ cyc=2040 wr=1 addr=0x03f8 wdata=0x55 size=0
+IO_RSP cyc=2041 rdata=0x00
+IO_REQ cyc=2092 wr=0 addr=0x03fd wdata=0x55 size=0
+IO_RSP cyc=2093 rdata=0x20
+IO_REQ cyc=2168 wr=1 addr=0x03f8 wdata=0x32 size=0
+IO_RSP cyc=2169 rdata=0x00
+IO_REQ cyc=2220 wr=0 addr=0x03fd wdata=0x32 size=0
+IO_RSP cyc=2221 rdata=0x00
+IO_REQ cyc=2291 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2292 rdata=0x00
+IO_REQ cyc=2362 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2363 rdata=0x00
+IO_REQ cyc=2433 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2434 rdata=0x00
+RX cyc=2498 idx=0 byte=0x55 stop=1
+IO_REQ cyc=2504 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2505 rdata=0x00
+SIG cyc=2525 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=2529 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=2575 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2576 rdata=0x20
+IO_REQ cyc=2651 wr=1 addr=0x03f8 wdata=0x3a size=0
+IO_RSP cyc=2652 rdata=0x00
+IO_REQ cyc=2701 wr=0 addr=0x03fd wdata=0x3a size=0
+IO_RSP cyc=2702 rdata=0x00
+IO_REQ cyc=2756 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2757 rdata=0x00
+IO_REQ cyc=2811 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2812 rdata=0x00
+IO_REQ cyc=2866 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2867 rdata=0x00
+IO_REQ cyc=2921 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2922 rdata=0x00
+IO_REQ cyc=2976 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=2977 rdata=0x00
+RX cyc=2979 idx=1 byte=0x32 stop=1
+IO_REQ cyc=3031 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3032 rdata=0x20
+IO_REQ cyc=3086 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3087 rdata=0x20
+IO_REQ cyc=3141 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3142 rdata=0x20
+IO_REQ cyc=3196 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3197 rdata=0x20
+IO_REQ cyc=3251 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3252 rdata=0x20
+IO_REQ cyc=3306 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3307 rdata=0x20
+IO_REQ cyc=3361 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3362 rdata=0x20
+IO_REQ cyc=3416 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3417 rdata=0x20
+RX cyc=3459 idx=2 byte=0x3a stop=1
+IO_REQ cyc=3471 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3472 rdata=0x20
+IO_REQ cyc=3526 wr=0 addr=0x03fd wdata=0x00 size=0
+IO_RSP cyc=3527 rdata=0x60
+IO_REQ cyc=3625 wr=1 addr=0x03f9 wdata=0x02 size=0
+IO_RSP cyc=3626 rdata=0x00
+SIG cyc=3626 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=3627 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+IO_REQ cyc=3634 wr=0 addr=0x03f9 wdata=0x02 size=0
+IO_RSP cyc=3635 rdata=0x02
+SIG cyc=3725 pit_irq=1 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=3726 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=3727 pit_irq=1 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=3729 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=3840 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=3841 rdata=0xc2
+SIG cyc=3841 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=3984 wr=1 addr=0x03f8 wdata=0x75 size=0
+IO_RSP cyc=3985 rdata=0x00
+SIG cyc=3986 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=4098 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=4099 rdata=0x00
+SIG cyc=4099 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=4188 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=4189 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=4302 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=4303 rdata=0xc2
+SIG cyc=4303 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+RX cyc=4442 idx=3 byte=0x75 stop=1
+IO_REQ cyc=4446 wr=1 addr=0x03f8 wdata=0x61 size=0
+IO_RSP cyc=4447 rdata=0x00
+SIG cyc=4467 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=4560 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=4561 rdata=0x00
+SIG cyc=4561 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=4650 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=4651 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=4764 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=4765 rdata=0xc2
+SIG cyc=4765 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=4908 wr=1 addr=0x03f8 wdata=0x72 size=0
+IO_RSP cyc=4909 rdata=0x00
+RX cyc=4923 idx=4 byte=0x61 stop=1
+SIG cyc=4925 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=4929 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=4947 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5022 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=5023 rdata=0x00
+SIG cyc=5023 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=5112 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=5113 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5226 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=5227 rdata=0xc2
+SIG cyc=5227 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5370 wr=1 addr=0x03f8 wdata=0x74 size=0
+IO_RSP cyc=5371 rdata=0x00
+RX cyc=5403 idx=5 byte=0x72 stop=1
+SIG cyc=5427 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5484 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=5485 rdata=0x00
+SIG cyc=5485 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=5574 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=5575 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5688 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=5689 rdata=0xc2
+SIG cyc=5689 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5832 wr=1 addr=0x03f8 wdata=0x2d size=0
+IO_RSP cyc=5833 rdata=0x00
+RX cyc=5883 idx=6 byte=0x74 stop=1
+SIG cyc=5907 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=5946 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=5947 rdata=0x00
+SIG cyc=5947 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=6036 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=6037 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=6125 pit_irq=1 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=6129 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6150 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=6151 rdata=0xc2
+SIG cyc=6151 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6294 wr=1 addr=0x03f8 wdata=0x42 size=0
+IO_RSP cyc=6295 rdata=0x00
+RX cyc=6363 idx=7 byte=0x2d stop=1
+SIG cyc=6387 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6408 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=6409 rdata=0x00
+SIG cyc=6409 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=6498 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=6499 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6612 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=6613 rdata=0xc2
+SIG cyc=6613 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6756 wr=1 addr=0x03f8 wdata=0x2d size=0
+IO_RSP cyc=6757 rdata=0x00
+RX cyc=6843 idx=8 byte=0x42 stop=1
+SIG cyc=6867 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=6870 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=6871 rdata=0x00
+SIG cyc=6871 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=6960 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=6961 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7074 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=7075 rdata=0xc2
+SIG cyc=7075 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7218 wr=1 addr=0x03f8 wdata=0x6f size=0
+IO_RSP cyc=7219 rdata=0x00
+RX cyc=7323 idx=9 byte=0x2d stop=1
+SIG cyc=7325 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=7329 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7332 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=7333 rdata=0x00
+SIG cyc=7347 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=7348 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=7422 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=7423 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7536 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=7537 rdata=0xc2
+SIG cyc=7537 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7680 wr=1 addr=0x03f8 wdata=0x6b size=0
+IO_RSP cyc=7681 rdata=0x00
+IO_REQ cyc=7794 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=7795 rdata=0x00
+RX cyc=7803 idx=10 byte=0x6f stop=1
+SIG cyc=7827 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=7828 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=7884 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=7885 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=7998 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=7999 rdata=0xc2
+SIG cyc=7999 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=8142 wr=1 addr=0x03f8 wdata=0x0a size=0
+IO_RSP cyc=8143 rdata=0x00
+IO_REQ cyc=8256 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=8257 rdata=0x00
+RX cyc=8283 idx=11 byte=0x6b stop=1
+SIG cyc=8307 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+SIG cyc=8308 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x54
+ACK cyc=8346 vec=0x54 pic_int=1 pic_vec=0x54
+SIG cyc=8347 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x57
+IO_REQ cyc=8460 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=8461 rdata=0xc2
+SIG cyc=8461 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=8525 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=8529 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=8597 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=8598 rdata=0x00
+IO_REQ cyc=8679 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=8680 rdata=0x00
+RX cyc=8763 idx=12 byte=0x0a stop=1
+IO_REQ cyc=8821 wr=0 addr=0x03fd wdata=0x02 size=0
+IO_RSP cyc=8822 rdata=0x60
+IO_REQ cyc=9013 wr=0 addr=0x03f9 wdata=0x40 size=0
+IO_RSP cyc=9014 rdata=0x00
+IO_REQ cyc=9102 wr=1 addr=0x0020 wdata=0x0a size=0
+IO_RSP cyc=9103 rdata=0x00
+IO_REQ cyc=9111 wr=0 addr=0x0020 wdata=0x0a size=0
+IO_RSP cyc=9112 rdata=0x01
+IO_REQ cyc=9198 wr=1 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=9199 rdata=0x00
+IO_REQ cyc=9209 wr=0 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=9210 rdata=0x00
+IO_REQ cyc=9296 wr=1 addr=0x0021 wdata=0xff size=0
+IO_RSP cyc=9297 rdata=0x00
+IO_REQ cyc=9305 wr=0 addr=0x0021 wdata=0xff size=0
+IO_RSP cyc=9306 rdata=0xff
+IO_REQ cyc=9394 wr=1 addr=0x0021 wdata=0xfe size=0
+IO_RSP cyc=9395 rdata=0x00
+SIG cyc=9395 pit_irq=0 uart_irq=0 pic_int=1 pic_vec=0x50
+IO_REQ cyc=9403 wr=0 addr=0x0021 wdata=0xfe size=0
+IO_RSP cyc=9404 rdata=0xfe
+ACK cyc=9495 vec=0x50 pic_int=1 pic_vec=0x50
+SIG cyc=9496 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=9597 wr=1 addr=0x0021 wdata=0xff size=0
+IO_RSP cyc=9598 rdata=0x00
+IO_REQ cyc=9647 wr=1 addr=0x0020 wdata=0x60 size=0
+IO_RSP cyc=9648 rdata=0x00
+SIG cyc=9725 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x57
+SIG cyc=9729 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x57
+IO_REQ cyc=9814 wr=0 addr=0x0021 wdata=0xfe size=0
+IO_RSP cyc=9815 rdata=0xff
+IO_REQ cyc=9901 wr=1 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=9902 rdata=0x00
+IO_REQ cyc=9910 wr=0 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=9911 rdata=0x00
+END halted=1 cycles=10096 traces=867 exc=0 eax=0x42320002 rx_count=13 frame_err=0 bit_clks=48
+RAM addr=0x00000e00 data=0x0000000b
+RAM addr=0x00000e04 data=0x000000c2
+RAM addr=0x00000e08 data=0x0000000d
+RAM addr=0x00000e0c data=0x00000e4d
+RAM addr=0x00000e10 data=0x00000001
+RAM addr=0x00000e14 data=0x00000000
+RAM addr=0x00000e18 data=0x00000001
+RAM addr=0x00000e1c data=0x000000ef
+RAM addr=0x00000e20 data=0x00000001
+RAM addr=0x00000e24 data=0x000000fe
+RAM addr=0x00000e28 data=0x00000002
+RAM addr=0x00000e2c data=0x00000000
+RAM addr=0x00000e30 data=0x00000001
+RAM addr=0x00000e34 data=0x00000000
+RAM addr=0x00000e38 data=0x0000000b
+RAM addr=0x00000e3c data=0x00000001
+RAM addr=0x00000e40 data=0x753a3255
+RAM addr=0x00000e44 data=0x2d747261
+RAM addr=0x00000e48 data=0x6b6f2d42
+RAM addr=0x00000e4c data=0x0000000a
+RAM addr=0x00000e50 data=0x00000003
+RAM addr=0x00000e54 data=0x00000003
+RAM addr=0x00000e58 data=0x00000000
+RAM addr=0x00000e5c data=0x000000a5
+RAM addr=0x00000e60 data=0x00000002
+RAM addr=0x00000e64 data=0x00000000
+RAM addr=0x00000e68 data=0x000000ff
+RAM addr=0x00000e6c data=0x00000000
+RAM addr=0x00000e70 data=0x000000ff
+RAM addr=0x00000e74 data=0x00000000
+RAM addr=0x00000e78 data=0x00000000
+RAM addr=0x00000e7c data=0x00000000
+RAM addr=0x00000e80 data=0x00000000
+RAM addr=0x00000e84 data=0x00000000
+RAM addr=0x00000e88 data=0x00000000
+RAM addr=0x00000e8c data=0x00000000
+RAM addr=0x00000e90 data=0x00000000
+RAM addr=0x00000e94 data=0x00000000
+RAM addr=0x00000e98 data=0x00000000
+RAM addr=0x00000e9c data=0x00000000
+RAM addr=0x00000ea0 data=0x00000000
+RAM addr=0x00000ea4 data=0x00000000
+RAM addr=0x00000ea8 data=0x00000000
+RAM addr=0x00000eac data=0x00000000
+RAM addr=0x00000eb0 data=0x00000000
+RAM addr=0x00000eb4 data=0x00000000
+RAM addr=0x00000eb8 data=0x00000000
+RAM addr=0x00000ebc data=0x00000000
+RAM addr=0x00000ec0 data=0x00000000
+RAM addr=0x00000ec4 data=0x00000000
+RAM addr=0x00000ec8 data=0x00000000
+RAM addr=0x00000ecc data=0x00000000
+RAM addr=0x00000ed0 data=0x00000000
+RAM addr=0x00000ed4 data=0x00000000
+RAM addr=0x00000ed8 data=0x00000000
+RAM addr=0x00000edc data=0x00000000
+RAM addr=0x00000ee0 data=0x00000000
+RAM addr=0x00000ee4 data=0x00000000
+RAM addr=0x00000ee8 data=0x00000000
+RAM addr=0x00000eec data=0x00000000
+RAM addr=0x00000ef0 data=0x00000000
+RAM addr=0x00000ef4 data=0x00000000
+RAM addr=0x00000ef8 data=0x00000000
+RAM addr=0x00000efc data=0x00000000
+- C:\Tools\x86_cpu_from_scratch\verification\tests\soc\tb_soc_b_monitor.sv:340: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 111us; walltime 0.024 s; speed 4.690 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+# ---------------- independent checker ----------------
+CHECK PASS END.halted 
+CHECK PASS END.eax 
+CHECK PASS END.exceptions 
+CHECK PASS END.cycles sane 
+CHECK PASS RAM[0E00] uart_isr_count 
+CHECK PASS RAM[0E04] last_iir 
+CHECK PASS RAM[0E08] tx_index 
+CHECK PASS RAM[0E0C] uart_tx_ptr 
+CHECK PASS RAM[0E10] uart_done 
+CHECK PASS RAM[0E14] bad_count 
+CHECK PASS RAM[0E18] irr_masked 
+CHECK PASS RAM[0E1C] imr_ir4 
+CHECK PASS RAM[0E20] timer_count 
+CHECK PASS RAM[0E24] imr_timer_readback 
+CHECK PASS RAM[0E2C] fail_code 
+CHECK PASS RAM[0E30] done_flag 
+CHECK PASS RAM[0E34] timer_final_isr 
+CHECK PASS RAM[0E38] uart_eoi_count 
+CHECK PASS RAM[0E3C] timer_eoi_count 
+CHECK PASS RAM[0E50] lcr_rb 
+CHECK PASS RAM[0E54] dll_rb 
+CHECK PASS RAM[0E58] dlm_rb 
+CHECK PASS RAM[0E5C] scr_rb 
+CHECK PASS RAM[0E60] ier_rb 
+CHECK PASS RAM[0E64] ier_final_rb 
+CHECK PASS RAM[0E68] imr_all_rb 
+CHECK PASS RAM[0E6C] isr_masked_rb 
+CHECK PASS RAM[0E70] imr_after_timer 
+CHECK PASS RAM[0E28] loop counter > 0 
+CHECK PASS RAM[0E1C] loop counter > 0 
+CHECK PASS no unparsed log lines 
+CHECK PASS acks vectors sequence 
+CHECK PASS acks pic_int/pic_vec consistent 
+CHECK PASS uart_irq4 acks 
+CHECK PASS timer_irq0 acks 
+CHECK PASS timer ack is last 
+CHECK PASS UART TX frames decoded 
+CHECK PASS UART TX stop bits valid 
+CHECK PASS UART TX bytes 
+CHECK PASS END.rx_count 
+CHECK PASS END.frame_err 
+CHECK PASS uart_irq rising edges observed 
+CHECK PASS IER write stream starts 0, enables 0x02 once, ISR clears to 0 
+CHECK PASS first IER 0x02 written before first UART ack 
+CHECK PASS last master data write is 0xFF after timer ack 
+CHECK PASS specific EOI 0x64 written 11 times to master cmd 
+CHECK PASS replay_model.ok 
+CHECK PASS replay_model.parsed_end 
+CHECK PASS replay_model.unparsed 
+CHECK PASS replay_model.io_reads_checked 
+CHECK PASS replay_model.acks_checked 
+INFO {'cycles': 10096, 'frames': b'U2:uart-B-ok\n', 'acks': [(3726, '0x54'), (4188, '0x54'), (4650, '0x54'), (5112, '0x54'), (5574, '0x54'), (6036, '0x54'), (6498, '0x54'), (6960, '0x54'), (7422, '0x54'), (7884, '0x54'), (8346, '0x54'), (9495, '0x50')], 'uart_irq_rises': 11, 'ier_writes': [0, 0, 2, 0], 'replay': {'ok': True, 'cycles_simulated': 10096, 'io_req': 106, 'io_reads_checked': 50, 'acks_checked': 12, 'mismatch_counts': {}}}
+VERDICT PASS passed=51 total=51

@@ -1,0 +1,141 @@
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_tlb_replacement_independent.sv:5:8: ... Location of module with timescale
+    5 | module tb_tlb_replacement_independent;
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.062 MB sources in 4 modules, into 0.436 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.045 s (elab=0.002, cvt=0.024, bld=0.000); cpu 0.000 s on 1 threads; allocated 21.398 MB
+mingw32-make: Entering directory 'C:/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/independent_probe/obj_tlb_repl'
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_tlb_replacement_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:/msys64/ucrt64/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_tlb_replacement_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:/msys64/ucrt64/share/verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_tlb_replacement_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:/msys64/ucrt64/share/verilator/include/verilated_threads.cpp
+C:/Python315/python.exe C:/msys64/ucrt64/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_tlb_replacement_independent.cpp Vtb_tlb_replacement_independent___024root__0.cpp Vtb_tlb_replacement_independent__main.cpp Vtb_tlb_replacement_independent___024root__Slow.cpp Vtb_tlb_replacement_independent___024root__0__Slow.cpp Vtb_tlb_replacement_independent__Syms__Slow.cpp > Vtb_tlb_replacement_independent__ALL.cpp
+g++ -Os  -I.  -MMD -IC:/msys64/ucrt64/share/verilator/include -IC:/msys64/ucrt64/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_tlb_replacement_independent.h>"   -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_tlb_replacement_independent__ALL.o Vtb_tlb_replacement_independent__ALL.cpp
+C:/msys64/ucrt64/share/verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:/msys64/ucrt64/share/verilator/include/verilatedos.h:697,
+                 from C:/msys64/ucrt64/share/verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:/msys64/ucrt64/share/verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_tlb_replacement_independent__ALL.a    -pthread -lpthread -latomic   -o tlb_repl.exe
+rm Vtb_tlb_replacement_independent__ALL.verilator_deplist.tmp
+mingw32-make: Leaving directory 'C:/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/independent_probe/obj_tlb_repl'
+CHECK PASS: reset: no valid entries, replacement pointer at zero
+CHECK PASS: reset: lookup misses even for tag zero
+CHECK PASS: fill VPN 0 advances replacement pointer to 1
+CHECK PASS: fill VPN 1 advances replacement pointer to 2
+CHECK PASS: fill VPN 2 advances replacement pointer to 3
+CHECK PASS: fill VPN 3 advances replacement pointer to 4
+CHECK PASS: fill VPN 4 advances replacement pointer to 5
+CHECK PASS: fill VPN 5 advances replacement pointer to 6
+CHECK PASS: fill VPN 6 advances replacement pointer to 7
+CHECK PASS: fill VPN 7 advances replacement pointer to 8
+CHECK PASS: fill VPN 8 advances replacement pointer to 9
+CHECK PASS: fill VPN 9 advances replacement pointer to 10
+CHECK PASS: fill VPN 10 advances replacement pointer to 11
+CHECK PASS: fill VPN 11 advances replacement pointer to 12
+CHECK PASS: fill VPN 12 advances replacement pointer to 13
+CHECK PASS: fill VPN 13 advances replacement pointer to 14
+CHECK PASS: fill VPN 14 advances replacement pointer to 15
+CHECK PASS: fill VPN 15 advances replacement pointer to 0
+CHECK PASS: all sixteen valid after first sixteen distinct fills
+CHECK PASS: resident VPN 0 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 1 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 2 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 3 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 4 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 5 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 6 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 7 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 8 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 9 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 10 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 11 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 12 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 13 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 14 has its own tag, PFN, RW, US
+CHECK PASS: resident VPN 15 has its own tag, PFN, RW, US
+CHECK PASS: 17th distinct fill wraps pointer to 1 and keeps 16 valid
+CHECK PASS: 17th fill evicts oldest VPN 0
+CHECK PASS: 17th VPN now resident with new PFN/permissions
+CHECK PASS: old VPN 1 survives wrap eviction
+CHECK PASS: old VPN 2 survives wrap eviction
+CHECK PASS: old VPN 3 survives wrap eviction
+CHECK PASS: old VPN 4 survives wrap eviction
+CHECK PASS: old VPN 5 survives wrap eviction
+CHECK PASS: old VPN 6 survives wrap eviction
+CHECK PASS: old VPN 7 survives wrap eviction
+CHECK PASS: old VPN 8 survives wrap eviction
+CHECK PASS: old VPN 9 survives wrap eviction
+CHECK PASS: old VPN 10 survives wrap eviction
+CHECK PASS: old VPN 11 survives wrap eviction
+CHECK PASS: old VPN 12 survives wrap eviction
+CHECK PASS: old VPN 13 survives wrap eviction
+CHECK PASS: old VPN 14 survives wrap eviction
+CHECK PASS: old VPN 15 survives wrap eviction
+CHECK PASS: same-VPN update leaves replacement pointer at 1
+CHECK PASS: same-VPN update changes PFN/RW/US in place
+CHECK PASS: same-VPN update creates no invalid slot or duplicate-visible change
+CHECK PASS: next distinct fill replaces pointer slot 1, pointer becomes 2
+CHECK PASS: slot 1 old VPN 1 evicted
+CHECK PASS: slot 1 now VPN 17
+CHECK PASS: unrelated VPN 2 retained after slot1 replacement
+CHECK PASS: unrelated VPN 3 retained after slot1 replacement
+CHECK PASS: unrelated VPN 4 retained after slot1 replacement
+CHECK PASS: unrelated VPN 5 retained after slot1 replacement
+CHECK PASS: unrelated VPN 6 retained after slot1 replacement
+CHECK PASS: unrelated VPN 7 retained after slot1 replacement
+CHECK PASS: unrelated VPN 8 retained after slot1 replacement
+CHECK PASS: unrelated VPN 9 retained after slot1 replacement
+CHECK PASS: unrelated VPN 10 retained after slot1 replacement
+CHECK PASS: unrelated VPN 11 retained after slot1 replacement
+CHECK PASS: unrelated VPN 12 retained after slot1 replacement
+CHECK PASS: unrelated VPN 13 retained after slot1 replacement
+CHECK PASS: unrelated VPN 14 retained after slot1 replacement
+CHECK PASS: unrelated VPN 15 retained after slot1 replacement
+CHECK PASS: selective INVLPG leaves replacement pointer unchanged at 2
+CHECK PASS: selective INVLPG clears only slot 3 valid bit
+CHECK PASS: invalidated VPN 3 misses
+CHECK PASS: INVLPG keeps unrelated VPN 16
+CHECK PASS: INVLPG keeps unrelated VPN 15
+CHECK PASS: repeated INVLPG of already absent tag is idempotent
+CHECK PASS: fill uses pointer slot2 despite invalid slot3, valid mask stays FFF7, advances pointer to3
+CHECK PASS: slot2 old VPN2 evicted
+CHECK PASS: slot2 holds VPN18
+CHECK PASS: faulted/invalidated VPN3 remains absent
+CHECK PASS: fill at pointer3 reuses invalid slot and advances to4
+CHECK PASS: reused slot3 holds VPN19
+CHECK PASS: INVLPG+VPNdiff fill: invalidation wins, no fill, pointer unchanged
+CHECK PASS: priority: targeted VPN4 removed
+CHECK PASS: priority: suppressed same-cycle new VPN20 never installed
+CHECK PASS: INVLPG+fill same VPN: invalidated, fill suppressed, pointer unchanged
+CHECK PASS: priority: same-tag fill cannot resurrect invalidated entry
+CHECK PASS: priority: untouched slot1 resident
+CHECK PASS: flush_all+fill: flush wins, all invalid, pointer rewound
+CHECK PASS: priority: fill ignored on same edge as flush_all
+CHECK PASS: flush_all removes previously valid entries
+CHECK PASS: flush_all wins over simultaneous invlpg and fill
+CHECK PASS: re-reset clears all and zeroes pointer
+TLB_REPLACEMENT_INDEPENDENT_SUMMARY checks_passed=96 checks_failed=0
+TLB_REPLACEMENT_INDEPENDENT_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_tlb_replacement_independent.sv:138: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 361ns; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

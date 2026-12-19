@@ -1,0 +1,46 @@
+SUMMARY test=audit1 cycles=109026 tr=8185 state=5 sig=5a5a5a01 marker=00000008 exc_events=3 obs_cnt=3 io_count=0
+AUDIT_OBS bus_reads=1506 bus_writes=7051
+MARKER #0 cycle=103602 value=00000001
+MARKER #1 cycle=104055 value=00000002
+MARKER #2 cycle=104360 value=00000003
+MARKER #3 cycle=105094 value=00000004
+MARKER #4 cycle=105321 value=00000005
+MARKER #5 cycle=105574 value=00000006
+MARKER #6 cycle=106746 value=00000007
+MARKER #7 cycle=107796 value=00000008
+EXCTRACE #0 cycle=105700 vec=14 has_error=1 error_code=00000000 saved_eip=00001381
+EXCTRACE #1 cycle=106816 vec=14 has_error=1 error_code=00000002 saved_eip=000013b5
+EXCTRACE #2 cycle=107934 vec=14 has_error=1 error_code=00000002 saved_eip=000013dd
+PFLOG #0 vec=14 err=00000000 cr2=00413000 saved_eip=00001381
+PFLOG #1 vec=14 err=00000002 cr2=00413000 saved_eip=000013b5
+PFLOG #2 vec=14 err=00000002 cr2=00413000 saved_eip=000013dd
+CHECK PASS: audit1 ended in S_HALT expected=1 actual=1
+CHECK PASS: audit1 marker writes observed expected=1 actual=1
+CHECK PASS: audit1 OBS_SIG success expected=5a5a5a01 actual=5a5a5a01
+CHECK PASS: audit1 marker count (MARK 1..8) expected=1 actual=1
+CHECK PASS: audit1 T1 non-identity IDT gate[0x80] delivered isr_sw80 expected=00008080 actual=00008080
+CHECK PASS: audit1 T3 STR reports selector 0x28 expected=00000028 actual=00000028
+CHECK PASS: audit1 T3 LTR busy bit 0x8B in phys 0x4102C expected=1 actual=1
+CHECK PASS: audit1 T3 decoy GDT entry5 still 0x09 not-present expected=1 actual=1
+CHECK PASS: audit1 T2 SIDT base stored translated (0x00411000) expected=00411000 actual=00411000
+CHECK PASS: audit1 T2 SIDT limit (256*8-1) expected=000007ff actual=000007ff
+CHECK PASS: audit1 T4 SGDT base stored translated (0x00410000) expected=00410000 actual=00410000
+CHECK PASS: audit1 T5 SLDT reports 0x30 expected=00000030 actual=00000030
+CHECK PASS: audit1 T6 not-present read #PF leaves EAX unchanged expected=12345678 actual=12345678
+CHECK PASS: audit1 T8 cross-page store zero-commit (sentinel intact) expected=deadbeef actual=deadbeef
+CHECK PASS: audit1 exception log count == 3 expected=00000003 actual=00000003
+CHECK PASS: audit1 hardware exception-trace events == 3 expected=00000003 actual=00000003
+CHECK PASS: audit1 T6 read #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit1 T6 read #PF err expected=00000000 actual=00000000
+CHECK PASS: audit1 T6 read #PF CR2 == 0x00413000 expected=00413000 actual=00413000
+CHECK PASS: audit1 T7 write #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit1 T7 write #PF err expected=00000002 actual=00000002
+CHECK PASS: audit1 T7 write #PF CR2 == 0x00413000 expected=00413000 actual=00413000
+CHECK PASS: audit1 T8 cross-page write #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit1 T8 cross-page write #PF err expected=00000002 actual=00000002
+CHECK PASS: audit1 T8 cross-page CR2 in {0x00412FFE,0x00413000} expected=1 actual=1
+RESULT PASS: test=audit1 all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\audit_memmap_pro\sim\tb_audit_memmap.sv:315: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.227 s; speed 4.793 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

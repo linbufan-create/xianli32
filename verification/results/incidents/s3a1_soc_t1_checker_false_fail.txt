@@ -1,0 +1,29 @@
+S3a-1 draft dc5aeadb: verification-side SoC t1 checker false failure (not an RTL defect)
+Date: 2026-12-19 ~08:06 +0800; rerun pass ~08:09 +0800.
+Target: verification/prep/batch4b/s3a1/official_draft/isolated_bundle/rtl copied from read-only draft dc5aeadb.
+Command: verification/tools/soc_b_soc.py build/test t1 t2 t3 moffs --rtl-dir ... --log-prefix s3a1_dc5aeadb_soc
+First run: t1 FAIL 33/35, t2 PASS 51/51, t3 PASS 40/40, moffs PASS 5/5.
+Captured stdout facts for t1:
+  cycles=19507
+  rises_all=[1718, 1769, 1802, 3401, 5001, 6601, 8201, 9801, 11401, 13001, 14601, 16201, 17801, 19401]
+  rises_active=11, gaps=[1600]
+  acks=[1863,3412,5037,6621,8205,9818,11418,13043,14627,16211,17824], all vec=0x30
+  checker failures:
+    acks after the first equal periodic rise count got=10 want=11
+    each later ack follows its own periodic pit_irq rising edge
+  replay ok=True, io_req=75, io_reads_checked=27, acks_checked=11, mismatch_counts={}
+  other functional checks passed: RAM fail_code zero, acks count/vector, strictly increasing, EOI count 11, etc.
+Root cause in verification-owned checker: old equality len(acks)-1 == len(rises_active) assumed every
+periodic rise observed before final halt must have been acknowledged. The slower TLB-enabled guest
+consumed its fixed 1 programming +10 periodic interrupts and completed its workload; one additional
+PIT edge at cycle 19401 occurred after its last ACK at 17824 while it was finishing before halt.
+Old faster core halted before that extra edge, so equality held accidentally. There was no missing
+ACK for any programmed interrupt; all first 10 active rises 3401..17801 each precede acks 3412..17824.
+Fix: verification/tools/soc_b_soc.py check_t1 now allows extra periodic rises only strictly after
+the final ACK, pairs each later ACK with its own preceding rise, and requires the next rise (if any)
+to occur after the ACK. No RTL or expected interrupt count changed.
+Rerun: t1 PASS 35/35 (same cycles/rises/acks), t2 PASS 51/51, t3 PASS 40/40, moffs PASS 5/5.
+Final logs: verification/results/s3a1_dc5aeadb_soc_{t1,t2,t3,obs_moffs}.log.
+Note: the complete original failing console was overwritten by the passing rerun; above exact captured
+stdout values were retained from this run's tool output. This note is reconstruction of captured facts,
+not a byte-for-byte archived original log.

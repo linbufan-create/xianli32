@@ -1,0 +1,144 @@
+FAIL T-M2-001_shifts
+    event 13 commit @0000f033 [66b8ffffffff]: eflags(mask ffffffff) expected 00000886 got 00000086 (raw got 00000086)
+    event 14 commit @0000f039 [b121]: eflags(mask ffffffff) expected 00000886 got 00000086 (raw got 00000086)
+    event 36 commit @0000f091 [66b881aaaaaa]: eflags(mask ffffffff) expected 00000847 got 00000047 (raw got 00000047)
+    event 37 commit @0000f097 [66bb80bbbbbb]: eflags(mask ffffffff) expected 00000847 got 00000047 (raw got 00000047)
+FAIL T-M2-002_rotates
+    event 32 commit @0000f06e [f9]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+    event 33 commit @0000f06f [b120]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+    event 34 commit @0000f071 [66b878563412]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+    event 35 commit @0000f077 [66d3c0]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+FAIL T-M2-003_double_shift
+    event 13 commit @0000f043 [66b800000080]: eflags(mask ffffffff) expected 00000087 got 00000887 (raw got 00000887)
+    event 40 commit @0000f0ca [66b83412aaaa]: eflags(mask ffffffff) expected 00000003 got 00000803 (raw got 00000803)
+FAIL T-M2-004_mul_imul
+    event 52 commit @0000f0e2 [66b8f9ffadde]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+    event 53 commit @0000f0e8 [66b906003412]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+    event 55 commit @0000f0f1 [66b8ffffff7f]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+    event 57 commit @0000f0fb [66b810001111]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+PASS T-M2-005_div_idiv  events=62 commit=62 exc=0 time=0.04s
+PASS T-M2-006a_div_zero8  events=5 commit=4 exc=1 time=0.05s
+PASS T-M2-006b_div_zero32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006c_idiv_zero16  events=6 commit=5 exc=1 time=0.05s
+PASS T-M2-006d_div_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006e_idiv_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006f_idiv_overflow16  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006g_idiv_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006h_div_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-007_lea_movx_bswap_cbw  events=69 commit=69 exc=0 time=0.04s
+PASS T-M2-008a_setcc_bt  events=136 commit=136 exc=0 time=0.05s
+PASS T-M2-008b_bsf_bsr  events=35 commit=35 exc=0 time=0.04s
+PASS T-M2-009_strings_copy  events=44 commit=44 exc=0 time=0.05s
+PASS T-M2-010_strings_count0_lods_stos  events=49 commit=49 exc=0 time=0.04s
+PASS T-M2-011_cmps_scas  events=65 commit=65 exc=0 time=0.04s
+PASS T-M2-012_port_io  events=43 commit=43 exc=0 time=0.04s
+FAIL T-M2-013_muldiv_edges
+    event 42 commit @0000f0a3 [66b800000080]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+    event 43 commit @0000f0a9 [66bb00000080]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+    event 45 commit @0000f0b2 [66b800000080]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+    event 46 commit @0000f0b8 [66bb01000000]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+PASS T-M2-014_strings_backward_overlap  events=45 commit=45 exc=0 time=0.04s
+PASS T-M2-015_div_fault_no_partial  events=11 commit=10 exc=1 time=0.04s
+PASS T-M2-016_moffs_load_store  events=50 commit=50 exc=0 time=0.04s
+PASS T-M2-017_mov_modrm_audit  events=61 commit=61 exc=0 time=0.04s
+PASS T-M2-018_alu_forms_audit  events=130 commit=130 exc=0 time=0.04s
+PASS T-M2-019a_jcc_short_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019b_jcc_near16_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019c_jcc_near32_all  events=351 commit=351 exc=0 time=0.05s
+FAIL T-M2-020_misc_untested_ops
+    event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+    event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+    event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+    event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+M2 RTL vs independent golden  time=2026-12-19 00:08:07
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+FAIL T-M2-001_shifts  events=57 commit=57 exc=0 time=0.05s
+     event 13 commit @0000f033 [66b8ffffffff]: eflags(mask ffffffff) expected 00000886 got 00000086 (raw got 00000086)
+     event 14 commit @0000f039 [b121]: eflags(mask ffffffff) expected 00000886 got 00000086 (raw got 00000086)
+     event 36 commit @0000f091 [66b881aaaaaa]: eflags(mask ffffffff) expected 00000847 got 00000047 (raw got 00000047)
+     event 37 commit @0000f097 [66bb80bbbbbb]: eflags(mask ffffffff) expected 00000847 got 00000047 (raw got 00000047)
+     event 38 commit @0000f09d [66ba80cccccc]: eflags(mask ffffffff) expected 00000847 got 00000047 (raw got 00000047)
+     event 47 commit @0000f0b3 [66c706001001000080]: eflags(mask ffffffff) expected 00000882 got 00000082 (raw got 00000082)
+     event 56 commit @0000f0e2 [f4]: eflags(mask ffffffff) expected 00000886 got 00000086 (raw got 00000086)
+     final EFLAGS(mask ffffffff) expected 00000886 got 00000086
+FAIL T-M2-002_rotates  events=85 commit=85 exc=0 time=0.04s
+     event 32 commit @0000f06e [f9]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 33 commit @0000f06f [b120]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 34 commit @0000f071 [66b878563412]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 35 commit @0000f077 [66d3c0]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 36 commit @0000f07a [66b878563412]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 37 commit @0000f080 [66d3c8]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 38 commit @0000f083 [b121]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     event 39 commit @0000f085 [66b801000080]: eflags(mask ffffffff) expected 00000803 got 00000003 (raw got 00000003)
+     ... further event differences suppressed
+FAIL T-M2-003_double_shift  events=61 commit=61 exc=0 time=0.04s
+     event 13 commit @0000f043 [66b800000080]: eflags(mask ffffffff) expected 00000087 got 00000887 (raw got 00000887)
+     event 40 commit @0000f0ca [66b83412aaaa]: eflags(mask ffffffff) expected 00000003 got 00000803 (raw got 00000803)
+FAIL T-M2-004_mul_imul  events=67 commit=67 exc=0 time=0.05s
+     event 52 commit @0000f0e2 [66b8f9ffadde]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 53 commit @0000f0e8 [66b906003412]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 55 commit @0000f0f1 [66b8ffffff7f]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 57 commit @0000f0fb [66b810001111]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 59 commit @0000f104 [66bbe8030000]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 61 commit @0000f111 [66bbffffaaaa]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 63 commit @0000f11b [66c7060410feffffff]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 64 commit @0000f124 [66b803000000]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     ... further event differences suppressed
+     final EFLAGS(mask ffffffff) expected 00000002 got 00000046
+PASS T-M2-005_div_idiv  events=62 commit=62 exc=0 time=0.04s
+PASS T-M2-006a_div_zero8  events=5 commit=4 exc=1 time=0.05s
+PASS T-M2-006b_div_zero32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006c_idiv_zero16  events=6 commit=5 exc=1 time=0.05s
+PASS T-M2-006d_div_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006e_idiv_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006f_idiv_overflow16  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006g_idiv_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006h_div_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-007_lea_movx_bswap_cbw  events=69 commit=69 exc=0 time=0.04s
+PASS T-M2-008a_setcc_bt  events=136 commit=136 exc=0 time=0.05s
+PASS T-M2-008b_bsf_bsr  events=35 commit=35 exc=0 time=0.04s
+PASS T-M2-009_strings_copy  events=44 commit=44 exc=0 time=0.05s
+PASS T-M2-010_strings_count0_lods_stos  events=49 commit=49 exc=0 time=0.04s
+PASS T-M2-011_cmps_scas  events=65 commit=65 exc=0 time=0.04s
+PASS T-M2-012_port_io  events=43 commit=43 exc=0 time=0.04s
+FAIL T-M2-013_muldiv_edges  events=90 commit=90 exc=0 time=0.04s
+     event 42 commit @0000f0a3 [66b800000080]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 43 commit @0000f0a9 [66bb00000080]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 45 commit @0000f0b2 [66b800000080]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 46 commit @0000f0b8 [66bb01000000]: eflags(mask ffffffff) expected 00000803 got 00000847 (raw got 00000847)
+     event 48 commit @0000f0c1 [66b8ffffff7f]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 49 commit @0000f0c7 [66bbffffffff]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 51 commit @0000f0d0 [66b801fefeca]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     event 52 commit @0000f0d6 [b3ff]: eflags(mask ffffffff) expected 00000002 got 00000046 (raw got 00000046)
+     ... further event differences suppressed
+PASS T-M2-014_strings_backward_overlap  events=45 commit=45 exc=0 time=0.04s
+PASS T-M2-015_div_fault_no_partial  events=11 commit=10 exc=1 time=0.04s
+PASS T-M2-016_moffs_load_store  events=50 commit=50 exc=0 time=0.04s
+PASS T-M2-017_mov_modrm_audit  events=61 commit=61 exc=0 time=0.04s
+PASS T-M2-018_alu_forms_audit  events=130 commit=130 exc=0 time=0.04s
+PASS T-M2-019a_jcc_short_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019b_jcc_near16_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019c_jcc_near32_all  events=351 commit=351 exc=0 time=0.05s
+FAIL T-M2-020_misc_untested_ops  events=184 commit=184 exc=0 time=0.05s
+     event 31 commit @0000f080 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 35 commit @0000f08a [9f]: EAX expected 12340002 got 12340278
+     event 40 commit @0000f095 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 41 commit @0000f096 [f9]: EAX expected 1234d7d6 got 1234d678
+     event 42 commit @0000f097 [9f]: EAX expected 1234d7d7 got 1234d778
+     event 43 commit @0000f098 [f8]: EAX expected 1234d7d7 got 1234d778
+     event 44 commit @0000f099 [9f]: EAX expected 1234d7d6 got 1234d678
+     event 45 commit @0000f09a [f5]: EAX expected 1234d7d6 got 1234d678
+     ... further event differences suppressed
+
+SUMMARY passed=24 failed=6 total=30
+
+[exit code: 1]

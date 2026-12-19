@@ -1,0 +1,81 @@
+S3a-1 CPU directed TB tag=verifier_dc5 verilator=C:\msys64\ucrt64\bin\verilator_bin.exe
+=== build (tag=verifier_dc5) ===
+=== run (tag=verifier_dc5, bin bytes=2298) ===
+PG_ON cr0=e0000011 cr3=00020000
+EXC #1 vec=14 err=00000005 has_err=1 saved_eip=0004c005 cr2=00042000 cpl=3
+EXC #2 vec=14 err=00000007 has_err=1 saved_eip=0004c00a cr2=00042000 cpl=3
+EXC #3 vec=14 err=00000005 has_err=1 saved_eip=0004c00f cr2=00047000 cpl=3
+EXC #4 vec=14 err=00000003 has_err=1 saved_eip=00001566 cr2=00041024 cpl=0
+EXC #5 vec=14 err=00000000 has_err=1 saved_eip=000015ea cr2=00046000 cpl=0
+SUMMARY test=s3a1_cpu_verifier_dc5 cycles=70338 tr=0 state=5 halted=1 progress=000000ee verdict=0000600d sig=53334131 bits_lo=ffffffff bits_hi=00001fff fcnt=5 fidx=5
+MONITOR pde0=58 pde1=0 imem_pg=486 dmem_pg=559 exc=5 pf=5
+MONITOR pte_reads: 0=2 1=1 2=1 3=2 4=2 5=0 6=2 7=2 8=2 9=2 10=0 11=2 12=1 13=0 14=0 15=0
+FLOG[0] err=00000005 cr2=00042000
+FLOG[1] err=00000007 cr2=00042000
+FLOG[2] err=00000005 cr2=00047000
+FLOG[3] err=00000003 cr2=00041024
+FLOG[4] err=00000000 cr2=00046000
+FLOG[5] err=00000000 cr2=00000000
+FLOG[6] err=00000000 cr2=00000000
+FLOG[7] err=00000000 cr2=00000000
+SYS tr_valid=1 tr_sel=0028 tr_base=00006800 tr_limit=00000067 tr_acc=8b tss[0..3]=00000000 0000e000 00000010 00000000
+TLB valid_o=006f repl_o=7 entries:
+TLB   slot 0: vpn=00049 pfn=00012 rw=1 us=0
+TLB   slot 1: vpn=00001 pfn=00001 rw=1 us=0
+TLB   slot 2: vpn=0003f pfn=0003f rw=1 us=0
+TLB   slot 3: vpn=0000e pfn=0000e rw=1 us=0
+TLB   slot 5: vpn=00022 pfn=00022 rw=1 us=0
+TLB   slot 6: vpn=0004b pfn=0003d rw=1 us=0
+CHECK PASS: core reached HALT within timeout
+CHECK PASS: ended in S_HALT (state_q==5)
+CHECK PASS: S3A1 result signature expected=53334131 actual=53334131
+CHECK PASS: asm verdict 0x600D (all 45 check bits set) expected=0000600d actual=0000600d
+CHECK PASS: asm check bits 0..31 all set expected=ffffffff actual=ffffffff
+CHECK PASS: asm check bits 32..44 all set expected=00001fff actual=00001fff
+CHECK PASS: fault count expected=00000005 actual=00000005
+CHECK PASS: fault log index expected=00000005 actual=00000005
+CHECK PASS: F0 err ring3 read cached sup page -> P|U expected=00000005 actual=00000005
+CHECK PASS: F0 cr2 expected=00042000 actual=00042000
+CHECK PASS: F1 err ring3 write cached sup page -> P|W|U expected=00000007 actual=00000007
+CHECK PASS: F1 cr2 expected=00042000 actual=00042000
+CHECK PASS: F2 err ring3 read sup RO page via walker permission -> P|U expected=00000005 actual=00000005
+CHECK PASS: F2 cr2 expected=00047000 actual=00047000
+CHECK PASS: F3 err ring0 write RO hit with WP=1 -> P|W expected=00000003 actual=00000003
+CHECK PASS: F3 cr2 expected=00041024 actual=00041024
+CHECK PASS: F4 err non-present read -> P=0 expected=00000000 actual=00000000
+CHECK PASS: F4 cr2 expected=00046000 actual=00046000
+CHECK PASS: T1 write via VA 0x40020 landed at PA 0x30020 expected=aaaa0001 actual=aaaa0001
+CHECK PASS: T2 stale write via VA 0x40024 landed at old PA 0x30024 expected=bbbb0002 actual=bbbb0002
+CHECK PASS: T2 new PA 0x35024 untouched while TLB stale expected=3500bbbb actual=3500bbbb
+CHECK PASS: T2 write via VA 0x40028 after INVLPG landed at new PA 0x35028 expected=bbbb0003 actual=bbbb0003
+CHECK PASS: PA 0x30000 original pattern kept expected=11111111 actual=11111111
+CHECK PASS: PA 0x35000 new page pattern kept expected=3500dddd actual=3500dddd
+CHECK PASS: T3 ring3 write to sup page did not modify PA 0x32000 expected=3200aaaa actual=3200aaaa
+CHECK PASS: T4 ring0 WP=0 write to RO page landed at PA 0x31020 expected=cccc0001 actual=cccc0001
+CHECK PASS: T4 ring0 WP=1 write to RO page faulted, PA 0x31024 unchanged expected=3100dddd actual=3100dddd
+CHECK PASS: T5 PA 0x36000 pattern for retried non-present load expected=3600ffff actual=3600ffff
+CHECK PASS: PTE[0] walked twice (initial T1 walk, then after selective INVLPG in T2; no later access re-walked it)
+CHECK PASS: PTE[1] walked once (WP hit re-check did not walk)
+CHECK PASS: PTE[2] walked once (ring3 permission faults on hit did not walk)
+CHECK PASS: PTE[3] walked twice (stale hit then CR3 flush)
+CHECK PASS: PTE[4] walked twice (initial, after selective INVLPG of its own VPN)
+CHECK PASS: PTE[5] never walked (remap target page accessed only via identity alias)
+CHECK PASS: PTE[6] walked twice (non-present fault, then retry after handler patch)
+CHECK PASS: PTE[7] walked twice (ring3 permission fault did not install; ring0 walked)
+CHECK PASS: PTE[8] walked twice (initial, after CR3 same-value flush)
+CHECK PASS: PTE[9] walked twice (initial, after CR0.PG toggle)
+CHECK PASS: PTE[10] never walked
+CHECK PASS: PTE[11] walked twice (fetch initial, after INVLPG; stale call hit)
+CHECK PASS: PTE[12] walked once (ring3 code page fetch)
+CHECK PASS: PTE[13..15] never walked
+CHECK PASS: exactly five #PF exceptions traced
+CHECK PASS: PDE[0] walker reads observed (every miss walks)
+CHECK PASS: PDE[1] never read (all test VAs below 4 MiB)
+CHECK PASS: TLB holds at least one valid entry at end
+CPU_DIRECTED_SUMMARY test=s3a1_cpu_verifier_dc5 checks_passed=46 checks_failed=0
+CPU_DIRECTED_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_s3a1_cpu.sv:290: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 703us; walltime 0.121 s; speed 5.828 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+=== end (tag=verifier_dc5) sim_rc=0 log=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\logs_s3a1\s3a1_cpu_directed_verifier_dc5.log ===

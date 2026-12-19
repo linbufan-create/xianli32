@@ -1,0 +1,27 @@
+PASS new_01_cpuid_leaf0
+PASS new_02_cpuid_leaf1
+PASS new_03_cpuid_high_leaf
+PASS new_04_cmov32_conditions
+PASS new_05_cmov16_preserve
+PASS new_06_lock_legal_multi
+PASS new_07_lock_cmpxchg32
+PASS new_08_lock_cmpxchg8b_both
+PASS new_09_lock_nop_ud
+PASS new_10_lock_reg_add_ud
+PASS new_11_fsgs_push_pop
+PASS new_12_lfs_lgs_lss_real
+PASS new_13_xlat_real
+PASS new_14_cpuid_prefix_edges
+PASS new_15_system_reset_real
+PASS new_16_cr_roundtrip_real
+PASS new_17_lmsw_clts_real
+PASS new_18_dr_reset_real
+PASS new_19_dr4_ud_real
+PASS new_20_rdtsc_preserve_real
+PASS new_21_cr3_reserved_gp_real
+PASS new_22_dr_alias_de_real
+PASS new_23_cpuid_leaf2_real
+PASS new_24_cpuid_leaf7fffffff_real
+PASS new_25_cpuid_leaf40000000_real
+PASS new_26_cpuid_leaf80000001_real
+TOTAL probes=26 passed=26 failed=0

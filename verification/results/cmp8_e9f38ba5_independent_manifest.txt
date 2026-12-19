@@ -1,0 +1,46 @@
+Independent verification manifest: CMPXCHG8B candidate snapshot xianli32_cmp8_e9f38ba5
+Generated from files on disk after rerun; hashes are SHA-256.
+Scope: isolated read-only candidate; NOT merged with batch4A.
+
+e9f38ba5f55b770549cbd5c6361093e48e622a2b4e56a0ea7f58b9a935c612f8  snapshots/xianli32_cmp8_e9f38ba5/SHA256SUMS  (11164 bytes)
+37a48f758225e59266f7e7becb4849b98abc638a2b9a206cfc91e21c64031757  snapshots/xianli32_cmp8_e9f38ba5/SNAPSHOT_INFO.txt  (1016 bytes)
+c0942aed6f5112ed6cb62e0964c47ed836632da6b946d698c6445d99fe4fa915  verification/results/cmp8_e9f38ba5_m1.log  (2846 bytes)
+619086b6ae1d161c7d2d48651e02793d3af36e5621e3f714094259f6189e9d3a  verification/results/cmp8_e9f38ba5_m2.log  (3920 bytes)
+765e4c151f6216544e7a0e95dc46d196407a7938926104565f6e74ed7eaf09ca  verification/results/cmp8_e9f38ba5_pm.log  (2221 bytes)
+dc685b9cfbfacc9015b75a078c20e7531778bf70871077a6c5364ca0677ede2d  verification/results/cmp8_e9f38ba5_irq.log  (2255 bytes)
+0debc9477fa2b607bbd295c5d01d79a5679ef4ee51ca52d5747bb6b025d78485  verification/results/soc_b_cmp8_e9f38ba5_build.log  (10689 bytes)
+ae3f68dbf8610fdbbd6ab7bba02566be7715f69c767ef9a8359e014af2f027fd  verification/results/soc_b_cmp8_e9f38ba5_t1.log  (17016 bytes)
+e00492e3bcc741f1951f928066a8a40f22fd28b92ab35e26a014d40c9ce3120c  verification/results/soc_b_cmp8_e9f38ba5_t2.log  (21421 bytes)
+89b2760ce39b9d7bb42a8878e25a0de4297100e2423695c429fb2c98452ed527  verification/results/soc_b_cmp8_e9f38ba5_t3.log  (11177 bytes)
+414716966bbe91b875ccb1af624f48dbd0c83706c142a74580e5c4e61f2ab659  verification/results/soc_b_cmp8_e9f38ba5_obs_moffs.log  (6505 bytes)
+586c184de95fcb3bc80e01e2923976683b4fc358e8f227bec8fc7459922282af  verification/results/cmp8_e9f38ba5_width34_rerun.log  (1731 bytes)
+26242b4e239ffbd3ccef513b34779dc0c34d9c7d9a790b68010d9611a5ef8bda  verification/results/cmp8_e9f38ba5_o1o2_rerun.log  (1571 bytes)
+27b309520b6134a719b8a3a6947e65d6ef91a01f19733025f1ed7527d25f1e9a  verification/results/cmp8_e9f38ba5_d3_rerun.log  (370 bytes)
+db3fd4a281ea7e454a143710dc582a32619fb91019762c1b2566c9477365fb87  verification/results/cmp8_e9f38ba5_final_new26_rerun.log  (785 bytes)
+c4c6e2e1d5e33b108f6f44fad1d962913947a0839c884c80728f39768d4574f7  verification/results/cmp8_e9f38ba5_independent.log  (484 bytes)
+a47e092516cd986b29ec1c64bad183c0e5d2087b566f7b2557e64b62bd6ee59a  verification/results/cmp8_e9f38ba5_snapshot_check.log  (840 bytes)
+d5a169ef73310cde194dd4d45bc8c43574779315ec78ea16e6c3a5b007c7d65b  verification/prep/batch2/cmp8_rerun/width_rt/run_width_probes.py  (5953 bytes)
+1315481d4d83c557e1f1e0eac5975ed8b3629b4900476cd340a1ba0372a1d34a  verification/prep/batch2/cmp8_rerun/o1o2_rt/run_width_probes.py  (5952 bytes)
+12a373e006988b9c16770bda8d0726901cbe9ed8d9857e7a52938b8e7922a719  verification/prep/batch2/cmp8_rerun/d3_probe/run_width_probes.py  (6288 bytes)
+8c49e11f218cd9c882ca1a55649042002ee5ca8c1250e4a9659f079a33878aea  verification/prep/batch2/cmp8_new/run_width_probes.py  (5953 bytes)
+cf9255707c7014f1f6a3b54d7451016b4d30e6bf1eef31cfbac1c052899129fb  verification/prep/batch2/cmp8_new/tb_width_rt.sv  (6909 bytes)
+480a5efc1378d4b5ceeb76275828523fbd3cf2fc7bcb34cf49c20bba7d589d5b  verification/prep/batch2/cmp8_new/raw/run_meta.txt  (3550 bytes)
+7fcf454b4953d669ab68f5829bde6727162bff97c4e284dfcdc4ac1cf1c456e4  verification/prep/batch2/cmp8_rerun/width_rt/raw/run_meta.txt  (4274 bytes)
+636a9cb50e7ff1bf8cb4592bbcdb414c693ea3641c817fb2947dd83b3e87b305  verification/prep/batch2/cmp8_rerun/o1o2_rt/raw/run_meta.txt  (2239 bytes)
+fbce4b997ee1828b434f4803f7d82205abf45b080dd45f6a5e3f11c1814d65c8  verification/prep/batch2/cmp8_rerun/d3_probe/raw/run_meta.txt  (5008 bytes)
+
+RTL file set vs final_251c67c5: same 14 filenames; 4 changed, 10 byte-identical.
+Changed: rtl/xianli32_bringup_ram.sv, rtl/xianli32_core.sv, rtl/xianli32_mem.sv, rtl/xianli32_pkg.sv.
+Unchanged: rtl/xianli32_alu.sv, rtl/xianli32_boot_rom.sv, rtl/xianli32_dec_pkg.sv, rtl/xianli32_decoder.sv,
+           rtl/xianli32_muldiv.sv, rtl/xianli32_pic8259.sv, rtl/xianli32_pit8254.sv, rtl/xianli32_regfile.sv,
+           rtl/xianli32_soc.sv, rtl/xianli32_uart16550.sv.
+Independent real runs in this acceptance:
+  core M1 12 + M2 37 + PM 14 + IRQ 10 = 73.
+  SoC build + t1 35 + t2 51 + t3 40 + moffs 5 = 131.
+  directed width 34 + O1/O2 10 + D3 10 = 54.
+  prior final_new probes 26.
+  total 284 passing probes/checks at the suite level.
+Harness compatibility finding: the original final_new observer only consumed wdata for dmem writes.
+The copied cmp8_new/tb_width_rt.sv now commits both dwords for legal size=3 on one clock edge.
+After this verification-side synchronization, all 26 final_new probes pass; the RTL was not changed.
+The prior final_251c67c5 artifacts and final_rerun/final_new originals were not modified.

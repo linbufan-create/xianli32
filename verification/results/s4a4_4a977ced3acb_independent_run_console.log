@@ -1,0 +1,46 @@
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE G3 rtl=new rc=0 seconds=0.05 bytes=102261 log=s4a4_4a977ced3acb_independent_G3.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003202 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7815 eip=0000014f eax=00000023 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14679 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=712 tr3=27 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=2 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=old tag=c0df6169e419 exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_old_c0df6169e419\Vtb_s4a4_independent.exe
+CASE G3OLD rtl=old rc=0 seconds=0.05 bytes=102261 log=s4a4_4a977ced3acb_independent_G3OLD.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003202 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7850 eip=0000014f eax=00000023 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14679 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=712 tr3=27 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=2 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE G1 rtl=new rc=0 seconds=0.05 bytes=101791 log=s4a4_4a977ced3acb_independent_G1.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003002 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7801 eip=0000014f eax=00000000 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14624 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=710 tr3=25 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=2 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE G4 rtl=new rc=0 seconds=0.05 bytes=102261 log=s4a4_4a977ced3acb_independent_G4.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003002 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7850 eip=0000014f eax=00000023 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14679 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=712 tr3=27 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=2 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE GP rtl=new rc=0 seconds=0.05 bytes=116424 log=s4a4_4a977ced3acb_independent_GP.log
+IRET_COMMIT cyc=1794 eip=000000c9 eax=60000023 ecx=00000000 edx=000003fc efl=00000002 cs=001b ss=0023 esp=00030000
+EXC cyc=2147 vec=0d err=00000000 has_err=1 saved_eip=00000210
+IRET_COMMIT cyc=4554 eip=0000018a eax=00000000 ecx=00000000 edx=44444444 efl=00000202 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=10131 eip=0000014f eax=00000000 ecx=00000000 edx=44444444 efl=00000202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=16858 rx_count=37 expected=37 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=813 tr3=25 trk=788 ktrail=0 exc=1 irq_accept=0 int80_accept=0 other_exc=1 iret=3 hlt=1 halt_cycles=56
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE LEG_POPFD rtl=new rc=0 seconds=0.05 bytes=102026 log=s4a4_4a977ced3acb_independent_LEG_POPFD.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003002 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7834 eip=0000014f eax=00000000 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14663 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=711 tr3=26 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=2 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE LEG_IRETD rtl=new rc=0 seconds=0.06 bytes=102614 log=s4a4_4a977ced3acb_independent_LEG_IRETD.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003002 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=2266 eip=0000021c eax=00000000 ecx=00000000 edx=44444444 efl=00003246 cs=001b ss=0023 esp=00030000
+IRET_COMMIT cyc=7921 eip=0000014f eax=00000000 ecx=00000000 edx=44444444 efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=14744 rx_count=32 expected=32 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=713 tr3=28 trk=685 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=3 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE NO_IF rtl=new rc=0 seconds=0.33 bytes=1473284 log=s4a4_4a977ced3acb_independent_NO_IF.log
+IRET_COMMIT cyc=1797 eip=000000cc eax=60000023 ecx=00000000 edx=000003fc efl=00003002 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=152784 rx_count=18 expected=18 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=6429 tr3=6010 trk=419 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=1 hlt=1 halt_cycles=55
+BUILD_REUSE rtl=new tag=72be385e2bfe exe=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a4\official_candidate\independent_probe\obj_verifier_s4a4_new_72be385e2bfe\Vtb_s4a4_independent.exe
+CASE NO_PIT rtl=new rc=0 seconds=0.19 bytes=781834 log=s4a4_4a977ced3acb_independent_NO_PIT.log
+IRET_COMMIT cyc=1668 eip=000000bb eax=60000023 ecx=00000000 edx=000003fc efl=00003202 cs=001b ss=0023 esp=00030000
+FINAL complete=1 cyc=82275 rx_count=18 expected=18 frame_err=0 halted=1 sleeping=0 wakeable=1 traces=3493 tr3=3082 trk=411 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=1 hlt=1 halt_cycles=55

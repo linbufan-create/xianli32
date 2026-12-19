@@ -1,0 +1,32 @@
+PM RTL vs independent contract golden (narrow ring-0 slice)  time=2026-12-19 06:43:51
+RTL dir: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2v2\official_v2\isolated_bundle\rtl
+RTL SHA256:
+  1d0a3a1d09f2c28d634328a293dfdfd3adbce3bf0f76f89d6163844cb174779c  xianli32_pkg.sv
+  bd0dd4b4424a85463bf82e0ebf70cf746520a84e82e410489fb4f5c93c5ab2ac  xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  xianli32_alu.sv
+  847135719043c6594959b7bc2c3e9c180641b44d4899494804d9498f044e5f2c  xianli32_decoder.sv
+  406bfd6b0f2c07c5551f56f626598c8bd9edb006e76aab286a38180551b8e135  xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  xianli32_muldiv.sv
+  85c4d9fad9badf79625b0be87ad0e99291a1a2caf9491b560f048b5f2213a059  xianli32_mmu.sv
+  6ea72c32372ac752dbd0e51c3d4114e61f8161f18748164ebb28a38d3db3d3d5  xianli32_core.sv
+TB  SHA256 950f0aab96900fee25c451f880c49c187572b29c83a9d2f62ad8cfb5cc6afc32  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+
+PASS T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.06s
+PASS T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.04s
+PASS T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.05s
+PASS T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.05s
+PASS T-PM-005_flags_stack  events=64 commit=64 exc=0 time=0.04s
+PASS T-PM-006_software_int  events=45 commit=45 exc=0 time=0.05s
+PASS T-PM-007_gate_failures  events=50 commit=45 exc=5 time=0.04s
+PASS T-PM-008_far_call_ret  events=72 commit=72 exc=0 time=0.04s
+PASS T-PM-009_far_call_faults  events=114 commit=104 exc=10 time=0.05s
+PASS T-PM-010_retf_target_faults  events=198 commit=183 exc=15 time=0.05s
+PASS T-PM-011_df_delivered_idt8  events=44 commit=41 exc=3 time=0.04s
+PASS T-PM-012_df_second_gate_invalid  events=29 commit=26 exc=3 time=0.04s
+PASS T-PM-013_soft_gate_to_gp_to_df  events=43 commit=41 exc=2 time=0.04s
+PASS T-PM-014_soft_gate_to_gp_to_df_terminal  events=28 commit=26 exc=2 time=0.04s
+
+SUMMARY passed=14 failed=0 total=14

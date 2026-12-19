@@ -1,0 +1,368 @@
+{
+  "d3_rpl3_gdt_0013": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 00000010, got 00000010"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 00000010, got 00000010"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=24681357"
+      ]
+    ]
+  },
+  "d3_rpl1_gdt_0015": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 00000014, got 00000014"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 00000014, got 00000014"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=24681358"
+      ]
+    ]
+  },
+  "d3_rpl2_gdt_0016": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 00000014, got 00000014"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 00000014, got 00000014"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=24681359"
+      ]
+    ]
+  },
+  "d3_rpl3_gdt_0017": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 00000014, got 00000014"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 00000014, got 00000014"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=2468135a"
+      ]
+    ]
+  },
+  "d3_ldt_ti1_000c": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 0000000c, got 0000000c"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 0000000c, got 0000000c"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=2468135b"
+      ]
+    ]
+  },
+  "d3_ldt_ti1_rpl3_001f": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 0000001c, got 0000001c"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f057, got f057"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 0000001c, got 0000001c"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ],
+      [
+        true,
+        "post-fault MOV ECX did not execute; ECX=2468135c"
+      ]
+    ]
+  },
+  "d3_null_ss_gp0": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #GP(13), got 13"
+      ],
+      [
+        true,
+        "#GP has error code"
+      ],
+      [
+        true,
+        "error code 00000000, got 00000000"
+      ],
+      [
+        true,
+        "fault saved EIP at t_fault f050, got f050"
+      ],
+      [
+        true,
+        "clean terminal halt with exc_seen=1"
+      ],
+      [
+        true,
+        "handler popped error 00000000, got 00000000"
+      ],
+      [
+        true,
+        "DS unchanged 0010, got 0010"
+      ]
+    ]
+  },
+  "d3_null_ds_valid": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "no exception raised"
+      ],
+      [
+        true,
+        "clean terminal halt"
+      ],
+      [
+        true,
+        "MOV DS,AX committed"
+      ],
+      [
+        true,
+        "DS selector cleared to 0000"
+      ],
+      [
+        true,
+        "following MOV ECX executed"
+      ],
+      [
+        true,
+        "SS stack remains 0010"
+      ]
+    ]
+  },
+  "d3_valid_gdt_0018": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "valid GDT selector raises no exception"
+      ],
+      [
+        true,
+        "clean terminal halt"
+      ],
+      [
+        true,
+        "MOV DS,AX committed"
+      ],
+      [
+        true,
+        "DS loaded 0018, got 0018"
+      ],
+      [
+        true,
+        "following MOV ECX executed"
+      ]
+    ]
+  },
+  "d3_ud_no_error_code": {
+    "pass": true,
+    "checks": [
+      [
+        true,
+        "exactly one exception event"
+      ],
+      [
+        true,
+        "vector is #UD(6), got 6"
+      ],
+      [
+        true,
+        "invalid-opcode #UD has no error code / zero payload"
+      ],
+      [
+        true,
+        "saved EIP at invalid opcode"
+      ],
+      [
+        true,
+        "clean terminal halt"
+      ],
+      [
+        true,
+        "UD handler ran; faulting instruction did not modify EAX"
+      ]
+    ]
+  }
+}

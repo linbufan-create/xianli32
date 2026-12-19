@@ -1,0 +1,16 @@
+== tb_xianli32_s3a1_mmu: start ==
+-- M1 basic walk, pending, commit, hit, stale, INVLPG --
+-- M2 16-VPN residency, round-robin replacement, selective INVLPG --
+-- M3 permission re-check on hits (CPL / CR0.WP / RW / US) --
+-- M4 faulting walks, abort, failed commit never install --
+-- M5 fetch channel: walk/hit/stale/INVLPG/permission --
+-- M6 probe channel: hit/miss/permission/crossing --
+-- M7 S2-v2 explicit pg/bypass semantics preserved --
+-- M8 full flush (CR3 same-value write model) --
+== tb_xianli32_s3a1_mmu: done checks=1141 errors=0 ==
+S3A1 MMU DIRECTED PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_s3a1_mmu.sv:1177: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 23ns; walltime 0.002 s; speed 11.331 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+s3a1 mmu directed rc=0 log=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\logs_s3a1\s3a1_mmu_directed.log

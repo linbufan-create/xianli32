@@ -1,0 +1,38 @@
+Xianli32 independent verification snapshot manifest
+generated=2026-12-18 23:53:09 +08:00
+reason=decoder A0-A3 D_MOFFS fix d87900b3...; core unchanged e102c075...
+
+RTL_SHA256 6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87 rtl\xianli32_pkg.sv
+RTL_SHA256 e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011 rtl\xianli32_dec_pkg.sv
+RTL_SHA256 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611 rtl\xianli32_alu.sv
+RTL_SHA256 d87900b3555cf746171ce808c6da85bd1c2eebc4c8e948241dd71de6cb01719a rtl\xianli32_decoder.sv
+RTL_SHA256 e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b rtl\xianli32_mem.sv
+RTL_SHA256 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63 rtl\xianli32_muldiv.sv
+RTL_SHA256 e102c0755efcfe6cc70365596869d5e03fef02a485b9b7fa7704e9902a1859e6 rtl\xianli32_core.sv
+RTL_SHA256 46241e7f2c7b30305dd1d05ea65c5f551a674a797ddfd5632b27607b2290bd5f rtl\xianli32_bringup_ram.sv
+RTL_SHA256 09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1 rtl\xianli32_uart16550.sv
+RTL_SHA256 59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f rtl\xianli32_boot_rom.sv
+RTL_SHA256 408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51 rtl\xianli32_pic8259.sv
+RTL_SHA256 173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886 rtl\xianli32_pit8254.sv
+RTL_SHA256 e9f58b3a427120ee378a995f96c8ea8cd18740052e1017b0916f91335ed6e695 rtl\xianli32_soc.sv
+
+Independent evidence logs:
+  verification/results/moffs_d879_defect_gate.log
+  verification/results/m1_d879_rtl_vs_golden.log
+  verification/results/m2_d879_rtl_vs_golden.log
+  verification/results/pm_d879_rtl_vs_golden.log
+  verification/results/irq_d879_rtl_vs_golden.log
+  verification/results/soc_b_build.log
+  verification/results/soc_b_d879_summary.log
+  verification/results/m2_ref_tests.log
+  verification/tests/soc/soc_b_moffs_store.asm (A3 minimal reproduction)
+  verification/results/soc_b_t1.log, soc_b_t2.log, soc_b_t3.log, soc_b_obs_moffs.log (rewritten on new snapshot)
+Archived old-snapshot evidence (do not overwrite):
+  verification/results/m1_rtl_vs_golden_old_e102.log
+  verification/results/pm_rtl_build_old_e102.log
+  verification/results/irq_rtl_build_old_e102.log
+  verification/results/archive_e102_before_moffs_fix/ (old soc_b_t1/t2/t3/obs_moffs/harness_sanity logs)
+  verification/results/m1_rtl_vs_golden.log, m2_rtl_vs_golden.log, pm_rtl_vs_golden.log, irq_ext_e102_rtl_vs_golden.log (earlier frozen e102 evidence)
+Moffs defect gate (each passed=1 failed=0 total=1):
+  T-M2-016_moffs_load_store: 50 commits, 0 exceptions
+  T-M2-017_mov_modrm_audit: 61 commits, 0 exceptions

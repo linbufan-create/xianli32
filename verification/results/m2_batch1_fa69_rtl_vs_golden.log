@@ -1,0 +1,51 @@
+M2 RTL vs independent golden  time=2026-12-19 00:19:45
+RTL dir: C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_alu.sv
+  1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_muldiv.sv
+  8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499  C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+PASS T-M2-001_shifts  events=57 commit=57 exc=0 time=0.05s
+PASS T-M2-002_rotates  events=85 commit=85 exc=0 time=0.04s
+PASS T-M2-003_double_shift  events=61 commit=61 exc=0 time=0.04s
+PASS T-M2-004_mul_imul  events=67 commit=67 exc=0 time=0.04s
+PASS T-M2-005_div_idiv  events=62 commit=62 exc=0 time=0.04s
+PASS T-M2-006a_div_zero8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006b_div_zero32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006c_idiv_zero16  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006d_div_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006e_idiv_overflow8  events=5 commit=4 exc=1 time=0.04s
+PASS T-M2-006f_idiv_overflow16  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006g_idiv_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-006h_div_overflow32  events=6 commit=5 exc=1 time=0.04s
+PASS T-M2-007_lea_movx_bswap_cbw  events=69 commit=69 exc=0 time=0.04s
+PASS T-M2-008a_setcc_bt  events=136 commit=136 exc=0 time=0.04s
+PASS T-M2-008b_bsf_bsr  events=35 commit=35 exc=0 time=0.04s
+PASS T-M2-009_strings_copy  events=44 commit=44 exc=0 time=0.04s
+PASS T-M2-010_strings_count0_lods_stos  events=49 commit=49 exc=0 time=0.04s
+PASS T-M2-011_cmps_scas  events=65 commit=65 exc=0 time=0.04s
+PASS T-M2-012_port_io  events=43 commit=43 exc=0 time=0.04s
+PASS T-M2-013_muldiv_edges  events=90 commit=90 exc=0 time=0.04s
+PASS T-M2-014_strings_backward_overlap  events=45 commit=45 exc=0 time=0.04s
+PASS T-M2-015_div_fault_no_partial  events=11 commit=10 exc=1 time=0.04s
+PASS T-M2-016_moffs_load_store  events=50 commit=50 exc=0 time=0.04s
+PASS T-M2-017_mov_modrm_audit  events=61 commit=61 exc=0 time=0.04s
+PASS T-M2-018_alu_forms_audit  events=130 commit=130 exc=0 time=0.04s
+PASS T-M2-019a_jcc_short_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019b_jcc_near16_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-019c_jcc_near32_all  events=351 commit=351 exc=0 time=0.04s
+PASS T-M2-020_misc_untested_ops  events=187 commit=187 exc=0 time=0.04s
+PASS T-M2-031_cmovcc_all_conditions  events=323 commit=323 exc=0 time=0.04s
+PASS T-M2-032_cmovcc_width_sources  events=59 commit=59 exc=0 time=0.04s
+PASS T-M2-033_enter_leave_depth_width  events=60 commit=60 exc=0 time=0.04s
+PASS T-M2-034_loop_loope_loopne_jcxz  events=257 commit=257 exc=0 time=0.04s
+PASS T-M2-035_near_indirect_call_jmp  events=84 commit=84 exc=0 time=0.04s
+PASS T-M2-036_nop_multibyte_valid  events=42 commit=42 exc=0 time=0.04s
+PASS T-M2-037_nop_multibyte_invalid  events=11 commit=10 exc=1 time=0.04s
+
+SUMMARY passed=37 failed=0 total=37

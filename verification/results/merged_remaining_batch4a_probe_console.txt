@@ -1,0 +1,85 @@
+=== exec_only_target
+    "FINAL halted=1 timeout=0 overflow=0 cycles=682 exc_seen=1 traces=47"
+  "trace_count": 46,
+    "E 29 13 00000030 1 0000107e"
+  "obs_sig": 1515852340,
+  "obs_vec": 13,
+  "obs_err": 48,
+  "obs_cs": 8,
+  "obs_eip": 4222,
+=== readable_control
+    "FINAL halted=0 timeout=0 overflow=1 cycles=1825 exc_seen=0 traces=201"
+  "trace_count": 200,
+  "obs_sig": 1515852340,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m0
+    "FINAL halted=0 timeout=0 overflow=1 cycles=8414 exc_seen=0 traces=1001"
+  "trace_count": 1000,
+  "obs_sig": 1515866624,
+  "obs_vec": 128,
+  "obs_err": 28672,
+  "obs_cs": 35,
+  "obs_eip": 3235774593,
+=== bad_tss_m1
+    "FINAL halted=1 timeout=0 overflow=0 cycles=807 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 00000018 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m2
+    "FINAL halted=1 timeout=0 overflow=0 cycles=789 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 00000000 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m3
+    "FINAL halted=1 timeout=0 overflow=0 cycles=789 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 00000010 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m4
+    "FINAL halted=1 timeout=0 overflow=0 cycles=789 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 0000001c 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m5
+    "FINAL halted=1 timeout=0 overflow=0 cycles=807 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 00000010 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,
+=== bad_tss_m6
+    "FINAL halted=1 timeout=0 overflow=0 cycles=807 exc_seen=2 traces=60"
+  "trace_count": 58,
+    "E 58 10 00000030 1 000010d5",
+    "E 59 8 00000000 1 000010d5"
+  "obs_sig": 305419896,
+  "obs_vec": 0,
+  "obs_err": 0,
+  "obs_cs": 0,
+  "obs_eip": 0,

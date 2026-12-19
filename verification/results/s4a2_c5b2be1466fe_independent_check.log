@@ -1,0 +1,90 @@
+=== A: real SoC top-level wakeable HLT, verifier-owned program/bench ===
+PASS A.RX records parsed 4
+PASS A.UART bytes 1..4 got=[49, 50, 51, 52] expected=[49, 50, 51, 52]
+PASS A.UART indices got=[0, 1, 2, 3] expected=[0, 1, 2, 3]
+PASS A.PIT steady cadence RX2->RX3->RX4 period=count640*TICK_DIV4=2560 [2155, 2560, 2560]
+PASS A.first interval shorter because PIT free-runs during setup before STI 2155
+PASS A.HLT commit count (4 wakeable loop + 1 final CLI HLT) got=5 expected=5
+PASS A.first four HLT commit EIP=loop HLT 0xAD got=[173, 173, 173, 173] expected=[173, 173, 173, 173]
+PASS A.final HLT commit EIP=0xB8 got=184 expected=184
+PASS A.four sleep episodes entered got=4 expected=4
+PASS A.four sleep episodes exited got=4 expected=4
+PASS A.every sleep episode lasts positive cycles [1, 1567, 1972, 1972]
+PASS A.sleep intervals are disjoint and ordered [(1427, 1428), (2016, 3583), (4171, 6143), (6731, 8703)]
+PASS A.final halted=1 (kernel CLI HLT terminal) got='1' expected='1'
+PASS A.final sleeping=0 got='0' expected='0'
+PASS A.top wakeable_hlt_o stays 1 got='1' expected='1'
+PASS A.wakeable output bad cycles got='0' expected='0'
+PASS A.no UART framing error got='0' expected='0'
+PASS A.final rx_count got='4' expected='4'
+PASS A.final HLT commits TB counter got='5' expected='5'
+PASS A.sleep/halted overlap cycles got='0' expected='0'
+PASS A.sleep_cycles>0 5512
+PASS A.final exception trace count got='0' expected='0'
+OBS A top-level limitation: no ack output pin; observation uses only uart_txd/halted/sleeping/wakeable/trace pins, zero hierarchical references. UART progress and exact steady PIT intervals substantiate four wakes; legacy halted_o not used as HLT-commit proof.
+=== B1: independent core-level CPL3 HLT probe ===
+PASS B1.final done=1 got='1' expected='1'
+PASS B1.wakeable=1 got='1' expected='1'
+PASS B1.wakeable_bad=0 got='0' expected='0'
+PASS B1.sleep_cycles=0 got='0' expected='0'
+PASS B1.ack_count=0 got='0' expected='0'
+PASS B1.precise saved EIP is own hlt_site 0x10B7 got=4279 expected=4279
+PASS B1.saved CS is old CPL3 selector 0x1B got=27 expected=27
+PASS B1.saved EFLAGS 0x3202 got=12802 expected=12802
+PASS B1.old ESP 0x7000 got=28672 expected=28672
+PASS B1.old SS 0x23 got=35 expected=35
+PASS B1.TSS ring0 entry ESP=0x8F000-24=0x8EFE8 got=585704 expected=585704
+PASS B1.GPR EAX preserved got=286331153 expected=286331153
+PASS B1.GPR ECX preserved got=858993459 expected=858993459
+PASS B1.GPR EDX preserved got=1145324612 expected=1145324612
+PASS B1.GPR EBX preserved got=572662306 expected=572662306
+PASS B1.GPR EBP preserved got=2004318071 expected=2004318071
+PASS B1.GPR ESI preserved got=1431655765 expected=1431655765
+PASS B1.GPR EDI preserved got=1717986918 expected=1717986918
+PASS B1.no offending HLT at fault site committed got=[] expected=[]
+PASS B1.exactly one exception trace got=1 expected=1
+PASS B1.first vec=13 #GP got=13 expected=13
+PASS B1.error_code=0 got=0 expected=0
+PASS B1.has_err=1 got='1' expected='1'
+PASS B1.saved=0x10B7 got=4279 expected=4279
+PASS B1.TB HLT commit count zero got='0' expected='0'
+PASS B1.raw HLT_COMMIT lines zero got=0 expected=0
+PASS B1.final halted=0 (handler returned to ring3) got='0' expected='0'
+PASS B1.REC sig marks user resume reached got=45477 expected=45477
+PASS B1.handler count incremented from sentinel got=305441742 expected=305441742
+PASS B1.error slot pushed on entry=0 got=0 expected=0
+OBS B1 legacy halted_o asserted for one intermediate cycle (halted_ones=1); not an HLT commit.
+=== B2: independent core-level CPL3 HLT probe ===
+PASS B2.final done=1 got='1' expected='1'
+PASS B2.wakeable=1 got='1' expected='1'
+PASS B2.wakeable_bad=0 got='0' expected='0'
+PASS B2.sleep_cycles=0 got='0' expected='0'
+PASS B2.ack_count=0 got='0' expected='0'
+PASS B2.precise saved EIP is own hlt_site 0x10B7 got=4279 expected=4279
+PASS B2.saved CS is old CPL3 selector 0x1B got=27 expected=27
+PASS B2.saved EFLAGS 0x3202 got=12802 expected=12802
+PASS B2.old ESP 0x7000 got=28672 expected=28672
+PASS B2.old SS 0x23 got=35 expected=35
+PASS B2.TSS ring0 entry ESP=0x8F000-24=0x8EFE8 got=585704 expected=585704
+PASS B2.GPR EAX preserved got=2711724449 expected=2711724449
+PASS B2.GPR ECX preserved got=3284386755 expected=3284386755
+PASS B2.GPR EDX preserved got=3570717908 expected=3570717908
+PASS B2.GPR EBX preserved got=2998055602 expected=2998055602
+PASS B2.GPR EBP preserved got=3890735079 expected=3890735079
+PASS B2.GPR ESI preserved got=3857049061 expected=3857049061
+PASS B2.GPR EDI preserved got=4143380214 expected=4143380214
+PASS B2.no offending HLT at fault site committed got=[] expected=[]
+PASS B2.exactly three exception traces got=3 expected=3
+PASS B2.chain vectors GP->NP->DF [13,11,8] got=[13, 11, 8] expected=[13, 11, 8]
+PASS B2.chain error codes [0,0x6a,0] got=[0, 106, 0] expected=[0, 106, 0]
+PASS B2.chain has_err all true got=['1', '1', '1'] expected=['1', '1', '1']
+PASS B2.all three saved EIP=own HLT 0x10B7 got=[4279, 4279, 4279] expected=[4279, 4279, 4279]
+PASS B2.only one legal HLT commit (kernel handler final HLT) got='1' expected='1'
+PASS B2.committed HLT EIP=handler legal HLT 0x113E got=[4414] expected=[4414]
+PASS B2.final halted=1 sleeping=0 got=('1', '0') expected=('1', '0')
+PASS B2.final handler marker sig=0xB2A5 got=45733 expected=45733
+PASS B2.final handler done=1 got=1 expected=1
+PASS B2.DF error slot=0 got=0 expected=0
+PASS B2.handler did not increment GP count got=305441741 expected=305441741
+OBS B2 legacy halted_o asserted in intermediate exception cycles; raw final halted=1 is parked legal handler HLT, not user HLT.
+SUMMARY s4a2_independent_check pass=83 fail=0

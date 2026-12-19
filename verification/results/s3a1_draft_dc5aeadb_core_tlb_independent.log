@@ -1,0 +1,64 @@
+BIN_BYTES=65536
+RTL_DIR=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_core_tlb_integration.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_core_tlb_integration__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_core_tlb_integration__pch.h.fast -c Vtb_core_tlb_integration__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_core_tlb_integration.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_core_tlb_integration__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_core_tlb_integration__pch.h.fast -c Vtb_core_tlb_integration__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_core_tlb_integration__ALL.a    -pthread -lpthread -latomic   -o core_tlb_integration.exe
+rm Vtb_core_tlb_integration__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/results/s3a1_draft_dc5aeadb_core_tlb_artifacts/obj_core_tlb'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.234 MB sources in 12 modules, into 7.192 MB in 10 C++ files needing 0.010 MB
+- Verilator: Walltime 16.200 s (elab=0.037, cvt=1.079, bld=14.919); cpu 0.000 s on 16 threads; allocated 96.520 MB
+BUSERR_WRITE addr=00036000 size=2 err=0
+EXC seq=1 vec=14 err=00000003 saved_eip=0000120b cr2=00404000 cpl=0
+BUSERR_WRITE addr=00036000 size=2 err=1
+EXC seq=2 vec=18 err=00000000 saved_eip=00001233 cr2=00404000 cpl=0
+FINAL cycles=94252 state=5 halted=1 exc_seen=2 pf=1 mc=1
+MONITOR pde1=9 pte1=3 pte3=3 pte4=2 pte5=1
+TLB valid_o=01ff pending=0 repl=9
+TLB slot=0 vpn=00403 pfn=00034 rw=1 us=1
+TLB slot=1 vpn=00012 pfn=00012 rw=1 us=1
+TLB slot=2 vpn=00022 pfn=00022 rw=1 us=1
+TLB slot=3 vpn=0007e pfn=0007e rw=1 us=1
+TLB slot=4 vpn=00401 pfn=00008 rw=1 us=1
+TLB slot=5 vpn=00001 pfn=00001 rw=1 us=1
+TLB slot=6 vpn=00008 pfn=00008 rw=1 us=1
+TLB slot=7 vpn=00004 pfn=00004 rw=1 us=1
+TLB slot=8 vpn=00404 pfn=00035 rw=1 us=1
+CHECK PASS: core reaches HLT within timeout
+CHECK PASS: A first data access returns mapped PA31000 value expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: A second data access same value expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: B first call fetches non-identity mapped routine A expected=11111111 actual=11111111
+CHECK PASS: B second call same result expected=11111111 actual=11111111
+CHECK PASS: C unmapped-stale: remap PTE without INVLPG still uses old routine A expected=11111111 actual=11111111
+CHECK PASS: C after INVLPG same VA fetches new routine B expected=22222222 actual=22222222
+CHECK PASS: D data read after PTE remap returns stale PA31000 before flush expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: D same-value CR3 reload flushes and refetches PA33000 expected=3300beef actual=3300beef
+CHECK PASS: E PG clear/restore flushes and refetches PA34000 expected=3400cafe actual=3400cafe
+CHECK PASS: F restore PTE+INVLPG then call old routine A expected=11111111 actual=11111111
+CHECK PASS: F self-modified code visible without another invalidate expected=22222222 actual=22222222
+CHECK PASS: G write-protected supervisor write entered #PF handler expected=5046decf actual=5046decf
+CHECK PASS: G #PF CR2 is faulting non-identity VA expected=00404000 actual=00404000
+CHECK PASS: G #PF error P|W for ring0 write with WP=1 expected=00000003 actual=00000003
+CHECK PASS: G retry after making PTE RW succeeds and reads written value expected=13572468 actual=13572468
+CHECK PASS: H bus error handler #MC ran expected=4d434d43 actual=4d434d43
+CHECK PASS: H #MC leaves CR2 at prior #PF value (contract: #MC does not update CR2) expected=00404000 actual=00404000
+CHECK PASS: G PA35000 updated only after valid retry expected=13572468 actual=13572468
+CHECK PASS: H failed final physical write left target memory unchanged expected=5a5a5a5a actual=5a5a5a5a
+CHECK PASS: old data PA31000 retains original value expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: new data PA33000 value intact expected=3300beef actual=3300beef
+CHECK PASS: new data PA34000 value intact expected=3400cafe actual=3400cafe
+CHECK PASS: PTE_A[3] walked exactly 3 times: warm, CR3 same-value, PG toggle; all hits no extra walks
+CHECK PASS: PTE_A[1] walked exactly 3 times: warm, INVLPG, restore-INVLPG; stale/SMC use hit
+CHECK PASS: PTE_A[4] walked twice: faulting lookup installed nothing, retry walked again
+CHECK PASS: PTE_A[5] walked once for failed bus write and entry not installed
+CHECK PASS: exactly one #PF and one #MC traced
+CHECK PASS: no pending TLB candidate remains after aborted/faulted lookups
+CHECK PASS: TLB contains warm valid entries at end
+CHECK PASS: TLB has warm fetch VPN 00401 and retry-installed VPN 00404
+CHECK PASS: bus-error VPN 00405 never installed in any TLB slot
+CORE_TLB_INDEPENDENT_SUMMARY checks_passed=32 checks_failed=0
+CORE_TLB_INDEPENDENT_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\independent_probe\tb_core_tlb_integration.sv:228: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 943us; walltime 0.166 s; speed 5.674 ms/s
+- Verilator: cpu 0.141 s on 1 threads; allocated 7 MB

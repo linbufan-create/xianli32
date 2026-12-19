@@ -1,0 +1,24 @@
+test_add_adc_sub_sbb_all_operands_and_carry_in (__main__.Exhaustive8.test_add_adc_sub_sbb_all_operands_and_carry_in) ... ok
+test_alu_dispatcher (__main__.Exhaustive8.test_alu_dispatcher) ... ok
+test_inc_dec_neg_not_all_operands (__main__.Exhaustive8.test_inc_dec_neg_not_all_operands) ... ok
+test_logical_all_operands (__main__.Exhaustive8.test_logical_all_operands) ... ok
+test_8bit_wraparound_and_sign (__main__.KnownVectors.test_8bit_wraparound_and_sign) ... ok
+test_adc_with_carry_in (__main__.KnownVectors.test_adc_with_carry_in) ... ok
+test_add_overflow_max_plus_one (__main__.KnownVectors.test_add_overflow_max_plus_one) ... ok
+test_add_wrap_all_ones_plus_one (__main__.KnownVectors.test_add_wrap_all_ones_plus_one) ... ok
+test_cmp_is_sub_flags_without_result (__main__.KnownVectors.test_cmp_is_sub_flags_without_result) ... ok
+test_eflags_merge_preserves_unrelated_bits (__main__.KnownVectors.test_eflags_merge_preserves_unrelated_bits) ... ok
+test_inc_dec_preserve_cf (__main__.KnownVectors.test_inc_dec_preserve_cf) ... ok
+test_logical_and_test_flags (__main__.KnownVectors.test_logical_and_test_flags) ... ok
+test_neg_and_not (__main__.KnownVectors.test_neg_and_not) ... ok
+test_sbb_with_borrow_in (__main__.KnownVectors.test_sbb_with_borrow_in) ... ok
+test_sub_borrow_and_overflow (__main__.KnownVectors.test_sub_borrow_and_overflow) ... ok
+test_api_guards_and_masks (__main__.WideRandomAnd16.test_api_guards_and_masks) ... ok
+test_exhaustive_16bit_oracle_arith (__main__.WideRandomAnd16.test_exhaustive_16bit_oracle_arith) ... ok
+test_random_32bit_binary_ops (__main__.WideRandomAnd16.test_random_32bit_binary_ops) ... ok
+test_random_32bit_unary_ops (__main__.WideRandomAnd16.test_random_32bit_unary_ops) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.249s
+
+OK

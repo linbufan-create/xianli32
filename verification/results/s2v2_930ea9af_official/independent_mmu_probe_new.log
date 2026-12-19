@@ -1,0 +1,40 @@
+CHECK PASS: A first fetch completes without exception
+CHECK PASS: A first fetch gets mapped physical-line data BEEF0001, not direct DEAD0001
+CHECK PASS: A first fetch bus target is translated PA 00020000 with frozen-contract bypass=1
+CHECK PASS: A first fetch performs PDE then PTE walker reads
+CHECK PASS: B first normal load completes without #PF/#MC
+CHECK PASS: B first normal load returns mapped CAFEBABE, not direct DEADBEEF
+CHECK PASS: B normal load walks then issues translated final PA read 00020000 with frozen-contract bypass=1
+CHECK PASS: C first probe completes without fault
+CHECK PASS: C first probe walks PDE/PTE instead of immediate stale bypass
+CHECK PASS: D1 explicit bypass read returns direct physical 11111111
+CHECK PASS: D1 bypass read issues one bypass bus access, no walk
+CHECK PASS: D2 normal read immediately after bypass uses translation CAFEBABE
+CHECK PASS: D2 immediately after bypass walks PDE/PTE/PA then reads mapped
+CHECK PASS: D3 another bypass read direct 22222222
+CHECK PASS: D4 normal fetch after bypass reads mapped BEEF0001
+CHECK PASS: D4 normal fetch walker + mapped imem after bypass sequence
+CHECK PASS: E WP=1 supervisor write to RO PTE faults with #PF
+CHECK PASS: E #PF error code W=1,U/S=0,P=0 and CR2=linear address
+CHECK PASS: E #PF occurs during walk, no final access/write bus request
+CHECK PASS: E2 WP=0 supervisor write to RO PTE is permitted
+CHECK PASS: E2 commit completes without bus error
+CHECK PASS: E2 commit writes translated PA00020000 with data and bypass=1
+CHECK PASS: F CPL3 read supervisor-only gives #PF err=5 U/S=1
+CHECK PASS: F permission fault has no final data access
+CHECK PASS: F2 CPL3 read user mapping succeeds with mapped data
+CHECK PASS: G present PTE reserved bit7 gives #PF err=9
+CHECK PASS: G reserved-bit fault has no final access
+CHECK PASS: H not-present PTE gives #PF err=0
+CHECK PASS: H not-present fault has no final access
+CHECK PASS: I PDE bus error gives fetch #MC, no #PF/imem access
+CHECK PASS: J1 normal first load mapped
+CHECK PASS: J2 following bypass load direct
+CHECK PASS: J3 normal again after bypass mapped
+DBG final dcnt=7 icnt=0
+INDEPENDENT S2V2 MMU CHECKS: checks=33 errors=0
+INDEPENDENT S2V2 MMU RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2v2\independent_probe\tb_mmu_s2v2_independent.sv:155: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ns; walltime 0.001 s; speed 1.210 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

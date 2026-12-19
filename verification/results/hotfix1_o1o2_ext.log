@@ -1,0 +1,12 @@
+PASS o2_lmsw_000d expected_cr0=6000001d actual_cr0=6000001d expected_low16=001d actual_low16=001d expected_EBX=0000001d actual_EBX=0000001d
+PASS o1_mov_ss_present_readonly expected_vector=13 actual_vector=13 expected_error=00000050 actual_error=00000050 saved_eip=0000f058 ss=0010->0010
+PASS o1b_mov_ss_not_present_control expected_vector=12 actual_vector=12 expected_error=00000048 actual_error=00000048 saved_eip=0000f058
+PASS o1c_mov_ss_rpl3_mismatch_gp0020 expected_vector=13 actual_vector=13 expected_error=00000020 actual_error=00000020 saved_eip=0000f058 ss_after=0010
+PASS o2pm_lmsw_0002 expected_cr0=60000013 actual_cr0=60000013 expected_EBX=00000013 actual_EBX=00000013 (MP=1, EM=0, TS=0, PE sticky 1, ET=1)
+PASS o2pm_lmsw_0004 expected_cr0=60000015 actual_cr0=60000015 expected_EBX=00000015 actual_EBX=00000015 (MP=0, EM=1, TS=0, PE sticky 1, ET=1)
+PASS o2pm_lmsw_0008 expected_cr0=60000019 actual_cr0=60000019 expected_EBX=00000019 actual_EBX=00000019 (MP=0, EM=0, TS=1, PE sticky 1, ET=1)
+PASS o2pm_lmsw_000f expected_cr0=6000001f actual_cr0=6000001f expected_EBX=0000001f actual_EBX=0000001f (MP=1, EM=1, TS=1, PE sticky 1, ET=1)
+PASS o2pm_lmsw_0000 expected_cr0=60000011 actual_cr0=60000011 expected_EBX=00000011 actual_EBX=00000011 (all source status bits clear; PE remains 1; ET stays 1)
+PASS o2pm_lmsw_ffff expected_cr0=6000001f actual_cr0=6000001f expected_EBX=0000001f actual_EBX=0000001f (source upper/reserved bits ignored; PE/ET sticky; high CR0 preserved)
+
+TOTAL probes=10 pass=10 fail=0; expectations follow frozen hotfix-1 CONTRACT O1/O2/D2/D3.

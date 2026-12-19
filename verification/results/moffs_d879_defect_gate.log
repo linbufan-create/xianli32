@@ -1,0 +1,32 @@
+PASS T-M2-016_moffs_load_store  events=50 commit=50 exc=0 time=0.04s
+M2 RTL vs independent golden  time=2026-12-18 23:52:03
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  d87900b3555cf746171ce808c6da85bd1c2eebc4c8e948241dd71de6cb01719a  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  e102c0755efcfe6cc70365596869d5e03fef02a485b9b7fa7704e9902a1859e6  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+PASS T-M2-016_moffs_load_store  events=50 commit=50 exc=0 time=0.04s
+
+SUMMARY passed=1 failed=0 total=1
+
+PASS T-M2-017_mov_modrm_audit  events=61 commit=61 exc=0 time=0.04s
+M2 RTL vs independent golden  time=2026-12-18 23:52:04
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  d87900b3555cf746171ce808c6da85bd1c2eebc4c8e948241dd71de6cb01719a  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  e102c0755efcfe6cc70365596869d5e03fef02a485b9b7fa7704e9902a1859e6  rtl/xianli32_core.sv
+TB  SHA256 bc94393390ef41b463d7cdfa129d84b2bba44614d880cb37f5b6b7577dfcab11  verification/rtl/tb_m2_golden.sv
+
+PASS T-M2-017_mov_modrm_audit  events=61 commit=61 exc=0 time=0.04s
+
+SUMMARY passed=1 failed=0 total=1
+

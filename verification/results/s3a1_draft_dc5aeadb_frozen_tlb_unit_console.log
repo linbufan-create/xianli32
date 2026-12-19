@@ -1,0 +1,8 @@
+== tb_xianli32_tlb: start (ENTRIES=16) ==
+== tb_xianli32_tlb: done checks=1647 errors=0 ==
+TLB UNIT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_tlb.sv:398: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ns; walltime 0.001 s; speed 1.363 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+tlb unit rc=0 log=C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\logs_s3a1\tlb_unit.log

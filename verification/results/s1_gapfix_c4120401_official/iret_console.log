@@ -1,0 +1,901 @@
+== building gap_tb ==
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__0.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__1.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__2.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix___024root__3.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__main.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_gapfix.h>" -DVM_PREFIX_INCLUDE_DPI="<Vtb_gapfix__Dpi.h>"   -DVL_TIME_CONTEXT   -fcoroutines -include Vtb_gapfix__pch.h.fast -c Vtb_gapfix__Dpi.cpp
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_gapfix__ALL.a    -pthread -lpthread -latomic   -o gap_tb.exe
+rm Vtb_gapfix__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s1/official_gapfix/work/obj'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.105 MB sources in 11 modules, into 7.396 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 13.160 s (elab=0.046, cvt=1.628, bld=11.285); cpu 1.703 s on 16 threads; allocated 106.012 MB
+BUILD OK
+== RUN iret bin bytes=45098 ==
+INJ dmem=[ffffffff..00000000,ffffffff..00000000,ffffffff..00000000,ffffffff..00000000] imem=[ffffffff..00000000]
+TBSTOP requested by MMIO write to 0xB0F0
+SUMMARY test=iret cycles=120261 tr=8602 state=4 sig=600d0001 marker=600d600d exc_events=14 obs_cnt=0 io_count=0
+BUSCNT total_dr=4586 total_dw=7451 total_ir=2408 gated_dr=0 gated_dw=0 gated_ir=0 err_dmem=0 err_imem=0
+IRQACK count=0
+MARKER #0 cycle=94533 value=00000000
+MARKER #1 cycle=94917 value=00000100
+MARKER #2 cycle=96954 value=00000200
+MARKER #3 cycle=97073 value=00000101
+MARKER #4 cycle=98637 value=00000201
+MARKER #5 cycle=98749 value=00000102
+MARKER #6 cycle=100355 value=00000202
+MARKER #7 cycle=100474 value=00000103
+MARKER #8 cycle=102129 value=00000203
+MARKER #9 cycle=102241 value=00000104
+MARKER #10 cycle=103945 value=00000204
+MARKER #11 cycle=104236 value=00000110
+MARKER #12 cycle=105844 value=00000210
+MARKER #13 cycle=105956 value=00000111
+MARKER #14 cycle=107565 value=00000211
+MARKER #15 cycle=107677 value=00000112
+MARKER #16 cycle=109220 value=00000212
+MARKER #17 cycle=109325 value=00000113
+MARKER #18 cycle=110882 value=00000213
+MARKER #19 cycle=111001 value=00000114
+MARKER #20 cycle=112544 value=00000214
+MARKER #21 cycle=112663 value=00000115
+MARKER #22 cycle=114306 value=00000215
+MARKER #23 cycle=114411 value=00000116
+MARKER #24 cycle=116076 value=00000216
+MARKER #25 cycle=116188 value=00000117
+MARKER #26 cycle=117777 value=00000217
+MARKER #27 cycle=117889 value=00000150
+MARKER #28 cycle=120219 value=600d600d
+S3CNT writes=0 reads=0
+EXDBUS #0.0 cyc=95190 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.1 cyc=95191 R addr=00021004 size=2 be=f byp=1
+EXDBUS #0.2 cyc=95201 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.3 cyc=95202 R addr=000211bc size=2 be=f byp=1
+EXDBUS #0.4 cyc=95204 R addr=0006fffd size=0 be=2 byp=1
+EXDBUS #0.5 cyc=95207 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.6 cyc=95208 R addr=000211bc size=2 be=f byp=1
+EXDBUS #0.7 cyc=95210 R addr=0006fffe size=0 be=4 byp=1
+EXDBUS #0.8 cyc=95213 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.9 cyc=95214 R addr=000211bc size=2 be=f byp=1
+EXDBUS #0.10 cyc=95216 R addr=0006ffff size=0 be=8 byp=1
+EXDBUS #0.11 cyc=95219 R addr=00020000 size=2 be=f byp=1
+EXDBUS #0.12 cyc=95220 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #1.0 cyc=97379 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.1 cyc=97380 R addr=00021004 size=2 be=f byp=1
+EXDBUS #1.2 cyc=97390 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.3 cyc=97391 R addr=000211bc size=2 be=f byp=1
+EXDBUS #1.4 cyc=97393 R addr=0006fffc size=2 be=f byp=1
+EXDBUS #1.5 cyc=97399 R addr=00020000 size=2 be=f byp=1
+EXDBUS #1.6 cyc=97400 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #2.0 cyc=99095 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.1 cyc=99096 R addr=00021004 size=2 be=f byp=1
+EXDBUS #2.2 cyc=99106 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.3 cyc=99107 R addr=000211bc size=2 be=f byp=1
+EXDBUS #2.4 cyc=99109 R addr=0006fff8 size=2 be=f byp=1
+EXDBUS #2.5 cyc=99115 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.6 cyc=99116 R addr=000211bc size=2 be=f byp=1
+EXDBUS #2.7 cyc=99118 R addr=0006fffc size=2 be=f byp=1
+EXDBUS #2.8 cyc=99124 R addr=00020000 size=2 be=f byp=1
+EXDBUS #2.9 cyc=99125 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #3.0 cyc=100853 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.1 cyc=100854 R addr=00021004 size=2 be=f byp=1
+EXDBUS #3.2 cyc=100864 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.3 cyc=100865 R addr=000211bc size=2 be=f byp=1
+EXDBUS #3.4 cyc=100867 R addr=0006fff4 size=2 be=f byp=1
+EXDBUS #3.5 cyc=100873 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.6 cyc=100874 R addr=000211bc size=2 be=f byp=1
+EXDBUS #3.7 cyc=100876 R addr=0006fff8 size=2 be=f byp=1
+EXDBUS #3.8 cyc=100882 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.9 cyc=100883 R addr=000211bc size=2 be=f byp=1
+EXDBUS #3.10 cyc=100885 R addr=0006fffc size=2 be=f byp=1
+EXDBUS #3.11 cyc=100891 R addr=00020000 size=2 be=f byp=1
+EXDBUS #3.12 cyc=100892 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #4.0 cyc=102660 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.1 cyc=102661 R addr=00021004 size=2 be=f byp=1
+EXDBUS #4.2 cyc=102671 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.3 cyc=102672 R addr=000211bc size=2 be=f byp=1
+EXDBUS #4.4 cyc=102674 R addr=0006fff0 size=2 be=f byp=1
+EXDBUS #4.5 cyc=102680 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.6 cyc=102681 R addr=000211bc size=2 be=f byp=1
+EXDBUS #4.7 cyc=102683 R addr=0006fff4 size=2 be=f byp=1
+EXDBUS #4.8 cyc=102689 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.9 cyc=102690 R addr=000211bc size=2 be=f byp=1
+EXDBUS #4.10 cyc=102692 R addr=0006fff8 size=2 be=f byp=1
+EXDBUS #4.11 cyc=102698 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.12 cyc=102699 R addr=000211bc size=2 be=f byp=1
+EXDBUS #4.13 cyc=102701 R addr=0006fffc size=2 be=f byp=1
+EXDBUS #4.14 cyc=102707 R addr=00020000 size=2 be=f byp=1
+EXDBUS #4.15 cyc=102708 R addr=000211c0 size=2 be=f byp=1
+EXDBUS #5.0 cyc=104549 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.1 cyc=104550 R addr=00021004 size=2 be=f byp=1
+EXDBUS #5.2 cyc=104560 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.3 cyc=104561 R addr=0002123c size=2 be=f byp=1
+EXDBUS #5.4 cyc=104563 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #5.5 cyc=104569 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.6 cyc=104570 R addr=0002123c size=2 be=f byp=1
+EXDBUS #5.7 cyc=104572 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #5.8 cyc=104578 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.9 cyc=104579 R addr=0002123c size=2 be=f byp=1
+EXDBUS #5.10 cyc=104581 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #5.11 cyc=104587 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.12 cyc=104588 R addr=0002123c size=2 be=f byp=1
+EXDBUS #5.13 cyc=104590 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #5.14 cyc=104596 R addr=00020000 size=2 be=f byp=1
+EXDBUS #5.15 cyc=104597 R addr=0002123c size=2 be=f byp=1
+EXDBUS #6.0 cyc=106262 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.1 cyc=106263 R addr=00021004 size=2 be=f byp=1
+EXDBUS #6.2 cyc=106273 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.3 cyc=106274 R addr=0002123c size=2 be=f byp=1
+EXDBUS #6.4 cyc=106276 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #6.5 cyc=106282 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.6 cyc=106283 R addr=0002123c size=2 be=f byp=1
+EXDBUS #6.7 cyc=106285 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #6.8 cyc=106291 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.9 cyc=106292 R addr=0002123c size=2 be=f byp=1
+EXDBUS #6.10 cyc=106294 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #6.11 cyc=106300 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.12 cyc=106301 R addr=0002123c size=2 be=f byp=1
+EXDBUS #6.13 cyc=106303 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #6.14 cyc=106309 R addr=00020000 size=2 be=f byp=1
+EXDBUS #6.15 cyc=106310 R addr=0002123c size=2 be=f byp=1
+EXDBUS #7.0 cyc=107983 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.1 cyc=107984 R addr=00021004 size=2 be=f byp=1
+EXDBUS #7.2 cyc=107994 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.3 cyc=107995 R addr=0002123c size=2 be=f byp=1
+EXDBUS #7.4 cyc=107997 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #7.5 cyc=108003 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.6 cyc=108004 R addr=0002123c size=2 be=f byp=1
+EXDBUS #7.7 cyc=108006 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #7.8 cyc=108012 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.9 cyc=108013 R addr=0002123c size=2 be=f byp=1
+EXDBUS #7.10 cyc=108015 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #7.11 cyc=108021 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.12 cyc=108022 R addr=0002123c size=2 be=f byp=1
+EXDBUS #7.13 cyc=108024 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #7.14 cyc=108030 R addr=00020000 size=2 be=f byp=1
+EXDBUS #7.15 cyc=108031 R addr=0002123c size=2 be=f byp=1
+EXDBUS #8.0 cyc=109638 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.1 cyc=109639 R addr=00021004 size=2 be=f byp=1
+EXDBUS #8.2 cyc=109649 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.3 cyc=109650 R addr=0002123c size=2 be=f byp=1
+EXDBUS #8.4 cyc=109652 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #8.5 cyc=109658 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.6 cyc=109659 R addr=0002123c size=2 be=f byp=1
+EXDBUS #8.7 cyc=109661 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #8.8 cyc=109667 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.9 cyc=109668 R addr=0002123c size=2 be=f byp=1
+EXDBUS #8.10 cyc=109670 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #8.11 cyc=109676 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.12 cyc=109677 R addr=0002123c size=2 be=f byp=1
+EXDBUS #8.13 cyc=109679 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #8.14 cyc=109685 R addr=00020000 size=2 be=f byp=1
+EXDBUS #8.15 cyc=109686 R addr=0002123c size=2 be=f byp=1
+EXDBUS #9.0 cyc=111307 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.1 cyc=111308 R addr=00021004 size=2 be=f byp=1
+EXDBUS #9.2 cyc=111318 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.3 cyc=111319 R addr=0002123c size=2 be=f byp=1
+EXDBUS #9.4 cyc=111321 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #9.5 cyc=111327 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.6 cyc=111328 R addr=0002123c size=2 be=f byp=1
+EXDBUS #9.7 cyc=111330 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #9.8 cyc=111336 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.9 cyc=111337 R addr=0002123c size=2 be=f byp=1
+EXDBUS #9.10 cyc=111339 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #9.11 cyc=111345 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.12 cyc=111346 R addr=0002123c size=2 be=f byp=1
+EXDBUS #9.13 cyc=111348 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #9.14 cyc=111354 R addr=00020000 size=2 be=f byp=1
+EXDBUS #9.15 cyc=111355 R addr=0002123c size=2 be=f byp=1
+EXDBUS #10.0 cyc=113002 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.1 cyc=113003 R addr=00021004 size=2 be=f byp=1
+EXDBUS #10.2 cyc=113013 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.3 cyc=113014 R addr=0002123c size=2 be=f byp=1
+EXDBUS #10.4 cyc=113016 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #10.5 cyc=113022 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.6 cyc=113023 R addr=0002123c size=2 be=f byp=1
+EXDBUS #10.7 cyc=113025 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #10.8 cyc=113031 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.9 cyc=113032 R addr=0002123c size=2 be=f byp=1
+EXDBUS #10.10 cyc=113034 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #10.11 cyc=113040 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.12 cyc=113041 R addr=0002123c size=2 be=f byp=1
+EXDBUS #10.13 cyc=113043 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #10.14 cyc=113049 R addr=00020000 size=2 be=f byp=1
+EXDBUS #10.15 cyc=113050 R addr=0002123c size=2 be=f byp=1
+EXDBUS #11.0 cyc=114757 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.1 cyc=114758 R addr=00021004 size=2 be=f byp=1
+EXDBUS #11.2 cyc=114768 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.3 cyc=114769 R addr=0002123c size=2 be=f byp=1
+EXDBUS #11.4 cyc=114771 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #11.5 cyc=114777 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.6 cyc=114778 R addr=0002123c size=2 be=f byp=1
+EXDBUS #11.7 cyc=114780 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #11.8 cyc=114786 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.9 cyc=114787 R addr=0002123c size=2 be=f byp=1
+EXDBUS #11.10 cyc=114789 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #11.11 cyc=114795 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.12 cyc=114796 R addr=0002123c size=2 be=f byp=1
+EXDBUS #11.13 cyc=114798 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #11.14 cyc=114804 R addr=00020000 size=2 be=f byp=1
+EXDBUS #11.15 cyc=114805 R addr=0002123c size=2 be=f byp=1
+EXDBUS #12.0 cyc=116534 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.1 cyc=116535 R addr=00021004 size=2 be=f byp=1
+EXDBUS #12.2 cyc=116545 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.3 cyc=116546 R addr=0002123c size=2 be=f byp=1
+EXDBUS #12.4 cyc=116548 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #12.5 cyc=116554 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.6 cyc=116555 R addr=0002123c size=2 be=f byp=1
+EXDBUS #12.7 cyc=116557 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #12.8 cyc=116563 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.9 cyc=116564 R addr=0002123c size=2 be=f byp=1
+EXDBUS #12.10 cyc=116566 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #12.11 cyc=116572 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.12 cyc=116573 R addr=0002123c size=2 be=f byp=1
+EXDBUS #12.13 cyc=116575 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #12.14 cyc=116581 R addr=00020000 size=2 be=f byp=1
+EXDBUS #12.15 cyc=116582 R addr=0002123c size=2 be=f byp=1
+EXDBUS #13.0 cyc=118348 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.1 cyc=118349 R addr=00021004 size=2 be=f byp=1
+EXDBUS #13.2 cyc=118359 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.3 cyc=118360 R addr=0002123c size=2 be=f byp=1
+EXDBUS #13.4 cyc=118362 R addr=0008f000 size=2 be=f byp=1
+EXDBUS #13.5 cyc=118368 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.6 cyc=118369 R addr=0002123c size=2 be=f byp=1
+EXDBUS #13.7 cyc=118371 R addr=0008f004 size=2 be=f byp=1
+EXDBUS #13.8 cyc=118377 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.9 cyc=118378 R addr=0002123c size=2 be=f byp=1
+EXDBUS #13.10 cyc=118380 R addr=0008f008 size=2 be=f byp=1
+EXDBUS #13.11 cyc=118386 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.12 cyc=118387 R addr=0002123c size=2 be=f byp=1
+EXDBUS #13.13 cyc=118389 R addr=0008f00c size=2 be=f byp=1
+EXDBUS #13.14 cyc=118395 R addr=00020000 size=2 be=f byp=1
+EXDBUS #13.15 cyc=118396 R addr=0002123c size=2 be=f byp=1
+EXCTRACE #0 cycle=95222 vec=14 has_error=1 error_code=00000000 saved_eip=00001274 | pre-bus dr=13 dw=0 ir=1 io=0
+EXCSTATE #0 state=6 pc=00001274 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0006fffd eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #0 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #0 iret_eip=00000000 iret_cs=0000 iret_efl=00000000 iret_esp=00000000 iret_ss=0000 outer=0 ph=0 iret_cs_base=00000000 cs_limit=00000000 cs_acc=00 | insn_start=00001274 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=0 intr_ph=0 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #1 cycle=97402 vec=14 has_error=1 error_code=00000000 saved_eip=000012d6 | pre-bus dr=7 dw=0 ir=1 io=0
+EXCSTATE #1 state=6 pc=000012d6 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0006fffc eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #1 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #1 iret_eip=00001275 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000012d6 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #2 cycle=99127 vec=14 has_error=1 error_code=00000000 saved_eip=00001342 | pre-bus dr=10 dw=0 ir=1 io=0
+EXCSTATE #2 state=6 pc=00001342 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0006fff8 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #2 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #2 iret_eip=000012d7 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001342 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #3 cycle=100894 vec=14 has_error=1 error_code=00000000 saved_eip=000013b8 | pre-bus dr=13 dw=0 ir=1 io=0
+EXCSTATE #3 state=6 pc=000013b8 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0006fff4 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #3 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #3 iret_eip=00001343 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000013b8 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #4 cycle=102710 vec=14 has_error=1 error_code=00000000 saved_eip=00001438 | pre-bus dr=16 dw=0 ir=1 io=0
+EXCSTATE #4 state=6 pc=00001438 cr2=00070000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0006fff0 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #4 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #4 iret_eip=000013b9 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001438 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #5 cycle=104609 vec=14 has_error=1 error_code=00000000 saved_eip=000014cc | pre-bus dr=19 dw=0 ir=1 io=0
+EXCSTATE #5 state=6 pc=000014cc cr2=0040f004 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #5 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #5 iret_eip=00001439 iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000014cc gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #6 cycle=106330 vec=14 has_error=1 error_code=00000000 saved_eip=0000152e | pre-bus dr=22 dw=0 ir=1 io=0
+EXCSTATE #6 state=6 pc=0000152e cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #6 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #6 iret_eip=000014cd iret_cs=0008 iret_efl=00000202 iret_esp=00000000 iret_ss=0000 outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000152e gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #7 cycle=108054 vec=13 has_error=1 error_code=00000020 saved_eip=00001590 | pre-bus dr=23 dw=0 ir=1 io=0
+EXCSTATE #7 state=6 pc=00001591 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #7 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #7 iret_eip=000018f9 iret_cs=0023 iret_efl=00000202 iret_esp=00098000 iret_ss=001b outer=1 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001590 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #8 cycle=109709 vec=11 has_error=1 error_code=00000028 saved_eip=000015f2 | pre-bus dr=23 dw=0 ir=1 io=0
+EXCSTATE #8 state=6 pc=000015f3 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #8 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #8 iret_eip=000018f9 iret_cs=002b iret_efl=00000202 iret_esp=00098000 iret_ss=001b outer=1 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000015f2 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #9 cycle=111378 vec=13 has_error=1 error_code=00000040 saved_eip=00001654 | pre-bus dr=23 dw=0 ir=1 io=0
+EXCSTATE #9 state=6 pc=00001655 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #9 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #9 iret_eip=000018f9 iret_cs=0043 iret_efl=00000202 iret_esp=00098000 iret_ss=001b outer=1 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001654 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=11 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #10 cycle=113078 vec=14 has_error=1 error_code=00000000 saved_eip=000016c0 | pre-bus dr=25 dw=0 ir=1 io=0
+EXCSTATE #10 state=6 pc=000016c0 cr2=0040f004 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #10 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #10 iret_eip=00001655 iret_cs=0008 iret_efl=00000202 iret_esp=00098000 iret_ss=001b outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=000016c0 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=13 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #11 cycle=114841 vec=14 has_error=1 error_code=00000000 saved_eip=0000172c | pre-bus dr=28 dw=0 ir=1 io=0
+EXCSTATE #11 state=6 pc=0000172c cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #11 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #11 iret_eip=000016c1 iret_cs=0008 iret_efl=00000202 iret_esp=00098000 iret_ss=001b outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=0000172c gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #12 cycle=116621 vec=12 has_error=1 error_code=00000038 saved_eip=00001798 | pre-bus dr=29 dw=0 ir=1 io=0
+EXCSTATE #12 state=6 pc=00001799 cr2=0040f000 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #12 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #12 iret_eip=000018f9 iret_cs=0033 iret_efl=00000202 iret_esp=00098000 iret_ss=003b outer=1 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=fa | insn_start=00001798 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=14 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+EXCTRACE #13 cycle=118408 vec=14 has_error=1 error_code=00000000 saved_eip=00001822 | pre-bus dr=19 dw=0 ir=1 io=0
+EXCSTATE #13 state=6 pc=00001822 cr2=0040f004 cr0=e0000011 cr3=00020000 efl=00000202 cpl=0 code32=1 esp=0008f000 eax=11111111 ebx=44444444 ecx=22222222 edx=33333333 esi=66666666 edi=77777777 ebp=55555555
+EXCSEGS #13 cs=0008 cs_base=00000000 cs_limit=ffffffff cs_acc=9a cs_valid=1 | ss=0010 ss_base=00000000 ss_limit=ffffffff ss_acc=92 ss_valid=1
+EXCIRET #13 iret_eip=00001799 iret_cs=0008 iret_efl=00000202 iret_esp=00098000 iret_ss=003b outer=0 ph=1 iret_cs_base=00000000 cs_limit=ffffffff cs_acc=9a | insn_start=00001822 gdtr=0040e004/00001fff idtr=0000d000/000007ff intr_vec=12 intr_ph=12 intr_flags=0000 mmu_state=0 bufcnt=0
+STAGE #0 cycle=95222 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00000000 cs=0000 efl=00000000 esp=00000000 ss=0000 ph=0 outer=0 csb=00000000 csl=00000000 csa=00]
+STAGE #1 cycle=97402 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001275 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #2 cycle=99127 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000012d7 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #3 cycle=100894 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001343 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #4 cycle=102710 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000013b9 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #5 cycle=104609 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001439 cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #6 cycle=106330 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000014cd cs=0008 efl=00000202 esp=00000000 ss=0000 ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #7 cycle=108054 vec=13 arch_eq_snap=0 iret_eq_snap=0 iret_q[eip=000018f9 cs=0023 efl=00000202 esp=00098000 ss=001b ph=1 outer=1 csb=00000000 csl=ffffffff csa=9a]
+STAGE #8 cycle=109709 vec=11 arch_eq_snap=0 iret_eq_snap=0 iret_q[eip=000018f9 cs=002b efl=00000202 esp=00098000 ss=001b ph=1 outer=1 csb=00000000 csl=ffffffff csa=9a]
+STAGE #9 cycle=111378 vec=13 arch_eq_snap=0 iret_eq_snap=0 iret_q[eip=000018f9 cs=0043 efl=00000202 esp=00098000 ss=001b ph=1 outer=1 csb=00000000 csl=ffffffff csa=9a]
+STAGE #10 cycle=113078 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001655 cs=0008 efl=00000202 esp=00098000 ss=001b ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #11 cycle=114841 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=000016c1 cs=0008 efl=00000202 esp=00098000 ss=001b ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+STAGE #12 cycle=116621 vec=12 arch_eq_snap=0 iret_eq_snap=0 iret_q[eip=000018f9 cs=0033 efl=00000202 esp=00098000 ss=003b ph=1 outer=1 csb=00000000 csl=ffffffff csa=fa]
+STAGE #13 cycle=118408 vec=14 arch_eq_snap=1 iret_eq_snap=1 iret_q[eip=00001799 cs=0008 efl=00000202 esp=00098000 ss=003b ph=1 outer=0 csb=00000000 csl=ffffffff csa=9a]
+IRETOBS #0 vec=14 err=00000000 cr2=00070000 saved_eip=00001274 saved_cs=00000008 saved_efl=00000202 entry_esp=0006ffed live_cs=0008 live_ss=0010 live_esp=0006ffed
+IRETOBS #1 vec=14 err=00000000 cr2=00070000 saved_eip=000012d6 saved_cs=00000008 saved_efl=00000202 entry_esp=0006ffec live_cs=0008 live_ss=0010 live_esp=0006ffec
+IRETOBS #2 vec=14 err=00000000 cr2=00070000 saved_eip=00001342 saved_cs=00000008 saved_efl=00000202 entry_esp=0006ffe8 live_cs=0008 live_ss=0010 live_esp=0006ffe8
+IRETOBS #3 vec=14 err=00000000 cr2=00070000 saved_eip=000013b8 saved_cs=00000008 saved_efl=00000202 entry_esp=0006ffe4 live_cs=0008 live_ss=0010 live_esp=0006ffe4
+IRETOBS #4 vec=14 err=00000000 cr2=00070000 saved_eip=00001438 saved_cs=00000008 saved_efl=00000202 entry_esp=0006ffe0 live_cs=0008 live_ss=0010 live_esp=0006ffe0
+IRETOBS #5 vec=14 err=00000000 cr2=0040f004 saved_eip=000014cc saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #6 vec=14 err=00000000 cr2=0040f000 saved_eip=0000152e saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #7 vec=13 err=00000020 cr2=0040f000 saved_eip=00001590 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #8 vec=11 err=00000028 cr2=0040f000 saved_eip=000015f2 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #9 vec=13 err=00000040 cr2=0040f000 saved_eip=00001654 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #10 vec=14 err=00000000 cr2=0040f004 saved_eip=000016c0 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #11 vec=14 err=00000000 cr2=0040f000 saved_eip=0000172c saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #12 vec=12 err=00000038 cr2=0040f000 saved_eip=00001798 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+IRETOBS #13 vec=14 err=00000000 cr2=0040f004 saved_eip=00001822 saved_cs=00000008 saved_efl=00000202 entry_esp=0008eff0 live_cs=0008 live_ss=0010 live_esp=0008eff0
+CHECK PASS: ring3 proof signature written at CPL3 expected=1 actual=1
+CHECK PASS: final marker from ring3 code expected=1 actual=1
+CHECK PASS: ring3 requested TBSTOP expected=1 actual=1
+CHECK PASS: ring3 live CS = 0x1003 loaded via recovery GDT page expected=1 actual=1
+CHECK PASS: ring3 live SS = 0x1B expected=1 actual=1
+CHECK PASS: ring3 live ESP = 0x98000 from outer frame expected=1 actual=1
+CHECK PASS: ring3 PUSHFD EFLAGS = 0x202 expected=1 actual=1
+CHECK PASS: ring3 code executed expected=1 actual=1
+CHECK PASS: ring3 stack push/pop works expected=1 actual=1
+CHECK PASS: fix addr var expected=1 actual=1
+CHECK PASS: guest handler ran exactly 14 times expected=1 actual=1
+CHECK PASS: exactly 14 fault/exception events expected=1 actual=1
+CHECK PASS: trace alive expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001274 actual=00001274
+CHECK PASS: ired CR2 exact fault linear address expected=00070000 actual=00070000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0006fffd actual=0006fffd
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=00070000 actual=00070000
+CHECK PASS: handler frame saved EIP expected=00001274 actual=00001274
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0006ffed actual=0006ffed
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0006ffed actual=0006ffed
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=000012d6 actual=000012d6
+CHECK PASS: ired CR2 exact fault linear address expected=00070000 actual=00070000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0006fffc actual=0006fffc
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=00070000 actual=00070000
+CHECK PASS: handler frame saved EIP expected=000012d6 actual=000012d6
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0006ffec actual=0006ffec
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0006ffec actual=0006ffec
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001342 actual=00001342
+CHECK PASS: ired CR2 exact fault linear address expected=00070000 actual=00070000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0006fff8 actual=0006fff8
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=00070000 actual=00070000
+CHECK PASS: handler frame saved EIP expected=00001342 actual=00001342
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0006ffe8 actual=0006ffe8
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0006ffe8 actual=0006ffe8
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=000013b8 actual=000013b8
+CHECK PASS: ired CR2 exact fault linear address expected=00070000 actual=00070000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0006fff4 actual=0006fff4
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=00070000 actual=00070000
+CHECK PASS: handler frame saved EIP expected=000013b8 actual=000013b8
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0006ffe4 actual=0006ffe4
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0006ffe4 actual=0006ffe4
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001438 actual=00001438
+CHECK PASS: ired CR2 exact fault linear address expected=00070000 actual=00070000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0006fff0 actual=0006fff0
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=00070000 actual=00070000
+CHECK PASS: handler frame saved EIP expected=00001438 actual=00001438
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0006ffe0 actual=0006ffe0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0006ffe0 actual=0006ffe0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=000014cc actual=000014cc
+CHECK PASS: ired CR2 exact fault linear address expected=0040f004 actual=0040f004
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=0040f004 actual=0040f004
+CHECK PASS: handler frame saved EIP expected=000014cc actual=000014cc
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=0000152e actual=0000152e
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=0000152e actual=0000152e
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000d actual=0000000d
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000020 actual=00000020
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001590 actual=00001590
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000d actual=0000000d
+CHECK PASS: handler saw error code expected=00000020 actual=00000020
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=00001590 actual=00001590
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: validation fault raised before staging restore (scratch differs) expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000b actual=0000000b
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000028 actual=00000028
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=000015f2 actual=000015f2
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000b actual=0000000b
+CHECK PASS: handler saw error code expected=00000028 actual=00000028
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=000015f2 actual=000015f2
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: validation fault raised before staging restore (scratch differs) expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000d actual=0000000d
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000040 actual=00000040
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001654 actual=00001654
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000d actual=0000000d
+CHECK PASS: handler saw error code expected=00000040 actual=00000040
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=00001654 actual=00001654
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: validation fault raised before staging restore (scratch differs) expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=000016c0 actual=000016c0
+CHECK PASS: ired CR2 exact fault linear address expected=0040f004 actual=0040f004
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=0040f004 actual=0040f004
+CHECK PASS: handler frame saved EIP expected=000016c0 actual=000016c0
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=0000172c actual=0000172c
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=0000172c actual=0000172c
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000c actual=0000000c
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000038 actual=00000038
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001798 actual=00001798
+CHECK PASS: ired CR2 exact fault linear address expected=0040f000 actual=0040f000
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000c actual=0000000c
+CHECK PASS: handler saw error code expected=00000038 actual=00000038
+CHECK PASS: handler saw CR2 expected=0040f000 actual=0040f000
+CHECK PASS: handler frame saved EIP expected=00001798 actual=00001798
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: validation fault raised before staging restore (scratch differs) expected=1 actual=1
+CHECK PASS: iret fault vector expected=0000000e actual=0000000e
+CHECK PASS: iret fault has error code expected=00000001 actual=00000001
+CHECK PASS: iret hand-derived error code (U/W/I and selector bits) expected=00000000 actual=00000000
+CHECK PASS: iret saved EIP is IRET start or fixed retry expected=00001822 actual=00001822
+CHECK PASS: ired CR2 exact fault linear address expected=0040f004 actual=0040f004
+CHECK PASS: fault raised in S_EXC expected=00000006 actual=00000006
+CHECK PASS: fault remains at old CPL0, outer return not committed expected=00000000 actual=00000000
+CHECK PASS: fault CS still handler ring0 selector expected=00000008 actual=00000008
+CHECK PASS: CS base unchanged expected=00000000 actual=00000000
+CHECK PASS: CS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: CS access unchanged expected=0000009a actual=0000009a
+CHECK PASS: CS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: SS still old supervisor data selector expected=00000010 actual=00000010
+CHECK PASS: SS base unchanged expected=00000000 actual=00000000
+CHECK PASS: SS limit unchanged expected=ffffffff actual=ffffffff
+CHECK PASS: SS access unchanged expected=00000092 actual=00000092
+CHECK PASS: SS cache valid unchanged expected=00000001 actual=00000001
+CHECK PASS: ESP unchanged at old frame/stack pointer expected=0008f000 actual=0008f000
+CHECK PASS: EFLAGS unchanged expected=00000202 actual=00000202
+CHECK PASS: EAX sentinel intact expected=11111111 actual=11111111
+CHECK PASS: EBX sentinel intact expected=44444444 actual=44444444
+CHECK PASS: ECX sentinel intact expected=22222222 actual=22222222
+CHECK PASS: EDX sentinel intact expected=33333333 actual=33333333
+CHECK PASS: ESI sentinel intact expected=66666666 actual=66666666
+CHECK PASS: EDI sentinel intact expected=77777777 actual=77777777
+CHECK PASS: EBP sentinel intact expected=55555555 actual=55555555
+CHECK PASS: code32 unchanged expected=00000001 actual=00000001
+CHECK PASS: handler saw vector expected=0000000e actual=0000000e
+CHECK PASS: handler saw error code expected=00000000 actual=00000000
+CHECK PASS: handler saw CR2 expected=0040f004 actual=0040f004
+CHECK PASS: handler frame saved EIP expected=00001822 actual=00001822
+CHECK PASS: handler frame saved CS = ring0 0x08 expected=00000008 actual=00000008
+CHECK PASS: handler frame saved EFLAGS expected=00000202 actual=00000202
+CHECK PASS: handler entry ESP = old ESP - 16 expected=0008eff0 actual=0008eff0
+CHECK PASS: handler live CS ring0 expected=00000008 actual=00000008
+CHECK PASS: handler live SS supervisor expected=00000010 actual=00000010
+CHECK PASS: handler live ESP expected=0008eff0 actual=0008eff0
+CHECK PASS: PF path zero half-commit of IRET staging expected=1 actual=1
+CHECK PASS: PF path arch exactly snapshot expected=1 actual=1
+CHECK PASS: no overflow or fallthrough expected=1 actual=1
+IRETCHECK r3log cs=00001003 ss=0000001b esp=00098000 efl=00000202 magic=52533321 stack=0c0ffee1
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\official_gapfix\work\tb_gapfix.sv:588: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.247 s; speed 4.859 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 8 MB
+CASE PASS iret
+
+--- STDERR ---

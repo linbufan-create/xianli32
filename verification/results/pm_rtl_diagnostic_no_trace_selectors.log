@@ -1,0 +1,29 @@
+PM RTL vs independent SDM golden (narrow ring-0 slice)  time=2026-12-18 22:53:17
+RTL SHA256:
+  2b554a85d1625d826508e15a0a456c0b56a02810b893197eb21faf350edef377  rtl/xianli32_pkg.sv
+  e2719f7436e90bba6ed13ed707d178438545fd78147487de5afa6d3e7f570011  rtl/xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  rtl/xianli32_alu.sv
+  0facd4c073e119f153987ed11969a5991bd5608e6ba110355522ee61a85418d0  rtl/xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  rtl/xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  rtl/xianli32_muldiv.sv
+  efa83512235045cc34e7706897c12b60969ac11ba19c79fc244e06ab2bfa013e  rtl/xianli32_core.sv
+TB  SHA256 c11f7f29e48804d4db0e3697b2ceb9ac802fe86d4603f8ac62436ae917594c3a  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+DIAGNOSTIC ONLY: per-commit selector tokens are omitted; this run cannot certify a pass.
+
+FAIL T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.03s
+     event 22 commit @0000f06f [hlt]: eip expected 0000f06f got 0000f070
+FAIL T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.03s
+     event 46 commit @0000f0e3 [hlt]: eip expected 0000f0e3 got 0000f0e4
+FAIL T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.03s
+     event 32 commit @0000f083 [hlt]: eip expected 0000f083 got 0000f084
+FAIL T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.03s
+     event 22 commit @0000f075 [pop r32]: eflags(mask ffffffff) expected 00000006 got 00000206 (raw got 00000206)
+     event 23 commit @0000f076 [add r32,imm8]: eflags(mask ffffffff) expected 00000016 got 00000216 (raw got 00000216)
+     event 24 commit @0000f079 [push r32]: eflags(mask ffffffff) expected 00000016 got 00000216 (raw got 00000216)
+     event 25 commit @0000f07a [mov r/m32,imm]: eflags(mask ffffffff) expected 00000016 got 00000216 (raw got 00000216)
+     event 30 commit @0000f074 [hlt]: eip expected 0000f074 got 0000f075
+
+SUMMARY passed=0 failed=4 total=4

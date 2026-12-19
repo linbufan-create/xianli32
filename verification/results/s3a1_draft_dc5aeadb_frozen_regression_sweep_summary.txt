@@ -1,0 +1,64 @@
+S3a-1 draft dc5aeadb frozen bundle: independent full scripted regression sweep
+candidate snapshot: snapshots/xianli32_s3a1_draft_dc5aeadb
+top-level SHA256SUMS.txt: dc5aeadbb9a714209cd87a21fb7952b01bf5337481ea4aeb68d74f9bba1c0e2d
+run by verifier on isolated copy only; frozen snapshot/RTL untouched.
+runner: isolated_bundle/scripts/run_regression.ps1
+listed scripts: 36; PASS 34; FAIL 2
+per-script logs archived in: verification/results/s3a1_draft_dc5aeadb_frozen_regression_logs/
+
+RESULT PASS (34):
+lint.ps1
+run_batch1_regression.ps1
+run_batch1_selftest.ps1
+run_batch2_lint.ps1
+run_batch2_neg.ps1
+run_batch2_selftest.ps1
+run_batch3_selftest.ps1
+run_batch4a_neg_selftest.ps1
+run_batch4a_selftest.ps1
+run_batch4b_s1_selftest.ps1
+run_bringup_ram_atomic_test.ps1
+run_cmp8_atomic_test.ps1
+run_core_smoke.ps1
+run_ext_irq_test.ps1
+run_far_flags_test.ps1
+run_hotfix1_test.ps1
+run_m2_selftest.ps1
+run_moffs_selftest.ps1
+run_muldiv_test.ps1
+run_pic8259_test.ps1
+run_pit8254_test.ps1
+run_protected_smoke.ps1
+run_s2v2_mmu_directed.ps1
+run_s3a1_cpu_directed.ps1
+run_s3a1_mmu_directed.ps1
+run_s3a1_s2_tlb_adapt.ps1
+run_s3a1_s2v2_cpu_compat.ps1
+run_s3a1_tlb_unit.ps1
+run_smoke.ps1
+run_soc_irq_test.ps1
+run_soc_smoke.ps1
+run_soc_uart_bootrom_test.ps1
+run_soc_uart_test.ps1
+run_uart_test.ps1
+
+RESULT FAIL (2), both expected consequences of new must-invalidate TLB checked against unmodified walk-only guests/tests:
+
+1) run_batch4b_s2_selftest.ps1
+log: regress_run_batch4b_s2_selftest.log
+tail:
+  CHECK PASS: s2_main ended in S_HALT expected=1 actual=1
+  CHECK FAIL: OBS_SIG success expected=5a5a1234 actual=bad0f00d
+  BATCH4B S2 SELFTEST FAIL failed=1
+The unadapted guest rewrites page tables without CR3 reload/INVLPG. On a real TLB it keeps using stale translations; repeated PFLOG lines end at the same #PF before failure. The adapted guest + refresh-aware TB pass 725 CHECK / 0 FAIL in run_s3a1_s2_tlb_adapt.ps1. The deliberate no-refresh negative control results/s3a1_draft_dc5aeadb_noinvalidate_raw_red.log still shows OBS_SIG success expected=5a5a1234 actual=bad0f00d, confirming the check still catches stale translations.
+
+2) run_s2v2_cpu_directed.ps1
+log: regress_run_s2v2_cpu_directed.log
+tail:
+  CPU_DIRECTED_SUMMARY checks_passed=51 checks_failed=1 io_count=1 exc_seen=1 pf_count=1
+  CPU_DIRECTED_RESULT FAIL
+Only failed assertion:
+  CHECK FAIL: PT0[0x80] read count >= 3 (normal ld read, write, readback)
+This is the obsolete walk-only count assumption. All 51 other functional checks including mapped physical writes, fault rollback, #PF err=3/CR2/EIP and port transaction count passed. TLB-aware compat run passes 56/0 with MONITOR_TLB vpn=00080 pte_reads=1 tlb_fills=1 tlb_lookups=7 tlb_hits=6 tlb_misses=1. Original frozen logs remain untouched in isolated_bundle/logs_s2 and snapshots.
+
+Interpretation: 34/36 PASS at script level, 2/36 FAIL are classified expected-red legacy checks, not unexplained RTL failures and not counted as green original tests. Full bundle script list from verifier run is 36, not a claim about the earlier self-report count. This is draft-stage independent evidence only, not S3a-1 signoff.

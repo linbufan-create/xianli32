@@ -1,0 +1,387 @@
+{
+  "o1_mov_ss_present_readonly": {
+    "actual_error_code": "00000050",
+    "actual_vector": 13,
+    "checks": [
+      [
+        "fault_EIP_f058",
+        true
+      ],
+      [
+        "vector_GP_13_expected",
+        true
+      ],
+      [
+        "has_error_code",
+        true
+      ],
+      [
+        "error_code_0050",
+        true
+      ],
+      [
+        "SS_not_committed_still_0010",
+        true
+      ],
+      [
+        "next_instruction_not_executed_ECX_13572468",
+        true
+      ],
+      [
+        "handler_EBX_reads_pushed_error_50",
+        true
+      ],
+      [
+        "ESP_at_handler_7F0",
+        true
+      ]
+    ],
+    "descriptor": "GDT index10 selector0050 P=1 S=1 type=0000 read-only data DPL0",
+    "expected_error_code": "00000050",
+    "expected_vector": 13,
+    "saved_eip": "0000f058",
+    "ss_after": "0010",
+    "ss_before": "0010"
+  },
+  "o1b_mov_ss_not_present_control": {
+    "actual_error_code": "00000048",
+    "actual_vector": 12,
+    "checks": [
+      [
+        "fault_EIP_f058",
+        true
+      ],
+      [
+        "vector_SS_12_expected",
+        true
+      ],
+      [
+        "has_error_code",
+        true
+      ],
+      [
+        "error_code_0048",
+        true
+      ],
+      [
+        "SS_not_committed_still_0010",
+        true
+      ],
+      [
+        "next_instruction_not_executed_ECX_24681357",
+        true
+      ]
+    ],
+    "descriptor": "GDT index9 selector0048 P=0 S=1 type=0010 rw data DPL0",
+    "expected_error_code": "00000048",
+    "expected_vector": 12,
+    "saved_eip": "0000f058"
+  },
+  "o1c_mov_ss_rpl3_mismatch_gp0020": {
+    "actual_error_code": "00000020",
+    "actual_vector": 13,
+    "checks": [
+      [
+        "fault_EIP_f058",
+        true
+      ],
+      [
+        "vector_GP_13_expected",
+        true
+      ],
+      [
+        "has_error_code",
+        true
+      ],
+      [
+        "error_code_masked_0020",
+        true
+      ],
+      [
+        "SS_not_committed_still_0010",
+        true
+      ],
+      [
+        "EAX_source_preserved_0023",
+        true
+      ],
+      [
+        "handler_EBX_reads_pushed_error_20",
+        true
+      ],
+      [
+        "next_instruction_not_executed_ECX_24681357",
+        true
+      ]
+    ],
+    "descriptor": "GDT index4 selector0023 P=1 writable data DPL0, RPL3 != CPL0",
+    "expected_error_code": "00000020",
+    "expected_vector": 13,
+    "saved_eip": "0000f058",
+    "ss_after": "0010"
+  },
+  "o2_lmsw_000d": {
+    "actual_cr0": "6000001d",
+    "actual_ebx_after_smsw_bx": "0000001d",
+    "actual_low16": "001d",
+    "checks": [
+      [
+        "LMsw_committed_at_f009",
+        true
+      ],
+      [
+        "CR0_full_expected_6000001D",
+        true
+      ],
+      [
+        "CR0_low16_expected_001D",
+        true
+      ],
+      [
+        "SMSW_EBX_expected_0000001D",
+        true
+      ],
+      [
+        "debug_CR0_equals_trace",
+        true
+      ],
+      [
+        "debug_EBX_equals_trace",
+        true
+      ]
+    ],
+    "expected_cr0_contract": "6000001d",
+    "expected_ebx_after_smsw_bx": "0000001d",
+    "expected_low16": "001d"
+  },
+  "o2_matrix": {
+    "o2pm_lmsw_0000": {
+      "actual_cr0": "60000011",
+      "actual_ebx": "00000011",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "all source status bits clear; PE remains 1; ET stays 1",
+      "expected_cr0": "60000011",
+      "expected_ebx": "00000011",
+      "source_bits": "0000"
+    },
+    "o2pm_lmsw_0002": {
+      "actual_cr0": "60000013",
+      "actual_ebx": "00000013",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "MP=1, EM=0, TS=0, PE sticky 1, ET=1",
+      "expected_cr0": "60000013",
+      "expected_ebx": "00000013",
+      "source_bits": "0002"
+    },
+    "o2pm_lmsw_0004": {
+      "actual_cr0": "60000015",
+      "actual_ebx": "00000015",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "MP=0, EM=1, TS=0, PE sticky 1, ET=1",
+      "expected_cr0": "60000015",
+      "expected_ebx": "00000015",
+      "source_bits": "0004"
+    },
+    "o2pm_lmsw_0008": {
+      "actual_cr0": "60000019",
+      "actual_ebx": "00000019",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "MP=0, EM=0, TS=1, PE sticky 1, ET=1",
+      "expected_cr0": "60000019",
+      "expected_ebx": "00000019",
+      "source_bits": "0008"
+    },
+    "o2pm_lmsw_000f": {
+      "actual_cr0": "6000001f",
+      "actual_ebx": "0000001f",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "MP=1, EM=1, TS=1, PE sticky 1, ET=1",
+      "expected_cr0": "6000001f",
+      "expected_ebx": "0000001f",
+      "source_bits": "000f"
+    },
+    "o2pm_lmsw_ffff": {
+      "actual_cr0": "6000001f",
+      "actual_ebx": "0000001f",
+      "checks": [
+        [
+          "no_exception",
+          true
+        ],
+        [
+          "LMSW_at_assembled_label_f053",
+          true
+        ],
+        [
+          "SMSW_at_assembled_label_f056",
+          true
+        ],
+        [
+          "CR0_full",
+          true
+        ],
+        [
+          "CR0_low16",
+          true
+        ],
+        [
+          "CR0_high16_kept_6000",
+          true
+        ],
+        [
+          "SMSW_EBX_D2_zeroext_low16_only",
+          true
+        ]
+      ],
+      "derivation": "source upper/reserved bits ignored; PE/ET sticky; high CR0 preserved",
+      "expected_cr0": "6000001f",
+      "expected_ebx": "0000001f",
+      "source_bits": "ffff"
+    }
+  }
+}

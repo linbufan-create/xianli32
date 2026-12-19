@@ -1,0 +1,50 @@
+== building xianli32_core batch4b s2 selftest bench ==
+g++    verilated.o verilated_dpi.o verilated_timing.o verilated_threads.o Vtb_xianli32_batch4b_s2__ALL.a    -pthread -lpthread -latomic   -o xianli32_batch4b_s2.exe
+rm Vtb_xianli32_batch4b_s2__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_batch4b_s2'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.256 MB sources in 12 modules, into 9.541 MB in 12 C++ files needing 0.010 MB
+- Verilator: Walltime 16.113 s (elab=0.043, cvt=0.973, bld=14.930); cpu 1.109 s on 16 threads; allocated 109.715 MB
+== RUN s2_main (bin bytes=57344, user blob bytes=0) ==
+PFLOG #61 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #62 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #63 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #64 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #65 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #66 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #67 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #68 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #69 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #70 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #71 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #72 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #73 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #74 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #75 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #76 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #77 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #78 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #79 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #80 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #81 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #82 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #83 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #84 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #85 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #86 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #87 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #88 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #89 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #90 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #91 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #92 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #93 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #94 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #95 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+CHECK PASS: s2_main ended in S_HALT expected=1 actual=1
+CHECK FAIL: OBS_SIG success expected=5a5a1234 actual=bad0f00d
+[3615786000] %Fatal: tb_xianli32_batch4b_s2.sv:170: Assertion failed in tb_xianli32_batch4b_s2.eq32
+%Error: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s2.sv:170: Verilog $stop
+Aborting...
+CASE FAIL s2_main rc=1
+BATCH4B S2 SELFTEST FAIL failed=1

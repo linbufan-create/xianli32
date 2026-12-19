@@ -1,0 +1,147 @@
+TLBEV cycle=223 FLUSH_ALL
+TLBEV cycle=183199 FLUSH_ALL
+TLBEV cycle=183254 FLUSH_ALL
+TLBEV cycle=183272 FILL vpn=00001 pfn=00001 rw=1 us=0 repl=0
+TLBEV cycle=183324 FILL vpn=0000b pfn=0000b rw=1 us=0 repl=1
+TLBEV cycle=183357 FILL vpn=00033 pfn=00033 rw=1 us=0 repl=2
+TLBEV cycle=183554 FILL vpn=00414 pfn=00037 rw=0 us=0 repl=3
+TLBEV cycle=183669 FILL vpn=00412 pfn=00035 rw=0 us=1 repl=4
+TLBEV cycle=183763 FILL vpn=00800 pfn=0003e rw=0 us=1 repl=5
+TLBEV cycle=183863 FILL vpn=00413 pfn=00036 rw=1 us=0 repl=6
+TLBEV cycle=183968 FILL vpn=0008f pfn=0008f rw=1 us=0 repl=7
+TLBEV cycle=183989 FILL vpn=00401 pfn=00031 rw=0 us=1 repl=8
+TLBEV cycle=184387 FILL vpn=0000c pfn=0000c rw=1 us=1 repl=9
+TLBEV cycle=184639 FILL vpn=00080 pfn=00080 rw=1 us=0 repl=10
+TLBEV cycle=186255 FILL vpn=0000d pfn=0000d rw=1 us=0 repl=11
+TLBEV cycle=189763 FILL vpn=00415 pfn=00038 rw=1 us=1 repl=12
+TLBEV cycle=190195 FILL vpn=00020 pfn=00020 rw=1 us=0 repl=13
+TLBEV cycle=191514 FILL vpn=00400 pfn=00030 rw=0 us=1 repl=14
+TLBEV cycle=191858 FILL vpn=00411 pfn=00034 rw=1 us=1 repl=15
+TLBEV cycle=192301 FILL vpn=00410 pfn=00033 rw=1 us=1 repl=0
+TLBEV cycle=192778 FILL vpn=00097 pfn=00097 rw=1 us=0 repl=1
+TLBEV cycle=192857 FILL vpn=00001 pfn=00001 rw=1 us=0 repl=2
+TLBEV cycle=192887 FILL vpn=0000b pfn=0000b rw=1 us=0 repl=3
+TLBEV cycle=193515 FILL vpn=00033 pfn=00033 rw=1 us=0 repl=4
+TLBEV cycle=193574 FILL vpn=00412 pfn=00035 rw=0 us=1 repl=5
+TLBEV cycle=195665 FILL vpn=0000a pfn=0000a rw=1 us=0 repl=6
+TLBEV cycle=205686 FILL vpn=00022 pfn=00022 rw=1 us=0 repl=7
+TLBEV cycle=305133 FILL vpn=00081 pfn=00081 rw=1 us=0 repl=8
+SUMMARY test=s2_main_orig_on_tlb_rtl cycles=361575 tr=21038 state=5 sig=bad0f00d pfcount=96 exc_events=97
+PFLOG #0 err=00000003 cr2=00414000 eip=0000133a cs=00000008 efl=00000046 oldesp=ffffffff oldss=ffffffff peek=000000a1 eax=e0010011 ecx=00000000 edx=00000000 ebx=00000000 ebp=00000000 esi=00002a60 edi=0003b000 esp=0008fff0
+PFLOG #1 err=00000003 cr2=00412000 eip=00001380 cs=00000008 efl=00000046 oldesp=ffffffff oldss=ffffffff peek=000000a2 eax=000000a1 ecx=00000000 edx=00000000 ebx=00000000 ebp=00000000 esi=00002a60 edi=0003b000 esp=0008fff0
+PFLOG #2 err=00000003 cr2=00800000 eip=000013c6 cs=00000008 efl=00000046 oldesp=ffffffff oldss=ffffffff peek=000000a3 eax=000000a2 ecx=00000000 edx=00000000 ebx=00000000 ebp=00000000 esi=00002a60 edi=0003b000 esp=0008fff0
+PFLOG #3 err=00000007 cr2=00412000 eip=004000c6 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #4 err=00000007 cr2=00412000 eip=0040017f cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #5 err=00000007 cr2=00412000 eip=0040023d cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=cafebabe ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #6 err=00000007 cr2=00412000 eip=004002f7 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=cafebabe ecx=cccc0003 edx=0badf00d ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #7 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #8 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #9 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #10 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #11 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #12 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #13 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #14 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #15 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #16 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #17 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #18 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #19 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #20 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #21 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #22 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #23 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #24 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #25 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #26 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #27 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #28 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #29 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #30 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #31 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #32 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #33 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #34 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #35 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #36 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #37 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #38 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #39 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #40 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #41 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #42 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #43 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #44 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #45 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #46 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #47 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #48 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #49 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #50 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #51 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #52 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #53 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #54 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #55 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #56 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #57 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #58 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #59 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #60 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #61 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #62 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #63 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #64 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #65 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #66 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #67 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #68 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #69 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #70 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #71 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #72 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #73 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #74 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #75 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #76 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #77 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #78 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #79 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #80 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #81 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #82 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #83 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #84 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #85 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #86 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #87 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #88 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #89 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #90 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #91 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #92 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #93 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #94 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+PFLOG #95 err=00000007 cr2=00412000 eip=004003b1 cs=0000001b efl=00000017 oldesp=00411f00 oldss=00000023 peek=cafebabe eax=aaaa0001 ecx=cccc0003 edx=dddd0004 ebx=bbbb0002 ebp=12340007 esi=eeee0005 edi=ffff0006 esp=00097fe8
+TLB_DUMP tag=HALT cycle=361575 repl=9 valid=ffff pend_valid=0
+TLB_ENTRY tag=HALT idx=0 vpn=00410 pfn=00033 rw=1 us=1
+TLB_ENTRY tag=HALT idx=1 vpn=00097 pfn=00097 rw=1 us=0
+TLB_ENTRY tag=HALT idx=2 vpn=00001 pfn=00001 rw=1 us=0
+TLB_ENTRY tag=HALT idx=3 vpn=0000b pfn=0000b rw=1 us=0
+TLB_ENTRY tag=HALT idx=4 vpn=00033 pfn=00033 rw=1 us=0
+TLB_ENTRY tag=HALT idx=5 vpn=00412 pfn=00035 rw=0 us=1
+TLB_ENTRY tag=HALT idx=6 vpn=0000a pfn=0000a rw=1 us=0
+TLB_ENTRY tag=HALT idx=7 vpn=00022 pfn=00022 rw=1 us=0
+TLB_ENTRY tag=HALT idx=8 vpn=00081 pfn=00081 rw=1 us=0
+TLB_ENTRY tag=HALT idx=9 vpn=0000c pfn=0000c rw=1 us=1
+TLB_ENTRY tag=HALT idx=10 vpn=00080 pfn=00080 rw=1 us=0
+TLB_ENTRY tag=HALT idx=11 vpn=0000d pfn=0000d rw=1 us=0
+TLB_ENTRY tag=HALT idx=12 vpn=00415 pfn=00038 rw=1 us=1
+TLB_ENTRY tag=HALT idx=13 vpn=00020 pfn=00020 rw=1 us=0
+TLB_ENTRY tag=HALT idx=14 vpn=00400 pfn=00030 rw=0 us=1
+TLB_ENTRY tag=HALT idx=15 vpn=00411 pfn=00034 rw=1 us=1
+CHECK PASS: s2_main_orig_on_tlb_rtl ended in S_HALT expected=1 actual=1
+CHECK FAIL: OBS_SIG success expected=5a5a1234 actual=bad0f00d
+[3615786000] %Fatal: tb_xianli32_s3a1_s2_tlb_adapt.sv:170: Assertion failed in tb_xianli32_s3a1_s2_tlb_adapt.eq32
+%Error: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_s3a1_s2_tlb_adapt.sv:170: Verilog $stop
+Aborting...

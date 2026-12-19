@@ -1,0 +1,53 @@
+PM RTL vs independent contract golden (narrow ring-0 slice)  time=2026-12-19 00:50:51
+RTL dir: C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_hotfix1_3222f173\rtl
+RTL SHA256:
+  6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87  xianli32_pkg.sv
+  db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4  xianli32_dec_pkg.sv
+  77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611  xianli32_alu.sv
+  54e841d8066b8df64997e582a1ce37fe8262e2fddcb42c7e231db0b3fc4394dd  xianli32_decoder.sv
+  e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b  xianli32_mem.sv
+  99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63  xianli32_muldiv.sv
+  b09e122147b72f2950c6e4234cf574ea6c6184d3899d0a8deec3d0630e674efa  xianli32_core.sv
+TB  SHA256 950f0aab96900fee25c451f880c49c187572b29c83a9d2f62ad8cfb5cc6afc32  verification/rtl/tb_pm_golden.sv
+Scope: commit events compare eip/raw bytes/GPRs/masked EFLAGS/CR0/CS+SS bases/all selectors/REP;
+exception wire compares vector/error_code/has_error/saved_eip; handler EFLAGS/ESP effects are
+checked through following commits and final frame RAM. DS/ES/FS/GS hidden bases via data values.
+
+PASS T-PM-001_flat_boot  events=23 commit=23 exc=0 time=0.14s
+PASS T-PM-002_segment_caches  events=47 commit=47 exc=0 time=0.13s
+PASS T-PM-003_divide_error_retry  events=33 commit=32 exc=1 time=0.09s
+PASS T-PM-004_invalid_opcode_skip  events=31 commit=30 exc=1 time=0.12s
+PASS T-PM-005_flags_stack  events=64 commit=64 exc=0 time=0.14s
+PASS T-PM-006_software_int  events=45 commit=45 exc=0 time=0.12s
+PASS T-PM-007_gate_failures  events=103 commit=94 exc=9 time=0.08s
+PASS T-PM-008_far_call_ret  events=72 commit=72 exc=0 time=0.06s
+FAIL T-PM-009_far_call_faults  events=114 commit=104 exc=10 time=0.08s
+     event 58 exception: error_code expected 0000000b got 00000008
+     event 59 commit @0000f10f [pop r32]: EAX expected 0000000b got 00000008
+     event 60 commit @0000f110 [pop r32]: EAX expected 0000000b got 00000008
+     event 61 commit @0000f111 [add r/m32,r]: EAX expected 0000000b got 00000008
+     event 62 commit @0000f113 [mov r/m32,r]: EAX expected 0000000b got 00000008
+     event 63 commit @0000f115 [add r32,imm8]: EAX expected 0000000b got 00000008
+     event 64 commit @0000f118 [push r32]: EAX expected 0000000b got 00000008
+     event 65 commit @0000f119 [iretd]: EAX expected 0000000b got 00000008
+     event 66 commit @0000f0ab [mov r/m32,imm]: EAX expected 0000000b got 00000008
+     final RAM 1210 expected 0b got 08 (region 1200+40)
+FAIL T-PM-010_retf_target_faults  events=198 commit=183 exc=15 time=0.07s
+     event 120 exception: error_code expected 00000009 got 00000008
+     event 121 commit @0000f258 [pop r32]: EAX expected 00000009 got 00000008
+     event 122 commit @0000f259 [pop r32]: EAX expected 00000009 got 00000008
+     event 123 commit @0000f25a [add r/m32,r]: EAX expected 00000009 got 00000008
+     event 124 commit @0000f25c [mov r/m32,r]: EAX expected 00000009 got 00000008
+     event 125 commit @0000f25e [add r32,imm8]: EAX expected 00000009 got 00000008
+     event 126 commit @0000f261 [push r32]: EAX expected 00000009 got 00000008
+     event 127 commit @0000f262 [iretd]: EAX expected 00000009 got 00000008
+     event 128 commit @0000f195 [mov r/m32,imm]: EAX expected 00000009 got 00000008
+     event 129 commit @0000f19f [mov r/m32,imm]: EAX expected 00000009 got 00000008
+     ... further event differences suppressed
+     final RAM 1220 expected 09 got 08 (region 1200+60)
+PASS T-PM-011_df_delivered_idt8  events=43 commit=41 exc=2 time=0.08s
+PASS T-PM-012_df_second_gate_invalid  events=28 commit=26 exc=2 time=0.07s
+PASS T-PM-013_soft_gate_to_gp_to_df  events=43 commit=41 exc=2 time=0.06s
+PASS T-PM-014_soft_gate_to_gp_to_df_terminal  events=28 commit=26 exc=2 time=0.08s
+
+SUMMARY passed=12 failed=2 total=14

@@ -1,0 +1,691 @@
+== building xianli32_core batch4a selftest bench ==
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:27:45: Instance has missing pin: 'tlb_valid_o'
+   27 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:45:32: ... Location of port declaration
+   45 |   output logic [15:0]          tlb_valid_o,
+      |                                ^~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.054
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:27:45: Instance has missing pin: 'tlb_pend_valid_o'
+   27 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:46:32: ... Location of port declaration
+   46 |   output logic                 tlb_pend_valid_o
+      |                                ^~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | package xianli32_dec_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module xianli32_alu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_decoder
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mem.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_mem
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   23 | module xianli32_muldiv (
+      |        ^~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_core
+      |        ^~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:8:8: ... Location of module with timescale
+    8 | module tb_xianli32_batch4a;
+      |        ^~~~~~~~~~~~~~~~~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:123:36: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's REPLICATE generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  123 |         rise_marker_log[rise_seen] = {mem[20'hB007], mem[20'hB006], mem[20'hB005], mem[20'hB004]};
+      |                                    ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:247:11: Operator TASKREF 'eq32' expects 32 bits on the Function Argument, but Function Argument's ARRAYSEL generates 1 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  247 |           eq32(exc_has_log[n], 0, "#DE has_error=0");
+      |           ^~~~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:248:11: Operator TASKREF 'eq32' expects 32 bits on the Function Argument, but Function Argument's ARRAYSEL generates 8 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  248 |           eq32(exc_vec_log[n+1], 11, "#DE absent gate derived vector #NP");
+      |           ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:250:11: Operator TASKREF 'eq32' expects 32 bits on the Function Argument, but Function Argument's ARRAYSEL generates 1 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  250 |           eq32(exc_has_log[n+1], 1, "derived #NP has_error=1");
+      |           ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:268:25: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'hb400' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  268 |         base = 20'hB400 + n*32;
+      |                         ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:269:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  269 |         eq32(rd32(base + 0), {24'h0, exc_vec_log[k]}, "handler record vector mirrors hardware event");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:270:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  270 |         eq32(rd32(base + 4), exc_err_log[k], "handler record error mirrors hardware event");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:271:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  271 |         eq32(rd32(base + 8), exc_saved_log[k], "handler record saved EIP mirrors hardware event");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:272:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  272 |         eq32(rd32(base + 12), 32'h1B, "handler record frame CS is ring3 selector");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:273:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  273 |         chk((rd32(base + 20) == 32'h00078000) || (rd32(base + 20) == 32'h00077BF4), "handler record frame user ESP is USER_ESP or scratch ESP");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:273:51: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  273 |         chk((rd32(base + 20) == 32'h00078000) || (rd32(base + 20) == 32'h00077BF4), "handler record frame user ESP is USER_ESP or scratch ESP");
+      |                                                   ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:274:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  274 |         eq32(rd32(base + 24), 32'h23, "handler record frame SS is ring3 selector");
+      |              ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:293:28: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'hb400' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  293 |         eq32(rd32(20'hB400 + n*32 + 0), 13, "ring3 privileged instruction fault vector #GP");
+      |                            ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:293:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  293 |         eq32(rd32(20'hB400 + n*32 + 0), 13, "ring3 privileged instruction fault vector #GP");
+      |              ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:294:28: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'hb400' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  294 |         eq32(rd32(20'hB400 + n*32 + 4), 0, "ring3 privileged instruction fault error 0");
+      |                            ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:294:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  294 |         eq32(rd32(20'hB400 + n*32 + 4), 0, "ring3 privileged instruction fault error 0");
+      |              ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:356:25: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'hb100' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  356 |         base = 20'hB100 + n*32;
+      |                         ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:357:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  357 |         eq32(rd32(base + 4), 32'h1B, "int80 frame record CS");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:358:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  358 |         eq32(rd32(base + 12), 32'h00078000, "int80 frame record user ESP");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:359:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  359 |         eq32(rd32(base + 16), 32'h23, "int80 frame record SS");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:360:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  360 |         eq32(rd32(base + 20), 32'h0008FFEC, "int80 entry ESP (frame at KERNEL_TOP-20)");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:361:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  361 |         eq32(rd32(base + 24), 32'h08, "int80 live CS ring0");
+      |              ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:362:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  362 |         eq32(rd32(base + 28), 32'h10, "int80 live SS ring0");
+      |              ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:372:23: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'hb100' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  372 |       base = 20'hB100 + 11*32;
+      |                       ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:373:29: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  373 |       eq32(rd32(20'h8FFEC), rd32(base + 0), "final stack frame EIP == recorded frame EIP");
+      |                             ^~~~
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:378:12: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  378 |       eq32(rd32(base + 8), 32'h00003202, "final recorded frame EFLAGS");
+      |            ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:381:29: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'h8ff80' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  381 |         eq32(rd32(20'h8FF80 + n*4), 32'hA5A5A5A5, "kernel stack sentinel untouched");
+      |                             ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:381:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  381 |         eq32(rd32(20'h8FF80 + n*4), 32'hA5A5A5A5, "kernel stack sentinel untouched");
+      |              ^~~~
+%Warning-WIDTHEXPAND: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:382:29: Operator ADD expects 32 bits on the LHS, but LHS's CONST '20'h78000' generates 20 bits.
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+  382 |         eq32(rd32(20'h78000 + n*4), 32'h5A5A5A5A, "user stack sentinel untouched");
+      |                             ^
+%Warning-WIDTHTRUNC: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:382:14: Operator FUNCREF 'rd32' expects 20 bits on the Function Argument, but Function Argument's ADD generates 32 bits.
+                                                                                                                                                  : ... note: In instance 'tb_xianli32_batch4a'
+  382 |         eq32(rd32(20'h78000 + n*4), 32'h5A5A5A5A, "user stack sentinel untouched");
+      |              ^~~~
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:10: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:10: 
+  180 |     for (n = 0; n < maxc && !done; n = n + 1) begin
+      |          ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:104:31: ... Location of always_ff write
+  104 |           for (n = 0; n < 48; n = n + 1)
+      |                               ^
+                      ... For warning description see https://verilator.org/warn/MULTIDRIVEN?v=5.054
+                      ... Use "/* verilator lint_off MULTIDRIVEN */" and lint_on around source to disable this message.
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:36: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:36: 
+  180 |     for (n = 0; n < maxc && !done; n = n + 1) begin
+      |                                    ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:10: ... Location of always_ff write
+  180 |     for (n = 0; n < maxc && !done; n = n + 1) begin
+      |          ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:10: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:10: 
+  189 |     for (n = 0; n < exc_seen; n = n + 1)
+      |          ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:180:36: ... Location of always_ff write
+  180 |     for (n = 0; n < maxc && !done; n = n + 1) begin
+      |                                    ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:31: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:31: 
+  189 |     for (n = 0; n < exc_seen; n = n + 1)
+      |                               ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:10: ... Location of always_ff write
+  189 |     for (n = 0; n < exc_seen; n = n + 1)
+      |          ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:12: 
+  192 |       for (n = 0; n < rise_seen; n = n + 1)
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:189:31: ... Location of always_ff write
+  189 |     for (n = 0; n < exc_seen; n = n + 1)
+      |                               ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:34: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:34: 
+  192 |       for (n = 0; n < rise_seen; n = n + 1)
+      |                                  ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:12: ... Location of always_ff write
+  192 |       for (n = 0; n < rise_seen; n = n + 1)
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:14: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:14: 
+  199 |         for (n = 0; n < 48; n = n + 1)
+      |              ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:192:34: ... Location of always_ff write
+  192 |       for (n = 0; n < rise_seen; n = n + 1)
+      |                                  ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:29: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:29: 
+  199 |         for (n = 0; n < 48; n = n + 1)
+      |                             ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:14: ... Location of always_ff write
+  199 |         for (n = 0; n < 48; n = n + 1)
+      |              ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:12: 
+  210 |       for (n = 0; n < rise_seen; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:199:29: ... Location of always_ff write
+  199 |         for (n = 0; n < 48; n = n + 1)
+      |                             ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:34: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:34: 
+  210 |       for (n = 0; n < rise_seen; n = n + 1) begin
+      |                                  ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:12: ... Location of always_ff write
+  210 |       for (n = 0; n < rise_seen; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:12: 
+  232 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:210:34: ... Location of always_ff write
+  210 |       for (n = 0; n < rise_seen; n = n + 1) begin
+      |                                  ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:33: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:33: 
+  232 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |                                 ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:12: ... Location of always_ff write
+  232 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:12: 
+  244 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:232:33: ... Location of always_ff write
+  232 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |                                 ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:33: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:33: 
+  244 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |                                 ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:12: ... Location of always_ff write
+  244 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:12: 
+  266 |       for (n = 0; n < 49; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:244:33: ... Location of always_ff write
+  244 |       for (n = 0; n < exc_seen; n = n + 1) begin
+      |                                 ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:27: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:27: 
+  266 |       for (n = 0; n < 49; n = n + 1) begin
+      |                           ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:12: ... Location of always_ff write
+  266 |       for (n = 0; n < 49; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:12: 
+  292 |       for (n = 22; n <= 39; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:266:27: ... Location of always_ff write
+  266 |       for (n = 0; n < 49; n = n + 1) begin
+      |                           ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:29: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:29: 
+  292 |       for (n = 22; n <= 39; n = n + 1) begin
+      |                             ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:12: ... Location of always_ff write
+  292 |       for (n = 22; n <= 39; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:12: 
+  355 |       for (n = 0; n < 4; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:292:29: ... Location of always_ff write
+  292 |       for (n = 22; n <= 39; n = n + 1) begin
+      |                             ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:26: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:26: 
+  355 |       for (n = 0; n < 4; n = n + 1) begin
+      |                          ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:12: ... Location of always_ff write
+  355 |       for (n = 0; n < 4; n = n + 1) begin
+      |            ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:380:12: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:380:12: 
+  380 |       for (n = 0; n < 16; n = n + 1) begin
+      |            ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:355:26: ... Location of always_ff write
+  355 |       for (n = 0; n < 4; n = n + 1) begin
+      |                          ^
+%Warning-MULTIDRIVEN: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:380:27: Variable also written to in always_ff (IEEE 1800-2023 9.2.2.4): 'n'
+                                                                                                                                                   : ... note: In instance 'tb_xianli32_batch4a'
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:380:27: 
+  380 |       for (n = 0; n < 16; n = n + 1) begin
+      |                           ^
+                      C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:380:12: ... Location of always_ff write
+  380 |       for (n = 0; n < 16; n = n + 1) begin
+      |            ^
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_batch4a__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:32:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_batch4a__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:60:13: warning: 'const char* svDpiVersion()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   60 | const char* svDpiVersion() { return "1800-2005"; }
+      |             ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:65:7: warning: 'svBit svGetBitselBit(const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   65 | svBit svGetBitselBit(const svBitVecVal* sp, int bit) { return VL_BITRSHIFT_W(sp, bit) & 1; }
+      |       ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:66:9: warning: 'svLogic svGetBitselLogic(const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   66 | svLogic svGetBitselLogic(const svLogicVecVal* sp, int bit) {
+      |         ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:73:6: warning: 'void svPutBitselBit(svBitVecVal*, int, svBit)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   73 | void svPutBitselBit(svBitVecVal* dp, int bit, svBit s) {
+      |      ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:76:6: warning: 'void svPutBitselLogic(svLogicVecVal*, int, svLogic)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   76 | void svPutBitselLogic(svLogicVecVal* dp, int bit, svLogic s) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:84:6: warning: 'void svGetPartselBit(svBitVecVal*, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   84 | void svGetPartselBit(svBitVecVal* dp, const svBitVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:108:6: warning: 'void svGetPartselLogic(svLogicVecVal*, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  108 | void svGetPartselLogic(svLogicVecVal* dp, const svLogicVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:134:6: warning: 'void svPutPartselBit(svBitVecVal*, svBitVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  134 | void svPutPartselBit(svBitVecVal* dp, const svBitVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:158:6: warning: 'void svPutPartselLogic(svLogicVecVal*, svLogicVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  158 | void svPutPartselLogic(svLogicVecVal* dp, const svLogicVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:204:5: warning: 'int svLeft(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  204 | int svLeft(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->left(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:205:5: warning: 'int svRight(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  205 | int svRight(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->right(d); }
+      |     ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:206:5: warning: 'int svLow(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  206 | int svLow(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->low(d); }
+      |     ^~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:207:5: warning: 'int svHigh(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  207 | int svHigh(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->high(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:208:5: warning: 'int svIncrement(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  208 | int svIncrement(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->increment(d); }
+      |     ^~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:209:5: warning: 'int svSize(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  209 | int svSize(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->elements(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:210:5: warning: 'int svDimensions(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  210 | int svDimensions(const svOpenArrayHandle h) { return _vl_openhandle_varp(h)->udims(); }
+      |     ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:213:7: warning: 'void* svGetArrayPtr(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  213 | void* svGetArrayPtr(const svOpenArrayHandle h) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:219:5: warning: 'int svSizeOfArray(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  219 | int svSizeOfArray(const svOpenArrayHandle h) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:428:7: warning: 'void* svGetArrElemPtr(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  428 | void* svGetArrElemPtr(const svOpenArrayHandle h, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:452:7: warning: 'void* svGetArrElemPtr1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  452 | void* svGetArrElemPtr1(const svOpenArrayHandle h, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:455:7: warning: 'void* svGetArrElemPtr2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  455 | void* svGetArrElemPtr2(const svOpenArrayHandle h, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:458:7: warning: 'void* svGetArrElemPtr3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  458 | void* svGetArrElemPtr3(const svOpenArrayHandle h, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:462:6: warning: 'void svPutBitArrElemVecVal(svOpenArrayHandle, const svBitVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  462 | void svPutBitArrElemVecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:483:6: warning: 'void svPutBitArrElem1VecVal(svOpenArrayHandle, const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  483 | void svPutBitArrElem1VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:486:6: warning: 'void svPutBitArrElem2VecVal(svOpenArrayHandle, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  486 | void svPutBitArrElem2VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:490:6: warning: 'void svPutBitArrElem3VecVal(svOpenArrayHandle, const svBitVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  490 | void svPutBitArrElem3VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:494:6: warning: 'void svPutLogicArrElemVecVal(svOpenArrayHandle, const svLogicVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  494 | void svPutLogicArrElemVecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:515:6: warning: 'void svPutLogicArrElem1VecVal(svOpenArrayHandle, const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  515 | void svPutLogicArrElem1VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:518:6: warning: 'void svPutLogicArrElem2VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  518 | void svPutLogicArrElem2VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:522:6: warning: 'void svPutLogicArrElem3VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  522 | void svPutLogicArrElem3VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:530:6: warning: 'void svGetBitArrElemVecVal(svBitVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  530 | void svGetBitArrElemVecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:551:6: warning: 'void svGetBitArrElem1VecVal(svBitVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  551 | void svGetBitArrElem1VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:554:6: warning: 'void svGetBitArrElem2VecVal(svBitVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  554 | void svGetBitArrElem2VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:557:6: warning: 'void svGetBitArrElem3VecVal(svBitVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  557 | void svGetBitArrElem3VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:561:6: warning: 'void svGetLogicArrElemVecVal(svLogicVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  561 | void svGetLogicArrElemVecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:582:6: warning: 'void svGetLogicArrElem1VecVal(svLogicVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  582 | void svGetLogicArrElem1VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:585:6: warning: 'void svGetLogicArrElem2VecVal(svLogicVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  585 | void svGetLogicArrElem2VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:588:6: warning: 'void svGetLogicArrElem3VecVal(svLogicVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  588 | void svGetLogicArrElem3VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:593:7: warning: 'svBit svGetBitArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  593 | svBit svGetBitArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:616:7: warning: 'svBit svGetBitArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  616 | svBit svGetBitArrElem1(const svOpenArrayHandle s, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:619:7: warning: 'svBit svGetBitArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  619 | svBit svGetBitArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:622:7: warning: 'svBit svGetBitArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  622 | svBit svGetBitArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:625:9: warning: 'svLogic svGetLogicArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  625 | svLogic svGetLogicArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |         ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:649:9: warning: 'svLogic svGetLogicArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  649 | svLogic svGetLogicArrElem1(const svOpenArrayHandle s, int indx1) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:653:9: warning: 'svLogic svGetLogicArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  653 | svLogic svGetLogicArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:657:9: warning: 'svLogic svGetLogicArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  657 | svLogic svGetLogicArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:662:6: warning: 'void svPutBitArrElem(svOpenArrayHandle, svBit, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  662 | void svPutBitArrElem(const svOpenArrayHandle d, svBit value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:683:6: warning: 'void svPutBitArrElem1(svOpenArrayHandle, svBit, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  683 | void svPutBitArrElem1(const svOpenArrayHandle d, svBit value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:686:6: warning: 'void svPutBitArrElem2(svOpenArrayHandle, svBit, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  686 | void svPutBitArrElem2(const svOpenArrayHandle d, svBit value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:689:6: warning: 'void svPutBitArrElem3(svOpenArrayHandle, svBit, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  689 | void svPutBitArrElem3(const svOpenArrayHandle d, svBit value, int indx1, int indx2, int indx3) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:692:6: warning: 'void svPutLogicArrElem(svOpenArrayHandle, svLogic, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  692 | void svPutLogicArrElem(const svOpenArrayHandle d, svLogic value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:714:6: warning: 'void svPutLogicArrElem1(svOpenArrayHandle, svLogic, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  714 | void svPutLogicArrElem1(const svOpenArrayHandle d, svLogic value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:718:6: warning: 'void svPutLogicArrElem2(svOpenArrayHandle, svLogic, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  718 | void svPutLogicArrElem2(const svOpenArrayHandle d, svLogic value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:722:6: warning: 'void svPutLogicArrElem3(svOpenArrayHandle, svLogic, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  722 | void svPutLogicArrElem3(const svOpenArrayHandle d, svLogic value, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:731:9: warning: 'void* svGetScope()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  731 | svScope svGetScope() {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:740:9: warning: 'void* svSetScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  740 | svScope svSetScope(const svScope scope) {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:748:13: warning: 'const char* svGetNameFromScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  748 | const char* svGetNameFromScope(const svScope scope) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:753:9: warning: 'void* svGetScopeFromName(const char*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  753 | svScope svGetScopeFromName(const char* scopeName) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:758:5: warning: 'int svPutUserData(svScope, void*, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  758 | int svPutUserData(const svScope scope, void* userKey, void* userData) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:763:7: warning: 'void* svGetUserData(svScope, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  763 | void* svGetUserData(const svScope scope, void* userKey) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:767:5: warning: 'int svGetCallerInfo(const char**, int*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  767 | int svGetCallerInfo(const char** fileNamepp, int* lineNumberp) {
+      |     ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:780:5: warning: 'int svGetTime(svScope, svTimeVal*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  780 | int svGetTime(const svScope /*scope*/, svTimeVal* time) {
+      |     ^~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_batch4a'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.245 MB sources in 12 modules, into 8.219 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 15.008 s (elab=0.032, cvt=0.910, bld=13.920); cpu 0.000 s on 16 threads; allocated 102.430 MB
+== RUN ring3 (bin bytes=50286) ==
+SUMMARY test=ring3 cycles=122120 tr=4890 state=5 sig=5a5a1234 marker=00000060 exc_events=50 rises=56
+EXC #0 cycle=16377 vec=13 has_error=1 error_code=00000000 saved_eip=00001414
+EXC #1 cycle=20561 vec=13 has_error=1 error_code=00000000 saved_eip=00001517
+EXC #2 cycle=30892 vec=13 has_error=1 error_code=00000000 saved_eip=000017a6
+EXC #3 cycle=32672 vec=11 has_error=1 error_code=00000040 saved_eip=00001870
+EXC #4 cycle=34467 vec=13 has_error=1 error_code=00000008 saved_eip=0000193a
+EXC #5 cycle=36267 vec=13 has_error=1 error_code=00000008 saved_eip=00001a04
+EXC #6 cycle=38075 vec=13 has_error=1 error_code=00000080 saved_eip=00001ad1
+EXC #7 cycle=39878 vec=13 has_error=1 error_code=00000088 saved_eip=00001b99
+EXC #8 cycle=41693 vec=13 has_error=1 error_code=00000020 saved_eip=00001c63
+EXC #9 cycle=43381 vec=13 has_error=1 error_code=0000040a saved_eip=00001d1c
+EXC #10 cycle=45251 vec=11 has_error=1 error_code=00000412 saved_eip=00001de3
+EXC #11 cycle=47116 vec=13 has_error=1 error_code=0000045a saved_eip=00001eaa
+EXC #12 cycle=48986 vec=11 has_error=1 error_code=00000462 saved_eip=00001f71
+EXC #13 cycle=50854 vec=13 has_error=1 error_code=000007fa saved_eip=00002038
+EXC #14 cycle=52726 vec=13 has_error=1 error_code=00000008 saved_eip=000020ff
+EXC #15 cycle=54608 vec=13 has_error=1 error_code=00000018 saved_eip=000021c6
+EXC #16 cycle=56485 vec=11 has_error=1 error_code=00000048 saved_eip=0000228d
+EXC #17 cycle=58357 vec=13 has_error=1 error_code=00000050 saved_eip=00002354
+EXC #18 cycle=60224 vec=11 has_error=1 error_code=00000040 saved_eip=0000241b
+EXC #19 cycle=62094 vec=13 has_error=1 error_code=00000100 saved_eip=000024e2
+EXC #20 cycle=63944 vec=13 has_error=1 error_code=00000000 saved_eip=000025a9
+EXC #21 cycle=65800 vec=0 has_error=0 error_code=00000000 saved_eip=0000266c
+EXC #22 cycle=65814 vec=11 has_error=1 error_code=00000002 saved_eip=0000266c
+EXC #23 cycle=69903 vec=13 has_error=1 error_code=00000000 saved_eip=0000276b
+EXC #24 cycle=71502 vec=13 has_error=1 error_code=00000000 saved_eip=000027fd
+EXC #25 cycle=73080 vec=13 has_error=1 error_code=00000000 saved_eip=0000288f
+EXC #26 cycle=74674 vec=13 has_error=1 error_code=00000000 saved_eip=00002920
+EXC #27 cycle=76273 vec=13 has_error=1 error_code=00000000 saved_eip=000029b7
+EXC #28 cycle=77879 vec=13 has_error=1 error_code=00000000 saved_eip=00002a50
+EXC #29 cycle=79490 vec=13 has_error=1 error_code=00000000 saved_eip=00002ae5
+EXC #30 cycle=81089 vec=13 has_error=1 error_code=00000000 saved_eip=00002b78
+EXC #31 cycle=82689 vec=13 has_error=1 error_code=00000000 saved_eip=00002c0a
+EXC #32 cycle=84297 vec=13 has_error=1 error_code=00000000 saved_eip=00002ca6
+EXC #33 cycle=85950 vec=13 has_error=1 error_code=00000000 saved_eip=00002d52
+EXC #34 cycle=87598 vec=13 has_error=1 error_code=00000000 saved_eip=00002dfe
+EXC #35 cycle=89269 vec=13 has_error=1 error_code=00000000 saved_eip=00002ead
+EXC #36 cycle=90930 vec=13 has_error=1 error_code=00000000 saved_eip=00002f5c
+EXC #37 cycle=92596 vec=13 has_error=1 error_code=00000000 saved_eip=0000300b
+EXC #38 cycle=94292 vec=13 has_error=1 error_code=00000000 saved_eip=000030c4
+EXC #39 cycle=96058 vec=13 has_error=1 error_code=00000000 saved_eip=00003189
+EXC #40 cycle=97771 vec=13 has_error=1 error_code=00000000 saved_eip=00003241
+EXC #41 cycle=102145 vec=13 has_error=1 error_code=00000010 saved_eip=0000337c
+EXC #42 cycle=103837 vec=13 has_error=1 error_code=00000058 saved_eip=0000342b
+EXC #43 cycle=105524 vec=11 has_error=1 error_code=00000060 saved_eip=000034da
+EXC #44 cycle=107211 vec=13 has_error=1 error_code=00000018 saved_eip=00003589
+EXC #45 cycle=109277 vec=12 has_error=1 error_code=00000010 saved_eip=0000369b
+EXC #46 cycle=111002 vec=12 has_error=1 error_code=00000060 saved_eip=00003753
+EXC #47 cycle=112689 vec=12 has_error=1 error_code=00000068 saved_eip=00003802
+EXC #48 cycle=114386 vec=12 has_error=1 error_code=00000018 saved_eip=000038b1
+EXC #49 cycle=116059 vec=12 has_error=1 error_code=00000000 saved_eip=0000395e
+RISE_COUNTS m00=2 m50=3 m51=1 m52=1 m53=1 m60=48 other=0
+EXC_HIST vec0=1 vec11=7 vec12=5 vec13=37
+BATCH4A_CHECK test=ring3 PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:418: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.262 s; speed 4.658 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+CASE PASS ring3
+== RUN tss (bin bytes=49670) ==
+SUMMARY test=tss cycles=4266 tr=190 state=5 sig=5a5a1234 marker=0000000b exc_events=4 rises=2
+EXC #0 cycle=1132 vec=10 has_error=1 error_code=00000030 saved_eip=000010a8
+EXC #1 cycle=1835 vec=13 has_error=1 error_code=00000038 saved_eip=000010be
+EXC #2 cycle=2538 vec=13 has_error=1 error_code=00000040 saved_eip=000010d1
+EXC #3 cycle=3236 vec=11 has_error=1 error_code=00000048 saved_eip=000010e4
+BATCH4A_CHECK test=tss PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4a.sv:418: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 43us; walltime 0.025 s; speed 1.735 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+CASE PASS tss
+BATCH4A SELFTEST PASS

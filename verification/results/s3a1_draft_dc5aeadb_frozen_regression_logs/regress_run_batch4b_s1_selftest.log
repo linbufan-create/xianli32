@@ -1,0 +1,2344 @@
+== building xianli32_core batch4b s1 selftest bench ==
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:30:45: Instance has missing pin: 'tlb_valid_o'
+   30 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:45:32: ... Location of port declaration
+   45 |   output logic [15:0]          tlb_valid_o,
+      |                                ^~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.054
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:30:45: Instance has missing pin: 'tlb_pend_valid_o'
+   30 |   xianli32_core #(.TRACE_LEVEL(TRACE_FULL)) dut (
+      |                                             ^~~
+                     C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:46:32: ... Location of port declaration
+   46 |   output logic                 tlb_pend_valid_o
+      |                                ^~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package xianli32_pkg;
+      |         ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.054
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    4 | package xianli32_dec_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module xianli32_alu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_decoder
+      |        ^~~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mem.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | module xianli32_mem
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   23 | module xianli32_muldiv (
+      |        ^~~~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_mmu.sv:34:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   34 | module xianli32_mmu
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_tlb.sv:25:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   25 | module xianli32_tlb #(
+      |        ^~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module xianli32_core
+      |        ^~~~~~~~~~~~~
+                       C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:9:8: ... Location of module with timescale
+    9 | module tb_xianli32_batch4b_s1;
+      |        ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78: warning: "STDOUT_FILENO" redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      | 
+In file included from C:/Strawberry/c/x86_64-w64-mingw32/include/locale.h:12,
+                 from C:/Strawberry/c/include/c++/13.2.0/clocale:42,
+                 from C:/Strawberry/c/include/c++/13.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/Strawberry/c/include/c++/13.2.0/bits/localefwd.h:40,
+                 from C:/Strawberry/c/include/c++/13.2.0/string:45,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:71: note: this is the location of the previous definition
+   71 | #define STDOUT_FILENO   1
+      | 
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79: warning: "STDERR_FILENO" redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      | 
+C:/Strawberry/c/x86_64-w64-mingw32/include/stdio.h:72: note: this is the location of the previous definition
+   72 | #define STDERR_FILENO   2
+      | 
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_batch4b_s1__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:32:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+In file included from C:\msys64\ucrt64\share\verilator/include/verilated_dpi.h:34,
+                 from Vtb_xianli32_batch4b_s1__pch.h:21:
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:147:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  147 | XXTERN typedef void* svScope;
+      |                      ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/vltstd/svdpi.h:150:22: warning: 'dllimport' attribute ignored [-Wattributes]
+  150 | XXTERN typedef void* svOpenArrayHandle;
+      |                      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:60:13: warning: 'const char* svDpiVersion()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   60 | const char* svDpiVersion() { return "1800-2005"; }
+      |             ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:65:7: warning: 'svBit svGetBitselBit(const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   65 | svBit svGetBitselBit(const svBitVecVal* sp, int bit) { return VL_BITRSHIFT_W(sp, bit) & 1; }
+      |       ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:66:9: warning: 'svLogic svGetBitselLogic(const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   66 | svLogic svGetBitselLogic(const svLogicVecVal* sp, int bit) {
+      |         ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:73:6: warning: 'void svPutBitselBit(svBitVecVal*, int, svBit)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   73 | void svPutBitselBit(svBitVecVal* dp, int bit, svBit s) {
+      |      ^~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:76:6: warning: 'void svPutBitselLogic(svLogicVecVal*, int, svLogic)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   76 | void svPutBitselLogic(svLogicVecVal* dp, int bit, svLogic s) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:84:6: warning: 'void svGetPartselBit(svBitVecVal*, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+   84 | void svGetPartselBit(svBitVecVal* dp, const svBitVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:108:6: warning: 'void svGetPartselLogic(svLogicVecVal*, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  108 | void svGetPartselLogic(svLogicVecVal* dp, const svLogicVecVal* sp, int lsb, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:134:6: warning: 'void svPutPartselBit(svBitVecVal*, svBitVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  134 | void svPutPartselBit(svBitVecVal* dp, const svBitVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:158:6: warning: 'void svPutPartselLogic(svLogicVecVal*, svLogicVecVal, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  158 | void svPutPartselLogic(svLogicVecVal* dp, const svLogicVecVal s, int lbit, int width) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:204:5: warning: 'int svLeft(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  204 | int svLeft(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->left(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:205:5: warning: 'int svRight(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  205 | int svRight(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->right(d); }
+      |     ^~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:206:5: warning: 'int svLow(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  206 | int svLow(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->low(d); }
+      |     ^~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:207:5: warning: 'int svHigh(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  207 | int svHigh(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->high(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:208:5: warning: 'int svIncrement(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  208 | int svIncrement(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->increment(d); }
+      |     ^~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:209:5: warning: 'int svSize(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  209 | int svSize(const svOpenArrayHandle h, int d) { return _vl_openhandle_varp(h)->elements(d); }
+      |     ^~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:210:5: warning: 'int svDimensions(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  210 | int svDimensions(const svOpenArrayHandle h) { return _vl_openhandle_varp(h)->udims(); }
+      |     ^~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:213:7: warning: 'void* svGetArrayPtr(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  213 | void* svGetArrayPtr(const svOpenArrayHandle h) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:219:5: warning: 'int svSizeOfArray(svOpenArrayHandle)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  219 | int svSizeOfArray(const svOpenArrayHandle h) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:428:7: warning: 'void* svGetArrElemPtr(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  428 | void* svGetArrElemPtr(const svOpenArrayHandle h, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:452:7: warning: 'void* svGetArrElemPtr1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  452 | void* svGetArrElemPtr1(const svOpenArrayHandle h, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:455:7: warning: 'void* svGetArrElemPtr2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  455 | void* svGetArrElemPtr2(const svOpenArrayHandle h, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:458:7: warning: 'void* svGetArrElemPtr3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  458 | void* svGetArrElemPtr3(const svOpenArrayHandle h, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:462:6: warning: 'void svPutBitArrElemVecVal(svOpenArrayHandle, const svBitVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  462 | void svPutBitArrElemVecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:483:6: warning: 'void svPutBitArrElem1VecVal(svOpenArrayHandle, const svBitVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  483 | void svPutBitArrElem1VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:486:6: warning: 'void svPutBitArrElem2VecVal(svOpenArrayHandle, const svBitVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  486 | void svPutBitArrElem2VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:490:6: warning: 'void svPutBitArrElem3VecVal(svOpenArrayHandle, const svBitVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  490 | void svPutBitArrElem3VecVal(const svOpenArrayHandle d, const svBitVecVal* s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:494:6: warning: 'void svPutLogicArrElemVecVal(svOpenArrayHandle, const svLogicVecVal*, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  494 | void svPutLogicArrElemVecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:515:6: warning: 'void svPutLogicArrElem1VecVal(svOpenArrayHandle, const svLogicVecVal*, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  515 | void svPutLogicArrElem1VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:518:6: warning: 'void svPutLogicArrElem2VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  518 | void svPutLogicArrElem2VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:522:6: warning: 'void svPutLogicArrElem3VecVal(svOpenArrayHandle, const svLogicVecVal*, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  522 | void svPutLogicArrElem3VecVal(const svOpenArrayHandle d, const svLogicVecVal* s, int indx1,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:530:6: warning: 'void svGetBitArrElemVecVal(svBitVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  530 | void svGetBitArrElemVecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:551:6: warning: 'void svGetBitArrElem1VecVal(svBitVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  551 | void svGetBitArrElem1VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:554:6: warning: 'void svGetBitArrElem2VecVal(svBitVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  554 | void svGetBitArrElem2VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:557:6: warning: 'void svGetBitArrElem3VecVal(svBitVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  557 | void svGetBitArrElem3VecVal(svBitVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:561:6: warning: 'void svGetLogicArrElemVecVal(svLogicVecVal*, svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  561 | void svGetLogicArrElemVecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:582:6: warning: 'void svGetLogicArrElem1VecVal(svLogicVecVal*, svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  582 | void svGetLogicArrElem1VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:585:6: warning: 'void svGetLogicArrElem2VecVal(svLogicVecVal*, svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  585 | void svGetLogicArrElem2VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:588:6: warning: 'void svGetLogicArrElem3VecVal(svLogicVecVal*, svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  588 | void svGetLogicArrElem3VecVal(svLogicVecVal* d, const svOpenArrayHandle s, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:593:7: warning: 'svBit svGetBitArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  593 | svBit svGetBitArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |       ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:616:7: warning: 'svBit svGetBitArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  616 | svBit svGetBitArrElem1(const svOpenArrayHandle s, int indx1) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:619:7: warning: 'svBit svGetBitArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  619 | svBit svGetBitArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:622:7: warning: 'svBit svGetBitArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  622 | svBit svGetBitArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |       ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:625:9: warning: 'svLogic svGetLogicArrElem(svOpenArrayHandle, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  625 | svLogic svGetLogicArrElem(const svOpenArrayHandle s, int indx1, ...) {
+      |         ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:649:9: warning: 'svLogic svGetLogicArrElem1(svOpenArrayHandle, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  649 | svLogic svGetLogicArrElem1(const svOpenArrayHandle s, int indx1) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:653:9: warning: 'svLogic svGetLogicArrElem2(svOpenArrayHandle, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  653 | svLogic svGetLogicArrElem2(const svOpenArrayHandle s, int indx1, int indx2) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:657:9: warning: 'svLogic svGetLogicArrElem3(svOpenArrayHandle, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  657 | svLogic svGetLogicArrElem3(const svOpenArrayHandle s, int indx1, int indx2, int indx3) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:662:6: warning: 'void svPutBitArrElem(svOpenArrayHandle, svBit, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  662 | void svPutBitArrElem(const svOpenArrayHandle d, svBit value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:683:6: warning: 'void svPutBitArrElem1(svOpenArrayHandle, svBit, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  683 | void svPutBitArrElem1(const svOpenArrayHandle d, svBit value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:686:6: warning: 'void svPutBitArrElem2(svOpenArrayHandle, svBit, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  686 | void svPutBitArrElem2(const svOpenArrayHandle d, svBit value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:689:6: warning: 'void svPutBitArrElem3(svOpenArrayHandle, svBit, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  689 | void svPutBitArrElem3(const svOpenArrayHandle d, svBit value, int indx1, int indx2, int indx3) {
+      |      ^~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:692:6: warning: 'void svPutLogicArrElem(svOpenArrayHandle, svLogic, int, ...)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  692 | void svPutLogicArrElem(const svOpenArrayHandle d, svLogic value, int indx1, ...) {
+      |      ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:714:6: warning: 'void svPutLogicArrElem1(svOpenArrayHandle, svLogic, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  714 | void svPutLogicArrElem1(const svOpenArrayHandle d, svLogic value, int indx1) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:718:6: warning: 'void svPutLogicArrElem2(svOpenArrayHandle, svLogic, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  718 | void svPutLogicArrElem2(const svOpenArrayHandle d, svLogic value, int indx1, int indx2) {
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:722:6: warning: 'void svPutLogicArrElem3(svOpenArrayHandle, svLogic, int, int, int)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  722 | void svPutLogicArrElem3(const svOpenArrayHandle d, svLogic value, int indx1, int indx2,
+      |      ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:731:9: warning: 'void* svGetScope()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  731 | svScope svGetScope() {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:740:9: warning: 'void* svSetScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  740 | svScope svSetScope(const svScope scope) {
+      |         ^~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:748:13: warning: 'const char* svGetNameFromScope(svScope)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  748 | const char* svGetNameFromScope(const svScope scope) {
+      |             ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:753:9: warning: 'void* svGetScopeFromName(const char*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  753 | svScope svGetScopeFromName(const char* scopeName) {
+      |         ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:758:5: warning: 'int svPutUserData(svScope, void*, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  758 | int svPutUserData(const svScope scope, void* userKey, void* userData) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:763:7: warning: 'void* svGetUserData(svScope, void*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  763 | void* svGetUserData(const svScope scope, void* userKey) {
+      |       ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:767:5: warning: 'int svGetCallerInfo(const char**, int*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  767 | int svGetCallerInfo(const char** fileNamepp, int* lineNumberp) {
+      |     ^~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:780:5: warning: 'int svGetTime(svScope, svTimeVal*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  780 | int svGetTime(const svScope /*scope*/, svTimeVal* time) {
+      |     ^~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:790:5: warning: 'int svGetTimeUnit(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  790 | int svGetTimeUnit(const svScope scope, int32_t* time_unit) {
+      |     ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:801:5: warning: 'int svGetTimePrecision(svScope, int32_t*)' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  801 | int svGetTimePrecision(const svScope /*scope*/, int32_t* time_precision) {
+      |     ^~~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:810:5: warning: 'int svIsDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  810 | int svIsDisabledState() {
+      |     ^~~~~~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated_dpi.cpp:814:6: warning: 'void svAckDisabledState()' redeclared without dllimport attribute: previous dllimport ignored [-Wattributes]
+  814 | void svAckDisabledState() {
+      |      ^~~~~~~~~~~~~~~~~~
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_batch4b_s1'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 1.258 MB sources in 12 modules, into 8.847 MB in 11 C++ files needing 0.010 MB
+- Verilator: Walltime 15.532 s (elab=0.037, cvt=1.021, bld=14.327); cpu 0.000 s on 16 threads; allocated 106.055 MB
+== RUN basic (bin bytes=51206) ==
+SUMMARY test=basic cycles=131295 tr=10080 state=5 sig=5a5a1234 marker=000000ee exc_events=8 obs_cnt=8 io_count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=5610 value=00000000
+MARKER #2 cycle=117678 value=00000001
+MARKER #3 cycle=118913 value=00000002
+MARKER #4 cycle=121880 value=00000003
+MARKER #5 cycle=122402 value=00000004
+MARKER #6 cycle=124069 value=00000005
+MARKER #7 cycle=128075 value=00000006
+MARKER #8 cycle=130603 value=00000007
+MARKER #9 cycle=131194 value=00000008
+MARKER #10 cycle=131262 value=000000ee
+EXCTRACE #0 cycle=119638 vec=13 has_error=1 error_code=00000000 saved_eip=00001383
+EXCTRACE #1 cycle=120712 vec=13 has_error=1 error_code=00000000 saved_eip=000013ac
+EXCTRACE #2 cycle=122430 vec=14 has_error=1 error_code=00000003 saved_eip=00001455
+EXCTRACE #3 cycle=124179 vec=13 has_error=1 error_code=00000000 saved_eip=000014fe
+EXCTRACE #4 cycle=125221 vec=13 has_error=1 error_code=00000000 saved_eip=00001527
+EXCTRACE #5 cycle=126259 vec=13 has_error=1 error_code=00000000 saved_eip=00001550
+EXCTRACE #6 cycle=128267 vec=13 has_error=1 error_code=00000000 saved_eip=00001634
+EXCTRACE #7 cycle=129371 vec=14 has_error=1 error_code=00000003 saved_eip=00001660
+PFLOG #0 vec=13 err=00000000 cr2=00000000 saved_eip=00001383
+PFLOG #1 vec=13 err=00000000 cr2=00000000 saved_eip=000013ac
+PFLOG #2 vec=14 err=00000003 cr2=00450010 saved_eip=00001455
+PFLOG #3 vec=13 err=00000000 cr2=00450010 saved_eip=000014fe
+PFLOG #4 vec=13 err=00000000 cr2=00450010 saved_eip=00001527
+PFLOG #5 vec=13 err=00000000 cr2=00450010 saved_eip=00001550
+PFLOG #6 vec=13 err=00000000 cr2=12345678 saved_eip=00001634
+PFLOG #7 vec=14 err=00000003 cr2=00450020 saved_eip=00001660
+CHECK PASS: basic ended in S_HALT expected=1 actual=1
+CHECK PASS: basic OBS_SIG success expected=5a5a1234 actual=5a5a1234
+CHECK PASS: basic marker writes observed expected=1 actual=1
+CHECK PASS: basic final marker EE expected=000000ee actual=000000ee
+CHECK PASS: basic marker count expected=1 actual=1
+CHECK PASS: marker[0] init expected=00000000 actual=00000000
+CHECK PASS: marker[1] after PG enable expected=00000000 actual=00000000
+CHECK PASS: marker[2] after basic identity ops expected=00000001 actual=00000001
+CHECK PASS: marker[3] after CR3 roots expected=00000002 actual=00000002
+CHECK PASS: marker[4] before RO fault expected=00000003 actual=00000003
+CHECK PASS: marker[5] after A/D pages expected=00000004 actual=00000004
+CHECK PASS: marker[6] after CR0 rules expected=00000005 actual=00000005
+CHECK PASS: marker[7] before remap expected=00000006 actual=00000006
+CHECK PASS: marker[8] after remap expected=00000007 actual=00000007
+CHECK PASS: marker[9] pre-final expected=00000008 actual=00000008
+CHECK PASS: marker[10] final expected=000000ee actual=000000ee
+CHECK PASS: CR0 after boot PE (reset 0x60000010 | PE) expected=60000011 actual=60000011
+CHECK PASS: CR2 reset value expected=00000000 actual=00000000
+CHECK PASS: CR3 reset value expected=00000000 actual=00000000
+CHECK PASS: CR0 after PG enable (PG=1,PE=1,WP=0) expected=e0000011 actual=e0000011
+CHECK PASS: identity ALU loop sum 1..10 expected=00000037 actual=00000037
+CHECK PASS: identity CALL/RET stack expected=22334455 actual=22334455
+CHECK PASS: identity REP MOVSD dest dword expected=10203040 actual=10203040
+CHECK PASS: identity REP MOVSD dest dword expected=11213141 actual=11213141
+CHECK PASS: identity REP MOVSD dest dword expected=12223242 actual=12223242
+CHECK PASS: identity REP MOVSD dest dword expected=13233343 actual=13233343
+CHECK PASS: identity REP MOVSD dest dword expected=14243444 actual=14243444
+CHECK PASS: identity REP MOVSD dest dword expected=15253545 actual=15253545
+CHECK PASS: identity REP MOVSD dest dword expected=16263646 actual=16263646
+CHECK PASS: identity REP MOVSD dest dword expected=17273747 actual=17273747
+CHECK PASS: CR3 root A readback expected=00020000 actual=00020000
+CHECK PASS: root A linear 0x00420000 -> phys 0x32000 expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: root A same-value CR3 reload x2 keeps mapping expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR3 root B readback expected=00024000 actual=00024000
+CHECK PASS: root B linear 0x00420000 -> phys 0x33000 expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: root B same-value CR3 reload keeps mapping expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: root B INVLPG no-op mapping stable expected=bbbbbbbb actual=bbbbbbbb
+CHECK PASS: CR3 unchanged after reserved bit5 #GP expected=00024000 actual=00024000
+CHECK PASS: CR3 unchanged after reserved bit11 #GP expected=00024000 actual=00024000
+CHECK PASS: CR3 bits4:3 stored, low bits zero, root aligned expected=00020008 actual=00020008
+CHECK PASS: switch back root A sees A data expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: root B write landed in phys 0x33004 expected=0b0b0b0b actual=0b0b0b0b
+CHECK PASS: root A phys 0x32004 untouched by root B write expected=00000000 actual=00000000
+CHECK PASS: WP=0 ring0 write to RO present page succeeds expected=aabbccdd actual=aabbccdd
+CHECK PASS: RO PTE after WP=0 write (D not set) expected=00035021 actual=00035021
+CHECK PASS: RO page physical write visible expected=aabbccdd actual=aabbccdd
+CHECK PASS: CR0 WP=1 set expected=e0010011 actual=e0010011
+CHECK PASS: WP=1 read of RO page succeeds expected=aabbccdd actual=aabbccdd
+CHECK PASS: WP=1 RO write fault left memory unchanged expected=aabbccdd actual=aabbccdd
+CHECK PASS: RO PTE after WP=1 fault unchanged expected=00035021 actual=00035021
+CHECK PASS: CR0 WP cleared expected=e0000011 actual=e0000011
+CHECK PASS: RO page physical value unchanged expected=aabbccdd actual=aabbccdd
+CHECK PASS: A/D preset PTE page read works expected=13579bdf actual=13579bdf
+CHECK PASS: A/D preset PTE page write readback expected=600df00d actual=600df00d
+CHECK PASS: A/D preset PTE unchanged after rw expected=00034063 actual=00034063
+CHECK PASS: A/D page physical write visible expected=600df00d actual=600df00d
+CHECK PASS: U/S=1 page readable at CPL0 expected=0000c0de actual=0000c0de
+CHECK PASS: U/S=1 RW page writable at CPL0 expected=0000beef actual=0000beef
+CHECK PASS: A=0,D=0 U/S PTE unchanged after rw expected=00039007 actual=00039007
+CHECK PASS: U/S=1 RW page written under WP=1 by ring0 expected=12345678 actual=12345678
+CHECK PASS: user page physical write visible expected=12345678 actual=12345678
+CHECK PASS: CR0 unchanged after reserved bit6 #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 unchanged after PG=1&&PE=0 #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 unchanged after oldPG&&!newPE #GP expected=e0000011 actual=e0000011
+CHECK PASS: CR0 legal direct write with WP=1 expected=e0010011 actual=e0010011
+CHECK PASS: CR0 legal clear PG keeping WP expected=60010011 actual=60010011
+CHECK PASS: unpaged flat read/write works after PG cleared expected=0f0f0f0f actual=0f0f0f0f
+CHECK PASS: CR0 re-enable PG expected=e0010011 actual=e0010011
+CHECK PASS: paging remap active after PG re-enable expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR0 legal clear WP direct write expected=e0000011 actual=e0000011
+CHECK PASS: LMSW 0x0005: bits3:1=010, PE sticky, bit4 kept, PG/WP kept expected=e0000015 actual=e0000015
+CHECK PASS: LMSW 0x0000: PE sticky, PG/WP kept expected=e0000011 actual=e0000011
+CHECK PASS: SMSW low 16 bits of CR0 expected=00000011 actual=00000011
+CHECK PASS: CR0 final restored state expected=e0000011 actual=e0000011
+CHECK PASS: paging still active after LMSW expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: CR2 retains #PF address across three #GP faults expected=00450010 actual=00450010
+CHECK PASS: MOV CR2 write stores raw value expected=12345678 actual=12345678
+CHECK PASS: CR2 unchanged by later #GP expected=12345678 actual=12345678
+CHECK PASS: CR2 updated by #PF to faulting linear address expected=00450020 actual=00450020
+CHECK PASS: second RO fault left memory unchanged expected=cccccccc actual=cccccccc
+CHECK PASS: CR3 final root A expected=00020000 actual=00020000
+CHECK PASS: RO PTE final unchanged (D never set) expected=00035021 actual=00035021
+CHECK PASS: remap blob read phys 0x32000 and wrote 0x32010 expected=bbbbcccc actual=bbbbcccc
+CHECK PASS: remap blob stack push/pop at remapped linear stack expected=55667788 actual=55667788
+CHECK PASS: remap blob ESP inside linear 0x00410000 page expected=00410020 actual=00410020
+CHECK PASS: remap stack push landed at physical 0x3101C expected=55667788 actual=55667788
+CHECK PASS: remap data write physical 0x32010 expected=bbbbcccc actual=bbbbcccc
+CHECK PASS: remap data source physical 0x32000 unchanged expected=aaaaaaaa actual=aaaaaaaa
+CHECK PASS: remap recorded ESP physical 0x32018 expected=00410020 actual=00410020
+CHECK PASS: remap stack above ESP untouched expected=00000000 actual=00000000
+CHECK PASS: basic exception log count expected=00000008 actual=00000008
+CHECK PASS: basic hardware exception-trace event count expected=00000008 actual=00000008
+CHECK PASS: exc0 vec #GP expected=0000000d actual=0000000d
+CHECK PASS: exc0 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc0 CR2 still reset 0 expected=00000000 actual=00000000
+CHECK PASS: exc0 saved EIP == mov cr3 instr start (bit5) expected=00001383 actual=00001383
+CHECK PASS: exc0 expected EIP label sane expected=1 actual=1
+CHECK PASS: exc1 vec #GP expected=0000000d actual=0000000d
+CHECK PASS: exc1 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc1 CR2 still reset 0 expected=00000000 actual=00000000
+CHECK PASS: exc1 saved EIP == mov cr3 instr start (bit11) expected=000013ac actual=000013ac
+CHECK PASS: exc1 second mov cr3 later than first expected=1 actual=1
+CHECK PASS: exc2 vec #PF expected=0000000e actual=0000000e
+CHECK PASS: exc2 error P=1 W=1 RSVD=0 expected=00000003 actual=00000003
+CHECK PASS: exc2 CR2 exact RO write line expected=00450010 actual=00450010
+CHECK PASS: exc2 saved EIP == mov [RO] instr start expected=00001455 actual=00001455
+CHECK PASS: exc3 vec #GP CR0 bit6 expected=0000000d actual=0000000d
+CHECK PASS: exc3 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc3 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc3 saved EIP == mov cr0 instr start expected=000014fe actual=000014fe
+CHECK PASS: exc4 vec #GP PG=1&&PE=0 expected=0000000d actual=0000000d
+CHECK PASS: exc4 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc4 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc4 saved EIP == mov cr0 instr start expected=00001527 actual=00001527
+CHECK PASS: exc5 vec #GP oldPG&&!newPE expected=0000000d actual=0000000d
+CHECK PASS: exc5 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc5 CR2 preserved across #GP expected=00450010 actual=00450010
+CHECK PASS: exc5 saved EIP == mov cr0 instr start expected=00001550 actual=00001550
+CHECK PASS: exc6 vec #GP CR0 bad after CR2 write expected=0000000d actual=0000000d
+CHECK PASS: exc6 error code 0 expected=00000000 actual=00000000
+CHECK PASS: exc6 CR2 holds MOV CR2 value, not changed by #GP expected=12345678 actual=12345678
+CHECK PASS: exc6 saved EIP == mov cr0 instr start expected=00001634 actual=00001634
+CHECK PASS: exc7 vec #PF RO write 0x00450020 expected=0000000e actual=0000000e
+CHECK PASS: exc7 error P=1 W=1 RSVD=0 expected=00000003 actual=00000003
+CHECK PASS: exc7 CR2 exact 0x00450020 expected=00450020 actual=00450020
+CHECK PASS: exc7 saved EIP == mov [RO+0x20] instr start expected=00001660 actual=00001660
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001383 actual=00001383
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=000013ac actual=000013ac
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000e actual=0000000e
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000003 actual=00000003
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001455 actual=00001455
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=000014fe actual=000014fe
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001527 actual=00001527
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001550 actual=00001550
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000d actual=0000000d
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000000 actual=00000000
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001634 actual=00001634
+CHECK PASS: EXCTRACE vec matches PFLOG expected=0000000e actual=0000000e
+CHECK PASS: EXCTRACE error code matches PFLOG expected=00000003 actual=00000003
+CHECK PASS: EXCTRACE saved_eip matches PFLOG expected=00001660 actual=00001660
+CHECK PASS: basic no port handshakes expected=00000000 actual=00000000
+TABLE PASS: PD_A all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT0 all 256 entries identity|3 no A/D expected=OK actual=OK
+TABLE PASS: PD_B all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT_B all 256 entries unchanged expected=OK actual=OK
+TABLE PASS: PT1 all 256 entries unchanged incl A/D presets expected=OK actual=OK
+RESULT PASS: test=basic all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1ms; walltime 0.230 s; speed 5.712 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+CASE PASS basic
+== RUN faults (bin bytes=51206) ==
+SUMMARY test=faults cycles=236700 tr=18809 state=5 sig=5a5a1234 marker=000000ee exc_events=22 obs_cnt=22 io_count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=7722 value=00000000
+MARKER #2 cycle=210572 value=00000001
+MARKER #3 cycle=214612 value=00000002
+MARKER #4 cycle=216848 value=00000003
+MARKER #5 cycle=226452 value=00000004
+MARKER #6 cycle=233856 value=00000005
+MARKER #7 cycle=235248 value=00000006
+MARKER #8 cycle=236599 value=00000007
+MARKER #9 cycle=236667 value=000000ee
+EXCTRACE #0 cycle=210696 vec=14 has_error=1 error_code=00000002 saved_eip=0000131e
+EXCTRACE #1 cycle=212048 vec=14 has_error=1 error_code=00000002 saved_eip=00001370
+EXCTRACE #2 cycle=213543 vec=14 has_error=1 error_code=00000002 saved_eip=000013d5
+EXCTRACE #3 cycle=215170 vec=14 has_error=1 error_code=00000003 saved_eip=00001465
+EXCTRACE #4 cycle=216978 vec=14 has_error=1 error_code=00000003 saved_eip=00001521
+EXCTRACE #5 cycle=218079 vec=14 has_error=1 error_code=00000000 saved_eip=0000154b
+EXCTRACE #6 cycle=219159 vec=14 has_error=1 error_code=00000000 saved_eip=00001570
+EXCTRACE #7 cycle=220230 vec=14 has_error=1 error_code=00000002 saved_eip=00001593
+EXCTRACE #8 cycle=221268 vec=14 has_error=1 error_code=00000010 saved_eip=00800000
+EXCTRACE #9 cycle=222320 vec=14 has_error=1 error_code=00000009 saved_eip=000015d9
+EXCTRACE #10 cycle=223391 vec=14 has_error=1 error_code=0000000b saved_eip=000015fc
+EXCTRACE #11 cycle=224435 vec=14 has_error=1 error_code=00000019 saved_eip=00c00000
+EXCTRACE #12 cycle=225474 vec=14 has_error=1 error_code=00000009 saved_eip=0000163d
+EXCTRACE #13 cycle=226559 vec=14 has_error=1 error_code=00000000 saved_eip=0000166a
+EXCTRACE #14 cycle=227631 vec=14 has_error=1 error_code=00000002 saved_eip=0000168d
+EXCTRACE #15 cycle=228670 vec=14 has_error=1 error_code=00000010 saved_eip=00440124
+EXCTRACE #16 cycle=229729 vec=14 has_error=1 error_code=00000009 saved_eip=000016d3
+EXCTRACE #17 cycle=230801 vec=14 has_error=1 error_code=0000000b saved_eip=000016f6
+EXCTRACE #18 cycle=231840 vec=14 has_error=1 error_code=00000019 saved_eip=00441000
+EXCTRACE #19 cycle=232884 vec=14 has_error=1 error_code=0000000b saved_eip=00001737
+EXCTRACE #20 cycle=233984 vec=14 has_error=1 error_code=00000010 saved_eip=00460ffe
+EXCTRACE #21 cycle=235420 vec=14 has_error=1 error_code=00000002 saved_eip=000017d2
+PFLOG #0 vec=14 err=00000002 cr2=00411000 saved_eip=0000131e
+PFLOG #1 vec=14 err=00000002 cr2=0046fffc saved_eip=00001370
+PFLOG #2 vec=14 err=00000002 cr2=00471000 saved_eip=000013d5
+PFLOG #3 vec=14 err=00000003 cr2=00450000 saved_eip=00001465
+PFLOG #4 vec=14 err=00000003 cr2=00450000 saved_eip=00001521
+PFLOG #5 vec=14 err=00000000 cr2=00440000 saved_eip=0000154b
+PFLOG #6 vec=14 err=00000000 cr2=00800000 saved_eip=00001570
+PFLOG #7 vec=14 err=00000002 cr2=00800000 saved_eip=00001593
+PFLOG #8 vec=14 err=00000010 cr2=00800000 saved_eip=00800000
+PFLOG #9 vec=14 err=00000009 cr2=00c00000 saved_eip=000015d9
+PFLOG #10 vec=14 err=0000000b cr2=00c00004 saved_eip=000015fc
+PFLOG #11 vec=14 err=00000019 cr2=00c00000 saved_eip=00c00000
+PFLOG #12 vec=14 err=00000009 cr2=01000000 saved_eip=0000163d
+PFLOG #13 vec=14 err=00000000 cr2=00440124 saved_eip=0000166a
+PFLOG #14 vec=14 err=00000002 cr2=00440124 saved_eip=0000168d
+PFLOG #15 vec=14 err=00000010 cr2=00440120 saved_eip=00440124
+PFLOG #16 vec=14 err=00000009 cr2=00441000 saved_eip=000016d3
+PFLOG #17 vec=14 err=0000000b cr2=00441004 saved_eip=000016f6
+PFLOG #18 vec=14 err=00000019 cr2=00441000 saved_eip=00441000
+PFLOG #19 vec=14 err=0000000b cr2=00442000 saved_eip=00001737
+PFLOG #20 vec=14 err=00000010 cr2=00461000 saved_eip=00460ffe
+PFLOG #21 vec=14 err=00000002 cr2=00440000 saved_eip=000017d2
+CHECK PASS: faults ended in S_HALT expected=1 actual=1
+CHECK PASS: faults OBS_SIG success expected=5a5a1234 actual=5a5a1234
+CHECK PASS: faults marker writes observed expected=1 actual=1
+CHECK PASS: faults final marker EE expected=000000ee actual=000000ee
+CHECK PASS: faults marker count expected=1 actual=1
+CHECK PASS: faults marker[0] boot expected=00000000 actual=00000000
+CHECK PASS: faults marker[1] start expected=00000000 actual=00000000
+CHECK PASS: faults marker[2] paging on expected=00000001 actual=00000001
+CHECK PASS: faults marker[3] zero-commit group expected=00000002 actual=00000002
+CHECK PASS: faults marker[4] cmpxchg8b expected=00000003 actual=00000003
+CHECK PASS: faults marker[5] PDE faults expected=00000004 actual=00000004
+CHECK PASS: faults marker[6] PTE faults expected=00000005 actual=00000005
+CHECK PASS: faults marker[7] boundary success expected=00000006 actual=00000006
+CHECK PASS: faults marker[8] retry expected=00000007 actual=00000007
+CHECK PASS: faults marker[9] final expected=000000ee actual=000000ee
+CHECK PASS: faults PUSHAD: EFLAGS unchanged across #PF expected=00000046 actual=00000046
+CHECK PASS: faults PUSHAD: ESP unchanged by faulting pushad expected=00470014 actual=00470014
+CHECK PASS: faults PUSHAD: EAX preserved expected=aaaa0001 actual=aaaa0001
+CHECK PASS: faults PUSHAD: ECX preserved expected=cccc0003 actual=cccc0003
+CHECK PASS: faults PUSHAD: EDX preserved expected=dddd0004 actual=dddd0004
+CHECK PASS: faults PUSHAD: EBX preserved expected=bbbb0002 actual=bbbb0002
+CHECK PASS: faults PUSHAD: EBP preserved expected=12340007 actual=12340007
+CHECK PASS: faults PUSHAD: ESI preserved expected=eeee0005 actual=eeee0005
+CHECK PASS: faults PUSHAD: EDI preserved expected=ffff0006 actual=ffff0006
+CHECK PASS: faults PUSHAD: fifth push not committed expected=51515151 actual=51515151
+CHECK PASS: faults PUSHAD: #PF frame error code expected=00000002 actual=00000002
+CHECK PASS: faults PUSHAD: #PF frame resume EIP written by handler expected=00001376 actual=00001376
+CHECK PASS: faults PUSHAD: #PF frame CS expected=00000008 actual=00000008
+CHECK PASS: faults cross-page store: first page (incl 0x310FE/F) untouched expected=00000000 actual=00000000
+CHECK PASS: faults REP MOVSD: ECX counts remaining iterations expected=00000002 actual=00000002
+CHECK PASS: faults REP MOVSD: ESI advanced by completed iterations expected=00010008 actual=00010008
+CHECK PASS: faults REP MOVSD: EDI at faulting destination expected=00471000 actual=00471000
+CHECK PASS: faults REP MOVSD: iteration0 commit visible expected=33333331 actual=33333331
+CHECK PASS: faults REP MOVSD: iteration1 commit visible expected=33333332 actual=33333332
+CHECK PASS: faults CMPXCHG8B unequal: ZF=0 expected=00000000 actual=00000000
+CHECK PASS: faults CMPXCHG8B unequal: EAX reloaded expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B unequal: EDX reloaded expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B unequal: EBX unchanged expected=88888888 actual=88888888
+CHECK PASS: faults CMPXCHG8B unequal: ECX unchanged expected=99999999 actual=99999999
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EAX unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EDX unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: EBX unchanged expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: ECX unchanged expected=0badf00d actual=0badf00d
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: memlo unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP1 fault: memhi unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP0: ZF=1 expected=00000040 actual=00000040
+CHECK PASS: faults CMPXCHG8B equal WP0: EAX unchanged expected=11223344 actual=11223344
+CHECK PASS: faults CMPXCHG8B equal WP0: EDX unchanged expected=55667788 actual=55667788
+CHECK PASS: faults CMPXCHG8B equal WP0: memlo replaced expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B equal WP0: memhi replaced expected=0badf00d actual=0badf00d
+CHECK PASS: faults CMPXCHG8B final phys memlo expected=cafebabe actual=cafebabe
+CHECK PASS: faults CMPXCHG8B final phys memhi expected=0badf00d actual=0badf00d
+CHECK PASS: faults INSB: EDI unchanged, port not committed expected=00450000 actual=00450000
+CHECK PASS: faults OUTSB: ESI unchanged expected=00440000 actual=00440000
+CHECK PASS: faults: zero port handshakes for faulting INS/OUTS expected=00000000 actual=00000000
+CHECK PASS: faults PDE.P=0 read: EAX unchanged expected=deadbeef actual=deadbeef
+CHECK PASS: faults PDE.PS=1 aligned read: EAX unchanged expected=a1b2c3d4 actual=a1b2c3d4
+CHECK PASS: faults PTE.P=0 read: EAX unchanged expected=13572468 actual=13572468
+CHECK PASS: faults PTE RSVD read: EAX unchanged expected=24681357 actual=24681357
+CHECK PASS: faults second-line fetch: EAX at handler unchanged expected=deadbeef actual=deadbeef
+CHECK PASS: faults second-line fetch: retried mov executed expected=12345678 actual=12345678
+CHECK PASS: faults second-line fetch: PTE61 mapping visible expected=0003b003 actual=0003b003
+CHECK PASS: faults second-line fetch: PTE60 untouched expected=0003a003 actual=0003a003
+CHECK PASS: faults boundary code bytes not modified expected=345678b8 actual=345678b8
+CHECK PASS: faults boundary tail code bytes not modified expected=ea123456 actual=ea123456
+CHECK PASS: faults retry: linear 0x440000 read after PTE patch expected=cafebabe actual=cafebabe
+CHECK PASS: faults retry: same data visible at physical 0x38000 expected=cafebabe actual=cafebabe
+CHECK PASS: faults retry: physical memory contains store expected=cafebabe actual=cafebabe
+CHECK PASS: faults exception log count expected=00000016 actual=00000016
+CHECK PASS: faults hardware exception-trace event count expected=00000016 actual=00000016
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00411000 actual=00411000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000131e actual=0000131e
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000131e actual=0000131e
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=0046fffc actual=0046fffc
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001370 actual=00001370
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001370 actual=00001370
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00471000 actual=00471000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000013d5 actual=000013d5
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000013d5 actual=000013d5
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000003 actual=00000003
+CHECK PASS: faults PFLOG CR2 expected=00450000 actual=00450000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001465 actual=00001465
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000003 actual=00000003
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001465 actual=00001465
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000003 actual=00000003
+CHECK PASS: faults PFLOG CR2 expected=00450000 actual=00450000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001521 actual=00001521
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000003 actual=00000003
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001521 actual=00001521
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00440000 actual=00440000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000154b actual=0000154b
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000154b actual=0000154b
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001570 actual=00001570
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001570 actual=00001570
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001593 actual=00001593
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001593 actual=00001593
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00800000 actual=00800000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00800000 actual=00800000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000015d9 actual=000015d9
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000015d9 actual=000015d9
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00c00004 actual=00c00004
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000015fc actual=000015fc
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000015fc actual=000015fc
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000019 actual=00000019
+CHECK PASS: faults PFLOG CR2 expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00c00000 actual=00c00000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000019 actual=00000019
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00c00000 actual=00c00000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=01000000 actual=01000000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000163d actual=0000163d
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000163d actual=0000163d
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000000 actual=00000000
+CHECK PASS: faults PFLOG CR2 expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000166a actual=0000166a
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000000 actual=00000000
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000166a actual=0000166a
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=0000168d actual=0000168d
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=0000168d actual=0000168d
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00440120 actual=00440120
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00440124 actual=00440124
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00440124 actual=00440124
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000009 actual=00000009
+CHECK PASS: faults PFLOG CR2 expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000016d3 actual=000016d3
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000009 actual=00000009
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000016d3 actual=000016d3
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00441004 actual=00441004
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000016f6 actual=000016f6
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000016f6 actual=000016f6
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000019 actual=00000019
+CHECK PASS: faults PFLOG CR2 expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00441000 actual=00441000
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000019 actual=00000019
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00441000 actual=00441000
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=0000000b actual=0000000b
+CHECK PASS: faults PFLOG CR2 expected=00442000 actual=00442000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00001737 actual=00001737
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=0000000b actual=0000000b
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00001737 actual=00001737
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000010 actual=00000010
+CHECK PASS: faults PFLOG CR2 expected=00461000 actual=00461000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=00460ffe actual=00460ffe
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000010 actual=00000010
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=00460ffe actual=00460ffe
+CHECK PASS: faults PFLOG vec expected=0000000e actual=0000000e
+CHECK PASS: faults PFLOG error code expected=00000002 actual=00000002
+CHECK PASS: faults PFLOG CR2 expected=00440000 actual=00440000
+CHECK PASS: faults PFLOG saved EIP == instruction start expected=000017d2 actual=000017d2
+CHECK PASS: faults EXCTRACE vec matches expected=0000000e actual=0000000e
+CHECK PASS: faults EXCTRACE error code matches expected=00000002 actual=00000002
+CHECK PASS: faults EXCTRACE has_error set expected=00000001 actual=00000001
+CHECK PASS: faults EXCTRACE saved_eip matches expected=000017d2 actual=000017d2
+TABLE PASS: PD_A all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT0 all 256 entries identity|3 no A/D expected=OK actual=OK
+TABLE PASS: PD_B all 1024 entries unchanged expected=OK actual=OK
+TABLE PASS: PT_B all 256 entries unchanged expected=OK actual=OK
+TABLE PASS: PT1 all 256 entries unchanged incl A/D presets expected=OK actual=OK
+RESULT PASS: test=faults all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 2ms; walltime 0.516 s; speed 4.585 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+CASE PASS faults
+== RUN enter (bin bytes=51206) ==
+SUMMARY test=enter cycles=72422 tr=4771 state=5 sig=5a5a1234 marker=000000ee exc_events=0 obs_cnt=0 io_count=0
+MARKER #0 cycle=535 value=00000000
+MARKER #1 cycle=6246 value=00000000
+MARKER #2 cycle=63202 value=00000001
+MARKER #3 cycle=63334 value=00000010
+MARKER #4 cycle=72321 value=00000002
+MARKER #5 cycle=72389 value=000000ee
+CHECK PASS: enter ended in S_HALT expected=1 actual=1
+CHECK PASS: enter OBS_SIG success expected=5a5a1234 actual=5a5a1234
+CHECK PASS: enter marker writes observed expected=1 actual=1
+CHECK PASS: enter final marker EE expected=000000ee actual=000000ee
+CHECK PASS: enter marker count expected=1 actual=1
+CHECK PASS: enter marker[0] OBS clear expected=00000000 actual=00000000
+CHECK PASS: enter marker[1] start expected=00000000 actual=00000000
+CHECK PASS: enter marker[2] PG0 runs done expected=00000001 actual=00000001
+CHECK PASS: enter marker[3] paging on expected=00000010 actual=00000010
+CHECK PASS: enter marker[4] PG1 runs done expected=00000002 actual=00000002
+CHECK PASS: enter marker[5] final expected=000000ee actual=000000ee
+CHECK PASS: enter exception log count expected=00000000 actual=00000000
+CHECK PASS: enter hardware exception event count expected=00000000 actual=00000000
+CHECK PASS: enter run0 CR0 before ENTER expected=60000011 actual=60000011
+CHECK PASS: enter run0 L=31 EBP after ENTER = FrameTemp expected=0005effd actual=0005effd
+CHECK PASS: enter run0 L=31 ESP after ENTER = bottom - AllocSize expected=0005ef61 actual=0005ef61
+CHECK PASS: enter run0 L=31 EBP after LEAVE restored expected=00070080 actual=00070080
+CHECK PASS: enter run0 L=31 ESP after LEAVE restored expected=0005f001 actual=0005f001
+CHECK PASS: enter run0 L=31 snapshot slot 0 (ascending from bottom) expected=0005effd actual=0005effd
+CHECK PASS: enter run0 L=31 final RAM slot 0 (ascending from bottom) expected=0005effd actual=0005effd
+CHECK PASS: enter run0 L=31 snapshot slot 1 (ascending from bottom) expected=c000001e actual=c000001e
+CHECK PASS: enter run0 L=31 final RAM slot 1 (ascending from bottom) expected=c000001e actual=c000001e
+CHECK PASS: enter run0 L=31 snapshot slot 2 (ascending from bottom) expected=c000001d actual=c000001d
+CHECK PASS: enter run0 L=31 final RAM slot 2 (ascending from bottom) expected=c000001d actual=c000001d
+CHECK PASS: enter run0 L=31 snapshot slot 3 (ascending from bottom) expected=c000001c actual=c000001c
+CHECK PASS: enter run0 L=31 final RAM slot 3 (ascending from bottom) expected=c000001c actual=c000001c
+CHECK PASS: enter run0 L=31 snapshot slot 4 (ascending from bottom) expected=c000001b actual=c000001b
+CHECK PASS: enter run0 L=31 final RAM slot 4 (ascending from bottom) expected=c000001b actual=c000001b
+CHECK PASS: enter run0 L=31 snapshot slot 5 (ascending from bottom) expected=c000001a actual=c000001a
+CHECK PASS: enter run0 L=31 final RAM slot 5 (ascending from bottom) expected=c000001a actual=c000001a
+CHECK PASS: enter run0 L=31 snapshot slot 6 (ascending from bottom) expected=c0000019 actual=c0000019
+CHECK PASS: enter run0 L=31 final RAM slot 6 (ascending from bottom) expected=c0000019 actual=c0000019
+CHECK PASS: enter run0 L=31 snapshot slot 7 (ascending from bottom) expected=c0000018 actual=c0000018
+CHECK PASS: enter run0 L=31 final RAM slot 7 (ascending from bottom) expected=c0000018 actual=c0000018
+CHECK PASS: enter run0 L=31 snapshot slot 8 (ascending from bottom) expected=c0000017 actual=c0000017
+CHECK PASS: enter run0 L=31 final RAM slot 8 (ascending from bottom) expected=c0000017 actual=c0000017
+CHECK PASS: enter run0 L=31 snapshot slot 9 (ascending from bottom) expected=c0000016 actual=c0000016
+CHECK PASS: enter run0 L=31 final RAM slot 9 (ascending from bottom) expected=c0000016 actual=c0000016
+CHECK PASS: enter run0 L=31 snapshot slot 10 (ascending from bottom) expected=c0000015 actual=c0000015
+CHECK PASS: enter run0 L=31 final RAM slot 10 (ascending from bottom) expected=c0000015 actual=c0000015
+CHECK PASS: enter run0 L=31 snapshot slot 11 (ascending from bottom) expected=c0000014 actual=c0000014
+CHECK PASS: enter run0 L=31 final RAM slot 11 (ascending from bottom) expected=c0000014 actual=c0000014
+CHECK PASS: enter run0 L=31 snapshot slot 12 (ascending from bottom) expected=c0000013 actual=c0000013
+CHECK PASS: enter run0 L=31 final RAM slot 12 (ascending from bottom) expected=c0000013 actual=c0000013
+CHECK PASS: enter run0 L=31 snapshot slot 13 (ascending from bottom) expected=c0000012 actual=c0000012
+CHECK PASS: enter run0 L=31 final RAM slot 13 (ascending from bottom) expected=c0000012 actual=c0000012
+CHECK PASS: enter run0 L=31 snapshot slot 14 (ascending from bottom) expected=c0000011 actual=c0000011
+CHECK PASS: enter run0 L=31 final RAM slot 14 (ascending from bottom) expected=c0000011 actual=c0000011
+CHECK PASS: enter run0 L=31 snapshot slot 15 (ascending from bottom) expected=c0000010 actual=c0000010
+CHECK PASS: enter run0 L=31 final RAM slot 15 (ascending from bottom) expected=c0000010 actual=c0000010
+CHECK PASS: enter run0 L=31 snapshot slot 16 (ascending from bottom) expected=c000000f actual=c000000f
+CHECK PASS: enter run0 L=31 final RAM slot 16 (ascending from bottom) expected=c000000f actual=c000000f
+CHECK PASS: enter run0 L=31 snapshot slot 17 (ascending from bottom) expected=c000000e actual=c000000e
+CHECK PASS: enter run0 L=31 final RAM slot 17 (ascending from bottom) expected=c000000e actual=c000000e
+CHECK PASS: enter run0 L=31 snapshot slot 18 (ascending from bottom) expected=c000000d actual=c000000d
+CHECK PASS: enter run0 L=31 final RAM slot 18 (ascending from bottom) expected=c000000d actual=c000000d
+CHECK PASS: enter run0 L=31 snapshot slot 19 (ascending from bottom) expected=c000000c actual=c000000c
+CHECK PASS: enter run0 L=31 final RAM slot 19 (ascending from bottom) expected=c000000c actual=c000000c
+CHECK PASS: enter run0 L=31 snapshot slot 20 (ascending from bottom) expected=c000000b actual=c000000b
+CHECK PASS: enter run0 L=31 final RAM slot 20 (ascending from bottom) expected=c000000b actual=c000000b
+CHECK PASS: enter run0 L=31 snapshot slot 21 (ascending from bottom) expected=c000000a actual=c000000a
+CHECK PASS: enter run0 L=31 final RAM slot 21 (ascending from bottom) expected=c000000a actual=c000000a
+CHECK PASS: enter run0 L=31 snapshot slot 22 (ascending from bottom) expected=c0000009 actual=c0000009
+CHECK PASS: enter run0 L=31 final RAM slot 22 (ascending from bottom) expected=c0000009 actual=c0000009
+CHECK PASS: enter run0 L=31 snapshot slot 23 (ascending from bottom) expected=c0000008 actual=c0000008
+CHECK PASS: enter run0 L=31 final RAM slot 23 (ascending from bottom) expected=c0000008 actual=c0000008
+CHECK PASS: enter run0 L=31 snapshot slot 24 (ascending from bottom) expected=c0000007 actual=c0000007
+CHECK PASS: enter run0 L=31 final RAM slot 24 (ascending from bottom) expected=c0000007 actual=c0000007
+CHECK PASS: enter run0 L=31 snapshot slot 25 (ascending from bottom) expected=c0000006 actual=c0000006
+CHECK PASS: enter run0 L=31 final RAM slot 25 (ascending from bottom) expected=c0000006 actual=c0000006
+CHECK PASS: enter run0 L=31 snapshot slot 26 (ascending from bottom) expected=c0000005 actual=c0000005
+CHECK PASS: enter run0 L=31 final RAM slot 26 (ascending from bottom) expected=c0000005 actual=c0000005
+CHECK PASS: enter run0 L=31 snapshot slot 27 (ascending from bottom) expected=c0000004 actual=c0000004
+CHECK PASS: enter run0 L=31 final RAM slot 27 (ascending from bottom) expected=c0000004 actual=c0000004
+CHECK PASS: enter run0 L=31 snapshot slot 28 (ascending from bottom) expected=c0000003 actual=c0000003
+CHECK PASS: enter run0 L=31 final RAM slot 28 (ascending from bottom) expected=c0000003 actual=c0000003
+CHECK PASS: enter run0 L=31 snapshot slot 29 (ascending from bottom) expected=c0000002 actual=c0000002
+CHECK PASS: enter run0 L=31 final RAM slot 29 (ascending from bottom) expected=c0000002 actual=c0000002
+CHECK PASS: enter run0 L=31 snapshot slot 30 (ascending from bottom) expected=c0000001 actual=c0000001
+CHECK PASS: enter run0 L=31 final RAM slot 30 (ascending from bottom) expected=c0000001 actual=c0000001
+CHECK PASS: enter run0 L=31 snapshot slot 31 (ascending from bottom) expected=00070080 actual=00070080
+CHECK PASS: enter run0 L=31 final RAM slot 31 (ascending from bottom) expected=00070080 actual=00070080
+CHECK PASS: enter run1 CR0 before ENTER expected=60000011 actual=60000011
+CHECK PASS: enter run1 L=16 EBP after ENTER = FrameTemp expected=0006dfff actual=0006dfff
+CHECK PASS: enter run1 L=16 ESP after ENTER = bottom - AllocSize expected=0006dfaf actual=0006dfaf
+CHECK PASS: enter run1 L=16 EBP after LEAVE restored expected=00071040 actual=00071040
+CHECK PASS: enter run1 L=16 ESP after LEAVE restored expected=0006e003 actual=0006e003
+CHECK PASS: enter run1 L=16 snapshot slot 0 (ascending from bottom) expected=0006dfff actual=0006dfff
+CHECK PASS: enter run1 L=16 final RAM slot 0 (ascending from bottom) expected=0006dfff actual=0006dfff
+CHECK PASS: enter run1 L=16 snapshot slot 1 (ascending from bottom) expected=d000000f actual=d000000f
+CHECK PASS: enter run1 L=16 final RAM slot 1 (ascending from bottom) expected=d000000f actual=d000000f
+CHECK PASS: enter run1 L=16 snapshot slot 2 (ascending from bottom) expected=d000000e actual=d000000e
+CHECK PASS: enter run1 L=16 final RAM slot 2 (ascending from bottom) expected=d000000e actual=d000000e
+CHECK PASS: enter run1 L=16 snapshot slot 3 (ascending from bottom) expected=d000000d actual=d000000d
+CHECK PASS: enter run1 L=16 final RAM slot 3 (ascending from bottom) expected=d000000d actual=d000000d
+CHECK PASS: enter run1 L=16 snapshot slot 4 (ascending from bottom) expected=d000000c actual=d000000c
+CHECK PASS: enter run1 L=16 final RAM slot 4 (ascending from bottom) expected=d000000c actual=d000000c
+CHECK PASS: enter run1 L=16 snapshot slot 5 (ascending from bottom) expected=d000000b actual=d000000b
+CHECK PASS: enter run1 L=16 final RAM slot 5 (ascending from bottom) expected=d000000b actual=d000000b
+CHECK PASS: enter run1 L=16 snapshot slot 6 (ascending from bottom) expected=d000000a actual=d000000a
+CHECK PASS: enter run1 L=16 final RAM slot 6 (ascending from bottom) expected=d000000a actual=d000000a
+CHECK PASS: enter run1 L=16 snapshot slot 7 (ascending from bottom) expected=d0000009 actual=d0000009
+CHECK PASS: enter run1 L=16 final RAM slot 7 (ascending from bottom) expected=d0000009 actual=d0000009
+CHECK PASS: enter run1 L=16 snapshot slot 8 (ascending from bottom) expected=d0000008 actual=d0000008
+CHECK PASS: enter run1 L=16 final RAM slot 8 (ascending from bottom) expected=d0000008 actual=d0000008
+CHECK PASS: enter run1 L=16 snapshot slot 9 (ascending from bottom) expected=d0000007 actual=d0000007
+CHECK PASS: enter run1 L=16 final RAM slot 9 (ascending from bottom) expected=d0000007 actual=d0000007
+CHECK PASS: enter run1 L=16 snapshot slot 10 (ascending from bottom) expected=d0000006 actual=d0000006
+CHECK PASS: enter run1 L=16 final RAM slot 10 (ascending from bottom) expected=d0000006 actual=d0000006
+CHECK PASS: enter run1 L=16 snapshot slot 11 (ascending from bottom) expected=d0000005 actual=d0000005
+CHECK PASS: enter run1 L=16 final RAM slot 11 (ascending from bottom) expected=d0000005 actual=d0000005
+CHECK PASS: enter run1 L=16 snapshot slot 12 (ascending from bottom) expected=d0000004 actual=d0000004
+CHECK PASS: enter run1 L=16 final RAM slot 12 (ascending from bottom) expected=d0000004 actual=d0000004
+CHECK PASS: enter run1 L=16 snapshot slot 13 (ascending from bottom) expected=d0000003 actual=d0000003
+CHECK PASS: enter run1 L=16 final RAM slot 13 (ascending from bottom) expected=d0000003 actual=d0000003
+CHECK PASS: enter run1 L=16 snapshot slot 14 (ascending from bottom) expected=d0000002 actual=d0000002
+CHECK PASS: enter run1 L=16 final RAM slot 14 (ascending from bottom) expected=d0000002 actual=d0000002
+CHECK PASS: enter run1 L=16 snapshot slot 15 (ascending from bottom) expected=d0000001 actual=d0000001
+CHECK PASS: enter run1 L=16 final RAM slot 15 (ascending from bottom) expected=d0000001 actual=d0000001
+CHECK PASS: enter run1 L=16 snapshot slot 16 (ascending from bottom) expected=00071040 actual=00071040
+CHECK PASS: enter run1 L=16 final RAM slot 16 (ascending from bottom) expected=00071040 actual=00071040
+CHECK PASS: enter run2 CR0 before ENTER expected=e0000011 actual=e0000011
+CHECK PASS: enter run2 L=31 EBP after ENTER = FrameTemp expected=0006effe actual=0006effe
+CHECK PASS: enter run2 L=31 ESP after ENTER = bottom - AllocSize expected=0006ef62 actual=0006ef62
+CHECK PASS: enter run2 L=31 EBP after LEAVE restored expected=00070080 actual=00070080
+CHECK PASS: enter run2 L=31 ESP after LEAVE restored expected=0006f002 actual=0006f002
+CHECK PASS: enter run2 L=31 snapshot slot 0 (ascending from bottom) expected=0006effe actual=0006effe
+CHECK PASS: enter run2 L=31 final RAM slot 0 (ascending from bottom) expected=0006effe actual=0006effe
+CHECK PASS: enter run2 L=31 snapshot slot 1 (ascending from bottom) expected=c000001e actual=c000001e
+CHECK PASS: enter run2 L=31 final RAM slot 1 (ascending from bottom) expected=c000001e actual=c000001e
+CHECK PASS: enter run2 L=31 snapshot slot 2 (ascending from bottom) expected=c000001d actual=c000001d
+CHECK PASS: enter run2 L=31 final RAM slot 2 (ascending from bottom) expected=c000001d actual=c000001d
+CHECK PASS: enter run2 L=31 snapshot slot 3 (ascending from bottom) expected=c000001c actual=c000001c
+CHECK PASS: enter run2 L=31 final RAM slot 3 (ascending from bottom) expected=c000001c actual=c000001c
+CHECK PASS: enter run2 L=31 snapshot slot 4 (ascending from bottom) expected=c000001b actual=c000001b
+CHECK PASS: enter run2 L=31 final RAM slot 4 (ascending from bottom) expected=c000001b actual=c000001b
+CHECK PASS: enter run2 L=31 snapshot slot 5 (ascending from bottom) expected=c000001a actual=c000001a
+CHECK PASS: enter run2 L=31 final RAM slot 5 (ascending from bottom) expected=c000001a actual=c000001a
+CHECK PASS: enter run2 L=31 snapshot slot 6 (ascending from bottom) expected=c0000019 actual=c0000019
+CHECK PASS: enter run2 L=31 final RAM slot 6 (ascending from bottom) expected=c0000019 actual=c0000019
+CHECK PASS: enter run2 L=31 snapshot slot 7 (ascending from bottom) expected=c0000018 actual=c0000018
+CHECK PASS: enter run2 L=31 final RAM slot 7 (ascending from bottom) expected=c0000018 actual=c0000018
+CHECK PASS: enter run2 L=31 snapshot slot 8 (ascending from bottom) expected=c0000017 actual=c0000017
+CHECK PASS: enter run2 L=31 final RAM slot 8 (ascending from bottom) expected=c0000017 actual=c0000017
+CHECK PASS: enter run2 L=31 snapshot slot 9 (ascending from bottom) expected=c0000016 actual=c0000016
+CHECK PASS: enter run2 L=31 final RAM slot 9 (ascending from bottom) expected=c0000016 actual=c0000016
+CHECK PASS: enter run2 L=31 snapshot slot 10 (ascending from bottom) expected=c0000015 actual=c0000015
+CHECK PASS: enter run2 L=31 final RAM slot 10 (ascending from bottom) expected=c0000015 actual=c0000015
+CHECK PASS: enter run2 L=31 snapshot slot 11 (ascending from bottom) expected=c0000014 actual=c0000014
+CHECK PASS: enter run2 L=31 final RAM slot 11 (ascending from bottom) expected=c0000014 actual=c0000014
+CHECK PASS: enter run2 L=31 snapshot slot 12 (ascending from bottom) expected=c0000013 actual=c0000013
+CHECK PASS: enter run2 L=31 final RAM slot 12 (ascending from bottom) expected=c0000013 actual=c0000013
+CHECK PASS: enter run2 L=31 snapshot slot 13 (ascending from bottom) expected=c0000012 actual=c0000012
+CHECK PASS: enter run2 L=31 final RAM slot 13 (ascending from bottom) expected=c0000012 actual=c0000012
+CHECK PASS: enter run2 L=31 snapshot slot 14 (ascending from bottom) expected=c0000011 actual=c0000011
+CHECK PASS: enter run2 L=31 final RAM slot 14 (ascending from bottom) expected=c0000011 actual=c0000011
+CHECK PASS: enter run2 L=31 snapshot slot 15 (ascending from bottom) expected=c0000010 actual=c0000010
+CHECK PASS: enter run2 L=31 final RAM slot 15 (ascending from bottom) expected=c0000010 actual=c0000010
+CHECK PASS: enter run2 L=31 snapshot slot 16 (ascending from bottom) expected=c000000f actual=c000000f
+CHECK PASS: enter run2 L=31 final RAM slot 16 (ascending from bottom) expected=c000000f actual=c000000f
+CHECK PASS: enter run2 L=31 snapshot slot 17 (ascending from bottom) expected=c000000e actual=c000000e
+CHECK PASS: enter run2 L=31 final RAM slot 17 (ascending from bottom) expected=c000000e actual=c000000e
+CHECK PASS: enter run2 L=31 snapshot slot 18 (ascending from bottom) expected=c000000d actual=c000000d
+CHECK PASS: enter run2 L=31 final RAM slot 18 (ascending from bottom) expected=c000000d actual=c000000d
+CHECK PASS: enter run2 L=31 snapshot slot 19 (ascending from bottom) expected=c000000c actual=c000000c
+CHECK PASS: enter run2 L=31 final RAM slot 19 (ascending from bottom) expected=c000000c actual=c000000c
+CHECK PASS: enter run2 L=31 snapshot slot 20 (ascending from bottom) expected=c000000b actual=c000000b
+CHECK PASS: enter run2 L=31 final RAM slot 20 (ascending from bottom) expected=c000000b actual=c000000b
+CHECK PASS: enter run2 L=31 snapshot slot 21 (ascending from bottom) expected=c000000a actual=c000000a
+CHECK PASS: enter run2 L=31 final RAM slot 21 (ascending from bottom) expected=c000000a actual=c000000a
+CHECK PASS: enter run2 L=31 snapshot slot 22 (ascending from bottom) expected=c0000009 actual=c0000009
+CHECK PASS: enter run2 L=31 final RAM slot 22 (ascending from bottom) expected=c0000009 actual=c0000009
+CHECK PASS: enter run2 L=31 snapshot slot 23 (ascending from bottom) expected=c0000008 actual=c0000008
+CHECK PASS: enter run2 L=31 final RAM slot 23 (ascending from bottom) expected=c0000008 actual=c0000008
+CHECK PASS: enter run2 L=31 snapshot slot 24 (ascending from bottom) expected=c0000007 actual=c0000007
+CHECK PASS: enter run2 L=31 final RAM slot 24 (ascending from bottom) expected=c0000007 actual=c0000007
+CHECK PASS: enter run2 L=31 snapshot slot 25 (ascending from bottom) expected=c0000006 actual=c0000006
+CHECK PASS: enter run2 L=31 final RAM slot 25 (ascending from bottom) expected=c0000006 actual=c0000006
+CHECK PASS: enter run2 L=31 snapshot slot 26 (ascending from bottom) expected=c0000005 actual=c0000005
+CHECK PASS: enter run2 L=31 final RAM slot 26 (ascending from bottom) expected=c0000005 actual=c0000005
+CHECK PASS: enter run2 L=31 snapshot slot 27 (ascending from bottom) expected=c0000004 actual=c0000004
+CHECK PASS: enter run2 L=31 final RAM slot 27 (ascending from bottom) expected=c0000004 actual=c0000004
+CHECK PASS: enter run2 L=31 snapshot slot 28 (ascending from bottom) expected=c0000003 actual=c0000003
+CHECK PASS: enter run2 L=31 final RAM slot 28 (ascending from bottom) expected=c0000003 actual=c0000003
+CHECK PASS: enter run2 L=31 snapshot slot 29 (ascending from bottom) expected=c0000002 actual=c0000002
+CHECK PASS: enter run2 L=31 final RAM slot 29 (ascending from bottom) expected=c0000002 actual=c0000002
+CHECK PASS: enter run2 L=31 snapshot slot 30 (ascending from bottom) expected=c0000001 actual=c0000001
+CHECK PASS: enter run2 L=31 final RAM slot 30 (ascending from bottom) expected=c0000001 actual=c0000001
+CHECK PASS: enter run2 L=31 snapshot slot 31 (ascending from bottom) expected=00070080 actual=00070080
+CHECK PASS: enter run2 L=31 final RAM slot 31 (ascending from bottom) expected=00070080 actual=00070080
+CHECK PASS: enter run3 CR0 before ENTER expected=e0000011 actual=e0000011
+CHECK PASS: enter run3 L=16 EBP after ENTER = FrameTemp expected=0005dffd actual=0005dffd
+CHECK PASS: enter run3 L=16 ESP after ENTER = bottom - AllocSize expected=0005dfad actual=0005dfad
+CHECK PASS: enter run3 L=16 EBP after LEAVE restored expected=00071040 actual=00071040
+CHECK PASS: enter run3 L=16 ESP after LEAVE restored expected=0005e001 actual=0005e001
+CHECK PASS: enter run3 L=16 snapshot slot 0 (ascending from bottom) expected=0005dffd actual=0005dffd
+CHECK PASS: enter run3 L=16 final RAM slot 0 (ascending from bottom) expected=0005dffd actual=0005dffd
+CHECK PASS: enter run3 L=16 snapshot slot 1 (ascending from bottom) expected=d000000f actual=d000000f
+CHECK PASS: enter run3 L=16 final RAM slot 1 (ascending from bottom) expected=d000000f actual=d000000f
+CHECK PASS: enter run3 L=16 snapshot slot 2 (ascending from bottom) expected=d000000e actual=d000000e
+CHECK PASS: enter run3 L=16 final RAM slot 2 (ascending from bottom) expected=d000000e actual=d000000e
+CHECK PASS: enter run3 L=16 snapshot slot 3 (ascending from bottom) expected=d000000d actual=d000000d
+CHECK PASS: enter run3 L=16 final RAM slot 3 (ascending from bottom) expected=d000000d actual=d000000d
+CHECK PASS: enter run3 L=16 snapshot slot 4 (ascending from bottom) expected=d000000c actual=d000000c
+CHECK PASS: enter run3 L=16 final RAM slot 4 (ascending from bottom) expected=d000000c actual=d000000c
+CHECK PASS: enter run3 L=16 snapshot slot 5 (ascending from bottom) expected=d000000b actual=d000000b
+CHECK PASS: enter run3 L=16 final RAM slot 5 (ascending from bottom) expected=d000000b actual=d000000b
+CHECK PASS: enter run3 L=16 snapshot slot 6 (ascending from bottom) expected=d000000a actual=d000000a
+CHECK PASS: enter run3 L=16 final RAM slot 6 (ascending from bottom) expected=d000000a actual=d000000a
+CHECK PASS: enter run3 L=16 snapshot slot 7 (ascending from bottom) expected=d0000009 actual=d0000009
+CHECK PASS: enter run3 L=16 final RAM slot 7 (ascending from bottom) expected=d0000009 actual=d0000009
+CHECK PASS: enter run3 L=16 snapshot slot 8 (ascending from bottom) expected=d0000008 actual=d0000008
+CHECK PASS: enter run3 L=16 final RAM slot 8 (ascending from bottom) expected=d0000008 actual=d0000008
+CHECK PASS: enter run3 L=16 snapshot slot 9 (ascending from bottom) expected=d0000007 actual=d0000007
+CHECK PASS: enter run3 L=16 final RAM slot 9 (ascending from bottom) expected=d0000007 actual=d0000007
+CHECK PASS: enter run3 L=16 snapshot slot 10 (ascending from bottom) expected=d0000006 actual=d0000006
+CHECK PASS: enter run3 L=16 final RAM slot 10 (ascending from bottom) expected=d0000006 actual=d0000006
+CHECK PASS: enter run3 L=16 snapshot slot 11 (ascending from bottom) expected=d0000005 actual=d0000005
+CHECK PASS: enter run3 L=16 final RAM slot 11 (ascending from bottom) expected=d0000005 actual=d0000005
+CHECK PASS: enter run3 L=16 snapshot slot 12 (ascending from bottom) expected=d0000004 actual=d0000004
+CHECK PASS: enter run3 L=16 final RAM slot 12 (ascending from bottom) expected=d0000004 actual=d0000004
+CHECK PASS: enter run3 L=16 snapshot slot 13 (ascending from bottom) expected=d0000003 actual=d0000003
+CHECK PASS: enter run3 L=16 final RAM slot 13 (ascending from bottom) expected=d0000003 actual=d0000003
+CHECK PASS: enter run3 L=16 snapshot slot 14 (ascending from bottom) expected=d0000002 actual=d0000002
+CHECK PASS: enter run3 L=16 final RAM slot 14 (ascending from bottom) expected=d0000002 actual=d0000002
+CHECK PASS: enter run3 L=16 snapshot slot 15 (ascending from bottom) expected=d0000001 actual=d0000001
+CHECK PASS: enter run3 L=16 final RAM slot 15 (ascending from bottom) expected=d0000001 actual=d0000001
+CHECK PASS: enter run3 L=16 snapshot slot 16 (ascending from bottom) expected=00071040 actual=00071040
+CHECK PASS: enter run3 L=16 final RAM slot 16 (ascending from bottom) expected=00071040 actual=00071040
+CHECK PASS: enter PD_A[0] unchanged expected=00021003 actual=00021003
+CHECK PASS: enter PD_A[1] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[2] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[3] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[4] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[5] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[6] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[7] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[8] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[9] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[10] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[11] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[12] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[13] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[14] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[15] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[16] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[17] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[18] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[19] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[20] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[21] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[22] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[23] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[24] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[25] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[26] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[27] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[28] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[29] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[30] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[31] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[32] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[33] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[34] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[35] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[36] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[37] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[38] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[39] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[40] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[41] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[42] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[43] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[44] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[45] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[46] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[47] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[48] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[49] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[50] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[51] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[52] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[53] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[54] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[55] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[56] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[57] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[58] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[59] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[60] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[61] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[62] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[63] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[64] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[65] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[66] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[67] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[68] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[69] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[70] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[71] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[72] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[73] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[74] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[75] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[76] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[77] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[78] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[79] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[80] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[81] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[82] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[83] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[84] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[85] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[86] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[87] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[88] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[89] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[90] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[91] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[92] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[93] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[94] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[95] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[96] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[97] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[98] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[99] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[100] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[101] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[102] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[103] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[104] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[105] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[106] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[107] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[108] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[109] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[110] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[111] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[112] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[113] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[114] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[115] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[116] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[117] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[118] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[119] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[120] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[121] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[122] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[123] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[124] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[125] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[126] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[127] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[128] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[129] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[130] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[131] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[132] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[133] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[134] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[135] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[136] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[137] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[138] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[139] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[140] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[141] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[142] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[143] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[144] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[145] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[146] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[147] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[148] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[149] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[150] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[151] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[152] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[153] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[154] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[155] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[156] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[157] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[158] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[159] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[160] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[161] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[162] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[163] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[164] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[165] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[166] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[167] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[168] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[169] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[170] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[171] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[172] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[173] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[174] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[175] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[176] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[177] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[178] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[179] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[180] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[181] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[182] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[183] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[184] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[185] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[186] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[187] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[188] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[189] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[190] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[191] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[192] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[193] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[194] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[195] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[196] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[197] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[198] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[199] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[200] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[201] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[202] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[203] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[204] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[205] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[206] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[207] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[208] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[209] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[210] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[211] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[212] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[213] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[214] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[215] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[216] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[217] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[218] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[219] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[220] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[221] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[222] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[223] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[224] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[225] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[226] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[227] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[228] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[229] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[230] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[231] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[232] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[233] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[234] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[235] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[236] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[237] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[238] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[239] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[240] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[241] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[242] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[243] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[244] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[245] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[246] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[247] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[248] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[249] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[250] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[251] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[252] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[253] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[254] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[255] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[256] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[257] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[258] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[259] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[260] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[261] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[262] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[263] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[264] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[265] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[266] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[267] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[268] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[269] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[270] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[271] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[272] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[273] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[274] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[275] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[276] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[277] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[278] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[279] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[280] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[281] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[282] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[283] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[284] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[285] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[286] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[287] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[288] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[289] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[290] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[291] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[292] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[293] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[294] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[295] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[296] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[297] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[298] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[299] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[300] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[301] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[302] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[303] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[304] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[305] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[306] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[307] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[308] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[309] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[310] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[311] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[312] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[313] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[314] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[315] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[316] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[317] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[318] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[319] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[320] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[321] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[322] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[323] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[324] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[325] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[326] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[327] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[328] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[329] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[330] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[331] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[332] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[333] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[334] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[335] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[336] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[337] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[338] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[339] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[340] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[341] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[342] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[343] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[344] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[345] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[346] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[347] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[348] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[349] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[350] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[351] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[352] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[353] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[354] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[355] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[356] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[357] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[358] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[359] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[360] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[361] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[362] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[363] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[364] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[365] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[366] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[367] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[368] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[369] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[370] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[371] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[372] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[373] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[374] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[375] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[376] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[377] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[378] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[379] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[380] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[381] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[382] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[383] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[384] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[385] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[386] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[387] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[388] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[389] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[390] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[391] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[392] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[393] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[394] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[395] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[396] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[397] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[398] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[399] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[400] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[401] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[402] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[403] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[404] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[405] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[406] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[407] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[408] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[409] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[410] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[411] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[412] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[413] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[414] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[415] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[416] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[417] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[418] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[419] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[420] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[421] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[422] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[423] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[424] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[425] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[426] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[427] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[428] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[429] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[430] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[431] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[432] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[433] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[434] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[435] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[436] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[437] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[438] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[439] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[440] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[441] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[442] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[443] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[444] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[445] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[446] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[447] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[448] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[449] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[450] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[451] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[452] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[453] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[454] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[455] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[456] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[457] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[458] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[459] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[460] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[461] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[462] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[463] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[464] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[465] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[466] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[467] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[468] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[469] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[470] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[471] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[472] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[473] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[474] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[475] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[476] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[477] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[478] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[479] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[480] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[481] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[482] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[483] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[484] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[485] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[486] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[487] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[488] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[489] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[490] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[491] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[492] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[493] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[494] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[495] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[496] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[497] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[498] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[499] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[500] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[501] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[502] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[503] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[504] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[505] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[506] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[507] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[508] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[509] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[510] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[511] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[512] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[513] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[514] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[515] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[516] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[517] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[518] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[519] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[520] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[521] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[522] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[523] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[524] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[525] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[526] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[527] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[528] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[529] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[530] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[531] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[532] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[533] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[534] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[535] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[536] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[537] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[538] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[539] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[540] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[541] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[542] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[543] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[544] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[545] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[546] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[547] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[548] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[549] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[550] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[551] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[552] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[553] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[554] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[555] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[556] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[557] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[558] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[559] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[560] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[561] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[562] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[563] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[564] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[565] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[566] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[567] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[568] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[569] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[570] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[571] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[572] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[573] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[574] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[575] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[576] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[577] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[578] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[579] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[580] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[581] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[582] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[583] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[584] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[585] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[586] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[587] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[588] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[589] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[590] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[591] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[592] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[593] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[594] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[595] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[596] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[597] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[598] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[599] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[600] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[601] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[602] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[603] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[604] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[605] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[606] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[607] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[608] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[609] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[610] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[611] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[612] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[613] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[614] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[615] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[616] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[617] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[618] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[619] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[620] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[621] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[622] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[623] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[624] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[625] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[626] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[627] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[628] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[629] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[630] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[631] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[632] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[633] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[634] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[635] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[636] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[637] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[638] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[639] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[640] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[641] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[642] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[643] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[644] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[645] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[646] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[647] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[648] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[649] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[650] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[651] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[652] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[653] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[654] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[655] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[656] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[657] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[658] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[659] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[660] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[661] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[662] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[663] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[664] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[665] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[666] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[667] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[668] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[669] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[670] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[671] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[672] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[673] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[674] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[675] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[676] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[677] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[678] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[679] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[680] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[681] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[682] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[683] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[684] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[685] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[686] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[687] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[688] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[689] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[690] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[691] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[692] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[693] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[694] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[695] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[696] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[697] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[698] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[699] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[700] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[701] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[702] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[703] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[704] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[705] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[706] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[707] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[708] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[709] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[710] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[711] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[712] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[713] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[714] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[715] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[716] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[717] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[718] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[719] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[720] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[721] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[722] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[723] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[724] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[725] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[726] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[727] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[728] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[729] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[730] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[731] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[732] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[733] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[734] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[735] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[736] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[737] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[738] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[739] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[740] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[741] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[742] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[743] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[744] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[745] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[746] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[747] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[748] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[749] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[750] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[751] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[752] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[753] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[754] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[755] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[756] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[757] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[758] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[759] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[760] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[761] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[762] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[763] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[764] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[765] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[766] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[767] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[768] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[769] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[770] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[771] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[772] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[773] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[774] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[775] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[776] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[777] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[778] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[779] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[780] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[781] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[782] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[783] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[784] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[785] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[786] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[787] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[788] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[789] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[790] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[791] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[792] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[793] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[794] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[795] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[796] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[797] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[798] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[799] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[800] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[801] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[802] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[803] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[804] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[805] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[806] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[807] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[808] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[809] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[810] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[811] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[812] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[813] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[814] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[815] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[816] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[817] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[818] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[819] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[820] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[821] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[822] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[823] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[824] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[825] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[826] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[827] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[828] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[829] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[830] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[831] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[832] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[833] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[834] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[835] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[836] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[837] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[838] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[839] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[840] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[841] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[842] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[843] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[844] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[845] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[846] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[847] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[848] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[849] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[850] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[851] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[852] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[853] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[854] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[855] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[856] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[857] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[858] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[859] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[860] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[861] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[862] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[863] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[864] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[865] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[866] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[867] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[868] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[869] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[870] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[871] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[872] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[873] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[874] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[875] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[876] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[877] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[878] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[879] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[880] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[881] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[882] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[883] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[884] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[885] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[886] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[887] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[888] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[889] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[890] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[891] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[892] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[893] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[894] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[895] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[896] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[897] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[898] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[899] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[900] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[901] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[902] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[903] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[904] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[905] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[906] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[907] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[908] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[909] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[910] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[911] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[912] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[913] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[914] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[915] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[916] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[917] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[918] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[919] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[920] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[921] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[922] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[923] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[924] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[925] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[926] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[927] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[928] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[929] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[930] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[931] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[932] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[933] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[934] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[935] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[936] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[937] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[938] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[939] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[940] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[941] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[942] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[943] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[944] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[945] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[946] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[947] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[948] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[949] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[950] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[951] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[952] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[953] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[954] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[955] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[956] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[957] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[958] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[959] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[960] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[961] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[962] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[963] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[964] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[965] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[966] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[967] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[968] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[969] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[970] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[971] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[972] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[973] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[974] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[975] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[976] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[977] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[978] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[979] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[980] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[981] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[982] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[983] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[984] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[985] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[986] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[987] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[988] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[989] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[990] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[991] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[992] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[993] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[994] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[995] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[996] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[997] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[998] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[999] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1000] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1001] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1002] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1003] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1004] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1005] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1006] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1007] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1008] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1009] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1010] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1011] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1012] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1013] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1014] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1015] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1016] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1017] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1018] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1019] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1020] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1021] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1022] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PD_A[1023] still zero expected=00000000 actual=00000000
+CHECK PASS: enter PT0[0] identity RW present unchanged expected=00000003 actual=00000003
+CHECK PASS: enter PT0[1] identity RW present unchanged expected=00001003 actual=00001003
+CHECK PASS: enter PT0[2] identity RW present unchanged expected=00002003 actual=00002003
+CHECK PASS: enter PT0[3] identity RW present unchanged expected=00003003 actual=00003003
+CHECK PASS: enter PT0[4] identity RW present unchanged expected=00004003 actual=00004003
+CHECK PASS: enter PT0[5] identity RW present unchanged expected=00005003 actual=00005003
+CHECK PASS: enter PT0[6] identity RW present unchanged expected=00006003 actual=00006003
+CHECK PASS: enter PT0[7] identity RW present unchanged expected=00007003 actual=00007003
+CHECK PASS: enter PT0[8] identity RW present unchanged expected=00008003 actual=00008003
+CHECK PASS: enter PT0[9] identity RW present unchanged expected=00009003 actual=00009003
+CHECK PASS: enter PT0[10] identity RW present unchanged expected=0000a003 actual=0000a003
+CHECK PASS: enter PT0[11] identity RW present unchanged expected=0000b003 actual=0000b003
+CHECK PASS: enter PT0[12] identity RW present unchanged expected=0000c003 actual=0000c003
+CHECK PASS: enter PT0[13] identity RW present unchanged expected=0000d003 actual=0000d003
+CHECK PASS: enter PT0[14] identity RW present unchanged expected=0000e003 actual=0000e003
+CHECK PASS: enter PT0[15] identity RW present unchanged expected=0000f003 actual=0000f003
+CHECK PASS: enter PT0[16] identity RW present unchanged expected=00010003 actual=00010003
+CHECK PASS: enter PT0[17] identity RW present unchanged expected=00011003 actual=00011003
+CHECK PASS: enter PT0[18] identity RW present unchanged expected=00012003 actual=00012003
+CHECK PASS: enter PT0[19] identity RW present unchanged expected=00013003 actual=00013003
+CHECK PASS: enter PT0[20] identity RW present unchanged expected=00014003 actual=00014003
+CHECK PASS: enter PT0[21] identity RW present unchanged expected=00015003 actual=00015003
+CHECK PASS: enter PT0[22] identity RW present unchanged expected=00016003 actual=00016003
+CHECK PASS: enter PT0[23] identity RW present unchanged expected=00017003 actual=00017003
+CHECK PASS: enter PT0[24] identity RW present unchanged expected=00018003 actual=00018003
+CHECK PASS: enter PT0[25] identity RW present unchanged expected=00019003 actual=00019003
+CHECK PASS: enter PT0[26] identity RW present unchanged expected=0001a003 actual=0001a003
+CHECK PASS: enter PT0[27] identity RW present unchanged expected=0001b003 actual=0001b003
+CHECK PASS: enter PT0[28] identity RW present unchanged expected=0001c003 actual=0001c003
+CHECK PASS: enter PT0[29] identity RW present unchanged expected=0001d003 actual=0001d003
+CHECK PASS: enter PT0[30] identity RW present unchanged expected=0001e003 actual=0001e003
+CHECK PASS: enter PT0[31] identity RW present unchanged expected=0001f003 actual=0001f003
+CHECK PASS: enter PT0[32] identity RW present unchanged expected=00020003 actual=00020003
+CHECK PASS: enter PT0[33] identity RW present unchanged expected=00021003 actual=00021003
+CHECK PASS: enter PT0[34] identity RW present unchanged expected=00022003 actual=00022003
+CHECK PASS: enter PT0[35] identity RW present unchanged expected=00023003 actual=00023003
+CHECK PASS: enter PT0[36] identity RW present unchanged expected=00024003 actual=00024003
+CHECK PASS: enter PT0[37] identity RW present unchanged expected=00025003 actual=00025003
+CHECK PASS: enter PT0[38] identity RW present unchanged expected=00026003 actual=00026003
+CHECK PASS: enter PT0[39] identity RW present unchanged expected=00027003 actual=00027003
+CHECK PASS: enter PT0[40] identity RW present unchanged expected=00028003 actual=00028003
+CHECK PASS: enter PT0[41] identity RW present unchanged expected=00029003 actual=00029003
+CHECK PASS: enter PT0[42] identity RW present unchanged expected=0002a003 actual=0002a003
+CHECK PASS: enter PT0[43] identity RW present unchanged expected=0002b003 actual=0002b003
+CHECK PASS: enter PT0[44] identity RW present unchanged expected=0002c003 actual=0002c003
+CHECK PASS: enter PT0[45] identity RW present unchanged expected=0002d003 actual=0002d003
+CHECK PASS: enter PT0[46] identity RW present unchanged expected=0002e003 actual=0002e003
+CHECK PASS: enter PT0[47] identity RW present unchanged expected=0002f003 actual=0002f003
+CHECK PASS: enter PT0[48] identity RW present unchanged expected=00030003 actual=00030003
+CHECK PASS: enter PT0[49] identity RW present unchanged expected=00031003 actual=00031003
+CHECK PASS: enter PT0[50] identity RW present unchanged expected=00032003 actual=00032003
+CHECK PASS: enter PT0[51] identity RW present unchanged expected=00033003 actual=00033003
+CHECK PASS: enter PT0[52] identity RW present unchanged expected=00034003 actual=00034003
+CHECK PASS: enter PT0[53] identity RW present unchanged expected=00035003 actual=00035003
+CHECK PASS: enter PT0[54] identity RW present unchanged expected=00036003 actual=00036003
+CHECK PASS: enter PT0[55] identity RW present unchanged expected=00037003 actual=00037003
+CHECK PASS: enter PT0[56] identity RW present unchanged expected=00038003 actual=00038003
+CHECK PASS: enter PT0[57] identity RW present unchanged expected=00039003 actual=00039003
+CHECK PASS: enter PT0[58] identity RW present unchanged expected=0003a003 actual=0003a003
+CHECK PASS: enter PT0[59] identity RW present unchanged expected=0003b003 actual=0003b003
+CHECK PASS: enter PT0[60] identity RW present unchanged expected=0003c003 actual=0003c003
+CHECK PASS: enter PT0[61] identity RW present unchanged expected=0003d003 actual=0003d003
+CHECK PASS: enter PT0[62] identity RW present unchanged expected=0003e003 actual=0003e003
+CHECK PASS: enter PT0[63] identity RW present unchanged expected=0003f003 actual=0003f003
+CHECK PASS: enter PT0[64] identity RW present unchanged expected=00040003 actual=00040003
+CHECK PASS: enter PT0[65] identity RW present unchanged expected=00041003 actual=00041003
+CHECK PASS: enter PT0[66] identity RW present unchanged expected=00042003 actual=00042003
+CHECK PASS: enter PT0[67] identity RW present unchanged expected=00043003 actual=00043003
+CHECK PASS: enter PT0[68] identity RW present unchanged expected=00044003 actual=00044003
+CHECK PASS: enter PT0[69] identity RW present unchanged expected=00045003 actual=00045003
+CHECK PASS: enter PT0[70] identity RW present unchanged expected=00046003 actual=00046003
+CHECK PASS: enter PT0[71] identity RW present unchanged expected=00047003 actual=00047003
+CHECK PASS: enter PT0[72] identity RW present unchanged expected=00048003 actual=00048003
+CHECK PASS: enter PT0[73] identity RW present unchanged expected=00049003 actual=00049003
+CHECK PASS: enter PT0[74] identity RW present unchanged expected=0004a003 actual=0004a003
+CHECK PASS: enter PT0[75] identity RW present unchanged expected=0004b003 actual=0004b003
+CHECK PASS: enter PT0[76] identity RW present unchanged expected=0004c003 actual=0004c003
+CHECK PASS: enter PT0[77] identity RW present unchanged expected=0004d003 actual=0004d003
+CHECK PASS: enter PT0[78] identity RW present unchanged expected=0004e003 actual=0004e003
+CHECK PASS: enter PT0[79] identity RW present unchanged expected=0004f003 actual=0004f003
+CHECK PASS: enter PT0[80] identity RW present unchanged expected=00050003 actual=00050003
+CHECK PASS: enter PT0[81] identity RW present unchanged expected=00051003 actual=00051003
+CHECK PASS: enter PT0[82] identity RW present unchanged expected=00052003 actual=00052003
+CHECK PASS: enter PT0[83] identity RW present unchanged expected=00053003 actual=00053003
+CHECK PASS: enter PT0[84] identity RW present unchanged expected=00054003 actual=00054003
+CHECK PASS: enter PT0[85] identity RW present unchanged expected=00055003 actual=00055003
+CHECK PASS: enter PT0[86] identity RW present unchanged expected=00056003 actual=00056003
+CHECK PASS: enter PT0[87] identity RW present unchanged expected=00057003 actual=00057003
+CHECK PASS: enter PT0[88] identity RW present unchanged expected=00058003 actual=00058003
+CHECK PASS: enter PT0[89] identity RW present unchanged expected=00059003 actual=00059003
+CHECK PASS: enter PT0[90] identity RW present unchanged expected=0005a003 actual=0005a003
+CHECK PASS: enter PT0[91] identity RW present unchanged expected=0005b003 actual=0005b003
+CHECK PASS: enter PT0[92] identity RW present unchanged expected=0005c003 actual=0005c003
+CHECK PASS: enter PT0[93] identity RW present unchanged expected=0005d003 actual=0005d003
+CHECK PASS: enter PT0[94] identity RW present unchanged expected=0005e003 actual=0005e003
+CHECK PASS: enter PT0[95] identity RW present unchanged expected=0005f003 actual=0005f003
+CHECK PASS: enter PT0[96] identity RW present unchanged expected=00060003 actual=00060003
+CHECK PASS: enter PT0[97] identity RW present unchanged expected=00061003 actual=00061003
+CHECK PASS: enter PT0[98] identity RW present unchanged expected=00062003 actual=00062003
+CHECK PASS: enter PT0[99] identity RW present unchanged expected=00063003 actual=00063003
+CHECK PASS: enter PT0[100] identity RW present unchanged expected=00064003 actual=00064003
+CHECK PASS: enter PT0[101] identity RW present unchanged expected=00065003 actual=00065003
+CHECK PASS: enter PT0[102] identity RW present unchanged expected=00066003 actual=00066003
+CHECK PASS: enter PT0[103] identity RW present unchanged expected=00067003 actual=00067003
+CHECK PASS: enter PT0[104] identity RW present unchanged expected=00068003 actual=00068003
+CHECK PASS: enter PT0[105] identity RW present unchanged expected=00069003 actual=00069003
+CHECK PASS: enter PT0[106] identity RW present unchanged expected=0006a003 actual=0006a003
+CHECK PASS: enter PT0[107] identity RW present unchanged expected=0006b003 actual=0006b003
+CHECK PASS: enter PT0[108] identity RW present unchanged expected=0006c003 actual=0006c003
+CHECK PASS: enter PT0[109] identity RW present unchanged expected=0006d003 actual=0006d003
+CHECK PASS: enter PT0[110] identity RW present unchanged expected=0006e003 actual=0006e003
+CHECK PASS: enter PT0[111] identity RW present unchanged expected=0006f003 actual=0006f003
+CHECK PASS: enter PT0[112] identity RW present unchanged expected=00070003 actual=00070003
+CHECK PASS: enter PT0[113] identity RW present unchanged expected=00071003 actual=00071003
+CHECK PASS: enter PT0[114] identity RW present unchanged expected=00072003 actual=00072003
+CHECK PASS: enter PT0[115] identity RW present unchanged expected=00073003 actual=00073003
+CHECK PASS: enter PT0[116] identity RW present unchanged expected=00074003 actual=00074003
+CHECK PASS: enter PT0[117] identity RW present unchanged expected=00075003 actual=00075003
+CHECK PASS: enter PT0[118] identity RW present unchanged expected=00076003 actual=00076003
+CHECK PASS: enter PT0[119] identity RW present unchanged expected=00077003 actual=00077003
+CHECK PASS: enter PT0[120] identity RW present unchanged expected=00078003 actual=00078003
+CHECK PASS: enter PT0[121] identity RW present unchanged expected=00079003 actual=00079003
+CHECK PASS: enter PT0[122] identity RW present unchanged expected=0007a003 actual=0007a003
+CHECK PASS: enter PT0[123] identity RW present unchanged expected=0007b003 actual=0007b003
+CHECK PASS: enter PT0[124] identity RW present unchanged expected=0007c003 actual=0007c003
+CHECK PASS: enter PT0[125] identity RW present unchanged expected=0007d003 actual=0007d003
+CHECK PASS: enter PT0[126] identity RW present unchanged expected=0007e003 actual=0007e003
+CHECK PASS: enter PT0[127] identity RW present unchanged expected=0007f003 actual=0007f003
+CHECK PASS: enter PT0[128] identity RW present unchanged expected=00080003 actual=00080003
+CHECK PASS: enter PT0[129] identity RW present unchanged expected=00081003 actual=00081003
+CHECK PASS: enter PT0[130] identity RW present unchanged expected=00082003 actual=00082003
+CHECK PASS: enter PT0[131] identity RW present unchanged expected=00083003 actual=00083003
+CHECK PASS: enter PT0[132] identity RW present unchanged expected=00084003 actual=00084003
+CHECK PASS: enter PT0[133] identity RW present unchanged expected=00085003 actual=00085003
+CHECK PASS: enter PT0[134] identity RW present unchanged expected=00086003 actual=00086003
+CHECK PASS: enter PT0[135] identity RW present unchanged expected=00087003 actual=00087003
+CHECK PASS: enter PT0[136] identity RW present unchanged expected=00088003 actual=00088003
+CHECK PASS: enter PT0[137] identity RW present unchanged expected=00089003 actual=00089003
+CHECK PASS: enter PT0[138] identity RW present unchanged expected=0008a003 actual=0008a003
+CHECK PASS: enter PT0[139] identity RW present unchanged expected=0008b003 actual=0008b003
+CHECK PASS: enter PT0[140] identity RW present unchanged expected=0008c003 actual=0008c003
+CHECK PASS: enter PT0[141] identity RW present unchanged expected=0008d003 actual=0008d003
+CHECK PASS: enter PT0[142] identity RW present unchanged expected=0008e003 actual=0008e003
+CHECK PASS: enter PT0[143] identity RW present unchanged expected=0008f003 actual=0008f003
+CHECK PASS: enter PT0[144] identity RW present unchanged expected=00090003 actual=00090003
+CHECK PASS: enter PT0[145] identity RW present unchanged expected=00091003 actual=00091003
+CHECK PASS: enter PT0[146] identity RW present unchanged expected=00092003 actual=00092003
+CHECK PASS: enter PT0[147] identity RW present unchanged expected=00093003 actual=00093003
+CHECK PASS: enter PT0[148] identity RW present unchanged expected=00094003 actual=00094003
+CHECK PASS: enter PT0[149] identity RW present unchanged expected=00095003 actual=00095003
+CHECK PASS: enter PT0[150] identity RW present unchanged expected=00096003 actual=00096003
+CHECK PASS: enter PT0[151] identity RW present unchanged expected=00097003 actual=00097003
+CHECK PASS: enter PT0[152] identity RW present unchanged expected=00098003 actual=00098003
+CHECK PASS: enter PT0[153] identity RW present unchanged expected=00099003 actual=00099003
+CHECK PASS: enter PT0[154] identity RW present unchanged expected=0009a003 actual=0009a003
+CHECK PASS: enter PT0[155] identity RW present unchanged expected=0009b003 actual=0009b003
+CHECK PASS: enter PT0[156] identity RW present unchanged expected=0009c003 actual=0009c003
+CHECK PASS: enter PT0[157] identity RW present unchanged expected=0009d003 actual=0009d003
+CHECK PASS: enter PT0[158] identity RW present unchanged expected=0009e003 actual=0009e003
+CHECK PASS: enter PT0[159] identity RW present unchanged expected=0009f003 actual=0009f003
+CHECK PASS: enter PT0[160] identity RW present unchanged expected=000a0003 actual=000a0003
+CHECK PASS: enter PT0[161] identity RW present unchanged expected=000a1003 actual=000a1003
+CHECK PASS: enter PT0[162] identity RW present unchanged expected=000a2003 actual=000a2003
+CHECK PASS: enter PT0[163] identity RW present unchanged expected=000a3003 actual=000a3003
+CHECK PASS: enter PT0[164] identity RW present unchanged expected=000a4003 actual=000a4003
+CHECK PASS: enter PT0[165] identity RW present unchanged expected=000a5003 actual=000a5003
+CHECK PASS: enter PT0[166] identity RW present unchanged expected=000a6003 actual=000a6003
+CHECK PASS: enter PT0[167] identity RW present unchanged expected=000a7003 actual=000a7003
+CHECK PASS: enter PT0[168] identity RW present unchanged expected=000a8003 actual=000a8003
+CHECK PASS: enter PT0[169] identity RW present unchanged expected=000a9003 actual=000a9003
+CHECK PASS: enter PT0[170] identity RW present unchanged expected=000aa003 actual=000aa003
+CHECK PASS: enter PT0[171] identity RW present unchanged expected=000ab003 actual=000ab003
+CHECK PASS: enter PT0[172] identity RW present unchanged expected=000ac003 actual=000ac003
+CHECK PASS: enter PT0[173] identity RW present unchanged expected=000ad003 actual=000ad003
+CHECK PASS: enter PT0[174] identity RW present unchanged expected=000ae003 actual=000ae003
+CHECK PASS: enter PT0[175] identity RW present unchanged expected=000af003 actual=000af003
+CHECK PASS: enter PT0[176] identity RW present unchanged expected=000b0003 actual=000b0003
+CHECK PASS: enter PT0[177] identity RW present unchanged expected=000b1003 actual=000b1003
+CHECK PASS: enter PT0[178] identity RW present unchanged expected=000b2003 actual=000b2003
+CHECK PASS: enter PT0[179] identity RW present unchanged expected=000b3003 actual=000b3003
+CHECK PASS: enter PT0[180] identity RW present unchanged expected=000b4003 actual=000b4003
+CHECK PASS: enter PT0[181] identity RW present unchanged expected=000b5003 actual=000b5003
+CHECK PASS: enter PT0[182] identity RW present unchanged expected=000b6003 actual=000b6003
+CHECK PASS: enter PT0[183] identity RW present unchanged expected=000b7003 actual=000b7003
+CHECK PASS: enter PT0[184] identity RW present unchanged expected=000b8003 actual=000b8003
+CHECK PASS: enter PT0[185] identity RW present unchanged expected=000b9003 actual=000b9003
+CHECK PASS: enter PT0[186] identity RW present unchanged expected=000ba003 actual=000ba003
+CHECK PASS: enter PT0[187] identity RW present unchanged expected=000bb003 actual=000bb003
+CHECK PASS: enter PT0[188] identity RW present unchanged expected=000bc003 actual=000bc003
+CHECK PASS: enter PT0[189] identity RW present unchanged expected=000bd003 actual=000bd003
+CHECK PASS: enter PT0[190] identity RW present unchanged expected=000be003 actual=000be003
+CHECK PASS: enter PT0[191] identity RW present unchanged expected=000bf003 actual=000bf003
+CHECK PASS: enter PT0[192] identity RW present unchanged expected=000c0003 actual=000c0003
+CHECK PASS: enter PT0[193] identity RW present unchanged expected=000c1003 actual=000c1003
+CHECK PASS: enter PT0[194] identity RW present unchanged expected=000c2003 actual=000c2003
+CHECK PASS: enter PT0[195] identity RW present unchanged expected=000c3003 actual=000c3003
+CHECK PASS: enter PT0[196] identity RW present unchanged expected=000c4003 actual=000c4003
+CHECK PASS: enter PT0[197] identity RW present unchanged expected=000c5003 actual=000c5003
+CHECK PASS: enter PT0[198] identity RW present unchanged expected=000c6003 actual=000c6003
+CHECK PASS: enter PT0[199] identity RW present unchanged expected=000c7003 actual=000c7003
+CHECK PASS: enter PT0[200] identity RW present unchanged expected=000c8003 actual=000c8003
+CHECK PASS: enter PT0[201] identity RW present unchanged expected=000c9003 actual=000c9003
+CHECK PASS: enter PT0[202] identity RW present unchanged expected=000ca003 actual=000ca003
+CHECK PASS: enter PT0[203] identity RW present unchanged expected=000cb003 actual=000cb003
+CHECK PASS: enter PT0[204] identity RW present unchanged expected=000cc003 actual=000cc003
+CHECK PASS: enter PT0[205] identity RW present unchanged expected=000cd003 actual=000cd003
+CHECK PASS: enter PT0[206] identity RW present unchanged expected=000ce003 actual=000ce003
+CHECK PASS: enter PT0[207] identity RW present unchanged expected=000cf003 actual=000cf003
+CHECK PASS: enter PT0[208] identity RW present unchanged expected=000d0003 actual=000d0003
+CHECK PASS: enter PT0[209] identity RW present unchanged expected=000d1003 actual=000d1003
+CHECK PASS: enter PT0[210] identity RW present unchanged expected=000d2003 actual=000d2003
+CHECK PASS: enter PT0[211] identity RW present unchanged expected=000d3003 actual=000d3003
+CHECK PASS: enter PT0[212] identity RW present unchanged expected=000d4003 actual=000d4003
+CHECK PASS: enter PT0[213] identity RW present unchanged expected=000d5003 actual=000d5003
+CHECK PASS: enter PT0[214] identity RW present unchanged expected=000d6003 actual=000d6003
+CHECK PASS: enter PT0[215] identity RW present unchanged expected=000d7003 actual=000d7003
+CHECK PASS: enter PT0[216] identity RW present unchanged expected=000d8003 actual=000d8003
+CHECK PASS: enter PT0[217] identity RW present unchanged expected=000d9003 actual=000d9003
+CHECK PASS: enter PT0[218] identity RW present unchanged expected=000da003 actual=000da003
+CHECK PASS: enter PT0[219] identity RW present unchanged expected=000db003 actual=000db003
+CHECK PASS: enter PT0[220] identity RW present unchanged expected=000dc003 actual=000dc003
+CHECK PASS: enter PT0[221] identity RW present unchanged expected=000dd003 actual=000dd003
+CHECK PASS: enter PT0[222] identity RW present unchanged expected=000de003 actual=000de003
+CHECK PASS: enter PT0[223] identity RW present unchanged expected=000df003 actual=000df003
+CHECK PASS: enter PT0[224] identity RW present unchanged expected=000e0003 actual=000e0003
+CHECK PASS: enter PT0[225] identity RW present unchanged expected=000e1003 actual=000e1003
+CHECK PASS: enter PT0[226] identity RW present unchanged expected=000e2003 actual=000e2003
+CHECK PASS: enter PT0[227] identity RW present unchanged expected=000e3003 actual=000e3003
+CHECK PASS: enter PT0[228] identity RW present unchanged expected=000e4003 actual=000e4003
+CHECK PASS: enter PT0[229] identity RW present unchanged expected=000e5003 actual=000e5003
+CHECK PASS: enter PT0[230] identity RW present unchanged expected=000e6003 actual=000e6003
+CHECK PASS: enter PT0[231] identity RW present unchanged expected=000e7003 actual=000e7003
+CHECK PASS: enter PT0[232] identity RW present unchanged expected=000e8003 actual=000e8003
+CHECK PASS: enter PT0[233] identity RW present unchanged expected=000e9003 actual=000e9003
+CHECK PASS: enter PT0[234] identity RW present unchanged expected=000ea003 actual=000ea003
+CHECK PASS: enter PT0[235] identity RW present unchanged expected=000eb003 actual=000eb003
+CHECK PASS: enter PT0[236] identity RW present unchanged expected=000ec003 actual=000ec003
+CHECK PASS: enter PT0[237] identity RW present unchanged expected=000ed003 actual=000ed003
+CHECK PASS: enter PT0[238] identity RW present unchanged expected=000ee003 actual=000ee003
+CHECK PASS: enter PT0[239] identity RW present unchanged expected=000ef003 actual=000ef003
+CHECK PASS: enter PT0[240] identity RW present unchanged expected=000f0003 actual=000f0003
+CHECK PASS: enter PT0[241] identity RW present unchanged expected=000f1003 actual=000f1003
+CHECK PASS: enter PT0[242] identity RW present unchanged expected=000f2003 actual=000f2003
+CHECK PASS: enter PT0[243] identity RW present unchanged expected=000f3003 actual=000f3003
+CHECK PASS: enter PT0[244] identity RW present unchanged expected=000f4003 actual=000f4003
+CHECK PASS: enter PT0[245] identity RW present unchanged expected=000f5003 actual=000f5003
+CHECK PASS: enter PT0[246] identity RW present unchanged expected=000f6003 actual=000f6003
+CHECK PASS: enter PT0[247] identity RW present unchanged expected=000f7003 actual=000f7003
+CHECK PASS: enter PT0[248] identity RW present unchanged expected=000f8003 actual=000f8003
+CHECK PASS: enter PT0[249] identity RW present unchanged expected=000f9003 actual=000f9003
+CHECK PASS: enter PT0[250] identity RW present unchanged expected=000fa003 actual=000fa003
+CHECK PASS: enter PT0[251] identity RW present unchanged expected=000fb003 actual=000fb003
+CHECK PASS: enter PT0[252] identity RW present unchanged expected=000fc003 actual=000fc003
+CHECK PASS: enter PT0[253] identity RW present unchanged expected=000fd003 actual=000fd003
+CHECK PASS: enter PT0[254] identity RW present unchanged expected=000fe003 actual=000fe003
+CHECK PASS: enter PT0[255] identity RW present unchanged expected=000ff003 actual=000ff003
+RESULT PASS: test=enter all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_batch4b_s1.sv:691: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 724us; walltime 0.135 s; speed 5.385 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB
+CASE PASS enter
+BATCH4B S1 SELFTEST PASS

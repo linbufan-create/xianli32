@@ -1,0 +1,26 @@
+HLT_COMMIT cyc=1426 eip=000000ad
+SLEEP_START cyc=1427
+SLEEP_END cyc=1428
+RX cyc=1922 idx=0 byte=31 stop=1
+HLT_COMMIT cyc=2015 eip=000000ad
+SLEEP_START cyc=2016
+SLEEP_END cyc=3583
+RX cyc=4077 idx=1 byte=32 stop=1
+HLT_COMMIT cyc=4170 eip=000000ad
+SLEEP_START cyc=4171
+SLEEP_END cyc=6143
+RX cyc=6637 idx=2 byte=33 stop=1
+HLT_COMMIT cyc=6730 eip=000000ad
+SLEEP_START cyc=6731
+SLEEP_END cyc=8703
+RX cyc=9197 idx=3 byte=34 stop=1
+HLT_COMMIT cyc=9305 eip=000000b8
+FINAL halted=1 sleeping=0 wakeable=1 output_enabled_bad=0
+FINAL cyc=9368 traces=172 exc=0 hlt_commits=5 rx_count=4 frame_err=0 sleep_cycles=5512 sleep_episodes=4 sleep_overlap=0
+FINAL dbg_eax=60000003
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a2\official_candidate\independent_probe\tb_s4a2_soc_independent.sv:133: Verilog $finish
+FINAL timeout cyc=9368 traces=172 exc=0 hlt_commits=5 rx_count=4 frame_err=0 sleep_cycles=5512 sleep_episodes=4 sleep_overlap=0 halted=1 sleeping=0
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s4a2\official_candidate\independent_probe\tb_s4a2_soc_independent.sv:137: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 104us; walltime 0.024 s; speed 4.409 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

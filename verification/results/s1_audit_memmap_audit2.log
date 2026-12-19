@@ -1,0 +1,46 @@
+SUMMARY test=audit2 cycles=87119 tr=6595 state=5 sig=5a5a5a02 marker=00000004 exc_events=4 obs_cnt=4 io_count=2
+AUDIT_OBS bus_reads=901 bus_writes=5480
+MARKER #0 cycle=82248 value=00000001
+MARKER #1 cycle=82623 value=00000002
+MARKER #2 cycle=84830 value=00000003
+MARKER #3 cycle=87044 value=00000004
+EXCTRACE #0 cycle=82716 vec=14 has_error=1 error_code=00000002 saved_eip=00001145
+EXCTRACE #1 cycle=83807 vec=14 has_error=1 error_code=00000000 saved_eip=00001162
+EXCTRACE #2 cycle=84930 vec=14 has_error=1 error_code=0000000b saved_eip=00001189
+EXCTRACE #3 cycle=86021 vec=14 has_error=1 error_code=00000009 saved_eip=000011a6
+PFLOG #0 vec=14 err=00000002 cr2=00412000 saved_eip=00001145
+PFLOG #1 vec=14 err=00000000 cr2=00412000 saved_eip=00001162
+PFLOG #2 vec=14 err=0000000b cr2=00413000 saved_eip=00001189
+PFLOG #3 vec=14 err=00000009 cr2=00413000 saved_eip=000011a6
+CHECK PASS: audit2 ended in S_HALT expected=1 actual=1
+CHECK PASS: audit2 marker writes observed expected=1 actual=1
+CHECK PASS: audit2 OBS_SIG success expected=5a5a5a02 actual=5a5a5a02
+CHECK PASS: audit2 marker count (MARK 1..4) expected=1 actual=1
+CHECK PASS: audit2 exactly 2 port handshakes (1 INS + 1 OUTS success) expected=00000002 actual=00000002
+CHECK PASS: audit2 INS success wrote 0xA5 to phys 0x41000 expected=000000a5 actual=000000a5
+CHECK PASS: audit2 INS success EDI advanced by 1 expected=00410001 actual=00410001
+CHECK PASS: audit2 OUTS success ESI advanced by 1 expected=00411001 actual=00411001
+CHECK PASS: audit2 OUTS success left src phys 0x51000 == 0x5A expected=0000005a actual=0000005a
+CHECK PASS: audit2 INS not-present dest #PF leaves EDI unchanged expected=00412000 actual=00412000
+CHECK PASS: audit2 OUTS not-present src #PF leaves ESI unchanged expected=00412000 actual=00412000
+CHECK PASS: audit2 INS RSVD dest #PF leaves EDI unchanged expected=00413000 actual=00413000
+CHECK PASS: audit2 OUTS RSVD src #PF leaves ESI unchanged expected=00413000 actual=00413000
+CHECK PASS: audit2 exception log count == 4 expected=00000004 actual=00000004
+CHECK PASS: audit2 hardware exception-trace events == 4 expected=00000004 actual=00000004
+CHECK PASS: audit2 INS dest not-present #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit2 INS dest not-present #PF err expected=00000002 actual=00000002
+CHECK PASS: audit2 INS-NP CR2 == 0x00412000 expected=00412000 actual=00412000
+CHECK PASS: audit2 OUTS src not-present #PF vec expected=0000000e actual=0000000e
+CHECK PASS: audit2 OUTS src not-present #PF err expected=00000000 actual=00000000
+CHECK PASS: audit2 OUTS-NP CR2 == 0x00412000 expected=00412000 actual=00412000
+CHECK PASS: audit2 INS dest RSVD #PF (P=1 W=1 RSVD=1) vec expected=0000000e actual=0000000e
+CHECK PASS: audit2 INS dest RSVD #PF (P=1 W=1 RSVD=1) err expected=0000000b actual=0000000b
+CHECK PASS: audit2 INS-RSVD CR2 == 0x00413000 expected=00413000 actual=00413000
+CHECK PASS: audit2 OUTS src RSVD #PF (P=1 W=0 RSVD=1) vec expected=0000000e actual=0000000e
+CHECK PASS: audit2 OUTS src RSVD #PF (P=1 W=0 RSVD=1) err expected=00000009 actual=00000009
+CHECK PASS: audit2 OUTS-RSVD CR2 == 0x00413000 expected=00413000 actual=00413000
+RESULT PASS: test=audit2 all checks passed
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s1\audit_memmap_pro\sim\tb_audit_memmap.sv:315: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 871us; walltime 0.195 s; speed 4.476 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

@@ -1,0 +1,228 @@
+SOC_B_TEST t3 title=external RXD pin byte 0x96, divisor 2, RDA IRQ4 at vector 0x64, specific EOI 0x64
+time=2026-12-19 00:20:59 +0800
+RTL_SHA256 6b03773c0746e57f7792c675d225d9284f53107e9db6d91dacb617ffc36adc87 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_pkg.sv
+RTL_SHA256 db273abc196aba0677a86ff9b5e88a0d8ff7e214844e0710e90a7d669f9b58d4 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_dec_pkg.sv
+RTL_SHA256 77320104a34ef2073cde9b6c1a15be8e3f3f51adcc6628045f3401ca2f426611 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_alu.sv
+RTL_SHA256 1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_decoder.sv
+RTL_SHA256 e056f0a89a66453e1db8768847e74fa122c5e612423465fe72f32a773dbe266b C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_mem.sv
+RTL_SHA256 99e8ace672b0e82979399614e37c0eccb6998b1dc1d2bd3302b44b7c6043ac63 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_muldiv.sv
+RTL_SHA256 8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_core.sv
+RTL_SHA256 46241e7f2c7b30305dd1d05ea65c5f551a674a797ddfd5632b27607b2290bd5f C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_bringup_ram.sv
+RTL_SHA256 09f3fe24324c59b2102e0d49307ab81e1e4458733e587244a8faa706595761f1 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_uart16550.sv
+RTL_SHA256 59f443aafd4c0fb7e413cb39d523674d17ca4aa0d0c006249edb15978e0ca31f C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_boot_rom.sv
+RTL_SHA256 408c1a057f99614b30a00e37d9fa80cc074dde4b5b86841b9ae0cf5d67ae0a51 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_pic8259.sv
+RTL_SHA256 173d4a85e7775e521443acb9f54ec636a9716b16bc2505b9e87ee5cd759bf886 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_pit8254.sv
+RTL_SHA256 e9f58b3a427120ee378a995f96c8ea8cd18740052e1017b0916f91335ed6e695 C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl\xianli32_soc.sv
+REF_SHA256 fbdbc37f60641018fb35acb35c9c7e55b5fbc7b2819586adbbb31eddc6bd1d6e verification/tests/soc/tb_soc_b_monitor.sv
+REF_SHA256 f8a89a7361531acca66fd3208fc39b5ed1bbac1292a192d25e0d7fbecb7845f8 verification/ref/soc_periph_ref.py
+REF_SHA256 49c5ac613c2b7bff1330ff0f0072c82bb10b5052a4c7d390559eadec20fbc265 verification/tools/soc_b_soc.py
+# ASM_SHA256 95d7403732c0b147ca5a6eeb2b3309c7c09fa50f6a7261b1efafe6071a46acaa verification/tests/soc/soc_b_uart_rx.asm
+# BIN_SHA256 f0514fc346c3147a79680e99b9da44880a3618efcada007d0a41797263810db4 bytes=3660
+EXE_SHA256 63ce452ccf810c133096e868c72a96337b469420b70fde502b564f6ee1587317
+HEX_SHA256 5d69ca3791daff4220c254d05e324e9a763d1a1190c81f2e792dde992d0fc32f (generated from our own .asm)
+CMD C:\Users\linbufan\AppData\Local\Temp\soc_b_build_xianli32_batch1_fa69\obj_soc_b\soc_b_monitor.exe +hex=C:\Users\linbufan\AppData\Local\Temp\soc_b_build_xianli32_batch1_fa69\soc_b_t3.hex +tx_div=2 +rx_start=5000 +rx_div=2 +rx0=0x96 +timeout=200000  (rc=0)
+RXD cyc=1 level=1
+SIG cyc=1 pit_irq=1 uart_irq=0 pic_int=0 pic_vec=0x0f
+SIG cyc=9 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x0f
+IO_REQ cyc=817 wr=1 addr=0x0020 wdata=0x11 size=0
+IO_RSP cyc=818 rdata=0x00
+IO_REQ cyc=846 wr=1 addr=0x0021 wdata=0x60 size=0
+IO_RSP cyc=847 rdata=0x00
+SIG cyc=847 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x67
+IO_REQ cyc=863 wr=1 addr=0x0021 wdata=0x04 size=0
+IO_RSP cyc=864 rdata=0x00
+IO_REQ cyc=880 wr=1 addr=0x0021 wdata=0x01 size=0
+IO_RSP cyc=881 rdata=0x00
+IO_REQ cyc=897 wr=1 addr=0x0021 wdata=0xef size=0
+IO_RSP cyc=898 rdata=0x00
+IO_REQ cyc=906 wr=0 addr=0x0021 wdata=0xef size=0
+IO_RSP cyc=907 rdata=0xef
+IO_REQ cyc=995 wr=1 addr=0x00a0 wdata=0x11 size=0
+IO_RSP cyc=996 rdata=0x00
+IO_REQ cyc=1022 wr=1 addr=0x00a1 wdata=0x68 size=0
+IO_RSP cyc=1023 rdata=0x00
+IO_REQ cyc=1039 wr=1 addr=0x00a1 wdata=0x02 size=0
+IO_RSP cyc=1040 rdata=0x00
+IO_REQ cyc=1058 wr=1 addr=0x00a1 wdata=0x01 size=0
+IO_RSP cyc=1059 rdata=0x00
+IO_REQ cyc=1075 wr=1 addr=0x00a1 wdata=0xff size=0
+IO_RSP cyc=1076 rdata=0x00
+IO_REQ cyc=1084 wr=0 addr=0x00a1 wdata=0xff size=0
+IO_RSP cyc=1085 rdata=0xff
+IO_REQ cyc=1131 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=1132 rdata=0x00
+IO_REQ cyc=1158 wr=1 addr=0x03fb wdata=0x80 size=0
+IO_RSP cyc=1159 rdata=0x00
+IO_REQ cyc=1187 wr=1 addr=0x03f8 wdata=0x02 size=0
+IO_RSP cyc=1188 rdata=0x00
+IO_REQ cyc=1214 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=1215 rdata=0x00
+IO_REQ cyc=1241 wr=1 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1242 rdata=0x00
+IO_REQ cyc=1270 wr=1 addr=0x03fa wdata=0x07 size=0
+IO_RSP cyc=1271 rdata=0x00
+IO_REQ cyc=1297 wr=1 addr=0x03fc wdata=0x03 size=0
+IO_RSP cyc=1298 rdata=0x00
+IO_REQ cyc=1318 wr=0 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1319 rdata=0x03
+IO_REQ cyc=1405 wr=1 addr=0x03fb wdata=0x80 size=0
+IO_RSP cyc=1406 rdata=0x00
+IO_REQ cyc=1426 wr=0 addr=0x03f8 wdata=0x80 size=0
+IO_RSP cyc=1427 rdata=0x02
+IO_REQ cyc=1505 wr=0 addr=0x03f9 wdata=0x02 size=0
+IO_RSP cyc=1506 rdata=0x00
+IO_REQ cyc=1594 wr=1 addr=0x03fb wdata=0x03 size=0
+IO_RSP cyc=1595 rdata=0x00
+IO_REQ cyc=1621 wr=1 addr=0x03ff wdata=0x3c size=0
+IO_RSP cyc=1622 rdata=0x00
+IO_REQ cyc=1640 wr=0 addr=0x03ff wdata=0x3c size=0
+IO_RSP cyc=1641 rdata=0x3c
+IO_REQ cyc=1721 wr=0 addr=0x03fd wdata=0x3c size=0
+IO_RSP cyc=1722 rdata=0x60
+IO_REQ cyc=1808 wr=1 addr=0x03f9 wdata=0x01 size=0
+IO_RSP cyc=1809 rdata=0x00
+IO_REQ cyc=1817 wr=0 addr=0x03f9 wdata=0x01 size=0
+IO_RSP cyc=1818 rdata=0x01
+RXD cyc=5001 level=0
+RXD cyc=5064 level=1
+RXD cyc=5128 level=0
+RXD cyc=5160 level=1
+RXD cyc=5192 level=0
+RXD cyc=5256 level=1
+SIG cyc=5307 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x67
+SIG cyc=5308 pit_irq=0 uart_irq=1 pic_int=1 pic_vec=0x64
+ACK cyc=5311 vec=0x64 pic_int=1 pic_vec=0x64
+SIG cyc=5312 pit_irq=0 uart_irq=1 pic_int=0 pic_vec=0x67
+IO_REQ cyc=5401 wr=0 addr=0x03fa wdata=0x00 size=0
+IO_RSP cyc=5402 rdata=0xc4
+IO_REQ cyc=5493 wr=0 addr=0x03f8 wdata=0x04 size=0
+IO_RSP cyc=5494 rdata=0x96
+SIG cyc=5494 pit_irq=0 uart_irq=0 pic_int=0 pic_vec=0x67
+IO_REQ cyc=5554 wr=0 addr=0x03fd wdata=0x96 size=0
+IO_RSP cyc=5555 rdata=0x60
+IO_REQ cyc=5623 wr=1 addr=0x03f9 wdata=0x00 size=0
+IO_RSP cyc=5624 rdata=0x00
+IO_REQ cyc=5682 wr=1 addr=0x0020 wdata=0x64 size=0
+IO_RSP cyc=5683 rdata=0x00
+IO_REQ cyc=6013 wr=0 addr=0x03f9 wdata=0x01 size=0
+IO_RSP cyc=6014 rdata=0x00
+IO_REQ cyc=6100 wr=1 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=6101 rdata=0x00
+IO_REQ cyc=6109 wr=0 addr=0x0020 wdata=0x0b size=0
+IO_RSP cyc=6110 rdata=0x00
+IO_REQ cyc=6198 wr=1 addr=0x0020 wdata=0x0a size=0
+IO_RSP cyc=6199 rdata=0x00
+IO_REQ cyc=6207 wr=0 addr=0x0020 wdata=0x0a size=0
+IO_RSP cyc=6208 rdata=0x00
+END halted=1 cycles=6390 traces=483 exc=0 eax=0x42330003 rx_count=0 frame_err=0 bit_clks=32
+RAM addr=0x00000e00 data=0x00000001
+RAM addr=0x00000e04 data=0x000000c4
+RAM addr=0x00000e08 data=0x00000096
+RAM addr=0x00000e0c data=0x00000060
+RAM addr=0x00000e10 data=0x00000060
+RAM addr=0x00000e14 data=0x00000000
+RAM addr=0x00000e18 data=0x00000001
+RAM addr=0x00000e1c data=0x0000004a
+RAM addr=0x00000e20 data=0x00000000
+RAM addr=0x00000e24 data=0x00000001
+RAM addr=0x00000e28 data=0x00000003
+RAM addr=0x00000e2c data=0x00000002
+RAM addr=0x00000e30 data=0x00000000
+RAM addr=0x00000e34 data=0x0000003c
+RAM addr=0x00000e38 data=0x00000001
+RAM addr=0x00000e3c data=0x000000ef
+RAM addr=0x00000e40 data=0x00000000
+RAM addr=0x00000e44 data=0x00000000
+RAM addr=0x00000e48 data=0x00000000
+RAM addr=0x00000e4c data=0x00000000
+RAM addr=0x00000e50 data=0x00000000
+RAM addr=0x00000e54 data=0x00000000
+RAM addr=0x00000e58 data=0x00000000
+RAM addr=0x00000e5c data=0x00000000
+RAM addr=0x00000e60 data=0x00000000
+RAM addr=0x00000e64 data=0x00000000
+RAM addr=0x00000e68 data=0x00000000
+RAM addr=0x00000e6c data=0x00000000
+RAM addr=0x00000e70 data=0x00000000
+RAM addr=0x00000e74 data=0x00000000
+RAM addr=0x00000e78 data=0x00000000
+RAM addr=0x00000e7c data=0x00000000
+RAM addr=0x00000e80 data=0x00000000
+RAM addr=0x00000e84 data=0x00000000
+RAM addr=0x00000e88 data=0x00000000
+RAM addr=0x00000e8c data=0x00000000
+RAM addr=0x00000e90 data=0x00000000
+RAM addr=0x00000e94 data=0x00000000
+RAM addr=0x00000e98 data=0x00000000
+RAM addr=0x00000e9c data=0x00000000
+RAM addr=0x00000ea0 data=0x00000000
+RAM addr=0x00000ea4 data=0x00000000
+RAM addr=0x00000ea8 data=0x00000000
+RAM addr=0x00000eac data=0x00000000
+RAM addr=0x00000eb0 data=0x00000000
+RAM addr=0x00000eb4 data=0x00000000
+RAM addr=0x00000eb8 data=0x00000000
+RAM addr=0x00000ebc data=0x00000000
+RAM addr=0x00000ec0 data=0x00000000
+RAM addr=0x00000ec4 data=0x00000000
+RAM addr=0x00000ec8 data=0x00000000
+RAM addr=0x00000ecc data=0x00000000
+RAM addr=0x00000ed0 data=0x00000000
+RAM addr=0x00000ed4 data=0x00000000
+RAM addr=0x00000ed8 data=0x00000000
+RAM addr=0x00000edc data=0x00000000
+RAM addr=0x00000ee0 data=0x00000000
+RAM addr=0x00000ee4 data=0x00000000
+RAM addr=0x00000ee8 data=0x00000000
+RAM addr=0x00000eec data=0x00000000
+RAM addr=0x00000ef0 data=0x00000000
+RAM addr=0x00000ef4 data=0x00000000
+RAM addr=0x00000ef8 data=0x00000000
+RAM addr=0x00000efc data=0x00000000
+- C:\Tools\x86_cpu_from_scratch\verification\tests\soc\tb_soc_b_monitor.sv:340: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 74us; walltime 0.017 s; speed 4.276 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+# ---------------- independent checker ----------------
+CHECK PASS END.halted 
+CHECK PASS END.eax 
+CHECK PASS END.exceptions 
+CHECK PASS END.cycles sane 
+CHECK PASS RAM[0E00] rx_isr_count 
+CHECK PASS RAM[0E04] last_iir 
+CHECK PASS RAM[0E08] rx_byte 
+CHECK PASS RAM[0E0C] lsr_idle 
+CHECK PASS RAM[0E10] lsr_after 
+CHECK PASS RAM[0E14] bad_count 
+CHECK PASS RAM[0E18] rx_done 
+CHECK PASS RAM[0E20] fail_code 
+CHECK PASS RAM[0E24] done_flag 
+CHECK PASS RAM[0E28] lcr_rb 
+CHECK PASS RAM[0E2C] dll_rb 
+CHECK PASS RAM[0E30] dlm_rb 
+CHECK PASS RAM[0E34] scr_rb 
+CHECK PASS RAM[0E38] ier_rb 
+CHECK PASS RAM[0E3C] imr_rb 
+CHECK PASS RAM[0E40] ier_final_rb 
+CHECK PASS RAM[0E44] final_isr 
+CHECK PASS RAM[0E48] final_irr 
+CHECK PASS RAM[0E1C] loop counter > 0 
+CHECK PASS no unparsed log lines 
+CHECK PASS acks count 
+CHECK PASS ack vector 
+CHECK PASS ack pic_int/pic_vec 
+CHECK PASS no UART TX frames 
+CHECK PASS END.rx_count 
+CHECK PASS RXD waveform log has initial + at least 6 transitions 
+CHECK PASS RXD decoded byte at pin 
+CHECK PASS RXD start low near configured rx_start 
+CHECK PASS uart_irq asserted for RDA 
+CHECK PASS RDA ack follows the received frame 
+CHECK PASS no PIT initialization writes 
+CHECK PASS replay_model.ok 
+CHECK PASS replay_model.parsed_end 
+CHECK PASS replay_model.unparsed 
+CHECK PASS replay_model.io_reads_checked 
+CHECK PASS replay_model.acks_checked 
+INFO {'cycles': 6390, 'acks': [(5311, '0x64')], 'rxd_transitions': 7, 'rxd_first': [(1, 1), (5001, 0), (5064, 1), (5128, 0)], 'replay': {'ok': True, 'cycles_simulated': 6390, 'io_req': 39, 'io_reads_checked': 14, 'acks_checked': 1, 'mismatch_counts': {}}}
+VERDICT PASS passed=40 total=40

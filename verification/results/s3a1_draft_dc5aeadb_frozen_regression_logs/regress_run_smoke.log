@@ -1,0 +1,51 @@
+make: Entering directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_xianli32_smoke'
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_smoke.h>"   -D_GLIBCXX_USE_CXX11_ABI=0 -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_smoke.h>"   -D_GLIBCXX_USE_CXX11_ABI=0 -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_timing.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_timing.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_smoke.h>"   -D_GLIBCXX_USE_CXX11_ABI=0 -DVL_TIME_CONTEXT   -fcoroutines -c -o verilated_threads.o C:\\msys64\\ucrt64\\share\\verilator/include/verilated_threads.cpp
+python3 C:\\msys64\\ucrt64\\share\\verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtb_xianli32_smoke.cpp Vtb_xianli32_smoke___024root__0.cpp Vtb_xianli32_smoke__main.cpp Vtb_xianli32_smoke__ConstPool__0__Slow.cpp Vtb_xianli32_smoke___024root__Slow.cpp Vtb_xianli32_smoke___024root__0__Slow.cpp Vtb_xianli32_smoke__Syms__Slow.cpp > Vtb_xianli32_smoke__ALL.cpp
+g++ -Os  -I.  -MMD -IC:\\msys64\\ucrt64\\share\\verilator/include -IC:\\msys64\\ucrt64\\share\\verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtb_xianli32_smoke.h>"   -D_GLIBCXX_USE_CXX11_ABI=0 -DVL_TIME_CONTEXT   -fcoroutines -c -o Vtb_xianli32_smoke__ALL.o Vtb_xianli32_smoke__ALL.cpp
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:78:10: warning: 'STDOUT_FILENO' redefined
+   78 | # define STDOUT_FILENO _fileno(stdout)
+      |          ^~~~~~~~~~~~~
+In file included from C:/msys64/ucrt64/include/locale.h:12,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/clocale:47,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++locale.h:41,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/bits/localefwd.h:42,
+                 from C:/msys64/ucrt64/include/c++/16.2.0/string:48,
+                 from C:\msys64\ucrt64\share\verilator/include/verilatedos.h:697,
+                 from C:\msys64\ucrt64\share\verilator/include/verilated.cpp:51:
+C:/msys64/ucrt64/include/stdio.h:56:9: note: this is the location of the previous definition
+   56 | #define STDOUT_FILENO   1
+      |         ^~~~~~~~~~~~~
+C:\msys64\ucrt64\share\verilator/include/verilated.cpp:79:10: warning: 'STDERR_FILENO' redefined
+   79 | # define STDERR_FILENO _fileno(stderr)
+      |          ^~~~~~~~~~~~~
+C:/msys64/ucrt64/include/stdio.h:57:9: note: this is the location of the previous definition
+   57 | #define STDERR_FILENO   2
+      |         ^~~~~~~~~~~~~
+g++    verilated.o verilated_timing.o verilated_threads.o Vtb_xianli32_smoke__ALL.a   -D_GLIBCXX_USE_CXX11_ABI=0  -pthread -lpthread -latomic   -o Vtb_xianli32_smoke
+rm Vtb_xianli32_smoke__ALL.verilator_deplist.tmp
+make: Leaving directory '/c/Tools/x86_cpu_from_scratch/verification/prep/batch4b/s3a1/official_draft/isolated_bundle/build/obj_xianli32_smoke'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261112
+- Verilator: Built from 0.152 MB sources in 6 modules, into 0.181 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 4.608 s (elab=0.004, cvt=0.013, bld=4.570); cpu 0.000 s on 16 threads; allocated 21.012 MB
+ok   ALU add32_ovf      res=80000000 flags=11011
+ok   ALU sub32_borrow   res=fffffffe flags=101010
+ok   ALU adc8_wrap      res=0        flags=111100
+ok   ALU sbb16_borrow   res=ffff     flags=111010
+ok   ALU and8           res=30       flags=10000
+ok   ALU neg32_min      res=80000000 flags=110011
+ok   ALU neg8_one       res=ff       flags=111010
+ok   ALU neg32_zero     res=0        flags=10100
+ok   ALU inc8_keep_cf   res=80       flags=101011
+ok   ALU dec32_min      res=7fffffff flags=11001
+ok   ALU not16          res=edcb     flags=10
+ok   ALU pass_b8_zext   res=ab       flags=10
+ok   RF  reset_zero     0        0        0       
+ok   RF  ports          a5a55a5a 7c00     0       
+ok   RF  unwritten      0        0        0       
+SMOKE PASS: xianli32_alu + xianli32_regfile
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s3a1\official_draft\isolated_bundle\sim\tb_xianli32_smoke.sv:186: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 52ps; walltime 0.000 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB

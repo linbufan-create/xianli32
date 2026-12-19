@@ -1,0 +1,32 @@
+S2-v2 candidate snapshots/xianli32_s2_v2_930ea9af independent official verification
+sha256 top-level SHA256SUMS.txt raw bytes = 930ea9af6a42a3bcec1b5800ebaf4c3f122a394162978444c668e68455769bd3
+snapshot listed entries 67, mismatches 0, missing 0; only unlisted regular file SHA256SUMS.txt; total files 68
+
+9221e89991a25c90126a69fdc0b5d86fdffdde82a8cf8d09d65204ae144d0f03  results/frozen_cpu_directed.log
+c96201bf24aeaf24ff0a643a2b3c04e76ab24f117f7f2f9e397afd5f70cfa6eb  results/frozen_mmu_directed.log
+377c435cf52a58b2acd7abb6c7d1cb41ba1621472db37a3967a73dee732d1025  results/independent_mmu_probe_new.log
+60847dc10a3941a7b6a417fdfcda12993922dbd569e5f748e01bd09e406564ae  results/independent_mmu_probe_old.log
+
+Source/evidence files:
+80b21a155f7a008f214b8e12990dd1e267e2656ea5ae1ca8e31fc257b20202e4  prep/batch4b/s2v2/independent_probe/tb_mmu_s2v2_independent.sv
+a21a6112d0f542af59a716f27d7b881babab343630113b3760917e920c0d05f7  prep/batch4b/s2v2/independent_probe/run_probe.py
+6ae5836ddd141bb5f259c8431323c88fd761aae45a6e576a4b68782d101bebeb  prep/batch4b/s2v2/independent_probe/archive_probe.py
+f40d4238fbd6a543f000b93689490bc22d4d37345ad18a790b5e8797b162f79a  prep/batch4b/s2v2/independent_probe/run_frozen_directed.py
+062c4eed1645f38b02876cfab695bb787b7a431605ab365bf0fb950cdb32174f  prep/batch4b/s2v2/independent_probe/make_manifest.py
+85c4d9fad9badf79625b0be87ad0e99291a1a2caf9491b560f048b5f2213a059  prep/batch4b/s2v2/official_v2/isolated_bundle/rtl/xianli32_mmu.sv
+c2efe4a5e56d30b18619bc17a65aaa1b43f80e896fbf5ddb38db32d7c4ef25c4  prep/batch4b/s2v2/official_v2/isolated_bundle/evidence/sim/tb_xianli32_mmu_s2v2.sv
+89c9902a5a3aa180b5a1ae09afa346115289adfa162089fa1468d87250435983  prep/batch4b/s2v2/official_v2/isolated_bundle/evidence/sim/tb_xianli32_s2v2_cpu.sv
+
+Verification-only runner dependency updates (not RTL):
+49a61885b5cdfc210fb612dafdeae692ba2223d11c23943694d6e04b8c31b1a5  tools/run_m1_golden.py
+9aa6c342602ffce89bc5619287c8d586167c13e45cb04319a75c41f60f87c129  tools/run_m2_rtl.py
+d886218a99cbeb3bccbcb67bd6ffa6a6981b8cf6722693b4495321ceb7baf9c4  tools/run_pm_rtl.py
+77fe1466ae3814b1be4ce8c605308bbfe3f0235768032fef91987c67917c9fd0  tools/run_irq_rtl.py
+
+Candidate snapshot note: source bundle has no evidence/S2V2_REPORT.md; self-manifest excluded to avoid recursive hash.
+FINAL INDEPENDENT SUMMARY (same isolated candidate xianli32_s2_v2_930ea9af):
+  Own prior matrices: M1 12/12 + M2 37/37 + PM 14/14 + IRQ 10/10 = 73/73 PASS.
+  Frozen design directed tests: MMU 223/223 CHECK PASS + CPU-level 52/52 CHECK PASS.
+  Independent new MMU probe: 33/33 PASS on new RTL; 26 FAIL on old RTL contrast.
+  Accepted sign-off scope ONLY: walker-only S2 debug fix for stale first request after PG/bypass change.
+  Not independently re-run here: design-reported 31-script regression and old 725 full suite; not evidence of full S2/4B/Linux.

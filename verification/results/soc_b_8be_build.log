@@ -1,0 +1,15 @@
+build exit=0 elapsed=7.4s exe=True
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_dec_pkg.sv:4:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_alu.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_decoder.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_mem.sv:9:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_muldiv.sv:23:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_core.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_bringup_ram.sv:12:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_uart16550.sv:48:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_boot_rom.sv:26:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pic8259.sv:101:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_pit8254.sv:112:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+%Warning-TIMESCALEMOD: C:\Tools\x86_cpu_from_scratch\rtl\xianli32_soc.sv:59:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+- Verilator: Built from 2.069 MB sources in 16 modules, into 5.066 MB in 10 C++ files needing 0.007 MB

@@ -1,0 +1,35 @@
+星璃核 Xianli-32 批次1冻结快照独立验收清单 v2.1
+生成日期: 2026-12-19(东八区)。负责人: cpu-verify-planner。
+
+冻结输入: C:\Tools\x86_cpu_from_scratch\snapshots\xianli32_batch1_fa69\rtl(只读验收归档)
+合并 SHA256: fa69af97709640351191ac4d4208a9bb2b17991aabba4eb58b68e63873a47444
+核心 xianli32_core.sv SHA256: 8be022b7ce3e187c0512787f6a4a11ba9f4ef3766d6a6b4331e7fd2ff3feb499
+译码器 xianli32_decoder.sv SHA256: 1c218ba697f713f25f99052d2e77324f0e7368cc5aaf3374c0acc705bba46b18
+各日志内嵌全量 RTL、测试台或汇编源哈希；验收时由运行器显式指向只读归档。
+
+一、独立定向回归 73/73: M1 12 + M2 37 + PM 14 + IRQ 10。
+二、外设集成独立重放 131/131: t1 35 + t2 51 + t3 40，加 A3 观察 5/5。
+三、未关闭: 整项 M2、Ring3、分页、TLB 刷新、自修改代码、真实 Linux、综合与时序均未由本清单证明。
+四、原样保留的历史失败输出在 verification\results\incidents\；它们不是快照最终结果，归因详见该目录 README。
+T-M2-018/019a/b/c 旧失败只在未定义 AF 位，属模型过约束假阳性；T-M2-020 错在模型/测试把 LAHF 写成写 AL 且初值掩盖回写，RTL 本来正确，此前错误缺陷报告已撤回。
+
+证据文件(完整 SHA256、绝对路径与说明):
+2f79588becead1f35a6ce4acbd1c9cbcdc0aec639d8ab2a2e8373d080e99dc65  C:\Tools\x86_cpu_from_scratch\build\c190_batch1\SNAPSHOT.sha256  交付快照清单
+25b03d76c4906d1af99628d0496c312b281e77065562bf23494eae7284ccd589  C:\Tools\x86_cpu_from_scratch\verification\results\m1_batch1_fa69_rtl_vs_golden.log  M1 独立回归 12/12
+dbcd6671acda532737d2774abbfb31262d064d6f7f0488d6ca44bd8b8f5eacea  C:\Tools\x86_cpu_from_scratch\verification\results\m2_batch1_fa69_rtl_vs_golden.log  M2 独立回归 37/37
+d867f206cea88bb1fb61f6f99f06147c40df89a0749b95e1797e3b1399fc02cb  C:\Tools\x86_cpu_from_scratch\verification\results\pm_batch1_fa69_rtl_vs_golden.log  Ring0 保护模式 14/14
+a693feb7a79c3cf748c6a5903c72333ae2cdf11449d3c58877e6b3ff8a328878  C:\Tools\x86_cpu_from_scratch\verification\results\irq_batch1_fa69_rtl_vs_golden.log  外部可屏蔽中断 10/10
+489e558bd86da9eee5628fe75b01c65c40000786f2cec0964229cf029b9c8873  C:\Tools\x86_cpu_from_scratch\verification\results\soc_b_fa69_t1.log  SoC 定时器与中断控制器 35/35
+c1d8ab15014c8ad98dfe126d297ecb02356a598adbf14913099d504b1957017a  C:\Tools\x86_cpu_from_scratch\verification\results\soc_b_fa69_t2.log  SoC 串口发送与队列中断 51/51
+300ef9e45953a09295a2bff4def8f0e1f76152476d4e7fd25e6ec761cb276393  C:\Tools\x86_cpu_from_scratch\verification\results\soc_b_fa69_t3.log  SoC 串口接收中断 40/40
+242021eb81aaef729bd2807d2aa5bb5183c536905d0c9a55aed3dd2d82d01cc9  C:\Tools\x86_cpu_from_scratch\verification\results\soc_b_fa69_obs_moffs.log  SoC 累加器专用存储观察 5/5
+
+取证日志(SHA256 与 incidents/README.md 所记一致):
+37a6fd8bf8c40904193c2b20d819e15ddf91280e88ac9675380f92d4b88d4ae1  2026-12-19_000501_seq12060_before_af_model_fix_and_wrong_al_golden.log
+49025e93853b1063ee7ed6ea85686de6466404545d61064d7a9c447132d745db  2026-12-19_000635_seq12154_t018_t019_pass_wrong_al_t020_fail.log
+67f66a3f7eb184efb012dd76d60a7b78f9ae5416f240aff76cd7c6a5bc411269  2026-12-19_000738_seq12264_wrong_al_t020_fail.log
+20a578f1fc1a20afd88f7a88f176faea79cf54ba31f73ed391158a2a0ef7e9d3  2026-12-19_000808_seq12335_intermediate_model_refactor_false_fails.log
+4bd7afab7bbdfa2bd6d32f271f070e42abb2866e702e37d6fbeaca2026e6c05d  incidents\README.md
+
+独立模型自查: test_m2_ref.py 20/20 PASS；test_batch1_ref.py 6/6 PASS；check_testplan.py OK(95条/8门)；verification/isa/check_isa.py OK(22助记符/115形态/16条件/17异常向量)。
+文档: docs\verification.md v2.1 与 verification\README.md v2.1；历史节保留旧快照数字。

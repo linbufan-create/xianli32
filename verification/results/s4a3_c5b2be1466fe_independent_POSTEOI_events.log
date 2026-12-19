@@ -1,0 +1,7 @@
+IRET_COMMIT cyc=33578 eip=000000d4 eax=60000023 ecx=00000000 edx=000003fc efl=00000202 cs=001b ss=0023 esp=00030000
+ENTRY_TRACE cyc=40936 eip=00000110 instr=0000000000000060 len=1 cs=0008 ss=0010 efl=00000093
+IRET_COMMIT cyc=62353 eip=0000024c eax=00000036 ecx=00000000 edx=44444444 efl=00000293 cs=001b ss=0023 esp=00030000
+ENTRY_TRACE cyc=62545 eip=00000110 instr=0000000000000060 len=1 cs=0008 ss=0010 efl=00000093
+IRET_COMMIT cyc=84013 eip=0000024c eax=00000036 ecx=00000000 edx=44444444 efl=00000293 cs=001b ss=0023 esp=00030000
+ENTRY_TRACE cyc=84232 eip=0000035d instr=00000000000080cd len=2 cs=0008 ss=0010 efl=00000046
+FINAL complete=1 cyc=102615 rx_count=187 expected=187 frame_err=0 halted=0 sleeping=0 wakeable=1 traces=5648 tr3=352 trk=5296 ktrail=0 exc=0 irq_accept=0 int80_accept=0 other_exc=0 iret=3 hlt=0 halt_cycles=0

@@ -1,0 +1,49 @@
+=== G1 reset first-request non-identity (PG enabled at reset deassert) ===
+COVER PASS RESET_FIRST->FETCH
+COVER PASS RESET_FIRST->PRB
+COVER PASS RESET_FIRST->LD_RD
+COVER PASS RESET_FIRST->LD_WR
+=== G2 transition matrix prev->next (all non-identity, PG=1) ===
+COVER PASS PREV_FETCH->FETCH
+COVER PASS PREV_FETCH->PRB
+COVER PASS PREV_FETCH->LD_RD
+COVER PASS PREV_FETCH->LD_WR
+COVER PASS PREV_PRB->FETCH
+COVER PASS PREV_PRB->PRB
+COVER PASS PREV_PRB->LD_RD
+COVER PASS PREV_PRB->LD_WR
+COVER PASS PREV_LD_RD->FETCH
+COVER PASS PREV_LD_RD->PRB
+COVER PASS PREV_LD_RD->LD_RD
+COVER PASS PREV_LD_RD->LD_WR
+COVER PASS PREV_LD_WR->FETCH
+COVER PASS PREV_LD_WR->PRB
+COVER PASS PREV_LD_WR->LD_RD
+COVER PASS PREV_LD_WR->LD_WR
+COVER PASS PREV_XB_RD->FETCH
+COVER PASS PREV_XB_RD->PRB
+COVER PASS PREV_XB_RD->LD_RD
+COVER PASS PREV_XB_RD->LD_WR
+COVER PASS PREV_XB_WR->FETCH
+COVER PASS PREV_XB_WR->PRB
+COVER PASS PREV_XB_WR->LD_RD
+COVER PASS PREV_XB_WR->LD_WR
+=== G3 normal-then-bypass must bypass ===
+COVER PASS POST_FETCH->XB_RD
+COVER PASS POST_FETCH->XB_WR
+COVER PASS POST_PRB->XB_RD
+COVER PASS POST_PRB->XB_WR
+COVER PASS POST_LD_RD->XB_RD
+COVER PASS POST_LD_RD->XB_WR
+COVER PASS POST_LD_WR->XB_RD
+COVER PASS POST_LD_WR->XB_WR
+=== G4 non-identity permission + page-fault behavior ===
+=== G5 probe channel non-identity / crossing / permission ===
+=== G6 alternating chain non-identity PG=1 ===
+COVER PASS CHAIN_XB_F_P_XB_L_XBW_P_L_XB
+DIRECTED_MMU_SUMMARY checks_passed=223 checks_failed=0 reset_first_pass=4 reset_first_fail=0 matrix_pass=24 matrix_fail=0 bypass_pass=9 bypass_fail=0 perm_pass=16 perm_fail=0 prb_pass=9 prb_fail=0 mmu_pf_events=14
+DIRECTED_MMU_RESULT PASS
+- C:\Tools\x86_cpu_from_scratch\verification\prep\batch4b\s2v2\official_v2\isolated_bundle\evidence\sim\tb_xianli32_mmu_s2v2.sv:906: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 10us; walltime 0.003 s; speed 3.191 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 12 MB
