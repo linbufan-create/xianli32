@@ -77,9 +77,9 @@ Push-Location $root
 try {
   foreach ($c in $cases) {
     if ($Only -ne '' -and $Only -ne $c.Name) { continue }
-    $bin = Join-Path $build ($c.Name + '.bin')
-    $hex = Join-Path $build ($c.Name + '.hex')
-    $lst = Join-Path $build ($c.Name + '.lst')
+    $bin = Join-Path $build ('batch4a_neg_' + $c.Name + '.bin')
+    $hex = Join-Path $build ('batch4a_neg_' + $c.Name + '.hex')
+    $lst = Join-Path $build ('batch4a_neg_' + $c.Name + '.lst')
     $nargs = @('-f', 'bin', '-l', $lst, '-o', $bin)
     foreach ($d in $c.Defs) { $nargs += ('-D' + $d) }
     $nargs += (Join-Path $root ('sim\tests\' + $c.Src))

@@ -1,8 +1,8 @@
 # 星璃核 Xianli-32
 
-星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。执行模型为串行多周期有限状态机，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
+星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
-仓库主树 `rtl/` 是完成全量回归的 14 模块处理器基线。后续阶段的 16 模块 RTL 保存在只读参考快照 `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/`，并随仓库发布；主树尚未并入这些增量。本文的处理器能力描述以该快照为准，源码位置与复现方式分别注明。各阶段的定义、取舍与验证范围见 [docs](docs/) 和 [verification](verification/)。
+主树 `rtl/` 包含 16 个 RTL 模块。流水线与并行回归的配置及边界见 [pipeline.md](docs/pipeline.md)，串行发布基线与历史验证范围见 [release_baseline.md](docs/release_baseline.md)。
 
 ## 做了什么
 
@@ -37,9 +37,9 @@
 
 ## 怎么实现的
 
-### 串行多周期执行
+### 顺序流水线与多周期执行
 
-核心采用硬连线多周期有限状态机，一次只处理一条指令。取指、译码、执行、内存读、内存写、端口访问、提交、系统表访问和异常/中断交付各占明确节拍；当前指令提交或交付异常后才开始下一条，不设流水线、分支预测或独立微码引擎。同步故障发生后，核心转入异常交付流程；已提交的架构寄存器、内存和栈保持不变，尚未提交的写被阻止。串行执行让指令边界天然成为外部中断的采样点，也使压栈、取描述符和中断认可按固定顺序推进。
+核心默认开启 `PIPELINE`。在未启用分页且操作安全时，前端利用已取回的 16 字节指令行提前译码下一条指令。后端锁存当前指令的控制信息，顺序执行和提交。前端只保存指令字节与位置，操作数在执行时读取。发生控制转移、异常或中断时，未采用的提前译码会被丢弃。需要换行时，前端等待指令边界再通过 MMU 取数。写内存、端口访问和系统状态切换仍按多周期状态机顺序处理。
 
 ### 取指与译码
 
@@ -72,7 +72,7 @@
 | `rtl/xianli32_pkg.sv` | 共享类型、常量、异常号、总线与轨迹结构 |
 | `rtl/xianli32_dec_pkg.sv` | 译码器到核心的控制包与操作枚举 |
 | `rtl/xianli32_decoder.sv` | 字节串行变长指令译码器 |
-| `rtl/xianli32_core.sv` | 串行多周期处理器核心 |
+| `rtl/xianli32_core.sv` | 顺序流水线与多周期执行后端 |
 | `rtl/xianli32_alu.sv` | 组合整数 ALU 与标志生成 |
 | `rtl/xianli32_regfile.sv` | 16 x 32 寄存器堆 |
 | `rtl/xianli32_muldiv.sv` | 组合乘除单元 |
@@ -83,30 +83,30 @@
 | `rtl/xianli32_bringup_ram.sv` | 参数化片上引导内存 |
 | `rtl/xianli32_boot_rom.sv` | 高地址窗口引导 ROM |
 | `rtl/xianli32_soc.sv` | 核心、内存与外设的 SoC 集成 |
-| `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
-| `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
-| `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/xianli32_core.sv` | 含后续特权级、分页、TLB 与中断边界修正的核心 |
-| `snapshots/xianli32_s4a5_callret_4a977ced3acb/rtl/xianli32_soc.sv` | 含分页、特权级与外设路径的 SoC 顶层 |
+| `rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
+| `rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
 | `sim/` | 自检 SystemVerilog 测试台与汇编测例，覆盖模块、核心、保护模式、中断与 SoC |
 | `scripts/` | Verilator 编译运行脚本，含单项测试、静态检查与回归入口 |
 | `verification/` | 独立参考模型、差分探针与验证记录 |
 | `docs/` | 架构、阶段契约、异常语义与验证文档 |
 
-前 14 项位于主树 `rtl/`；最新只读快照包含 16 个 RTL 文件，其中核心与 SoC 顶层相对主树增加了分页、TLB、ring 3、TSS 与可唤醒中断路径，模块哈希见快照内 `S4A5_MANIFEST.json`。快照同时保存了对应测例、构建脚本、原始日志与阶段报告，内容保持只读。RTL 与脚本使用 ASCII 标点，模块采用可综合的 SystemVerilog 子集；仿真基于 Verilator 与 MSYS2 UCRT64 工具链。
+当前 RTL 的逐文件校验值见 `rtl/SHA256SUMS.txt`。只读快照保留原始发布版本及对应验证材料。仿真使用 Verilator 与 MSYS2 UCRT64 工具链。
 
 ## 仿真与回归
 
-在 Windows 的 PowerShell 7 中，从仓库根目录运行主树基线的总回归：
+在 Windows 的 PowerShell 7 中，从仓库根目录运行以下命令。
 
 ```powershell
-pwsh -NoProfile -File scripts/run_regression.ps1
+pwsh -NoProfile -File scripts/run_regression.ps1 -Jobs 4
+pwsh -NoProfile -File scripts/run_pipeline_test.ps1
+pwsh -NoProfile -File scripts/test_regression.ps1
 
 # 单项测试，例如最小取指烟测或完整 SoC 烟测
 pwsh -NoProfile -File scripts/run_smoke.ps1
 pwsh -NoProfile -File scripts/run_soc_smoke.ps1
 ```
 
-脚本自动设置可执行文件、头文件和运行库路径，逐个调用静态检查与 `run_*.ps1` 单项脚本，测试台由 Verilator 编译为独立可执行文件。主树脚本面向主树基线；分页、TLB、ring 3 中断增量及其独立探针在只读快照和 [verification](verification/) 中单独组织，运行前请查阅对应阶段的契约与脚本说明。
+回归入口按名称发现测试，每个脚本在独立的 PowerShell 进程中运行，日志保存在 `build/regress_*.log`，按发现顺序汇总。使用 `-Jobs 1` 可顺序运行，`-NamePattern` 可筛选脚本。
 
 ## 许可证
 

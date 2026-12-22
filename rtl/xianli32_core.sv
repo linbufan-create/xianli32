@@ -1,4 +1,4 @@
-// xianli32_core.sv -- Xianli-32 (星璃核) serial multi-cycle execution core.
+// xianli32_core.sv -- Xianli-32 in-order core with pipelined fetch/decode.
 // Real-mode and 32-bit protected-mode (ring 0, flat GDT/IDT) integer core
 // with a byte-serial decoder, line fetch engine, byte-lane data memory engine
 // and integer ALU. Protected-mode slice: LGDT/LIDT, MOV CR0/SMSW/LMSW, far JMP
@@ -21,7 +21,9 @@ module xianli32_core
   parameter int TRACE_LEVEL = TRACE_FULL,
   // S4a: 0 keeps the legacy terminal HLT behavior of earlier milestones.
   // 1 opts in to the wakeable HLT contract (park when IF=0, sleep when IF=1).
-  parameter bit WAKEABLE_HLT = 1'b0
+  parameter bit WAKEABLE_HLT = 1'b0,
+  // 0 keeps the non-overlapped fetch schedule for comparison.
+  parameter bit PIPELINE = 1'b1
 ) (
   input  logic                 clk_i,
   input  logic                 rst_ni,
@@ -112,10 +114,21 @@ module xianli32_core
   logic [7:0]   dec_byte_c;
   logic         dec_byte_req;
   logic         dec_done;
-  xianli32_dec_t dec;
+  xianli32_dec_t dec;            // Stable execution-stage packet, including REP retries.
+  xianli32_dec_t decoded_c;      // Output of the shared byte decoder.
   logic [119:0] insn_buf_q;
   logic [3:0]   insn_len_q;
   logic [31:0]  insn_start_q;
+
+  // One younger instruction may use the current line. It has its own cursor
+  // and byte history, but never owns an MMU request or reads the operands.
+  logic         pipe_start_c, pipe_feed_c, pipe_take_c;
+  logic         pipe_valid_q, pipe_done_q;
+  logic [31:0]  pipe_start_q, pipe_pc_q;
+  logic [3:0]   pipe_len_q;
+  logic [119:0] pipe_buf_q;
+  logic [31:0]  fetch_cursor_c, fetch_next_c;
+  logic [3:0]   fetch_len_c;
 
   logic [2:0]   step_q;
   logic [31:0]  mem_data_q;
@@ -374,12 +387,12 @@ module xianli32_core
   xianli32_decoder u_decoder (
     .clk_i       (clk_i),
     .rst_ni      (rst_ni),
-    .start_i     (dec_start_q),
+    .start_i     (dec_start_q || pipe_start_c),
     .d32_i       (code32_q),
     .byte_req_o  (dec_byte_req),
     .byte_valid_i(dec_byte_valid_c),
     .byte_i      (dec_byte_c),
-    .dec_o       (dec),
+    .dec_o       (decoded_c),
     .done_o      (dec_done)
   );
 
@@ -934,24 +947,80 @@ module xianli32_core
   // --------------------------------------------------------------------------
   logic [31:0] fetch_pc_c;
   logic fetch_pm_ok_c;
-  assign fetch_pc_c = seg_base_q[1] + pc_q;
-  // Protected-mode code fetch: CS cache must describe a code segment and the
-  // byte at pc_q must lie within the effective limit.
-  assign fetch_pm_ok_c = !cr0_q[0] ||
-                         (seg_valid_q[1] && seg_acc_q[1][3] && (pc_q <= seg_limit_q[1]));
-  assign line_hit   = line_valid_q && (line_base_q == {fetch_pc_c[31:4], 4'b0000});
-  assign fetch_byte = line_data_q[{pc_q[3:0], 3'b000} +: 8];
-  // Combinational byte supply: the decoder consumes byte_i on this edge only
-  // when byte_valid_i is high. Non-consuming states (D_POST/D_DONE) also see
-  // valid while the current line is present; the core advances PC/insn_len
-  // only when dec_byte_req is high.
-  // A consuming state (byte_req=1) needs the line holding the next byte
-  // (pc_q already points at it). Non-consuming decode states (D_POST) only
-  // need to advance, even when the next instruction lies in another line.
-  assign dec_byte_valid_c = (state_q == S_FETCH) && dec_active_q && !dec_done &&
-                            (insn_len_q < 4'd15) && fetch_pm_ok_c &&
-                            (dec_byte_req ? (line_hit && !line_err_q) : 1'b1);
+  // A positive list excludes stores (including implicit stack writes),
+  // serializing operations, changes to CS, string iterations and port I/O.
+  // A taken relative branch discards the fall-through by its start EIP.
+  function automatic logic overlap_ok_f(input xianli32_op_e op, input logic is_mem);
+    case (op)
+      OP_NOP, OP_MOV_REG_IMM, OP_MOV_REG_RM, OP_MOVZX, OP_MOVSX, OP_LEA,
+      OP_ALU_REG_RM, OP_ALU_ACC_IMM, OP_TEST_RM_REG, OP_TEST_ACC_IMM,
+      OP_TEST_RM_IMM, OP_UNARY_REG, OP_XCHG_REG, OP_BSWAP, OP_CMOVCC,
+      OP_CLC, OP_STC, OP_CMC, OP_CLD, OP_STD, OP_LAHF, OP_SAHF,
+      OP_CBW_CWDE, OP_CWD_CDQ, OP_IMUL_R_RM, OP_IMUL_R_RM_IMM,
+      OP_MUL_RM, OP_IMUL_RM, OP_DIV_RM, OP_IDIV_RM, OP_BITSCAN,
+      OP_JCC_REL, OP_LOOP: overlap_ok_f = 1'b1;
+      OP_MOV_RM_REG, OP_MOV_RM_IMM, OP_ALU_RM_REG, OP_ALU_RM_IMM,
+      OP_UNARY_RM, OP_SHIFT_RM, OP_SHLD_RM_REG, OP_SHRD_RM_REG,
+      OP_XCHG_RM_REG, OP_SETCC: overlap_ok_f = !is_mem;
+      default: overlap_ok_f = 1'b0;
+    endcase
+  endfunction
+
+  // Start the next decode on the same edge that captures this packet for
+  // execution. Keep paged fetches on the normal path so permissions, TLB
+  // candidates and page faults remain tied to a single instruction.
+  assign pipe_start_c = PIPELINE && (state_q == S_FETCH) && dec_active_q &&
+                        !dec_start_q && (dec_done || pipe_done_q) && !mmu_pg_c &&
+                        !mmu_f_pf && !mmu_pf && line_hit && !line_err_q &&
+                        fetch_pm_ok_c && overlap_ok_f(decoded_c.op, decoded_c.is_mem);
+  assign pipe_feed_c = pipe_valid_q && ((state_q == S_EXEC) || (state_q == S_MEM_RD) ||
+                       (state_q == S_COMMIT) || (state_q == S_TRACE));
+  assign pipe_take_c = pipe_valid_q && (pc_q == pipe_start_q) && line_valid_q;
+  assign fetch_cursor_c = pipe_valid_q ? pipe_pc_q : pc_q;
+  assign fetch_len_c = pipe_valid_q ? pipe_len_q : insn_len_q;
+  assign fetch_next_c = code32_q ? (fetch_cursor_c + 32'd1) :
+                        {16'd0, (fetch_cursor_c[15:0] + 16'd1)};
+  assign fetch_pc_c = seg_base_q[1] + fetch_cursor_c;
+  assign fetch_pm_ok_c = !cr0_q[0] || (seg_valid_q[1] && seg_acc_q[1][3] &&
+                                        (fetch_cursor_c <= seg_limit_q[1]));
+  assign line_hit = line_valid_q && (line_base_q == {fetch_pc_c[31:4], 4'b0000});
+  assign fetch_byte = line_data_q[{fetch_pc_c[3:0], 3'b000} +: 8];
+
+  // D_POST needs no byte, including after byte 15 or the last byte of CS.
+  // Only foreground fetch may raise a fault or refill a missing line.
+  assign dec_byte_valid_c = (pipe_feed_c || ((state_q == S_FETCH) && dec_active_q &&
+                            !dec_start_q)) && !dec_done && !pipe_done_q &&
+                            (!dec_byte_req || ((fetch_len_c < 4'd15) && fetch_pm_ok_c &&
+                             line_hit && !line_err_q));
   assign dec_byte_c = fetch_byte;
+
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      pipe_valid_q <= 1'b0;
+      pipe_done_q <= 1'b0;
+      pipe_start_q <= 32'd0;
+      pipe_pc_q <= 32'd0;
+      pipe_len_q <= 4'd0;
+      pipe_buf_q <= 120'd0;
+    end else if (pipe_start_c) begin
+      pipe_valid_q <= 1'b1;
+      pipe_done_q <= 1'b0;
+      pipe_start_q <= pc_q;
+      pipe_pc_q <= pc_q;
+      pipe_len_q <= 4'd0;
+      pipe_buf_q <= 120'd0;
+    end else begin
+      // The decoder holds D_DONE until restarted, but pulses done only
+      // once. Keep that pulse through the hand-off at the IRQ boundary.
+      pipe_valid_q <= pipe_feed_c;
+      pipe_done_q <= pipe_valid_q && (dec_done || pipe_done_q);
+      if (pipe_feed_c && dec_byte_valid_c && dec_byte_req) begin
+        pipe_buf_q[8 * pipe_len_q +: 8] <= fetch_byte;
+        pipe_len_q <= pipe_len_q + 4'd1;
+        pipe_pc_q <= fetch_next_c;
+      end
+    end
+  end
 
   // --------------------------------------------------------------------------
   // Paging MMU: single walker + write-staging buffer, sole physical bus master.
@@ -1662,6 +1731,7 @@ module xianli32_core
       imem_pending_q <= 1'b0;
       dec_active_q <= 1'b0;
       dec_start_q <= 1'b0;
+      dec <= '0;
       insn_buf_q <= 120'd0;
       insn_len_q <= 4'd0;
       insn_start_q <= RESET_EIP;
@@ -1825,6 +1895,7 @@ module xianli32_core
                 // same delivery path as software/exceptions. Return EIP is the
                 // current pc_q (next not-yet-executed instruction). No commit
                 // trace and no exception event are produced for the IRQ itself.
+                line_valid_q <= 1'b0;
                 exc_saved_eip_q <= pc_q;
                 intr_vec_q <= {8'd0, int_vec_i};
                 intr_ret_q <= pc_q;
@@ -1845,14 +1916,25 @@ module xianli32_core
                 // exactly this boundary and is consumed here.
                 take_snap_f();
                 shadow_q <= 1'b0;
-                dec_start_q <= 1'b1;
+                // IRQ acceptance above wins even if decoding has completed.
+                // Resume a partial packet (e.g. a line split) without replay.
                 dec_active_q <= 1'b1;
-                insn_buf_q <= 120'd0;
-                insn_len_q <= 4'd0;
                 insn_start_q <= pc_q;
+                if (pipe_take_c) begin
+                  pc_q <= pipe_pc_q;
+                  insn_buf_q <= pipe_buf_q;
+                  insn_len_q <= pipe_len_q;
+                end else begin
+                  dec_start_q <= 1'b1;
+                  insn_buf_q <= 120'd0;
+                  insn_len_q <= 4'd0;
+                end
               end
             end
-          end else if (dec_done) begin
+          end else if (dec_start_q) begin
+            // Starting the decoder discards stale requests from a flushed packet.
+          end else if (dec_done || pipe_done_q) begin
+            dec <= decoded_c;
             step_q <= 3'd0;
             state_q <= S_EXEC;
           end else begin
@@ -1868,7 +1950,7 @@ module xianli32_core
               end else begin
                 insn_buf_q <= insn_buf_q | ({112'd0, fetch_byte} << (8 * insn_len_q));
                 insn_len_q <= insn_len_q + 4'd1;
-                pc_q <= code32_q ? (pc_q + 32'd1) : {16'd0, (pc_q[15:0] + 16'd1)};
+                pc_q <= fetch_next_c;
               end
             end
             // Instruction line fill through the paging MMU (S1: every
@@ -1885,7 +1967,8 @@ module xianli32_core
                   line_data_q <= mmu_f_line_data;
                 end
               end
-            end else if (dec_byte_req && !line_hit) begin
+            end else if (dec_byte_req && !line_hit && fetch_pm_ok_c &&
+                         (insn_len_q < 4'd15)) begin
               mmu_f_req_q <= 1'b1;
               mmu_f_la_q <= {fetch_pc_c[31:4], 4'b0000};
             end
@@ -3459,7 +3542,9 @@ module xianli32_core
               commit_skip_trace_q <= 1'b0;
               state_q <= S_FETCH;
             end else begin
-              line_valid_q <= 1'b0;
+              // Reuse only a safe sequential line. Stores, redirects and
+              // translation changes all force a new demand fetch.
+              line_valid_q <= pipe_take_c;
               state_q <= S_TRACE;
             end
           end

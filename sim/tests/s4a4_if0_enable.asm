@@ -23,7 +23,8 @@
 %define PIT_COUNT     0x3000
 ; One-shot ch0 mode 4 count for G3 (tuned so the real edge lands inside the
 ; MOV SS shadow window; see S4A4_STI_FIX_REPORT.md).
-%define G3_PIT_COUNT  0x0014
+; Pipeline: move the edge two PIT ticks earlier, strictly before STI.
+%define G3_PIT_COUNT  0x0012
 %define E_SPIN_ITERS  1200
 %define G_SPIN_ITERS  800
 %define C_SPIN_ITERS  400

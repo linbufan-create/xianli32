@@ -65,7 +65,8 @@ module xianli32_soc
   parameter bit BOOT_ROM_ENABLE = 1'b0,
   parameter int unsigned PIT_TICK_DIV = 4,
   // S4a: default 0 preserves the legacy terminal-HLT SoC behavior.
-  parameter bit WAKEABLE_HLT = 1'b0
+  parameter bit WAKEABLE_HLT = 1'b0,
+  parameter bit PIPELINE = 1'b1
 ) (
   input  logic                  clk_i,
   input  logic                  rst_ni,
@@ -108,7 +109,11 @@ module xianli32_soc
   // S3a-1 non-architectural TLB observability: not exported by the SoC.
   logic [15:0]                  tlb_valid_unused;
   logic                         tlb_pend_valid_unused;
-  xianli32_core #(.TRACE_LEVEL(TRACE_LEVEL), .WAKEABLE_HLT(WAKEABLE_HLT)) u_core (
+  xianli32_core #(
+    .TRACE_LEVEL(TRACE_LEVEL),
+    .WAKEABLE_HLT(WAKEABLE_HLT),
+    .PIPELINE(PIPELINE)
+  ) u_core (
     .clk_i              (clk_i),
     .rst_ni             (rst_ni),
     .imem_req_o         (cpu_imem_req),

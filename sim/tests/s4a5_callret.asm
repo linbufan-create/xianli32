@@ -662,7 +662,8 @@ pre_c3_target:
     mov dword [V_CUR_MARK_PTR], M_NEG3_CALL_RET
     mov esp, USER_ESP
     mov dword [USER_ESP], OLD_TOP
-    PROG_PIT_FIXED 0x30
+    ; Keep the IRQ pending through 50 retirements with the faster poll loop.
+    PROG_PIT_FIXED 0x36
     call wait_pending
     mov eax, [V_IRQ_COUNT]
     mov [M_NEG3_IRQ_BEFORE], eax

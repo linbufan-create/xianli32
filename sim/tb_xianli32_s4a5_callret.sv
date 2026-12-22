@@ -660,10 +660,11 @@ module tb_xianli32_s4a5_callret;
     rst_n = 1'b0; boot_we = 1'b0; boot_waddr = 16'd0; boot_wdata = 32'd0;
     dbg_reg = DBG_EAX; uart_rxd = 1'b1;
 
-    // Calibrated PIT mode-0 one-shot counts (ticks, 4 clocks/tick).
-    tune[0] = 16'd19; tune[1] = 16'd21; tune[2] = 16'd18; tune[3] = 16'd16;
-    tune[4] = 16'd17; tune[5] = 16'd17; tune[6] = 16'd28; tune[7] = 16'd45;
-    tune[8] = 16'd80; tune[9] = 16'd82; tune[10] = 16'd18; tune[11] = 16'd18;
+    // Pipelined core, 4 clocks/tick. Target the same strict windows:
+    // T0..5 near, T6..9 far, T10..11 preceding MOV for boundary controls.
+    tune[0] = 16'd12; tune[1] = 16'd15; tune[2] = 16'd12; tune[3] = 16'd9;
+    tune[4] = 16'd12; tune[5] = 16'd10; tune[6] = 16'd19; tune[7] = 16'd41;
+    tune[8] = 16'd73; tune[9] = 16'd74; tune[10] = 16'd14; tune[11] = 16'd11;
     if ($value$plusargs("T0=%d", tune_v)) tune[0] = tune_v[15:0];
     if ($value$plusargs("T1=%d", tune_v)) tune[1] = tune_v[15:0];
     if ($value$plusargs("T2=%d", tune_v)) tune[2] = tune_v[15:0];
