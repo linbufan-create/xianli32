@@ -2,7 +2,7 @@
 
 星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
-主树 `rtl/` 包含 16 个 RTL 模块。流水线与并行回归的配置及边界见 [pipeline.md](docs/pipeline.md)，串行发布基线与历史验证范围见 [release_baseline.md](docs/release_baseline.md)。
+主树 `rtl/` 包含 16 个 RTL 模块。流水线配置、适用条件与边界见 [pipeline.md](docs/pipeline.md)。
 
 ## 做了什么
 
@@ -14,13 +14,13 @@
 - **变长译码**：支持 8/16/32 位操作数、16/32 位寻址、传统段覆盖、重复前缀与 `LOCK` 前缀，ModRM、SIB、位移和立即数，以及 `A0`-`A3` 直址传送。非法编码与坏前缀转为非法指令异常。
 - **串操作与端口**：`MOVS`、`STOS`、`LODS`、`SCAS`、`CMPS`、`INS`、`OUTS` 及重复前缀，方向由 `DF` 控制；独立端口总线支持 8、16、32 位输入输出。
 - **保护模式与分段**：`LGDT`、`LIDT`、`LMSW`、`SMSW`、`MOV CR0`、远跳转、代码与数据段选择子加载。每个段寄存器保存隐藏的基址、限长与属性缓存；取指、数据访问、栈操作和远控制转移按模式与特权级做段转换、权限和限长检查。
-- **分页与地址转换**：32 位非 PAE 两级页表，4 KB 页粒度，支持 `CR0.PG`、`CR0.WP`、页表存在位/权限位检查、页故障错误码与 `CR2` 故障地址。后续快照加入真实 16 项全相联快照式 TLB：未命中时遍历页表，命中时按当前特权级重新判定读写与取指权限；成功提交时安装翻译，故障指令不留下半成品项。`INVLPG` 按页选择失效，合法写 `CR3` 全刷；取指行在数据写入后丢弃，以维持自修改代码一致性。
+- **分页与地址转换**：32 位非 PAE 两级页表，4 KB 页粒度，支持 `CR0.PG`、`CR0.WP`、页表存在位/权限位检查、页故障错误码与 `CR2` 故障地址。内置 16 项全相联快照式 TLB：未命中时遍历页表，命中时按当前特权级重新判定读写与取指权限；成功提交时安装翻译，故障指令不留下半成品项。`INVLPG` 按页选择失效，合法写 `CR3` 全刷；取指行在数据写入后丢弃，以维持自修改代码一致性。
 - **系统控制与调试**：`CPUID`、`RDTSC`、仅 MSR `0x10` 的 `RDMSR`/`WRMSR`；`SLDT`、`STR`、`LLDT`、`LTR`、`VERR`、`VERW`、`SGDT`、`SIDT`、`LAR`、`LSL`、`CLTS`；`MOV CR2`/`CR3`/`CR4` 与 `MOV DR`，带保留位和特权检查。
 - **位操作与原子读改写**：`BSWAP`、`XADD`、`CMPXCHG`、`CMPXCHG8B`；`F0 LOCK` 白名单校验，单核串行执行读改写；`FS`/`GS` 压栈弹栈、`LSS`/`LFS`/`LGS`。
 - **异常与中断**：软件 `INT n`、`INT3`、`INTO`、`IRET`/`IRETD`；除零、非法指令、通用保护、段不存在、栈异常、页故障、机器检查、双重故障等经 IDT 门交付。外部可屏蔽中断在指令提交边界接受，经应答取得向量，按中断门清 `IF`、保存现场并转入处理程序。`STI` 使 `IF` 从 0 变 1 时建立一指令影子；`IF` 已为 1 的 `STI` 不再另建影子；`MOV SS`/`POP SS` 后保护紧跟的一条指令；可唤醒 `HLT` 在保护模式且 `IF=1` 时可被可交付中断唤醒。
 - **可观测性**：每次指令提交输出退休轨迹，异常接受输出异常轨迹；可配置为关闭、精简或完整快照，另有寄存器调试读口与停机指示。
 
-保护模式与分页能力限定在仓库各阶段快照明确覆盖的范围内：完整 i386 兼容、ring 3 页保护、硬件访问位/脏位、完整 TLB 阶段目标、全部特权门与任务切换、任意指令边界或嵌套中断不在此声明内。`CMPXCHG8B` 部分多写故障边界、`POPF`/`IRETD` 开中断的特定实现行为、派生异常顺序等细节，记录在 [architecture.md](docs/architecture.md)、[isa_gap_audit.md](docs/isa_gap_audit.md)、[exception_semantics_deviations.md](docs/exception_semantics_deviations.md) 与各阶段契约中。
+保护模式与分页能力限于上述明确描述的范围：不声明完整 i386 兼容、ring 3 页保护、硬件访问位/脏位、全部特权门与任务切换，以及任意指令边界或嵌套中断。`CMPXCHG8B` 部分多写故障边界、`POPF`/`IRETD` 开中断的特定实现行为、派生异常顺序等细节，记录在 [architecture.md](docs/architecture.md)、[isa_gap_audit.md](docs/isa_gap_audit.md) 和 [exception_semantics_deviations.md](docs/exception_semantics_deviations.md) 中。
 
 ### 片上系统与外设
 
@@ -85,12 +85,12 @@
 | `rtl/xianli32_soc.sv` | 核心、内存与外设的 SoC 集成 |
 | `rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
 | `rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
-| `sim/` | 自检 SystemVerilog 测试台与汇编测例，覆盖模块、核心、保护模式、中断与 SoC |
-| `scripts/` | Verilator 编译运行脚本，含单项测试、静态检查与回归入口 |
+| `sim/` | 自检 SystemVerilog 测试台与汇编测例，覆盖模块、核心、流水线、保护模式、中断与 SoC |
+| `scripts/` | Verilator 编译运行脚本，含单项测试、静态检查、流水线对照与并行回归 |
 | `verification/` | 独立参考模型、差分探针与验证记录 |
-| `docs/` | 架构、阶段契约、异常语义与验证文档 |
+| `docs/` | 架构、微架构、异常语义与验证文档 |
 
-当前 RTL 的逐文件校验值见 `rtl/SHA256SUMS.txt`。只读快照保留原始发布版本及对应验证材料。仿真使用 Verilator 与 MSYS2 UCRT64 工具链。
+RTL 使用可综合的 SystemVerilog 子集编写，仿真使用 Verilator 与 MSYS2 UCRT64 工具链。
 
 ## 仿真与回归
 
