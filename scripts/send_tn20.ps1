@@ -2,6 +2,7 @@
 param(
   [Parameter(Mandatory)][string]$Port,
   [Parameter(Mandatory)][string]$File,
+  [switch]$Mode32,
   [switch]$WaitForHalt,
   [ValidateRange(1,3600)][int]$TimeoutSeconds = 30
 )
@@ -16,19 +17,29 @@ if ([IO.Path]::GetExtension($path) -eq '.asm') {
   $path = "$out\guest.bin"
 }
 $size = (Get-Item -LiteralPath $path).Length
-if ($size -lt 1 -or $size -gt 0xe000) { throw 'Expected 1..57344 bytes' }
+$limit = if ($Mode32) { 0x7ee000 } else { 0xe000 }
+if ($size -lt 1 -or $size -gt $limit) { throw "Expected 1..$limit bytes for selected mode" }
 $data = [IO.File]::ReadAllBytes($path)
 if ($data.Length -ne $size) { throw 'Image length changed' }
+# Table-driven CRC-16/MODBUS avoids eight interpreted iterations per image byte.
+$table = [int[]]::new(256)
+for ($i = 0; $i -lt 256; $i++) {
+  $v = $i
+  for ($j = 0; $j -lt 8; $j++) {
+    if ($v -band 1) { $v = ($v -shr 1) -bxor 0xa001 } else { $v = $v -shr 1 }
+  }
+  $table[$i] = $v
+}
 $crc = 65535
 foreach ($b in $data) {
-  $crc = $crc -bxor $b
-  for ($i = 0; $i -lt 8; $i++) {
-    $low = $crc -band 1
-    $crc = $crc -shr 1
-    if ($low) { $crc = $crc -bxor 0xa001 }
-  }
+  $crc = ($crc -shr 8) -bxor $table[($crc -bxor $b) -band 255]
 }
-[byte[]]$header = 88,76,51,50,($size -band 255),($size -shr 8),($crc -band 255),($crc -shr 8)
+[byte[]]$header = if ($Mode32) {
+  88,76,51,51,($size -band 255),(($size -shr 8) -band 255),($size -shr 16),0
+} else {
+  88,76,51,50,($size -band 255),($size -shr 8)
+}
+$header += [byte[]](($crc -band 255),($crc -shr 8))
 $serial = [IO.Ports.SerialPort]::new($Port,38400,'None',8,'One')
 function Confirm-Tn20Reply([string]$Expected) {
   $reply = $serial.ReadLine().TrimEnd([char]13)
@@ -43,10 +54,13 @@ try {
   $serial.Write('?')
   Confirm-Tn20Reply 'XL32 READY'
   Write-Output ('Uploading {0} bytes CRC={1:X4}' -f $size,$crc)
-  $serial.Write($header,0,8)
+  $serial.Write($header,0,$header.Length)
   Confirm-Tn20Reply 'XL32 SEND'
-  $serial.ReadTimeout = 30000
-  $serial.Write($data,0,$data.Length)
+  # Bound individual writes. Allow time for queued bytes and the SDRAM CRC pass.
+  for ($pos = 0; $pos -lt $data.Length; $pos += 16384) {
+    $serial.Write($data,$pos,[Math]::Min(16384,$data.Length - $pos))
+  }
+  $serial.ReadTimeout = 30000 + [int]($size / 10)
   Confirm-Tn20Reply 'XL32 RUN'
   if ($WaitForHalt) {
     $timer = [Diagnostics.Stopwatch]::StartNew()

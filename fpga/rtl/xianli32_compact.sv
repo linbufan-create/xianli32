@@ -1,8 +1,8 @@
 // Area-oriented, non-overlapped Xianli-32 execution engine for Tang Nano 20K.
-// Reset ROM, 16-bit defaults, flat data, 8 KiB scratch or 8 MiB SDRAM.
+// Reset ROM, 16/32-bit defaults, flat data, 8 KiB scratch or 8 MiB SDRAM.
 // The released decoder holds a packet until the next start pulse. One GPR
 // write port serves every instruction. No interrupts, paging or rollback.
-// UNIFIED enables a flat CS=0 RAM program after a ROM far jump. Application
+// UNIFIED enables a flat RAM program (0=16, 8=32) after a ROM far jump. Application
 // HLT and faults return to the ROM monitor. Other profiles halt permanently.
 `ifndef XIANLI32_COMPACT_SV
 `define XIANLI32_COMPACT_SV
@@ -44,7 +44,9 @@ module xianli32_compact
     S_WB, S_HALT, S_FAULT
   } state_e;
   state_e state_q;
-  logic [15:0] start_ip_q, target_c, sp_next_q;
+  logic [15:0] start_ip_q;
+  logic [31:0] target_c, sp_next_q, stack_base_c, stack_after_c;
+  logic mode32_q, indirect_push_c, return_c;
   logic [31:0] ip_q;
   logic ram_code_q, ram_fetch_c, need_byte_c;
   logic [1:0] exit_status_q;
@@ -69,7 +71,7 @@ module xianli32_compact
   logic [31:0] data_q;
   localparam logic [31:0] DATA_LAST = EXTERNAL_RAM ? 32'h007F_FFFF : 32'h0000_1FFF;
   logic push_c, pop_c, stack_c, store_only_c;
-  logic [15:0] stack_step_c, stack_addr_c;
+  logic [31:0] stack_step_c, stack_addr_c;
   logic [31:0] shift_q, shifted_c, mask_c;
   logic [4:0] shift_left_q, shift_count_c;
   logic shift_cf_q, shift_cf_c, msb_c, shift_msb_c;
@@ -112,7 +114,7 @@ module xianli32_compact
   // not consume another byte or advance the architectural instruction IP.
   assign dec_advance_c = byte_valid || ((state_q == S_FETCH) && !byte_req && !decoded);
   xianli32_decoder u_dec (
-    .clk_i(clk_i), .rst_ni(rst_ni), .start_i(state_q == S_START), .d32_i(1'b0),
+    .clk_i(clk_i), .rst_ni(rst_ni), .start_i(state_q == S_START), .d32_i(mode32_q),
     .byte_req_o(byte_req), .byte_valid_i(dec_advance_c),
     .byte_i(ram_code_q ? mem_rdata_i : line_i[{ip_q[3:0], 3'b000} +: 8]),
     .dec_o(d), .done_o(decoded)
@@ -167,11 +169,20 @@ module xianli32_compact
     else if (state_q == S_STORE) ram_q[ram_addr_q] <= data_q[7:0];
     else if (state_q == S_LOAD) ram_byte_q <= ram_q[ram_addr_q];
   end
-  assign push_c = (d.op == OP_PUSH_REG) || (d.op == OP_PUSH_IMM) || (d.op == OP_CALL_REL);
-  assign pop_c = (d.op == OP_POP_REG) || (d.op == OP_RET);
-  assign stack_c = push_c || pop_c;
-  assign stack_step_c = (d.width == WIDTH_32) ? 16'd4 : 16'd2;
-  assign stack_addr_c = push_c ? (esp[15:0] - stack_step_c) : esp[15:0];
+  // Indirect pushes resolve the source before touching the stack (including [esp]).
+  assign indirect_push_c = mode32_q && ((d.op == OP_CALL_RM) || (d.op == OP_PUSH_RM));
+  assign return_c = (d.op == OP_RET) || (mode32_q && (d.op == OP_RET_IMM));
+  assign push_c = (d.op == OP_PUSH_REG) || (d.op == OP_PUSH_IMM) ||
+                  (d.op == OP_CALL_REL) || indirect_push_c;
+  assign pop_c = (d.op == OP_POP_REG) || return_c || (mode32_q && (d.op == OP_LEAVE));
+  assign stack_c = (push_c && !indirect_push_c) || pop_c;
+  assign stack_step_c = (d.width == WIDTH_32) ? 32'd4 : 32'd2;
+  assign stack_base_c = (mode32_q && (d.op == OP_LEAVE)) ? gprs[191:160] : esp;
+  assign stack_after_c = push_c ? (stack_base_c - stack_step_c) :
+                         (stack_base_c + stack_step_c +
+                          ((d.op == OP_RET_IMM) ? {16'd0, d.imm[15:0]} : 32'd0));
+  assign stack_addr_c = mode32_q ? (push_c ? stack_after_c : stack_base_c) :
+                        {16'd0, push_c ? stack_after_c[15:0] : esp[15:0]};
   assign store_only_c = (d.op == OP_MOV_RM_REG) || (d.op == OP_MOV_RM_IMM) ||
                         (d.op == OP_SETCC);
   always_comb begin
@@ -180,7 +191,8 @@ module xianli32_compact
     if (d.ea_has_index) ea_c = ea_c + (raw_b << d.ea_scale);
     if (!d.addr32) ea_c[31:16] = 16'd0;
   end
-  assign target_c = ip_q[15:0] + d.imm[15:0];
+  assign target_c = (d.width == WIDTH_32) ? (ip_q + d.imm) :
+                    {16'd0, ip_q[15:0] + d.imm[15:0]};
   assign count_c = ecx - 32'd1;
   always_comb begin
     case (d.alu_sel[3:1])
@@ -338,6 +350,7 @@ module xianli32_compact
     if (!rst_ni) begin
       state_q <= S_CLEAR;
       ip_q <= RESET_EIP;
+      mode32_q <= 1'b0;
       ram_code_q <= 1'b0;
       exit_status_q <= 2'd0;
       start_ip_q <= RESET_EIP[15:0];
@@ -350,7 +363,7 @@ module xianli32_compact
       byte_index_q <= 2'd0;
       last_q <= 2'd0;
       data_q <= 32'd0;
-      sp_next_q <= 16'd0;
+      sp_next_q <= 32'd0;
       wb_idx_q <= 3'd0;
       wb_width_q <= WIDTH_16;
       wb_data_q <= 32'd0;
@@ -387,8 +400,8 @@ module xianli32_compact
           end
         end
         S_ADDRESS: begin
-          address_q <= stack_c ? {16'd0, stack_addr_c} : ea_c;
-          sp_next_q <= push_c ? stack_addr_c : (esp[15:0] + stack_step_c);
+          address_q <= stack_c ? stack_addr_c : ea_c;
+          sp_next_q <= mode32_q ? stack_after_c : {esp[31:16], stack_after_c[15:0]};
           last_q <= last_byte_f(src_width_c);
           state_q <= S_PREP;
         end
@@ -400,9 +413,9 @@ module xianli32_compact
           data_q <= 32'd0;
           // Validate the whole range before modifying flags, SP or RAM.
           if (d.lock || (d.width == WIDTH_64) ||
-              ((d.width == WIDTH_32) && (stack_c && !((d.op == OP_PUSH_REG) ||
+              (!ram_code_q && (d.width == WIDTH_32) && (stack_c && !((d.op == OP_PUSH_REG) ||
                (d.op == OP_POP_REG) || (d.op == OP_PUSH_IMM)))) ||
-              (((d.op == OP_JMP_REL) || (d.op == OP_JCC_REL)) && (d.width == WIDTH_32))) begin
+              (!ram_code_q && ((d.op == OP_JMP_REL) || (d.op == OP_JCC_REL)) && (d.width == WIDTH_32))) begin
             state_q <= S_FAULT;
           end else if (d.op == OP_LEA) begin
             if (d.is_mem) write_reg_f(d.reg_f, address_q, d.width);
@@ -411,7 +424,7 @@ module xianli32_compact
                        ((address_q > (DATA_LAST - {30'd0, last_q})) ||
                         (d.is_mem && (d.seg == 3'd1)))) begin
             state_q <= S_FAULT;
-          end else if (push_c) begin
+          end else if (push_c && !indirect_push_c) begin
             case (d.op)
               OP_CALL_REL: data_q <= ip_q;
               OP_PUSH_IMM: data_q <= d.imm;
@@ -448,15 +461,16 @@ module xianli32_compact
           end
         end
         S_STACK: begin
-          if (d.op == OP_CALL_REL) ip_q <= {16'd0, target_c};
-          if (d.op == OP_RET) ip_q <= {16'd0, data_q[15:0]};
+          if (d.op == OP_CALL_REL) ip_q <= target_c;
+          if (d.op == OP_CALL_RM) ip_q <= rm_q;
+          if (return_c) ip_q <= data_q;
           if ((d.op == OP_POP_REG) && (d.reg_f == 3'd4)) begin
             write_reg_f(3'd4, data_q, d.width);
           end else begin
-            write_reg_f(3'd4, {esp[31:16], sp_next_q}, d.width);
-            if (d.op == OP_POP_REG) begin
+            write_reg_f(3'd4, sp_next_q, WIDTH_32);
+            if ((d.op == OP_POP_REG) || (d.op == OP_LEAVE)) begin
               second_q <= 1'b1;
-              second_idx_q <= d.reg_f;
+              second_idx_q <= (d.op == OP_LEAVE) ? 3'd5 : d.reg_f;
               second_data_q <= data_q;
             end
           end
@@ -489,13 +503,26 @@ module xianli32_compact
             OP_CWD_CDQ: write_reg_f(3'd2, {32{(d.width == WIDTH_16) ? eax[15] : eax[31]}},
                                     d.width);
             OP_JMP_FAR: begin
-              // Only the 16:16 transfer to flat selector zero is supported.
+              // The ROM can select flat 32-bit defaults. No descriptor tables.
               if (UNIFIED && EXTERNAL_RAM && (d.width == WIDTH_16) &&
-                  (d.imm[31:16] == 16'd0)) begin
+                  ((d.imm[31:16] == 16'd0) ||
+                   (!ram_code_q && (d.imm[31:16] == 16'd8)))) begin
+                mode32_q <= d.imm[19];
                 ram_code_q <= 1'b1;
                 ip_q <= {16'd0, d.imm[15:0]};
                 state_q <= S_START;
               end else state_q <= S_FAULT;
+            end
+            OP_CALL_RM, OP_PUSH_RM: begin
+              if (!indirect_push_c || (sp_next_q > DATA_LAST - {30'd0, last_q}) ||
+                  ((d.op == OP_CALL_RM) && (rm_q > DATA_LAST))) begin
+                state_q <= S_FAULT;
+              end else begin
+                address_q <= sp_next_q;
+                byte_index_q <= 2'd0;
+                data_q <= (d.op == OP_CALL_RM) ? ip_q : rm_q;
+                state_q <= S_STORE;
+              end
             end
             OP_JMP_RM: begin
               if (ram_code_q && (rm_q <= DATA_LAST)) begin
@@ -504,11 +531,11 @@ module xianli32_compact
               end else state_q <= S_FAULT;
             end
             OP_JMP_REL, OP_JCC_REL: begin
-              if ((d.op == OP_JMP_REL) || cond_c) ip_q <= {16'd0, target_c};
+              if ((d.op == OP_JMP_REL) || cond_c) ip_q <= target_c;
               state_q <= S_START;
             end
             OP_LOOP: begin
-              if (take_loop_c) ip_q <= {16'd0, target_c};
+              if (take_loop_c) ip_q <= target_c;
               if (d.alu_sel[1:0] == 2'd3) state_q <= S_START;
               else write_reg_f(3'd1, count_c, d.addr32 ? WIDTH_32 : WIDTH_16);
             end
@@ -588,6 +615,7 @@ module xianli32_compact
         S_WB: begin
           if (second_q) begin
             wb_idx_q <= second_idx_q;
+            wb_width_q <= d.width;
             wb_data_q <= second_data_q;
             second_q <= 1'b0;
           end else begin
@@ -597,6 +625,7 @@ module xianli32_compact
         S_HALT, S_FAULT: begin
           if (UNIFIED && ram_code_q) begin
             exit_status_q <= (state_q == S_HALT) ? 2'd1 : 2'd2;
+            mode32_q <= 1'b0;
             ram_code_q <= 1'b0;
             ip_q <= RESET_EIP;
             flags_q <= '0;

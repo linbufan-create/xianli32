@@ -68,7 +68,30 @@ idle:
     jne idle
     call getbyte
     cmp al,'2'
+    je legacy
+    cmp al,'3'
     jne idle
+    push ax
+    call getbyte
+    mov cl,al
+    call getbyte
+    mov ch,al
+    mov si,cx
+    call getbyte
+    mov cl,al
+    call getbyte
+    mov ch,al
+    shl ecx,16
+    mov cx,si
+    test ecx,ecx
+    jz bad_length
+    ; Leave 64 KiB at the top of SDRAM for the 32-bit stack.
+    cmp ecx,0x7ee000
+    ja bad_length
+    jmp length_ok
+legacy:
+    push ax
+    xor ecx,ecx
     call getbyte
     mov cl,al
     call getbyte
@@ -77,7 +100,8 @@ idle:
     jz bad_length
     cmp cx,0xe000
     ja bad_length
-    mov si,cx
+length_ok:
+    mov esi,ecx
     call getbyte
     mov di,ax
     call getbyte
@@ -86,20 +110,20 @@ idle:
     mov al,bl
     mov bp,ax
     line 'XL32 SEND'
-    mov di,0x2000
+    mov edi,0x2000
 receive:
     call getbyte
-    mov [di],al
-    inc di
-    dec cx
+    mov [edi],al
+    inc edi
+    dec ecx
     jnz receive
 
     ; CRC-16/MODBUS on a separate SDRAM read pass.
-    mov di,0x2000
-    mov cx,si
+    mov edi,0x2000
+    mov ecx,esi
     mov bx,0xffff
 verify:
-    mov al,[di]
+    mov al,[edi]
     xor bl,al
     mov ah,8
 bitloop:
@@ -109,8 +133,8 @@ bitloop:
 skip:
     dec ah
     jnz bitloop
-    inc di
-    dec cx
+    inc edi
+    dec ecx
     jnz verify
     cmp bx,bp
     jne bad_crc
@@ -120,10 +144,16 @@ skip:
     out 0x80,al
     xor ebx,ebx
     xor ecx,ecx
-    xor edx,edx
+    pop dx
     xor esi,esi
     xor edi,edi
     xor ebp,ebp
+    cmp dl,'3'
+    mov edx,0
+    jne enter16
+    mov esp,0x800000
+    jmp 8:0x2000
+enter16:
     jmp 0:0x2000
 
 getbyte:

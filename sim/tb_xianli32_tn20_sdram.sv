@@ -3,6 +3,7 @@
 // scripts/run_tn20_sdram.ps1 expects TN20 SDRAM SIM PASS.
 module tb_xianli32_tn20_sdram;
   logic [7:0] patch_image [0:51];
+  logic [7:0] flat_image [0:145];
   logic clk, reset, tx, rx, led_n, inject;
   logic sclk, cke, cs_n, ras_n, cas_n, we_n;
   logic [10:0] addr;
@@ -163,6 +164,14 @@ module tb_xianli32_tn20_sdram;
     check_line("XL32 SEND\r\n");
   endtask
 
+  task automatic length32(input logic [31:0] size);
+    send_byte("X");
+    send_byte("L");
+    send_byte("3");
+    send_byte("3");
+    for (int i = 0; i < 4; i++) send_byte(size[i*8 +: 8]);
+  endtask
+
   initial begin
     errors = 0;
     inject = 0;
@@ -192,6 +201,23 @@ module tb_xianli32_tn20_sdram;
       check_line("XL32 RUN\r\nB\r\nXL32 DONE\r\nXL32 READY\r\n");
       if (errors != 0 || banks_q != 4'b1001 || memory[2097151] !== 32'hE3FF_42B0)
         $fatal(1, "FAIL patched instruction at top of SDRAM");
+      length32(32'h007E_E001);
+      check_line("XL32 LENGTH\r\nXL32 READY\r\n");
+      length32(32'h0100_0001);
+      check_line("XL32 LENGTH\r\nXL32 READY\r\n");
+      $readmemh("flat32.hex", flat_image);
+      length32(146);
+      send_byte(8'hB7);
+      send_byte(8'h60);
+      check_line("XL32 SEND\r\n");
+      for (int i = 0; i < 146; i++) send_byte(flat_image[i]);
+      check_line("XL32 RUN\r\n32\r\nXL32 DONE\r\nXL32 READY\r\n");
+      if (memory[2097151] !== 32'h1234_5678 || memory[2097150] !== 32'h0000_202B)
+        $fatal(1, "FAIL 32-bit stack argument or saved return address");
+      header(1, 16'hC7BE);
+      send_byte(8'hF4);
+      check_line("XL32 RUN\r\nXL32 DONE\r\nXL32 READY\r\n");
+      if (errors != 0) $fatal(1, "FAIL 32-bit loader or legacy recovery");
       $display("TN20 LOADER SIM PASS");
       $finish;
     end
