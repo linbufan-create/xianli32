@@ -17,7 +17,27 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/patch.asm -WaitForHalt
 ```
 
-第一条输出 `Hello from Xianli-32 SDRAM!`，第二条输出 `B`。传入 .asm 会调用 NASM，其余文件按裸二进制读取。省略 `-WaitForHalt` 时脚本在收到 RUN 后关闭串口。等待模式默认等待程序 30 秒，可以用 `-TimeoutSeconds` 调整。超时只结束电脑端等待。程序死循环时按板上复位键重新进入 ROM。
+第一条输出 `Hello from Xianli-32 SDRAM!`，第二条输出 `B`。传入 .c 会构建 32 位程序，.asm 会调用 NASM，其余文件按裸二进制读取。省略 `-WaitForHalt` 时脚本在收到 RUN 后关闭串口。等待模式默认等待程序 30 秒，可以用 `-TimeoutSeconds` 调整。超时只结束电脑端等待。程序死循环时按板上复位键重新进入 ROM。
+
+### 裸机 C 程序
+
+使用支持 i386 的 Clang、NASM、LLD 和支持 elf32-i386 的 GNU objcopy、objdump。构建脚本先查找 ld.lld，也可以使用 Windows x64 Rust 工具链随附的 rust-lld。本机使用 MSYS2 UCRT64 Clang 22.1.8、rust-lld 23.1.5、GNU Binutils 2.42。运行下列命令前先配置新版加载器位流。
+
+```powershell
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello.c -WaitForHalt
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/memory.c -WaitForHalt
+```
+
+第一个程序检查初始数据和 BSS，计算 7 至 22 的和，输出 `Xianli C sum=0xE8`。第二个检查内存复制、重叠移动、填充和比较，成功输出 `C memory OK`。直接上传 C 文件会自动启用 XL33。分开构建和上传时可使用以下命令。多个源文件可以用 PowerShell 数组传给 `-Source`。
+
+```powershell
+$bin = & ./scripts/build_tn20_c.ps1 -Source examples/tn20/hello.c
+& ./scripts/send_tn20.ps1 -Port COM4 -File $bin -Mode32 -WaitForHalt
+```
+
+- 构建产物在独立的 `build/obj_tn20_c_*` 目录，包括 guest.elf、guest.map、guest.lst 和 guest.bin。只上传 guest.bin。链接脚本检查入口和程序加 BSS 的大小。启动代码在 0x2000 清零 BSS，调用 `int main(void)`。返回零执行 HLT，非零执行 UD2 通知加载器报告 FAULT。
+- `fpga/tn20_c/tn20.h` 提供 tn20_puts、tn20_putc、阻塞式 tn20_getc 和字节端口读写。tn20_puts 不自动换行。最小 string.h 提供 memcpy、memmove、memset、memcmp。串口由 ROM 预先配置，输出使用 CRLF。
+- 目标为 freestanding i386 C11，使用精简核支持的整数指令。无完整 libc、系统调用、浮点或编译器辅助运行库。编译器可能为其他程序生成未实现的指令或库调用，排查时检查反汇编和链接错误。仿真回归也会调用这套编译工具链。
 
 ### 32 位裸机程序
 
@@ -29,7 +49,7 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/large
 pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/quarter32.asm -Mode32 -WaitForHalt
 ```
 
-前两项成功时输出 32，第三项输出 Q。串口仍为 38400 波特，每秒约 3840 字节，传输 256 KiB 至少需要 68 秒，另有读回校验时间。
+前两项成功时输出 32，第三项输出 Q。旧版加载器位流可加 `-Baud 38400`。速率参数只设置电脑端，须与板上 ROM 匹配。
 
 ## 程序接口
 
@@ -41,13 +61,28 @@ pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/quart
 
 ## 线协议
 
-38400 波特，8N1，无流控。状态行以 CRLF 结束。空闲时发送 ASCII `?` 查询 `XL32 READY`。
+新版加载器使用 562500 波特，8N1，无流控。27 MHz 时钟下 16550 分频值为 3。ROM 接收完映像后在 0x400 至 0x5FF 构建 CRC 表，再读回整个映像核对。状态行以 CRLF 结束。空闲时发送 ASCII `?` 查询 `XL32 READY`。独立 SDRAM 自检位流仍使用 38400 波特。
 
 1. 默认发送 8 字节头，依次为 ASCII `XL32`、小端 16 位长度、小端 16 位 CRC。32 位模式发送 10 字节头，依次为 ASCII `XL33`、小端 32 位长度、小端 16 位 CRC。两种模式均使用 XL32 状态行。CRC-16/MODBUS 只覆盖映像，初值 FFFF，低位优先，多项式 A001，无末尾异或。
 2. 等待 `XL32 SEND`，再发送指定字节数。ROM 从 SDRAM 读回整个映像计算 CRC，通过后输出 `XL32 RUN` 并跳转。
 3. 停机输出 `XL32 DONE`，程序故障输出 `XL32 FAULT`。应用文本应避免以这两个保留标记结束一行。长度、线路、接收超时或校验错误分别输出 `XL32 LENGTH`、`XL32 UART`、`XL32 TIMEOUT`、`XL32 CRC`。等待下一次 READY 后可重新上传。失败的写入不会回滚。
 
 ## 实测记录
+
+### 高速串口与 C 程序
+
+2026-12-24 本地设计自测，SRAM 用户码 0x0000CD67。位流 SHA-256 为 `7B65ADD3D39D9015D1DEA33B8BCEDD6CF3FC6B831ED2AC838EF571752E23575F`。27 MHz，逻辑 6813/20736，寄存器 1290/15915，BSRAM 1/46。受约束路径 setup 和 hold 违例为零，PR1014 时钟布线警告仍在。
+
+以下为 COM4 单次计时。从收到 SEND 后开始，计至收到 RUN，包含发送和板上读回校验，不含编译、打开串口、程序运行。64 KiB 使用同一个 hello.c 二进制补零，CRC 为 0513。1 MiB 用同一程序加伪随机填充，CRC 为 9A70。
+
+| 映像 | 波特率 | 用时 | 有效速度 |
+|---|---:|---:|---:|
+| 64 KiB 旧 ROM | 38400 | 18.291 s | 3.5 KiB/s |
+| 64 KiB 新 ROM | 562500 | 1.542 s | 41.5 KiB/s |
+| 256 KiB quarter32 | 562500 | 6.133 s | 41.7 KiB/s |
+| 1 MiB C 程序加填充 | 562500 | 24.487 s | 41.8 KiB/s |
+
+实板执行 memory.c 后连续两次运行 hello.c，输出与预期一致，均返回 DONE 和 READY。另用 16 位 hello.asm 验证旧包格式。未进行最大容量连续传输或长时间误码率测试。
 
 ### 32 位加载与执行
 

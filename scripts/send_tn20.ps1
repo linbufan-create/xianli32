@@ -2,6 +2,7 @@
 param(
   [Parameter(Mandatory)][string]$Port,
   [Parameter(Mandatory)][string]$File,
+  [ValidateSet(38400,562500)][int]$Baud = 562500,
   [switch]$Mode32,
   [switch]$WaitForHalt,
   [ValidateRange(1,3600)][int]$TimeoutSeconds = 30
@@ -9,7 +10,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $path = (Resolve-Path -LiteralPath $File).Path
-if ([IO.Path]::GetExtension($path) -eq '.asm') {
+if ([IO.Path]::GetExtension($path) -eq '.c') {
+  $path = & "$PSScriptRoot/build_tn20_c.ps1" -Source $path
+  $Mode32 = $true
+} elseif ([IO.Path]::GetExtension($path) -eq '.asm') {
   $out = Join-Path $root ('build\obj_tn20_upload_' + [guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Path $out | Out-Null
   & nasm -f bin $path -o "$out\guest.bin" -l "$out\guest.lst"
@@ -40,7 +44,7 @@ foreach ($b in $data) {
   88,76,51,50,($size -band 255),($size -shr 8)
 }
 $header += [byte[]](($crc -band 255),($crc -shr 8))
-$serial = [IO.Ports.SerialPort]::new($Port,38400,'None',8,'One')
+$serial = [IO.Ports.SerialPort]::new($Port,$Baud,'None',8,'One')
 function Confirm-Tn20Reply([string]$Expected) {
   $reply = $serial.ReadLine().TrimEnd([char]13)
   if ($reply -cne $Expected) { throw "Expected $Expected, got $reply" }
@@ -56,12 +60,16 @@ try {
   Write-Output ('Uploading {0} bytes CRC={1:X4}' -f $size,$crc)
   $serial.Write($header,0,$header.Length)
   Confirm-Tn20Reply 'XL32 SEND'
+  $transfer = [Diagnostics.Stopwatch]::StartNew()
   # Bound individual writes. Allow time for queued bytes and the SDRAM CRC pass.
   for ($pos = 0; $pos -lt $data.Length; $pos += 16384) {
     $serial.Write($data,$pos,[Math]::Min(16384,$data.Length - $pos))
   }
   $serial.ReadTimeout = 30000 + [int]($size / 10)
   Confirm-Tn20Reply 'XL32 RUN'
+  $transfer.Stop()
+  Write-Output ('{0} baud, payload through RUN: {1:F3} s ({2:F1} KiB/s)' -f $Baud,
+    $transfer.Elapsed.TotalSeconds,($size / 1024 / $transfer.Elapsed.TotalSeconds))
   if ($WaitForHalt) {
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $line = [Text.StringBuilder]::new()

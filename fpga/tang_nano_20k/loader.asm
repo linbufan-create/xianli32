@@ -23,7 +23,8 @@ start:
     mov al,0x80
     out dx,al
     mov dx,0x3f8
-    mov al,44
+    ; 27 MHz / (16 * 3) = 562500 baud.
+    mov al,3
     out dx,al
     inc dx
     xor al,al
@@ -118,21 +119,36 @@ receive:
     dec ecx
     jnz receive
 
-    ; CRC-16/MODBUS on a separate SDRAM read pass.
-    mov edi,0x2000
+    ; Build the reflected MODBUS table at 0x400..0x5ff, below the ROM stack.
+    ; Regenerate each upload because the previous guest owns all SDRAM.
     mov ecx,esi
+    xor si,si
+table_entry:
+    mov bx,si
+    shr bx,1
+    mov ah,8
+table_bit:
+    shr bx,1
+    jnc table_next
+    xor bx,0xa001
+table_next:
+    dec ah
+    jnz table_bit
+    mov [si+0x400],bx
+    add si,2
+    cmp si,512
+    jne table_entry
+    ; Verify the stored bytes in a separate SDRAM read pass.
+    mov edi,0x2000
     mov bx,0xffff
 verify:
     mov al,[edi]
-    xor bl,al
-    mov ah,8
-bitloop:
-    shr bx,1
-    jnc skip
-    xor bx,0xa001
-skip:
-    dec ah
-    jnz bitloop
+    xor al,bl
+    movzx si,al
+    add si,si
+    mov bl,bh
+    xor bh,bh
+    xor bx,[si+0x400]
     inc edi
     dec ecx
     jnz verify

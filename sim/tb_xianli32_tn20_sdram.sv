@@ -30,6 +30,7 @@ module tb_xianli32_tn20_sdram;
 `else
   localparam bit LOADER = 1'b0;
 `endif
+  localparam int BIT_CLOCKS = LOADER ? 48 : 704;
   xianli32_tn20_sdram #(.UNIFIED(LOADER)) dut (
     .clk_i(clk), .rst_i(reset), .uart_rxd_i(rx), .uart_txd_o(tx), .led_no(led_n),
     .O_sdram_clk(sclk), .O_sdram_cke(cke), .O_sdram_cs_n(cs_n),
@@ -120,19 +121,19 @@ module tb_xianli32_tn20_sdram;
     int wait_clocks;
     for (int i = 0; i < expected.len(); i++) begin
       wait_clocks = 0;
-      while (tx && wait_clocks < 150000) begin
+      while (tx && wait_clocks < 500000) begin
         @(negedge clk);
         wait_clocks++;
       end
-      if (wait_clocks >= 150000)
+      if (wait_clocks >= 500000)
         $fatal(1, "FAIL timeout ip=%h fault=%b", dut.u_system.ip, dut.u_system.fault);
-      repeat (352) @(negedge clk);
+      repeat (BIT_CLOCKS/2) @(negedge clk);
       if (tx) $fatal(1, "FAIL UART start bit");
       for (int j = 0; j < 8; j++) begin
-        repeat (704) @(negedge clk);
+        repeat (BIT_CLOCKS) @(negedge clk);
         b[j] = tx;
       end
-      repeat (704) @(negedge clk);
+      repeat (BIT_CLOCKS) @(negedge clk);
       if (!tx || b !== expected[i]) begin
         errors++;
         $display("FAIL UART byte %d %h/%h", i, b, expected[i]);
@@ -143,13 +144,13 @@ module tb_xianli32_tn20_sdram;
 
   task automatic send_byte(input logic [7:0] value);
     rx = 0;
-    repeat (704) @(negedge clk);
+    repeat (BIT_CLOCKS) @(negedge clk);
     for (int i = 0; i < 8; i++) begin
       rx = value[i];
-      repeat (704) @(negedge clk);
+      repeat (BIT_CLOCKS) @(negedge clk);
     end
     rx = 1;
-    repeat (704) @(negedge clk);
+    repeat (BIT_CLOCKS) @(negedge clk);
   endtask
 
   task automatic header(input logic [15:0] size, crc);
@@ -170,6 +171,30 @@ module tb_xianli32_tn20_sdram;
     send_byte("3");
     send_byte("3");
     for (int i = 0; i < 4; i++) send_byte(size[i*8 +: 8]);
+  endtask
+
+  // Derive the wire CRC bit by bit, independent of the ROM lookup table.
+  task automatic check_c(input string path, expected);
+    logic [7:0] image [0:4095];
+    logic [15:0] crc;
+    int fd, count;
+    fd = $fopen(path, "rb");
+    if (fd == 0) $fatal(1, "FAIL opening C guest");
+    count = $fread(image, fd);
+    $fclose(fd);
+    if (count <= 0 || count >= 4096) $fatal(1, "FAIL C image size");
+    crc = 16'hFFFF;
+    for (int i = 0; i < count; i++) begin
+      crc = crc ^ {8'd0, image[i]};
+      for (int j = 0; j < 8; j++)
+        crc = (crc >> 1) ^ (crc[0] ? 16'hA001 : 16'd0);
+    end
+    length32(count);
+    send_byte(crc[7:0]);
+    send_byte(crc[15:8]);
+    check_line("XL32 SEND\r\n");
+    for (int i = 0; i < count; i++) send_byte(image[i]);
+    check_line({"XL32 RUN\r\n", expected, "\r\nXL32 DONE\r\nXL32 READY\r\n"});
   endtask
 
   initial begin
@@ -217,7 +242,11 @@ module tb_xianli32_tn20_sdram;
       header(1, 16'hC7BE);
       send_byte(8'hF4);
       check_line("XL32 RUN\r\nXL32 DONE\r\nXL32 READY\r\n");
-      if (errors != 0) $fatal(1, "FAIL 32-bit loader or legacy recovery");
+      check_c("memory.bin", "C memory OK");
+      // The second invocation must clear values[] left behind by the first.
+      check_c("hello.bin", "Xianli C sum=0xE8");
+      check_c("hello.bin", "Xianli C sum=0xE8");
+      if (errors != 0) $fatal(1, "FAIL C guest, 32-bit loader or legacy recovery");
       $display("TN20 LOADER SIM PASS");
       $finish;
     end
@@ -231,11 +260,11 @@ module tb_xianli32_tn20_sdram;
                                  ~(32'h1357_9BDF + 32'h9E37_79B9 * i)))
         $fatal(1, "FAIL wrong stored pattern at slot %d", i);
     end
-    repeat (704) @(negedge clk);
+    repeat (BIT_CLOCKS) @(negedge clk);
     rx = 0;
-    repeat (704) @(negedge clk);
+    repeat (BIT_CLOCKS) @(negedge clk);
     rx = 1;
-    repeat (704*8) @(negedge clk);
+    repeat (BIT_CLOCKS*8) @(negedge clk);
     check_line("XIANLI32-TN20 PASS 13355775\r\n");
     if (memory[2097151] !== 32'h1335_5775 || errors != 0) $fatal(1, "FAIL last word");
     $display("ok writes=%0d reads=%0d refreshes=%0d", writes, reads, refs);
@@ -244,7 +273,7 @@ module tb_xianli32_tn20_sdram;
     repeat (12) @(negedge clk);
     reset = 0;
     check_line("SHORT\r\nW0\r\nFAIL\r\n00000000 13579BDF 13579BDE \r\n");
-    repeat (704) @(negedge clk);
+    repeat (BIT_CLOCKS) @(negedge clk);
     if (errors != 0 || !dut.u_system.halted || !led_n || reads != 4 || writes != 128)
       $fatal(1, "FAIL corrupted word was not rejected");
     $display("TN20 SDRAM SIM PASS including DQ0 fault detection");
