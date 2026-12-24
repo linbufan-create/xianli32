@@ -6,6 +6,11 @@
 pwsh -NoProfile -File scripts/run_smoke.ps1
 pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -Jobs 2</pre></div>
 <p>Remove the name filter for the full suite. The runner checks process status and a pass marker. It writes logs under <code>build/</code>. Save logs from previous runs before reusing the directory.</p></section>
+<section class="block"><h2>Verify the portable top</h2>
+<p>Both memory models completed 2,385 requests. The delayed model recorded 3,347 stall cycles. Run the simulation first, then use OSS CAD Suite to repeat the three logic mappings.</p>
+<pre>pwsh -NoProfile -File scripts/run_platform.ps1
+pwsh -NoProfile -File scripts/synth_platform.ps1 -Family all</pre>
+<a href="${src}fpga/common/README.md">Read the test conditions ↗</a></section>
 <section class="block"><h2>Read the evidence</h2><div class="pair">
 <article><small>01 / Lint</small><h3>Elaboration</h3><p>Verilator checks the simulation SoC, individual blocks and board tops. Lint cannot determine pin compatibility or physical timing.</p><a href="${src}scripts/lint.ps1">See targets ↗</a></article>
 <article><small>02 / Simulation</small><h3>Pin-level tests</h3><p>The SDRAM model checks refresh and masks. The loader test sends bytes over simulated UART pins, rejects bad CRCs and runs C guests.</p><a href="${src}sim/tb_xianli32_tn20_sdram.sv">Read testbench ↗</a></article>

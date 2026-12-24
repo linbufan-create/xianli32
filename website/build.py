@@ -36,7 +36,7 @@ def build(out):
         params = dict(PATHS, base=BASE, repo=REPO, src=REPO + "/blob/main/",
                       docs=REPO + "/blob/main/docs/")
         fragment = Template((ROOT / "pages" / (key + ".html")).read_text(encoding="utf-8"))
-        title = "Xianli-32 | Open FPGA CPU" if key == "home" else label + " | Xianli-32"
+        title = "\u661f\u7483\u6838 Xianli-32 | Open FPGA CPU" if key == "home" else label + " | Xianli-32"
         html = layout.substitute(**params, nav="".join(nav), url=ORIGIN + PATHS[key],
                                  title=title, description=escape(desc), body=fragment.substitute(params))
         target = out / PATHS[key][len(BASE):] / "index.html"

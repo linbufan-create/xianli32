@@ -58,8 +58,8 @@ The example sums 7 through 22 and prints `Xianli C sum=0xE8`. The [SDRAM sweep](
 | Stage | Scope |
 | --- | --- |
 | Phase 1 · Implemented | Simulation SoC and the Tang Nano 20K compact reference, including SDRAM, UART loading and freestanding C |
-| Phase 2 · In development | Document portability requirements and separate shared logic from board assumptions in the design plan |
-| Planned | Review a platform abstraction layer, validate other Gowin targets and investigate AMD/Xilinx and Intel ports |
+| Phase 2 · In development | [Common platform](fpga/common/README.md) with simulation and Yosys mapping for GW2A, Xilinx 7 series and Cyclone V |
+| Planned | Implement and test additional Gowin, AMD/Xilinx and Intel board ports |
 
 Only Tang Nano 20K has a documented hardware implementation. See the [development roadmap](https://linbufan-create.github.io/xianli32/roadmap/) and [platform requirements](docs/fpga_board_requirements.md).
 
