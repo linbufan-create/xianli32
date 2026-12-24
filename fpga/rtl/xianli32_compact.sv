@@ -1,14 +1,18 @@
 // Area-oriented, non-overlapped Xianli-32 execution engine for Tang Nano 20K.
-// Fixed reset CS, 16-bit IP, flat zero-based data, 8 KiB scratch or 8 MiB SDRAM.
+// Reset ROM, 16-bit defaults, flat data, 8 KiB scratch or 8 MiB SDRAM.
 // The released decoder holds a packet until the next start pulse. One GPR
 // write port serves every instruction. No interrupts, paging or rollback.
-// Unsupported forms, address violations and #DE enter a terminal fault state.
+// UNIFIED enables a flat CS=0 RAM program after a ROM far jump. Application
+// HLT and faults return to the ROM monitor. Other profiles halt permanently.
 `ifndef XIANLI32_COMPACT_SV
 `define XIANLI32_COMPACT_SV
 module xianli32_compact
   import xianli32_pkg::*;
   import xianli32_dec_pkg::*;
-#(parameter bit EXTERNAL_RAM = 1'b0)
+#(
+  parameter bit EXTERNAL_RAM = 1'b0,
+  parameter bit UNIFIED = 1'b0
+)
 (
   input  logic         clk_i,
   input  logic         rst_ni,
@@ -40,7 +44,10 @@ module xianli32_compact
     S_WB, S_HALT, S_FAULT
   } state_e;
   state_e state_q;
-  logic [15:0] ip_q, start_ip_q, target_c, sp_next_q;
+  logic [15:0] start_ip_q, target_c, sp_next_q;
+  logic [31:0] ip_q;
+  logic ram_code_q, ram_fetch_c, need_byte_c;
+  logic [1:0] exit_status_q;
   logic [3:0] length_q;
   logic byte_req, byte_valid, decoded, dec_advance_c;
   xianli32_dec_t d;
@@ -96,15 +103,19 @@ module xianli32_compact
   assign fault_o = (state_q == S_FAULT);
   assign ip_o = start_ip_q;
   assign addr_o = RESET_CS_BASE | {16'd0, ip_q[15:4], 4'd0};
-  assign fetch_o = (state_q == S_FETCH) && byte_req && (length_q != 4'd15);
-  assign byte_valid = ((state_q == S_WAIT) || (fetch_o && ready_i)) && valid_i && !err_i;
+  assign need_byte_c = (state_q == S_FETCH) && byte_req && (length_q != 4'd15);
+  assign fetch_o = need_byte_c && !ram_code_q;
+  assign ram_fetch_c = need_byte_c && ram_code_q && (ip_q <= DATA_LAST);
+  assign byte_valid = (ram_fetch_c && mem_done_i) ||
+                      (((state_q == S_WAIT) || (fetch_o && ready_i)) && valid_i && !err_i);
   // D_POST is an internal decoder step. It requires the enable but does
   // not consume another byte or advance the architectural instruction IP.
   assign dec_advance_c = byte_valid || ((state_q == S_FETCH) && !byte_req && !decoded);
   xianli32_decoder u_dec (
     .clk_i(clk_i), .rst_ni(rst_ni), .start_i(state_q == S_START), .d32_i(1'b0),
     .byte_req_o(byte_req), .byte_valid_i(dec_advance_c),
-    .byte_i(line_i[{ip_q[3:0], 3'b000} +: 8]), .dec_o(d), .done_o(decoded)
+    .byte_i(ram_code_q ? mem_rdata_i : line_i[{ip_q[3:0], 3'b000} +: 8]),
+    .dec_o(d), .done_o(decoded)
   );
 
   assign src_width_c = ((d.op == OP_MOVZX) || (d.op == OP_MOVSX)) ?
@@ -140,9 +151,12 @@ module xianli32_compact
   );
 
   // Store and load hold the byte request constant until completion.
-  assign mem_req_o = EXTERNAL_RAM && ((state_q == S_LOAD) || (state_q == S_STORE));
+  // Fetch and data occupy disjoint states. Read every byte afresh, including
+  // code modified by a preceding store. No line buffer can hide that write.
+  assign mem_req_o = EXTERNAL_RAM && (ram_fetch_c || (state_q == S_LOAD) ||
+                                     (state_q == S_STORE));
   assign mem_we_o = (state_q == S_STORE);
-  assign mem_addr_o = address_q[22:0] + {21'd0, byte_index_q};
+  assign mem_addr_o = ram_fetch_c ? ip_q[22:0] : (address_q[22:0] + {21'd0, byte_index_q});
   assign mem_wdata_o = data_q[7:0];
 
   // Scratch boots cleared. The SDRAM guest fills memory before reading it.
@@ -166,7 +180,7 @@ module xianli32_compact
     if (d.ea_has_index) ea_c = ea_c + (raw_b << d.ea_scale);
     if (!d.addr32) ea_c[31:16] = 16'd0;
   end
-  assign target_c = ip_q + d.imm[15:0];
+  assign target_c = ip_q[15:0] + d.imm[15:0];
   assign count_c = ecx - 32'd1;
   always_comb begin
     case (d.alu_sel[3:1])
@@ -323,7 +337,9 @@ module xianli32_compact
   always_ff @(posedge clk_i or negedge rst_ni) begin
     if (!rst_ni) begin
       state_q <= S_CLEAR;
-      ip_q <= RESET_EIP[15:0];
+      ip_q <= RESET_EIP;
+      ram_code_q <= 1'b0;
+      exit_status_q <= 2'd0;
       start_ip_q <= RESET_EIP[15:0];
       length_q <= 4'd0;
       flags_q <= '0;
@@ -351,7 +367,7 @@ module xianli32_compact
           if (EXTERNAL_RAM || (&ram_addr_q)) state_q <= S_START;
         end
         S_START: begin
-          start_ip_q <= ip_q;
+          start_ip_q <= ip_q[15:0];
           length_q <= 4'd0;
           state_q <= S_FETCH;
         end
@@ -359,12 +375,14 @@ module xianli32_compact
           if (decoded) begin
             state_q <= S_ADDRESS;
           end else if (byte_valid) begin
-            ip_q <= ip_q + 16'd1;
+            if (ram_code_q) ip_q <= ip_q + 32'd1;
+            else ip_q <= {16'd0, ip_q[15:0] + 16'd1};
             length_q <= length_q + 4'd1;
             state_q <= S_FETCH;
           end else if ((state_q == S_WAIT) || (fetch_o && ready_i)) begin
             state_q <= valid_i && err_i ? S_FAULT : S_WAIT;
-          end else if (byte_req && (length_q == 4'd15)) begin
+          end else if (byte_req && ((length_q == 4'd15) ||
+                                    (ram_code_q && (ip_q > DATA_LAST)))) begin
             state_q <= S_FAULT;
           end
         end
@@ -395,7 +413,7 @@ module xianli32_compact
             state_q <= S_FAULT;
           end else if (push_c) begin
             case (d.op)
-              OP_CALL_REL: data_q <= {16'd0, ip_q};
+              OP_CALL_REL: data_q <= ip_q;
               OP_PUSH_IMM: data_q <= d.imm;
               default: data_q <= reg_c;
             endcase
@@ -430,8 +448,8 @@ module xianli32_compact
           end
         end
         S_STACK: begin
-          if (d.op == OP_CALL_REL) ip_q <= target_c;
-          if (d.op == OP_RET) ip_q <= data_q[15:0];
+          if (d.op == OP_CALL_REL) ip_q <= {16'd0, target_c};
+          if (d.op == OP_RET) ip_q <= {16'd0, data_q[15:0]};
           if ((d.op == OP_POP_REG) && (d.reg_f == 3'd4)) begin
             write_reg_f(3'd4, data_q, d.width);
           end else begin
@@ -470,12 +488,27 @@ module xianli32_compact
             end
             OP_CWD_CDQ: write_reg_f(3'd2, {32{(d.width == WIDTH_16) ? eax[15] : eax[31]}},
                                     d.width);
+            OP_JMP_FAR: begin
+              // Only the 16:16 transfer to flat selector zero is supported.
+              if (UNIFIED && EXTERNAL_RAM && (d.width == WIDTH_16) &&
+                  (d.imm[31:16] == 16'd0)) begin
+                ram_code_q <= 1'b1;
+                ip_q <= {16'd0, d.imm[15:0]};
+                state_q <= S_START;
+              end else state_q <= S_FAULT;
+            end
+            OP_JMP_RM: begin
+              if (ram_code_q && (rm_q <= DATA_LAST)) begin
+                ip_q <= rm_q;
+                state_q <= S_START;
+              end else state_q <= S_FAULT;
+            end
             OP_JMP_REL, OP_JCC_REL: begin
-              if ((d.op == OP_JMP_REL) || cond_c) ip_q <= target_c;
+              if ((d.op == OP_JMP_REL) || cond_c) ip_q <= {16'd0, target_c};
               state_q <= S_START;
             end
             OP_LOOP: begin
-              if (take_loop_c) ip_q <= target_c;
+              if (take_loop_c) ip_q <= {16'd0, target_c};
               if (d.alu_sel[1:0] == 2'd3) state_q <= S_START;
               else write_reg_f(3'd1, count_c, d.addr32 ? WIDTH_32 : WIDTH_16);
             end
@@ -492,6 +525,8 @@ module xianli32_compact
             end
             OP_IN, OP_OUT: begin
               if (d.width != WIDTH_8) state_q <= S_FAULT;
+              else if (UNIFIED && d.op == OP_IN && io_port_o == 16'h0081)
+                write_reg_f(3'd0, {30'd0, exit_status_q}, WIDTH_8);
               else if (d.op == OP_IN) write_reg_f(3'd0, {24'd0, io_data_i}, WIDTH_8);
               else state_q <= S_START;
             end
@@ -559,7 +594,15 @@ module xianli32_compact
             state_q <= S_START;
           end
         end
-        S_HALT: state_q <= S_HALT;
+        S_HALT, S_FAULT: begin
+          if (UNIFIED && ram_code_q) begin
+            exit_status_q <= (state_q == S_HALT) ? 2'd1 : 2'd2;
+            ram_code_q <= 1'b0;
+            ip_q <= RESET_EIP;
+            flags_q <= '0;
+            state_q <= S_START;
+          end
+        end
         default: state_q <= S_FAULT;
       endcase
     end

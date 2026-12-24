@@ -2,6 +2,7 @@
 // Check BL1/CL2 commands, refresh spacing, byte lanes and actual write addresses.
 // scripts/run_tn20_sdram.ps1 expects TN20 SDRAM SIM PASS.
 module tb_xianli32_tn20_sdram;
+  logic [7:0] patch_image [0:51];
   logic clk, reset, tx, rx, led_n, inject;
   logic sclk, cke, cs_n, ras_n, cas_n, we_n;
   logic [10:0] addr;
@@ -23,7 +24,12 @@ module tb_xianli32_tn20_sdram;
   assign index_c = {bank, row_q, addr[7:0]};
   assign dq = pipe_q[2] ? read_q : 32'bz;
 
-  xianli32_tn20_sdram dut (
+`ifdef XIANLI32_LOADER_TEST
+  localparam bit LOADER = 1'b1;
+`else
+  localparam bit LOADER = 1'b0;
+`endif
+  xianli32_tn20_sdram #(.UNIFIED(LOADER)) dut (
     .clk_i(clk), .rst_i(reset), .uart_rxd_i(rx), .uart_txd_o(tx), .led_no(led_n),
     .O_sdram_clk(sclk), .O_sdram_cke(cke), .O_sdram_cs_n(cs_n),
     .O_sdram_ras_n(ras_n), .O_sdram_cas_n(cas_n), .O_sdram_wen_n(we_n),
@@ -90,7 +96,7 @@ module tb_xianli32_tn20_sdram;
             reads <= reads + 1;
           end else begin
             if (!$onehot(~dqm) || !dut.drive) $fatal(1, "FAIL write masks");
-            if (writes < 256) begin
+            if (!LOADER && writes < 256) begin
               if (index_c != {writes[6:2], 16'd0} || dqm != ~(4'b0001 << writes[1:0]))
                 $fatal(1, "FAIL sweep address %d index=%h mask=%h", writes, index_c, dqm);
               if (dq[{writes[1:0], 3'b000} +: 8] !== expected_c[{writes[1:0], 3'b000} +: 8])
@@ -134,6 +140,29 @@ module tb_xianli32_tn20_sdram;
     if (errors == 0) $display("ok %s", expected);
   endtask
 
+  task automatic send_byte(input logic [7:0] value);
+    rx = 0;
+    repeat (704) @(negedge clk);
+    for (int i = 0; i < 8; i++) begin
+      rx = value[i];
+      repeat (704) @(negedge clk);
+    end
+    rx = 1;
+    repeat (704) @(negedge clk);
+  endtask
+
+  task automatic header(input logic [15:0] size, crc);
+    send_byte("X");
+    send_byte("L");
+    send_byte("3");
+    send_byte("2");
+    send_byte(size[7:0]);
+    send_byte(size[15:8]);
+    send_byte(crc[7:0]);
+    send_byte(crc[15:8]);
+    check_line("XL32 SEND\r\n");
+  endtask
+
   initial begin
     errors = 0;
     inject = 0;
@@ -141,6 +170,31 @@ module tb_xianli32_tn20_sdram;
     rx = 1;
     repeat (12) @(negedge clk);
     reset = 0;
+    if (LOADER) begin
+      check_line("XL32 READY\r\n");
+      send_byte("?");
+      check_line("XL32 READY\r\n");
+      header(1, 0);
+      send_byte(8'hF4);
+      check_line("XL32 CRC\r\nXL32 READY\r\n");
+      header(2, 16'h8745);
+      send_byte(8'h0F);
+      send_byte(8'h0B);
+      check_line("XL32 RUN\r\nXL32 FAULT\r\nXL32 READY\r\n");
+      header(1, 16'hc7be);
+      send_byte(8'hF4);
+      check_line("XL32 RUN\r\nXL32 DONE\r\nXL32 READY\r\n");
+      if (errors != 0 || led_n || banks_q != 1 || memory[2048][7:0] !== 8'hF4)
+        $fatal(1, "FAIL loader state");
+      $readmemh("patch.hex", patch_image);
+      header(52, 16'h35D5);
+      for (int i = 0; i < 52; i++) send_byte(patch_image[i]);
+      check_line("XL32 RUN\r\nB\r\nXL32 DONE\r\nXL32 READY\r\n");
+      if (errors != 0 || banks_q != 4'b1001 || memory[2097151] !== 32'hE3FF_42B0)
+        $fatal(1, "FAIL patched instruction at top of SDRAM");
+      $display("TN20 LOADER SIM PASS");
+      $finish;
+    end
     check_line("SHORT\r\nW0\r\nR0\r\nW1\r\nR1\r\nDQM OK\r\n");
     check_line("XIANLI32-TN20 PASS 55415254\r\n");
     if (led_n || banks_q != 4'hF || refs < 100 || writes < 256 || reads < 256)

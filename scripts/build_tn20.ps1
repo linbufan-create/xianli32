@@ -1,14 +1,18 @@
 # Generate a self-contained Gowin project under build. No USB programming.
 param([string]$GowinShell = 'C:\Tools\Gowin_Education\Gowin_V1.9.11.03_Education_x64\IDE\bin\gw_sh.exe',
-      [switch]$Sdram)
+      [switch]$Sdram, [switch]$Loader)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . "$PSScriptRoot\prepare_tn20.ps1"
 $variant = if ($Sdram) { 'sdram' } else { 'board' }
 $top = if ($Sdram) { 'xianli32_tn20_sdram' } else { 'xianli32_tn20' }
+if ($Loader) {
+  $variant = 'loader'
+  $top = 'xianli32_tn20_loader'
+}
 $out = Join-Path $root ("build\obj_tn20_${variant}_" + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
 Write-Output "Project directory $out"
-$rtl = New-Tn20Project -Root $root -OutputDir $out -Sdram:$Sdram
+$rtl = New-Tn20Project -Root $root -OutputDir $out -Sdram:$Sdram -Loader:$Loader
 $project = @(
   '<?xml version="1.0" encoding="UTF-8"?>'
   '<!DOCTYPE gowin-fpga-project>'

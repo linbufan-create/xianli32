@@ -1,7 +1,12 @@
 # Shared source list and ROM generator. Dot-source from build or simulation.
 function New-Tn20Project {
   param([string]$Root, [string]$OutputDir, [string]$Guest = 'fpga/tang_nano_20k/boot.asm',
-        [switch]$Sdram, [switch]$ShortTest)
+        [switch]$Sdram, [switch]$ShortTest, [switch]$Loader)
+  if ($Loader) {
+    if ($ShortTest) { throw 'Incompatible ROM selections' }
+    $Sdram = $true
+    $Guest = 'fpga/tang_nano_20k/loader.asm'
+  }
   $src = Join-Path $OutputDir 'src'
   New-Item -ItemType Directory -Path $src | Out-Null
   $image = Join-Path $OutputDir 'boot.bin'
@@ -60,6 +65,7 @@ function New-Tn20Project {
   if ($Sdram) {
     $files += @('fpga/rtl/xianli32_sdram.sv', 'fpga/tang_nano_20k/xianli32_tn20_sdram.sv')
   }
+  if ($Loader) { $files += 'fpga/tang_nano_20k/xianli32_tn20_loader.sv' }
   $sources = @("src/xianli32_tn20_rom.sv")
   foreach ($file in $files) {
     Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $src

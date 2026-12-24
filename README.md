@@ -4,7 +4,9 @@
 
 主树 `rtl/` 包含 16 个 RTL 模块。流水线配置、适用条件与边界见 [pipeline.md](docs/pipeline.md)。
 
-另有一个可在 **Tang Nano 20K** 上运行的[板级精简版](docs/tang_nano_20k.md)。它复用主树的字节串行译码器、寄存器堆、整数 ALU 和 16550 串口，采用单指令多周期执行和迭代乘除。数据内存可选 8 KiB 片上 RAM 或 [8 MiB 封装内 SDRAM](docs/tn20_sdram.md)。SDRAM 版由自研控制器完成刷新与字节选通，x86 程序从复位 ROM 执行全容量读写自检，再响应 USB 串口请求。板级版限于实模式整数子集，下文的保护模式、分页和中断交付能力属于主树核心。
+另有一个可在 **Tang Nano 20K** 上运行的[板级精简版](docs/tang_nano_20k.md)。它复用主树的字节串行译码器、寄存器堆、整数 ALU 和 16550 串口，采用单指令多周期执行和迭代乘除。数据内存可选 8 KiB 片上 RAM 或 [8 MiB 封装内 SDRAM](docs/tn20_sdram.md)。SDRAM 自检版由自研控制器完成刷新与字节选通，x86 程序从复位 ROM 执行全容量读写自检，再响应 USB 串口请求。板级版限于实模式整数子集，下文的保护模式、分页和中断交付能力属于主树核心。
+
+[统一内存与 USB 串口加载器](docs/tn20_loader.md)使用同一片 SDRAM 存放指令、数据和栈。复位 ROM 接收程序并读回校验，随后转入 SDRAM 执行。程序用 `HLT` 返回加载器，可以连续换程序。构建时使用 `scripts/build_tn20.ps1 -Loader`，上传使用 `scripts/send_tn20.ps1`。
 
 ## 做了什么
 

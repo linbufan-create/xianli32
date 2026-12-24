@@ -1,0 +1,14 @@
+# Exercise the loader over simulated UART pins.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+. "$PSScriptRoot\prepare_tn20.ps1"
+$out = Join-Path $root ('build\obj_tn20_loader_sim_' + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
+$rtl = New-Tn20Project -Root $root -OutputDir $out -Loader
+& nasm -f bin "$root/examples/tn20/patch.asm" -o "$out/patch.bin"
+if ($LASTEXITCODE -ne 0) { throw 'NASM failed' }
+$image = [IO.File]::ReadAllBytes("$out/patch.bin")
+if ($image.Length -ne 52) { throw 'Update the test length and golden CRC' }
+$image | ForEach-Object { $_.ToString('X2') } | Set-Content "$out/patch.hex" -Encoding ascii
+$rtl = @('-DXIANLI32_LOADER_TEST') + $rtl
+Invoke-Tn20Simulation -Root $root -OutputDir $out -Top 'tb_xianli32_tn20_sdram' -Sources $rtl
+exit 0

@@ -86,6 +86,17 @@ try {
   Pop-Location
 }
 
+Write-Output '== lint xianli32_tn20_loader =='
+$out = Join-Path $root ('build\obj_tn20_loader_lint_' + (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
+$sdram = New-Tn20Project -Root $root -OutputDir $out -Loader
+Push-Location -LiteralPath $out
+try {
+  & $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_tn20_loader @sdram
+  if ($LASTEXITCODE -ne 0) { $fail = 1 }
+} finally {
+  Pop-Location
+}
+
 if ($fail -ne 0) { Write-Output 'LINT FAIL'; exit 1 }
 Write-Output 'LINT PASS'
 exit 0

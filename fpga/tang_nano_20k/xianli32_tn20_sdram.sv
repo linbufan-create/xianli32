@@ -2,7 +2,9 @@
 // Forward an inverted 27 MHz clock. DQ is driven only for a write command.
 `ifndef XIANLI32_TN20_SDRAM_SV
 `define XIANLI32_TN20_SDRAM_SV
-module xianli32_tn20_sdram (
+module xianli32_tn20_sdram #(
+  parameter bit UNIFIED = 1'b0
+) (
   input  logic        clk_i,
   input  logic        rst_i,
   input  logic        uart_rxd_i,
@@ -25,7 +27,7 @@ module xianli32_tn20_sdram (
   logic [31:0] dq;
   logic cpu_led_n;
 
-  xianli32_tn20_system #(.EXTERNAL_RAM(1'b1)) u_system (
+  xianli32_tn20_system #(.EXTERNAL_RAM(1'b1), .UNIFIED(UNIFIED)) u_system (
     .clk_i(clk_i), .rst_i(rst_i), .uart_rxd_i(uart_rxd_i), .uart_txd_o(uart_txd_o),
     .led_no(cpu_led_n), .mem_rst_no(rst_n), .mem_req_o(req), .mem_we_o(we),
     .mem_addr_o(addr), .mem_wdata_o(wdata), .mem_done_i(done), .mem_rdata_i(rdata)

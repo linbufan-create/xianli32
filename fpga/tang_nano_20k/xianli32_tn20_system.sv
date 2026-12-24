@@ -5,7 +5,8 @@
 `define XIANLI32_TN20_SYSTEM_SV
 module xianli32_tn20_system #(
   parameter bit BASE_ROM = 1'b0,
-  parameter bit EXTERNAL_RAM = 1'b0
+  parameter bit EXTERNAL_RAM = 1'b0,
+  parameter bit UNIFIED = 1'b0
 ) (
   input  logic clk_i,
   input  logic rst_i,
@@ -54,7 +55,7 @@ module xianli32_tn20_system #(
   end
 
   assign mem_rst_no = sys_rst_ni;
-  xianli32_compact #(.EXTERNAL_RAM(EXTERNAL_RAM)) u_cpu (
+  xianli32_compact #(.EXTERNAL_RAM(EXTERNAL_RAM), .UNIFIED(UNIFIED)) u_cpu (
     .mem_req_o(mem_req_o), .mem_we_o(mem_we_o), .mem_addr_o(mem_addr_o),
     .mem_wdata_o(mem_wdata_o), .mem_done_i(mem_done_i), .mem_rdata_i(mem_rdata_i),
     .clk_i(clk_i), .rst_ni(sys_rst_ni), .fetch_o(fetch), .addr_o(addr),
