@@ -1,0 +1,19 @@
+<p class="tag">04 / Verification</p><h1>What each test proves</h1>
+<p class="intro">Start with the smallest test that can expose the failure. Keep a record of the commit, tools, configuration and output for each run.</p>
+<section class="block"><h2>Reproduce the checks</h2>
+<p>The current scripts use PowerShell 7, MSYS2 UCRT64 Verilator and GNU Make on Windows. Install NASM for generated ROMs and the <a href="$documentation">C toolchain</a> for loader tests.</p>
+<div class="terminal"><small>Repository root / PowerShell</small><pre>pwsh -NoProfile -File scripts/lint.ps1
+pwsh -NoProfile -File scripts/run_smoke.ps1
+pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -Jobs 2</pre></div>
+<p>Remove the name filter for the full suite. The runner checks process status and a pass marker. It writes logs under <code>build/</code>. Save logs from previous runs before reusing the directory.</p></section>
+<section class="block"><h2>Verify the portable top</h2>
+<p>Both memory models completed 2,385 requests. The delayed model recorded 3,347 stall cycles. Run the simulation first, then use OSS CAD Suite to repeat the three logic mappings.</p>
+<pre>pwsh -NoProfile -File scripts/run_platform.ps1
+pwsh -NoProfile -File scripts/synth_platform.ps1 -Family all</pre>
+<a href="${src}fpga/common/README.md">Read the test conditions ↗</a></section>
+<section class="block"><h2>Read the evidence</h2><div class="pair">
+<article><small>01 / Lint</small><h3>Elaboration</h3><p>Verilator checks the simulation SoC, individual blocks and board tops. Lint cannot determine pin compatibility or physical timing.</p><a href="${src}scripts/lint.ps1">See targets ↗</a></article>
+<article><small>02 / Simulation</small><h3>Pin-level tests</h3><p>The SDRAM model checks refresh and masks. The loader test sends bytes over simulated UART pins, rejects bad CRCs and runs C guests.</p><a href="${src}sim/tb_xianli32_tn20_sdram.sv">Read testbench ↗</a></article>
+<article><small>03 / Implementation</small><h3>Gowin build</h3><p>The loader report records 6,813 of 20,736 logic resources and no setup or hold violations on constrained paths at 27 MHz. PR1014 and incomplete interface timing coverage remain open.</p><a href="${docs}tn20_loader.md">Read configuration notes ↗</a></article>
+<article><small>04 / Physical board</small><h3>Serial observation</h3><p>Local board tests recorded a 1 MiB transfer with a C program and padding. The ROM checked the full image. The program executed only its code portion.</p><a href="${docs}verification.md">Inspect the ledger ↗</a></article>
+</div></section>

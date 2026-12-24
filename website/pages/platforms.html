@@ -1,0 +1,17 @@
+<p class="tag">02 / Platforms</p><h1>Board support</h1>
+<p class="intro">Tang Nano 20K is the hardware reference. Board results apply to the compact CPU and the specific configuration tested.</p>
+<section class="block"><article class="feature"><small><i></i> Hardware tested &nbsp; / &nbsp; Gowin</small>
+<h2>Tang Nano 20K</h2><p>GW2AR-LV18QN88C8/I7 · 27 MHz · 8 MiB embedded SDRAM · USB serial</p>
+<p>Firmware and memory behavior depend on the selected build. Use Gowin Education to create the bitstream. SRAM programming lasts until power is lost.</p><a href="${src}fpga/tang_nano_20k/tn20.cst">Pin constraints ↗</a></article></section>
+<section class="block"><h2>Three board configurations</h2><div class="cards">
+<a href="${docs}tang_nano_20k.md"><small>Default</small><h3>Scratch RAM</h3><p>Boot a ROM guest with 8 KiB of on-chip RAM. Test one-byte serial requests at 38,400 baud.</p><b>Bring-up guide ↗</b></a>
+<a href="${docs}tn20_sdram.md"><small>-Sdram</small><h3>Memory sweep</h3><p>Test the full memory array. This firmware overwrites SDRAM every time the board resets.</p><b>Read before use ↗</b></a>
+<a href="${docs}tn20_loader.md"><small>-Loader</small><h3>Unified memory</h3><p>Upload C or assembly at 562,500 baud. Fetch and data share SDRAM. The 32-bit configuration reserves 64 KiB for the stack.</p><b>Use the loader ↗</b></a>
+</div></section>
+<section class="block"><h2>Three synthesis targets</h2>
+<p>Yosys mapped the common top to Gowin GW2A, AMD/Xilinx 7 series and Intel Cyclone V. The runs exclude board memory, I/O pads, physical placement and timing. The existing Tang hardware uses its own top.</p>
+<a class="more" href="${src}fpga/common/README.md">Inspect synthesis results ↗</a></section>
+<section class="block"><h2>Additional board ports</h2>
+<div class="rows"><div>Other Gowin boards <small>Planned</small></div><div>AMD/Xilinx <small>Planned</small></div><div>Intel FPGA <small>Planned</small></div></div>
+<p>No target-specific hardware results are available for these families beyond the Tang reference above. A port needs its own device, constraints, build reports and board tests.</p>
+<a class="more" href="$contributing">Propose a board →</a></section>

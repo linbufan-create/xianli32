@@ -1,0 +1,19 @@
+<p class="tag">03 / Documentation</p><h1>Start with a program</h1>
+<p class="intro">Run a simulation without a board, or upload a small C guest to the Tang Nano 20K. Most linked engineering notes are in Chinese.</p>
+<section class="block"><h2>Run the loader</h2>
+<p>Use PowerShell 7 in the repository root. Install NASM and Gowin Education for the board build. The C tools use Clang, LLD and GNU Binutils with i386 ELF support.</p>
+<div class="terminal"><small>01 / Build the bitstream</small><pre>pwsh -NoProfile -File scripts/build_tn20.ps1 -Loader</pre></div>
+<p>Check the device and use SRAM Program with the generated <code>.fs</code> file. Close any open terminal and replace COM4 with your serial port. Only upload trusted code.</p>
+<div class="terminal"><small>02 / Compile and send</small><pre>pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello.c -WaitForHalt</pre></div>
+<p>Look for <code>Xianli C sum=0xE8</code> followed by DONE and READY. Check the <a href="${docs}tn20_loader.md">loader guide</a> for firmware versions, baud rates and the memory map.</p></section>
+<section class="block"><h2>Engineering library</h2><div class="rows">
+<a href="$verification">Simulation and regression <small>Without a board →</small></a>
+<a href="${docs}pipeline.md">Instruction overlap and regression runners <small>CPU ↗</small></a>
+<a href="${docs}isa_gap_audit.md">Instruction coverage and gaps <small>ISA ↗</small></a>
+<a href="${docs}exception_semantics_deviations.md">Exception behavior and limitations <small>CPU ↗</small></a>
+<a href="${docs}architecture.md">Historical architecture blueprints <small>Design history ↗</small></a>
+<a href="${docs}tang_nano_20k.md">Board setup and pinout <small>FPGA ↗</small></a>
+<a href="${docs}tn20_sdram.md">SDRAM controller and sweep <small>Memory ↗</small></a>
+<a href="${src}examples/tn20/hello.c">Bare-metal C source <small>Example ↗</small></a>
+<a href="${docs}verification.md">Verification ledger <small>Evidence ↗</small></a>
+</div></section>

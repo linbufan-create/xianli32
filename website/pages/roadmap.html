@@ -1,0 +1,14 @@
+<p class="tag">05 / Roadmap</p><h1>One reference, then more</h1>
+<p class="intro">The portability goal is to keep software behavior consistent across FPGA boards. Each target needs its own implementation and evidence.</p>
+<section class="timeline block">
+<article><small>Phase 1 / Completed scope</small><h2>Establish the reference</h2>
+<p>The repository brings together a simulation SoC and a compact implementation for Tang Nano 20K. The compact system runs ROM guests, tests embedded SDRAM and loads 16-bit or 32-bit programs over USB serial.</p>
+<a href="$verification">Inspect verification →</a></article>
+<article><small>Phase 2 / In development</small><h2>Share the compact platform</h2>
+<p>The common top runs in simulation with immediate and delayed memory responses. Yosys maps it to three FPGA families. The next step is to connect a board-specific memory backend and verify timing.</p>
+<a href="$architecture">Explore the current design →</a></article>
+<article><small>Phase 2 / Planned</small><h2>Validate a second target</h2>
+<p>Plan a board support package, isolate constraints and clock generation, and run shared tests with a second memory implementation. Check the original board for regressions before reporting a new port.</p>
+<p>Additional Gowin, AMD/Xilinx and Intel FPGA boards are candidates. No second board or release date is committed.</p>
+<a href="$platforms">See platform status →</a></article>
+</section>

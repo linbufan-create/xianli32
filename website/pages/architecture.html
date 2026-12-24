@@ -1,0 +1,20 @@
+<p class="tag">01 / Architecture</p><h1>Two execution paths</h1>
+<p class="intro">The compact CPU and the simulation core share a decoder, integer ALU and UART implementation. Their memory and I/O contracts differ.</p>
+<section class="block"><h2>Inside the reference board</h2>
+<div class="diagram" aria-label="Compact system connections">
+  <div>Reset ROM <small>16-byte fetch lines</small></div>
+  <span>↓</span>
+  <div class="core">Compact CPU <small>Decode · GPRs · ALU · iterative multiply / divide</small></div>
+  <div class="fork"><div>Memory request <small>23-bit address · 8-bit data</small><span>↕</span>SDRAM controller <small>32-bit DQ · byte masks</small></div>
+  <div>Port I/O <small>16-bit port · 8-bit data</small><span>↕</span>Board peripherals <small>COM1 · status LED</small></div></div>
+</div>
+<p>On reset, firmware configures the 16550 UART. The loader writes a flat image into SDRAM at <code>0x2000</code>, reads it back to check the CRC and selects 16-bit or 32-bit execution. A halt or guest fault returns control to ROM.</p></section>
+<section class="block"><h2>What the RTL implements</h2>
+<div class="pair">
+<article><small>Hardware tested</small><h3>Compact CPU</h3><p>A multicycle state machine advances one instruction at a time. Fetch and data share the byte port in loader mode. The CPU holds a single request until completion. A store becomes visible to the next fetch without a cache flush.</p><p>COM1 uses ports 0x3F8 to 0x3FF. Port 0x80 controls the LED. The UART interrupt output is unused.</p><a href="${src}fpga/rtl/xianli32_compact.sv">Compact RTL ↗</a></article>
+<article><small>Simulation</small><h3>CPU and SoC</h3><p>The in-order backend can overlap execution with decoding from the current instruction line. The memory path includes an MMU and TLB. Separate request interfaces carry 128-bit fetch lines, 32-bit data and port I/O.</p><p>The SoC connects bring-up RAM, optional boot ROM, the UART, an 8254 timer and a cascaded 8259A interrupt controller.</p><a href="${src}rtl/xianli32_soc.sv">SoC RTL ↗</a></article>
+</div></section>
+<section class="block"><p class="tag">Shared RTL / Simulated and synthesized</p><h2>Platform abstraction layer</h2>
+<p>The portable top connects the compact CPU to a 16550 UART, reset synchronizer and memory bridge. The bridge translates byte operations to 32-bit word requests with a byte mask. It waits for a response before accepting another transfer.</p>
+<p>The board supplies clock, reset, pins, boot ROM and memory. Tang Nano 20K still uses its own top and SDRAM controller. Its hardware results apply to that build.</p>
+<a class="more" href="${src}fpga/common/README.md">Read the platform interface ↗</a></section>

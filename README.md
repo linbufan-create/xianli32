@@ -1,4 +1,81 @@
-# 星璃核 Xianli-32
+# Xianli-32
+
+### One CPU. Multiple FPGAs. Infinite Possibilities.
+
+Write Once, Run Across FPGAs.
+
+**星璃核** · An open hardware project building a portable 32-bit CPU and SoC platform for multiple FPGA vendors and boards. The first hardware target is the **Gowin Tang Nano 20K**. The project implements a subset of IA-32 in SystemVerilog.
+
+[Project website](https://linbufan-create.github.io/xianli32/) · [Documentation](#documentation) · [Roadmap](#roadmap) · [Contributing](CONTRIBUTING.md) · [CERN-OHL-S-2.0](LICENSE)
+
+## Choose your starting point
+
+| Goal | Implementation | Evidence |
+| --- | --- | --- |
+| Run a bare-metal C program | Tang Nano 20K compact core, unified SDRAM and serial loader | [Board tests and setup](docs/tn20_loader.md) |
+| Bring up the board | ROM with 8 KiB scratch RAM or a separate 8 MiB SDRAM sweep | [Board guide](docs/tang_nano_20k.md) · [Memory test](docs/tn20_sdram.md) |
+| Study interrupts and address translation | Simulation SoC with PIC, PIT, UART, MMU and TLB | [Pipeline](docs/pipeline.md) · [Verification ledger](docs/verification.md) |
+
+## Architecture
+
+```text
+                   Shared SystemVerilog
+           decoder  /  integer ALU  /  16550 UART
+                       |              |
+        +--------------+              +---------------+
+        |                                             |
+  xianli32_soc                               xianli32_tn20_system
+  Simulation path                            Tang Nano 20K path
+  core + MMU/TLB                             compact + iterative mul/div
+  RAM + optional ROM                         boot ROM + scratch or SDRAM
+  PIC + PIT + UART                           COM1 + LED + board pins
+```
+
+The simulation core can overlap decode with execution. The compact core runs one instruction at a time and can fetch code from the same SDRAM it uses for data. Its flat 32-bit mode uses a board-specific ROM convention. Full i386 compatibility and OS boot remain open goals.
+
+## Build and verify
+
+Run from the repository root with PowerShell 7. The current runners target Windows with MSYS2 UCRT64 Verilator and GNU Make. The board tests also use NASM. The loader test compiles C with Clang, LLD and ELF-capable GNU Binutils.
+
+```powershell
+pwsh -NoProfile -File scripts/lint.ps1
+pwsh -NoProfile -File scripts/run_smoke.ps1
+pwsh -NoProfile -File scripts/run_regression.ps1 -NamePattern 'run_tn20*.ps1' -Jobs 2
+```
+
+For the reference board, build the loader with Gowin Education. Configure the generated bitstream using the [SRAM programming instructions](docs/tn20_loader.md) before uploading. Replace COM4 with the board's serial port.
+
+```powershell
+pwsh -NoProfile -File scripts/build_tn20.ps1 -Loader
+# After SRAM configuration
+pwsh -NoProfile -File scripts/send_tn20.ps1 -Port COM4 -File examples/tn20/hello.c -WaitForHalt
+```
+
+The example sums 7 through 22 and prints `Xianli C sum=0xE8`. The [SDRAM sweep](docs/tn20_sdram.md) is a separate build that overwrites memory on reset.
+
+## Roadmap
+
+| Stage | Scope |
+| --- | --- |
+| Phase 1 · Implemented | Simulation SoC and the Tang Nano 20K compact reference, including SDRAM, UART loading and freestanding C |
+| Phase 2 · In development | [Common platform](fpga/common/README.md) with simulation and Yosys mapping for GW2A, Xilinx 7 series and Cyclone V |
+| Planned | Implement and test additional Gowin, AMD/Xilinx and Intel board ports |
+
+Only Tang Nano 20K has a documented hardware implementation. See the [development roadmap](https://linbufan-create.github.io/xianli32/roadmap/) and [platform requirements](docs/fpga_board_requirements.md).
+
+## Documentation
+
+| Directory | Contents |
+| --- | --- |
+| [rtl](rtl/) | Simulation CPU, SoC and shared SystemVerilog modules |
+| [fpga/rtl](fpga/rtl/) · [fpga/tang_nano_20k](fpga/tang_nano_20k/) | Compact CPU, SDRAM controller, board tops, constraints and ROM firmware |
+| [fpga/tn20_c](fpga/tn20_c/) · [examples/tn20](examples/tn20/) | C startup, linker script, minimal runtime and runnable guests |
+| [sim](sim/) · [scripts](scripts/) | Testbenches, regression runners, builds and serial upload |
+| [docs](docs/) · [verification](verification/) | [Architecture history](docs/architecture.md), [ISA gaps](docs/isa_gap_audit.md), [exception boundaries](docs/exception_semantics_deviations.md) and evidence |
+| [website](website/) | [Site source, local preview and Pages instructions](website/README.md) |
+
+<details>
+<summary>中文技术说明 · 仿真核心、板级实现与验证方法</summary>
 
 星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
@@ -39,7 +116,7 @@
 - **8254 兼容定时器**：`xianli32_pit8254` 实现三个 16 位减计数通道，支持模式 0、2、3、4、二进制计数、门控、计数锁存与分两次读写，通道 0 的脉冲驱动主片 IRQ0。
 - **SoC 集成**：CPU 字节端口访问映射到定时器通道 0、串口和中断控制器寄存器；PIC 的 `INT`、向量与核心应答直接相连，PIT 与 UART 中断线接入 PIC。复位、取指、数据访问与中断链路共用同一套顶层时钟，测试台可通过顶层引脚收发串口数据并预装内存。
 
-平台不包含 DDR 控制器、块设备、显示设备或外部总线桥，没有上板实现。
+上述仿真 SoC 不包含 DDR 控制器、块设备、显示设备或外部总线桥，没有上板实现。
 
 ## 怎么实现的
 
@@ -117,6 +194,8 @@ pwsh -NoProfile -File scripts/run_soc_smoke.ps1
 
 回归入口按名称发现测试，每个脚本在独立的 PowerShell 进程中运行，日志保存在 `build/regress_*.log`，按发现顺序汇总。使用 `-Jobs 1` 可顺序运行，`-NamePattern` 可筛选脚本。
 
-## 许可证
+</details>
 
-本项目采用 [CERN Open Hardware Licence Version 2 - Strongly Reciprocal](LICENSE)（`CERN-OHL-S-2.0`）。分发、修改或基于本设计制作硬件时，请遵循许可证中的版权声明、修改标注与强互惠义务。
+## License
+
+[CERN Open Hardware Licence Version 2, Strongly Reciprocal](LICENSE) · CERN-OHL-S-2.0
