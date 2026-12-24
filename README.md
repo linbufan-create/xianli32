@@ -1,5 +1,17 @@
 # 星璃核 Xianli-32
+# Xianli32
 
+> **Project Notice**
+>
+> Active development has moved to the new repository:
+>
+> **[Xilian32 — Main Project](https://github.com/linbufan-create/xilian32)**
+>
+> This repository (`xianli32`) is retained for historical reference.
+> All active development, source code updates, FPGA hardware integration, and future releases are maintained in the `xilian32` repository.
+>
+> Please visit the main repository for the latest code and documentation.
+> 
 星璃核是一个用 SystemVerilog 从零实现的 32 位 IA-32 兼容软核及配套的仿真优先片上系统。RTL 不依赖厂商处理器 IP，统一使用 `xianli32_` 前缀。核心采用顺序流水线，取指和译码可与上一条指令的多周期执行重叠，外围包含自研内存接口、分页与地址转换单元、中断控制器、定时器、串口和引导逻辑。
 
 主树 `rtl/` 包含 16 个 RTL 模块。流水线配置、适用条件与边界见 [pipeline.md](docs/pipeline.md)。
