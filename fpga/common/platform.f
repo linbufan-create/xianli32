@@ -1,0 +1,10 @@
+rtl/xianli32_pkg.sv
+rtl/xianli32_dec_pkg.sv
+rtl/xianli32_decoder.sv
+rtl/xianli32_regfile.sv
+rtl/xianli32_alu.sv
+rtl/xianli32_uart16550.sv
+fpga/rtl/xianli32_muldiv_iter.sv
+fpga/rtl/xianli32_compact.sv
+fpga/common/xianli32_word_bridge.sv
+fpga/common/xianli32_platform.sv

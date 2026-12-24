@@ -97,6 +97,15 @@ try {
   Pop-Location
 }
 
+Write-Output '== lint xianli32_platform =='
+Push-Location -LiteralPath $root
+try {
+  & $verilator --lint-only -Wall -Wno-UNUSEDPARAM --top-module xianli32_platform -f fpga/common/platform.f
+  if ($LASTEXITCODE -ne 0) { $fail = 1 }
+} finally {
+  Pop-Location
+}
+
 if ($fail -ne 0) { Write-Output 'LINT FAIL'; exit 1 }
 Write-Output 'LINT PASS'
 exit 0
