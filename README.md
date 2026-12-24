@@ -4,6 +4,8 @@
 
 主树 `rtl/` 包含 16 个 RTL 模块。流水线配置、适用条件与边界见 [pipeline.md](docs/pipeline.md)。
 
+另有一个可在 **Tang Nano 20K** 上运行的[板级精简版](docs/tang_nano_20k.md)。它复用主树的字节串行译码器、寄存器堆、整数 ALU 和 16550 串口，采用单指令多周期执行和迭代乘除。数据内存可选 8 KiB 片上 RAM 或 [8 MiB 封装内 SDRAM](docs/tn20_sdram.md)。SDRAM 版由自研控制器完成刷新与字节选通，x86 程序从复位 ROM 执行全容量读写自检，再响应 USB 串口请求。板级版限于实模式整数子集，下文的保护模式、分页和中断交付能力属于主树核心。
+
 ## 做了什么
 
 ### 处理器核心
@@ -85,6 +87,8 @@
 | `rtl/xianli32_soc.sv` | 核心、内存与外设的 SoC 集成 |
 | `rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
 | `rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
+| `fpga/rtl/` | 板级精简执行引擎、迭代乘除单元和 32 位 SDR SDRAM 控制器 |
+| `fpga/tang_nano_20k/` | 板级顶层、引脚和时钟约束、NASM 启动程序 |
 | `sim/` | 自检 SystemVerilog 测试台与汇编测例，覆盖模块、核心、流水线、保护模式、中断与 SoC |
 | `scripts/` | Verilator 编译运行脚本，含单项测试、静态检查、流水线对照与并行回归 |
 | `verification/` | 独立参考模型、差分探针与验证记录 |
