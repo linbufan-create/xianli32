@@ -1,0 +1,14 @@
+<p class="tag">05 / Roadmap</p><h1>One reference, then more</h1>
+<p class="intro">The portability goal is to keep software behavior consistent across FPGA boards. Each target needs its own implementation and evidence.</p>
+<section class="timeline block">
+<article><small>Phase 1 / Completed scope</small><h2>Establish the reference</h2>
+<p>The repository brings together a simulation SoC and a compact implementation for Tang Nano 20K. The compact system runs ROM guests, tests embedded SDRAM and loads 16-bit or 32-bit programs over USB serial.</p>
+<a href="$verification">Inspect verification →</a></article>
+<article><small>Phase 2 / In development</small><h2>Define the portability boundary</h2>
+<p>Document which behavior belongs to the CPU, which assumptions live in the board wrapper and how to compare builds. Review the interface requirements before changing the RTL.</p>
+<a href="$architecture">Explore the current design →</a></article>
+<article><small>Phase 2 / Planned</small><h2>Validate a second target</h2>
+<p>Plan a board support package, isolate constraints and clock generation, and run shared tests with a second memory implementation. Check the original board for regressions before reporting a new port.</p>
+<p>Additional Gowin, AMD/Xilinx and Intel FPGA boards are candidates. No second board or release date is committed.</p>
+<a href="$platforms">See platform status →</a></article>
+</section>

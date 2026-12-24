@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#060d19">
+  <link rel="canonical" href="$url">
+  <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${base}assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a href="$home" class="brand"><img src="${base}assets/mark.svg" alt="" width="35" height="35">Xianli-32</a>
+  <button hidden aria-controls="nav" aria-expanded="false" type="button">Menu</button>
+  <nav id="nav" aria-label="Main">$nav</nav>
+  <a class="git" href="$repo" aria-label="GitHub repository">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap" id="content">
+$body
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="$home"><img src="${base}assets/mark.svg" width="28" height="28" alt="">Xianli-32</a>
+  <span>Write Once, Run Across FPGAs.</span>
+  <a href="${src}LICENSE">CERN-OHL-S-2.0</a><a href="$repo">GitHub ↗</a>
+</div></footer>
+<script>
+const menu = document.querySelector("button");
+const nav = document.querySelector("nav");
+function toggle(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close" : "Menu";
+  nav.classList.toggle("open", open);
+}
+menu.hidden = false;
+menu.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    toggle(false);
+    menu.focus();
+  }
+});
+</script>
+</body>
+</html>

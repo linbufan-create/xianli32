@@ -1,0 +1,36 @@
+<section class="hero">
+  <div>
+    <p class="tag"><i></i> Open hardware &nbsp; / &nbsp; SystemVerilog</p>
+    <h1>Xianli<span>-32</span></h1>
+    <p class="slogan">One CPU. Multiple FPGAs.<br>Infinite Possibilities.</p>
+    <p class="intro">A portable 32-bit CPU and SoC platform for the open FPGA ecosystem.</p>
+    <div class="actions"><a class="btn primary" href="$architecture">Explore Architecture <b>→</b></a>
+    <a class="btn" href="$repo">View GitHub <b>↗</b></a></div>
+    <a class="more" href="$roadmap">Development Roadmap <b>→</b></a>
+  </div>
+  <figure><img src="${base}assets/chip.svg" width="680" height="550" alt="Illustration of an Xianli-32 chip with cyan signal traces">
+    <figcaption>FIG 01 &nbsp; / &nbsp; CONCEPT RENDER</figcaption></figure>
+</section>
+<section class="specs" aria-label="Tang Nano 20K reference configuration">
+  <div><small>Reference board</small><strong>Tang Nano 20K</strong></div>
+  <div><small>Clock</small><strong>27 MHz</strong></div>
+  <div><small>Unified SDRAM</small><strong>8 MiB</strong></div>
+  <div><small>Serial loader</small><strong>562,500 baud</strong></div>
+</section>
+<section class="block">
+  <p class="tag">01 / Project scope</p>
+  <h2>From RTL to a running program</h2>
+  <p>Today, the compact core runs bare-metal code on one Gowin board. The simulation SoC explores a broader IA-32 subset. The next goal is to carry that software experience across FPGA families.</p>
+  <div class="cards">
+    <a href="$architecture"><small>01 &nbsp; / &nbsp; CPU</small><h3>Trace an instruction</h3><p>See how the decoder and integer ALU fit into two distinct execution paths.</p><b>Read architecture →</b></a>
+    <a href="$platforms"><small>02 &nbsp; / &nbsp; FPGA</small><h3>Choose a board</h3><p>Compare the three Tang Nano 20K builds and check which ports are still planned.</p><b>Check support →</b></a>
+    <a href="$verification"><small>03 &nbsp; / &nbsp; Lab</small><h3>Check the evidence</h3><p>Follow a test from simulation to a serial response on the reference board.</p><b>View verification →</b></a>
+  </div>
+</section>
+<section class="split block">
+  <div><p class="tag">02 / First program</p><h2>Send C over USB</h2><p>Once the loader is configured, change your program without rebuilding the FPGA. The example adds the integers 7 through 22 and prints the result in hexadecimal.</p><a class="more" href="$documentation">Open the quick start →</a></div>
+  <div class="terminal"><small>COM1 / hello.c &nbsp; · &nbsp; sample response</small><pre>XL32 RUN
+<span>Xianli C sum=0xE8</span>
+XL32 DONE
+XL32 READY</pre></div>
+</section>
