@@ -168,6 +168,7 @@ Only Tang Nano 20K has a documented hardware implementation. See the [developmen
 | `rtl/xianli32_soc.sv` | 核心、内存与外设的 SoC 集成 |
 | `rtl/xianli32_mmu.sv` | 分页检查与两级页表遍历 |
 | `rtl/xianli32_tlb.sv` | 快照式翻译缓存与失效逻辑 |
+| [fpga/common/](fpga/common/README.md) | 可移植精简核平台入口、ROM 与字存储接口、仿真和跨器件族逻辑映射说明 |
 | `fpga/rtl/` | 板级精简执行引擎、迭代乘除单元和 32 位 SDR SDRAM 控制器 |
 | `fpga/tang_nano_20k/` | 板级顶层、引脚和时钟约束、NASM 启动程序 |
 | `sim/` | 自检 SystemVerilog 测试台与汇编测例，覆盖模块、核心、流水线、保护模式、中断与 SoC |
